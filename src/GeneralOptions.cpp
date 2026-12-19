@@ -219,6 +219,30 @@ INT_PTR CGeneralOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 			DlgCheckBox_Check(hDlg, IDC_OPTIONS_NOMONITORLOWPOWERACTIVEONLY, m_fNoMonitorLowPowerActiveOnly);
 			EnableDlgItem(hDlg, IDC_OPTIONS_NOMONITORLOWPOWERACTIVEONLY, m_fNoMonitorLowPower);
 
+			DlgComboBox_AddString(hDlg, IDC_OPTIONS_UILANGUAGE, TEXT("简体中文"));
+			DlgComboBox_AddString(hDlg, IDC_OPTIONS_UILANGUAGE, TEXT("日本語"));
+			DlgComboBox_AddString(hDlg, IDC_OPTIONS_UILANGUAGE, TR(TEXT("自動 (システムに従う)")));
+			int LanguageIndex = 2;
+			switch (GetUILanguagePreference()) {
+			case UILanguage::ChineseSimplified:
+				LanguageIndex = 0;
+				break;
+			case UILanguage::Japanese:
+				LanguageIndex = 1;
+				break;
+			case UILanguage::Auto:
+			default:
+				LanguageIndex = 2;
+				break;
+			}
+			DlgComboBox_SetCurSel(hDlg, IDC_OPTIONS_UILANGUAGE, LanguageIndex);
+
+			const bool fLanguageOverridden = App.IsUILanguageOverriddenByCommandLine();
+			EnableDlgItem(hDlg, IDC_OPTIONS_UILANGUAGE, !fLanguageOverridden);
+			::SetDlgItemText(
+				hDlg, IDC_OPTIONS_UILANGUAGE_NOTE,
+				fLanguageOverridden ? TR(TEXT("※コマンドラインで指定")) : TEXT(""));
+
 			AddControls({
 				{IDC_OPTIONS_DRIVERDIRECTORY,        AlignFlag::Horz},
 				{IDC_OPTIONS_DRIVERDIRECTORY_BROWSE, AlignFlag::Right},
@@ -361,6 +385,19 @@ INT_PTR CGeneralOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 					DlgCheckBox_IsChecked(hDlg, IDC_OPTIONS_NOMONITORLOWPOWERACTIVEONLY);
 				CAppMain &App = GetAppClass();
 				App.UICore.PreventDisplaySave(App.UICore.IsViewerEnabled());
+
+				if (!App.IsUILanguageOverriddenByCommandLine()) {
+					const LRESULT LanguageIndex = DlgComboBox_GetCurSel(hDlg, IDC_OPTIONS_UILANGUAGE);
+					UILanguage Language = UILanguage::Auto;
+					if (LanguageIndex == 0)
+						Language = UILanguage::ChineseSimplified;
+					else if (LanguageIndex == 1)
+						Language = UILanguage::Japanese;
+					else if (LanguageIndex == 2)
+						Language = UILanguage::Auto;
+					if (LanguageIndex >= 0)
+						App.RequestUILanguageChange(Language);
+				}
 
 				m_fChanged = true;
 			}

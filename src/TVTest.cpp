@@ -227,6 +227,16 @@ int APIENTRY _tWinMain(
 
 	const int Result = App.Main(hInstance, pszCmdLine, nCmdShow);
 
+	if (App.IsUILanguageRestartRequested()) {
+		if (!App.RestartWithoutUILanguageOverride()) {
+			::MessageBox(
+				nullptr,
+				TR(TEXT("TVTest を再起動できません。")),
+				APP_NAME,
+				MB_OK | MB_ICONEXCLAMATION);
+		}
+	}
+
 	CoUninitialize();
 
 	App.AddLog(TR(TEXT("******** 終了 ********")));

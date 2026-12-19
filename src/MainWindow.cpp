@@ -3550,8 +3550,10 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 
 bool CMainWindow::OnClose(HWND hwnd)
 {
-	if (!ConfirmExit())
+	if (!ConfirmExit()) {
+		m_App.CancelUILanguageRestart();
 		return false;
+	}
 
 	m_fClosing = true;
 

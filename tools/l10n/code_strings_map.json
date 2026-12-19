@@ -8977,6 +8977,38 @@
       "jp_chars": 6,
       "cn_chars": 4,
       "shortened": false
+    },
+    {
+      "va": "",
+      "jp": "※コマンドラインで指定",
+      "cn": "※已由命令行指定",
+      "jp_chars": 11,
+      "cn_chars": 8,
+      "shortened": false
+    },
+    {
+      "va": "",
+      "jp": "TVTest を再起動できません。",
+      "cn": "无法重新启动 TVTest。",
+      "jp_chars": 17,
+      "cn_chars": 14,
+      "shortened": false
+    },
+    {
+      "va": "",
+      "jp": "言語の変更は再起動後に有効になります。\n今すぐ再起動しますか？",
+      "cn": "语言更改将在重新启动后生效。\n是否立即重新启动？",
+      "jp_chars": 31,
+      "cn_chars": 24,
+      "shortened": false
+    },
+    {
+      "va": "",
+      "jp": "自動 (システムに従う)",
+      "cn": "自动 (跟随系统)",
+      "jp_chars": 12,
+      "cn_chars": 9,
+      "shortened": false
     }
   ],
   "filter_blocks": [

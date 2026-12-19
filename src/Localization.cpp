@@ -122,15 +122,28 @@ LPCTSTR GetUILanguageID(UILanguage Language)
 }
 
 
-void ApplyUILanguage()
+UILanguage ResolveUILanguage(UILanguage Preference)
 {
-	const UILanguage Resolved = ResolveLanguage(g_Preference);
+	return ResolveLanguage(Preference);
+}
+
+
+void ApplyResolvedUILanguage(UILanguage Language)
+{
+	const UILanguage Resolved = (Language == UILanguage::ChineseSimplified) ?
+		UILanguage::ChineseSimplified : UILanguage::Japanese;
 	g_ChineseUI = (Resolved == UILanguage::ChineseSimplified);
 
 	const LANGID LangID = g_ChineseUI ?
 		MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED) :
 		MAKELANGID(LANG_JAPANESE, SUBLANG_DEFAULT);
 	::SetThreadUILanguage(LangID);
+}
+
+
+void ApplyUILanguage()
+{
+	ApplyResolvedUILanguage(ResolveLanguage(g_Preference));
 }
 
 

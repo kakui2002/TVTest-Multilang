@@ -23,6 +23,7 @@
 
 
 #include "AppCore.h"
+#include "Localization.h"
 #include "AppEvent.h"
 #include "AppCommand.h"
 #include "UICore.h"
@@ -275,6 +276,11 @@ namespace TVTest
 		};
 		bool SaveSettings(SaveSettingsFlag Flags);
 		bool ShowOptionDialog(HWND hwndOwner, int StartPage = -1);
+		bool IsUILanguageOverriddenByCommandLine() const;
+		void RequestUILanguageChange(UILanguage Language);
+		void CancelUILanguageRestart();
+		bool IsUILanguageRestartRequested() const { return m_fRestartForUILanguage; }
+		bool RestartWithoutUILanguageOverride();
 		enum class CreateDirectoryResult {
 			Success,
 			Error,
@@ -371,6 +377,12 @@ namespace TVTest
 		unsigned int m_ExitTimeout = 60000;
 		bool m_fEnablePlaybackOnStart = true;
 		bool m_fIncrementNetworkPort = true;
+		bool m_fPendingUILanguageChange = false;
+		UILanguage m_PendingUILanguage = UILanguage::ChineseSimplified;
+		bool m_fRestartForUILanguage = false;
+		String m_StartupCommandLine;
+
+		void ApplyPendingUILanguageChange(HWND hwndOwner);
 
 		static HICON m_hicoApp;
 		static HICON m_hicoAppSmall;

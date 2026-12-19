@@ -260,6 +260,7 @@ const LocalizationEntry g_LocalizationTable[] = {
 	{L"TVTGetVersion()関数のアドレスを取得できません。", L"无法获取 TVTGetVersion() 函数地址。"},
 	{L"TVTInitialize()関数のアドレスを取得できません。", L"无法获取 TVTInitialize() 函数地址。"},
 	{L"TVTest は既に起動しています。\nウィンドウが見当たらない場合はタスクマネージャに隠れていますので\n強制終了させてください。", L"TVTest 已在运行。\n若找不到窗口，可能隐藏在任务管理器中，\n请强制结束进程。"},
+	{L"TVTest を再起動できません。", L"无法重新启动 TVTest。"},
 	{L"TVTestの録画ファイルの保存先の空き容量が少なくなっています。", L"TVTest 录制文件保存位置的可用空间不足。"},
 	{L"VMR-9 のインスタンスを作成できません。", L"无法创建 VMR-9 实例。"},
 	{L"VMR-9 をフィルタグラフに追加できません。", L"无法将 VMR-9 添加到滤镜图。"},
@@ -304,6 +305,7 @@ const LocalizationEntry g_LocalizationTable[] = {
 	{L"{}チャンネルのうち、{}回のチャンネル変更が BonDriver に受け付けられませんでした。\n(受信できるチャンネルが全てスキャンできていれば問題はありません)", L"共{}个频道中，有{}次切台请求未被 BonDriver 接受。\n(只要可接收的频道都已扫出即无问题)"},
 	{L"{}時", L"{}时"},
 	{L"{}時～", L"{}时～"},
+	{L"※コマンドラインで指定", L"※已由命令行指定"},
 	{L"■ <録画>", L"■ <录制>"},
 	{L"■ <録画していません>", L"■ <未在录制>"},
 	{L"■ 録画待機", L"■ 录制待机"},
@@ -1040,6 +1042,7 @@ const LocalizationEntry g_LocalizationTable[] = {
 	{L"群馬", L"群马"},
 	{L"聴覚障害者用音声", L"听障辅助音频"},
 	{L"自動", L"自动"},
+	{L"自動 (システムに従う)", L"自动 (跟随系统)"},
 	{L"自然・動物・環境", L"自然·动物·环境"},
 	{L"芸能・ワイドショー", L"演艺·娱乐资讯"},
 	{L"英語", L"英语"},
@@ -1054,6 +1057,7 @@ const LocalizationEntry g_LocalizationTable[] = {
 	{L"視覚障害者用音声解説", L"视障辅助语音解说"},
 	{L"解説", L"解说"},
 	{L"言語{}", L"语言{}"},
+	{L"言語の変更は再起動後に有効になります。\n今すぐ再起動しますか？", L"语言更改将在重新启动后生效。\n是否立即重新启动？"},
 	{L"訂正候補", L"更正候选"},
 	{L"討論・会談", L"讨论·会谈"},
 	{L"設定", L"设置"},
@@ -1154,6 +1158,6 @@ const LocalizationEntry g_LocalizationTable[] = {
 	{L"麻雀・パチンコ", L"麻将·柏青哥"},
 };
 
-const int g_LocalizationEntryCount = 1145;
+const int g_LocalizationEntryCount = 1149;
 
 }	// namespace TVTest

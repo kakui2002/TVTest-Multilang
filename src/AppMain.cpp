@@ -707,6 +707,7 @@ bool CAppMain::SaveSettings(SaveSettingsFlag Flags)
 int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 {
 	m_hInst = hInstance;
+	m_StartupCommandLine = ::GetCommandLine();
 
 	ApplyUILanguage();
 
@@ -1289,6 +1290,8 @@ bool CAppMain::IsNoAcceleratorMessage(const MSG *pmsg)
 // 設定ダイアログを表示する
 bool CAppMain::ShowOptionDialog(HWND hwndOwner, int StartPage)
 {
+	m_fPendingUILanguageChange = false;
+
 	if (!m_OptionDialog.Show(hwndOwner, StartPage))
 		return false;
 
@@ -1318,10 +1321,160 @@ bool CAppMain::ShowOptionDialog(HWND hwndOwner, int StartPage)
 
 	TaskTrayManager.SetMinimizeToTray(ViewOptions.GetMinimizeToTray());
 
-	SaveSettings(SaveSettingsFlag::Options);
+	const UILanguage PreviousLanguage = GetUILanguagePreference();
+	if (m_fPendingUILanguageChange)
+		SetUILanguagePreference(m_PendingUILanguage);
+
+	if (!SaveSettings(SaveSettingsFlag::Options)) {
+		if (m_fPendingUILanguageChange)
+			SetUILanguagePreference(PreviousLanguage);
+		m_fPendingUILanguageChange = false;
+	} else {
+		ApplyPendingUILanguageChange(hwndOwner);
+	}
 
 	AppEventManager.OnSettingsChanged();
 
+	return true;
+}
+
+
+bool CAppMain::IsUILanguageOverriddenByCommandLine() const
+{
+	if (CmdLineOptions.m_UILanguage.empty())
+		return false;
+
+	UILanguage Language;
+	return ParseUILanguage(CmdLineOptions.m_UILanguage.c_str(), &Language);
+}
+
+
+void CAppMain::RequestUILanguageChange(UILanguage Language)
+{
+	if (IsUILanguageOverriddenByCommandLine())
+		return;
+
+	if (Language == GetUILanguagePreference()) {
+		m_fPendingUILanguageChange = false;
+		return;
+	}
+
+	m_PendingUILanguage = Language;
+	m_fPendingUILanguageChange = true;
+}
+
+
+void CAppMain::CancelUILanguageRestart()
+{
+	m_fRestartForUILanguage = false;
+}
+
+
+void CAppMain::ApplyPendingUILanguageChange(HWND hwndOwner)
+{
+	if (!m_fPendingUILanguageChange)
+		return;
+
+	m_fPendingUILanguageChange = false;
+
+	const UILanguage Resolved = ResolveUILanguage(GetUILanguagePreference());
+	const bool fNewChinese = (Resolved == UILanguage::ChineseSimplified);
+	if (fNewChinese == IsChineseUI())
+		return;
+
+	const bool fOldChinese = IsChineseUI();
+	ApplyResolvedUILanguage(Resolved);
+
+	int Answer = IDNO;
+	if (!Core.IsSilent()) {
+		Answer = ::MessageBox(
+			hwndOwner,
+			TR(TEXT("言語の変更は再起動後に有効になります。\n今すぐ再起動しますか？")),
+			APP_NAME,
+			MB_YESNO | MB_ICONQUESTION);
+	}
+
+	ApplyResolvedUILanguage(fOldChinese ? UILanguage::ChineseSimplified : UILanguage::Japanese);
+
+	if (Answer == IDYES) {
+		m_fRestartForUILanguage = true;
+		if (MainWindow.GetHandle() != nullptr)
+			::PostMessage(MainWindow.GetHandle(), WM_CLOSE, 0, 0);
+	}
+}
+
+
+bool CAppMain::RestartWithoutUILanguageOverride()
+{
+	String AppPath;
+	if (!GetAppFilePath(&AppPath))
+		return false;
+
+	int ArgCount = 0;
+	LPWSTR *ppszArgs = ::CommandLineToArgvW(
+		m_StartupCommandLine.empty() ? ::GetCommandLine() : m_StartupCommandLine.c_str(),
+		&ArgCount);
+	if (ppszArgs == nullptr)
+		return false;
+
+	String CommandLine;
+	auto AppendArgument = [&CommandLine](LPCWSTR pszArgument) {
+		if (!CommandLine.empty())
+			CommandLine += TEXT(' ');
+		const bool fQuote =
+			pszArgument[0] == L'\0'
+			|| ::wcschr(pszArgument, L' ') != nullptr
+			|| ::wcschr(pszArgument, L'\t') != nullptr;
+		if (!fQuote) {
+			CommandLine += pszArgument;
+			return;
+		}
+		CommandLine += TEXT('"');
+		for (LPCWSTR p = pszArgument; *p != L'\0'; p++) {
+			if (*p == L'"')
+				CommandLine += TEXT('\\');
+			CommandLine += *p;
+		}
+		CommandLine += TEXT('"');
+	};
+
+	AppendArgument(AppPath.c_str());
+	for (int i = 1; i < ArgCount; i++) {
+		if ((ppszArgs[i][0] == L'/' || ppszArgs[i][0] == L'-')
+				&& ::lstrcmpi(ppszArgs[i] + 1, L"uilang") == 0) {
+			if (i + 1 < ArgCount)
+				i++;
+			continue;
+		}
+		AppendArgument(ppszArgs[i]);
+	}
+	::LocalFree(ppszArgs);
+
+	std::vector<TCHAR> CommandLineBuffer(CommandLine.begin(), CommandLine.end());
+	CommandLineBuffer.push_back(TEXT('\0'));
+
+	STARTUPINFO StartupInfo;
+	::ZeroMemory(&StartupInfo, sizeof(StartupInfo));
+	StartupInfo.cb = sizeof(StartupInfo);
+	PROCESS_INFORMATION ProcessInfo;
+	::ZeroMemory(&ProcessInfo, sizeof(ProcessInfo));
+
+	const BOOL fCreated = ::CreateProcess(
+		AppPath.c_str(),
+		CommandLineBuffer.data(),
+		nullptr,
+		nullptr,
+		FALSE,
+		0,
+		nullptr,
+		nullptr,
+		&StartupInfo,
+		&ProcessInfo);
+	if (!fCreated)
+		return false;
+
+	::CloseHandle(ProcessInfo.hThread);
+	::CloseHandle(ProcessInfo.hProcess);
 	return true;
 }
 

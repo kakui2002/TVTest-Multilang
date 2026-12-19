@@ -38,7 +38,9 @@ namespace TVTest
 	UILanguage GetUILanguagePreference();
 	bool ParseUILanguage(LPCTSTR pszText, UILanguage *pLanguage);
 	LPCTSTR GetUILanguageID(UILanguage Language);
+	UILanguage ResolveUILanguage(UILanguage Preference);
 	void ApplyUILanguage();
+	void ApplyResolvedUILanguage(UILanguage Language);
 	bool IsChineseUI();
 
 	// Translate a Japanese UI string. The input pointer is returned unchanged
