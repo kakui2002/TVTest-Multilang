@@ -348,13 +348,13 @@ bool CCoreEngine::OpenTuner()
 	TRACE(TEXT("CCoreEngine::OpenTuner()\n"));
 
 	if (IsTunerOpen()) {
-		SetError(std::errc::operation_in_progress, TEXT("チューナが既に開かれています。"));
+		SetError(std::errc::operation_in_progress, TR(TEXT("チューナが既に開かれています。")));
 		return false;
 	}
 
 	String DriverPath;
 	if (!GetDriverPath(&DriverPath)) {
-		SetError(std::errc::operation_not_permitted, TEXT("BonDriverのパスを取得できません。"));
+		SetError(std::errc::operation_not_permitted, TR(TEXT("BonDriverのパスを取得できません。")));
 		return false;
 	}
 

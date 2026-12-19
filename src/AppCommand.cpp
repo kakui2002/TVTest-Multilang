@@ -361,7 +361,7 @@ void CAppCommand::RegisterDynamicCommands()
 		LPCTSTR pszFileName = ::PathFindFileName(pDriverInfo->GetFileName());
 		TCHAR szText[CCommandManager::MAX_COMMAND_TEXT];
 
-		StringFormat(szText, TEXT("BonDriver切替 : {}"), pszFileName);
+		StringFormat(szText, TR(TEXT("BonDriver切替 : {}")), pszFileName);
 		m_App.CommandManager.RegisterCommand(
 			CM_DRIVER_FIRST + i, pszFileName,
 			CCommandManager::BindHandler(&CAppCommand::SelectDriver, this),
@@ -375,7 +375,7 @@ void CAppCommand::RegisterDynamicCommands()
 
 		StringFormat(
 			szText,
-			TEXT("プラグイン有効/無効 : {}"), pPlugin->GetPluginName());
+			TR(TEXT("プラグイン有効/無効 : {}")), pPlugin->GetPluginName());
 		/*
 		TCHAR szShortText[CCommandManager::MAX_COMMAND_TEXT];
 		StringFormat(
@@ -780,9 +780,8 @@ bool CAppCommand::CaptureCopySave(CCommandManager::InvokeParameters &Params)
 	if (!Image) {
 		::SetCursor(hcurOld);
 		m_App.UICore.GetSkin()->ShowMessage(
-			TEXT("現在の画像を取得できません。\n")
-			TEXT("レンダラやデコーダを変えてみてください。"),
-			TEXT("画像キャプチャ"),
+			TR(TEXT("現在の画像を取得できません。\nレンダラやデコーダを変えてみてください。")),
+			TR(TEXT("画像キャプチャ")),
 			MB_OK | MB_ICONEXCLAMATION);
 		return true;
 	}
@@ -880,11 +879,11 @@ bool CAppCommand::CaptureCopySave(CCommandManager::InvokeParameters &Params)
 
 	if (Params.ID == CM_COPYIMAGE) {
 		if (!pImage->SetClipboard(m_App.UICore.GetMainWindow())) {
-			m_App.UICore.GetSkin()->ShowErrorMessage(TEXT("クリップボードにデータを設定できません。"));
+			m_App.UICore.GetSkin()->ShowErrorMessage(TR(TEXT("クリップボードにデータを設定できません。")));
 		}
 	} else {
 		if (!m_App.CaptureOptions.SaveImage(pImage)) {
-			m_App.UICore.GetSkin()->ShowErrorMessage(TEXT("画像の保存でエラーが発生しました。"));
+			m_App.UICore.GetSkin()->ShowErrorMessage(TR(TEXT("画像の保存でエラーが発生しました。")));
 		}
 	}
 
@@ -990,10 +989,8 @@ bool CAppCommand::Record(CCommandManager::InvokeParameters &Params)
 	} else {
 		if (m_App.RecordManager.IsReserved()) {
 			if (m_App.UICore.GetSkin()->ShowMessage(
-						TEXT("既に設定されている録画があります。\n")
-						TEXT("録画を開始すると既存の設定が破棄されます。\n")
-						TEXT("録画を開始してもいいですか?"),
-						TEXT("録画開始の確認"),
+						TR(TEXT("既に設定されている録画があります。\n録画を開始すると既存の設定が破棄されます。\n録画を開始してもいいですか?")),
+						TR(TEXT("録画開始の確認")),
 						MB_OKCANCEL | MB_ICONEXCLAMATION | MB_DEFBUTTON2) != IDOK) {
 				return true;
 			}
@@ -1087,10 +1084,8 @@ bool CAppCommand::StartTimeShiftRecording(CCommandManager::InvokeParameters &Par
 	if (!m_App.RecordManager.IsRecording()) {
 		if (m_App.RecordManager.IsReserved()) {
 			if (m_App.UICore.GetSkin()->ShowMessage(
-						TEXT("既に設定されている録画があります。\n")
-						TEXT("録画を開始すると既存の設定が破棄されます。\n")
-						TEXT("録画を開始してもいいですか?"),
-						TEXT("録画開始の確認"),
+						TR(TEXT("既に設定されている録画があります。\n録画を開始すると既存の設定が破棄されます。\n録画を開始してもいいですか?")),
+						TR(TEXT("録画開始の確認")),
 						MB_OKCANCEL | MB_ICONEXCLAMATION | MB_DEFBUTTON2) != IDOK) {
 				return true;
 			}
@@ -1223,7 +1218,7 @@ bool CAppCommand::UpdateChannelList(CCommandManager::InvokeParameters &Params)
 
 		TRACE(TEXT("チャンネルリスト自動更新開始\n"));
 		if (m_App.ChannelScan.AutoUpdateChannelList(&TuningSpaceList, &MessageList)) {
-			m_App.AddLog(TEXT("チャンネルリストの自動更新を行いました。"));
+			m_App.AddLog(TR(TEXT("チャンネルリストの自動更新を行いました。")));
 			for (const String &e : MessageList)
 				m_App.AddLog(TEXT("{}"), e);
 
@@ -1238,9 +1233,9 @@ bool CAppCommand::UpdateChannelList(CCommandManager::InvokeParameters &Params)
 				::PathRenameExtension(szFileName, CHANNEL_FILE_EXTENSION);
 			}
 			if (TuningSpaceList.SaveToFile(szFileName))
-				m_App.AddLog(TEXT("チャンネルファイルを \"{}\" に保存しました。"), szFileName);
+				m_App.AddLog(TR(TEXT("チャンネルファイルを \"{}\" に保存しました。")), szFileName);
 			else
-				m_App.AddLog(CLogItem::LogType::Error, TEXT("チャンネルファイル \"{}\" を保存できません。"), szFileName);
+				m_App.AddLog(CLogItem::LogType::Error, TR(TEXT("チャンネルファイル \"{}\" を保存できません。")), szFileName);
 		}
 	}
 
@@ -1399,13 +1394,15 @@ bool CAppCommand::DriverBrowse(CCommandManager::InvokeParameters &Params)
 	InitOpenFileName(&ofn);
 
 	ofn.hwndOwner = m_App.UICore.GetDialogOwner();
-	ofn.lpstrFilter =
+	TCHAR szFilter[128];
+	ofn.lpstrFilter = TranslateMultiString(
 		TEXT("BonDriver(BonDriver*.dll)\0BonDriver*.dll\0")
-		TEXT("すべてのファイル\0*.*\0");
+		TEXT("すべてのファイル\0*.*\0"),
+		szFilter, lengthof(szFilter));
 	ofn.lpstrFile = szFileName;
 	ofn.nMaxFile = lengthof(szFileName);
 	ofn.lpstrInitialDir = InitDir.c_str();
-	ofn.lpstrTitle = TEXT("BonDriverの選択");
+	ofn.lpstrTitle = TR(TEXT("BonDriverの選択"));
 	ofn.Flags = OFN_HIDEREADONLY | OFN_FILEMUSTEXIST | OFN_EXPLORER;
 
 	if (FileOpenDialog(&ofn)) {

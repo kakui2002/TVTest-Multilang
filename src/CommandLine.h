@@ -109,6 +109,7 @@ namespace TVTest
 		std::vector<IniEntry> m_IniValueList;
 
 		String m_Command;
+		String m_UILanguage;
 	};
 
 } // namespace TVTest

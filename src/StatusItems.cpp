@@ -39,7 +39,7 @@ CChannelStatusItem::CChannelStatusItem()
 void CChannelStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags)
 {
 	if (!!(Flags & DrawFlag::Preview)) {
-		DrawText(hdc, DrawRect, TEXT("アフリカ中央テレビ"));
+		DrawText(hdc, DrawRect, TR(TEXT("アフリカ中央テレビ")));
 		return;
 	}
 
@@ -63,7 +63,7 @@ void CChannelStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRec
 			pInfo->GetChannelNo(),
 			App.Core.GetCurrentServiceName(szService, lengthof(szService)) ? szService : pInfo->GetName());
 	} else {
-		StringCopy(szText, TEXT("<チャンネル>"));
+		StringCopy(szText, TR(TEXT("<チャンネル>")));
 	}
 	DrawText(hdc, DrawRect, szText);
 }
@@ -294,7 +294,7 @@ void CAudioChannelStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &Dr
 
 	TCHAR szText[64];
 	if (App.UICore.FormatCurrentAudioText(szText, lengthof(szText)) <= 0)
-		StringCopy(szText, TEXT("<音声>"));
+		StringCopy(szText, Tr(TEXT("<音声>")));
 	DrawText(hdc, rc, szText);
 }
 
@@ -392,9 +392,9 @@ void CRecordStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect
 			fRemain ? TEXT("-") : TEXT(""),
 			RecordSec / (60 * 60), (RecordSec / 60) % 60, RecordSec % 60);
 	} else if (RecordManager.IsReserved()) {
-		StringCopy(szText, TEXT("■ 録画待機"));
+		StringCopy(szText, Tr(TEXT("■ 録画待機")));
 	} else {
-		StringCopy(szText, TEXT("■ <録画>"));
+		StringCopy(szText, Tr(TEXT("■ <録画>")));
 	}
 	DrawText(hdc, rc, szText);
 }
@@ -469,7 +469,7 @@ size_t CRecordStatusItem::GetTipText(LPTSTR pszText, size_t MaxLength)
 			const unsigned int Size = static_cast<unsigned int>(WroteSize / (1024 * 1024 / 100));
 			Length += StringFormat(
 				pszText + Length, MaxLength - Length,
-				TEXT("\r\nサイズ: {}.{:02} MB"),
+				TR(TEXT("\r\nサイズ: {}.{:02} MB")),
 				Size / 100, Size % 100);
 		}
 
@@ -478,7 +478,7 @@ size_t CRecordStatusItem::GetTipText(LPTSTR pszText, size_t MaxLength)
 			const unsigned int FreeSpace = static_cast<unsigned int>(DiskFreeSpace / static_cast<ULONGLONG>(1024 * 1024 * 1024 / 100));
 			Length += StringFormat(
 				pszText + Length, MaxLength - Length,
-				TEXT("\r\n空き容量: {}.{:02} GB"),
+				TR(TEXT("\r\n空き容量: {}.{:02} GB")),
 				FreeSpace / 100, FreeSpace % 100);
 		}
 
@@ -840,7 +840,7 @@ CProgramInfoStatusItem::CProgramInfoStatusItem()
 void CProgramInfoStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags)
 {
 	if (!!(Flags & DrawFlag::Preview)) {
-		DrawText(hdc, DrawRect, TEXT("1:00～1:30 今日のニュース"));
+		DrawText(hdc, DrawRect, TR(TEXT("1:00～1:30 今日のニュース")));
 		return;
 	}
 
@@ -874,7 +874,7 @@ bool CProgramInfoStatusItem::UpdateContent()
 	CStaticStringFormatter Formatter(szText, lengthof(szText));
 
 	if (m_fNext)
-		Formatter.Append(TEXT("次: "));
+		Formatter.Append(TR(TEXT("次: ")));
 	if (m_EventInfo.StartTime.IsValid()) {
 		TCHAR szTime[EpgUtil::MAX_EVENT_TIME_LENGTH];
 		if (EpgUtil::FormatEventTime(m_EventInfo, szTime, lengthof(szTime)) > 0) {
@@ -1117,7 +1117,7 @@ CTunerStatusItem::CTunerStatusItem()
 void CTunerStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags)
 {
 	if (!!(Flags & DrawFlag::Preview)) {
-		DrawText(hdc, DrawRect, TEXT("地デジ"));
+		DrawText(hdc, DrawRect, TR(TEXT("地デジ")));
 		return;
 	}
 
@@ -1130,11 +1130,11 @@ void CTunerStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect,
 			ChannelManager.GetTuningSpaceName(
 				pChInfo != nullptr ? pChInfo->GetSpace() : ChannelManager.GetCurrentSpace());
 		if (pszText == nullptr)
-			pszText = TEXT("<チューナー>");
+			pszText = TR(TEXT("<チューナー>"));
 	} else if (ChannelManager.GetCurrentSpace() == CChannelManager::SPACE_ALL) {
-		pszText = TEXT("すべて");
+		pszText = TR(TEXT("すべて"));
 	} else {
-		pszText = TEXT("<チューナー>");
+		pszText = TR(TEXT("<チューナー>"));
 	}
 	DrawText(hdc, DrawRect, pszText);
 }

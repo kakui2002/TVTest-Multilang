@@ -107,10 +107,11 @@ bool CEpgVariableStringMap::GetParameterList(ParameterGroupList *pList) const
 		return false;
 
 	ParameterGroup &Group = pList->emplace_back();
-	Group.ParameterList.insert(
-		Group.ParameterList.end(),
-		m_EpgParameterList,
-		m_EpgParameterList + lengthof(m_EpgParameterList));
+	for (const ParameterInfo &Src : m_EpgParameterList) {
+		ParameterInfo Info = Src;
+		Info.pszText = Tr(Src.pszText);
+		Group.ParameterList.push_back(Info);
+	}
 
 	return true;
 }
@@ -166,7 +167,7 @@ bool CProgramGuideTool::Execute(
 	TCHAR szFileName[MAX_PATH];
 	LPCTSTR p = m_Command.c_str();
 	if (!GetCommandFileName(&p, szFileName, lengthof(szFileName))) {
-		::MessageBox(hwnd, TEXT("パスが長すぎます。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(hwnd, TR(TEXT("パスが長すぎます。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return false;
 	}
 
@@ -186,7 +187,7 @@ bool CProgramGuideTool::Execute(
 	if (!iEpgFileName.empty()) {
 		if (!pServiceInfo->SaveiEpgFile(pEventInfo, iEpgFileName.c_str(), true)) {
 			::MessageBox(
-				hwnd, TEXT("iEPGファイルの書き出しができません。"), nullptr,
+				hwnd, TR(TEXT("iEPGファイルの書き出しができません。")), nullptr,
 				MB_OK | MB_ICONEXCLAMATION);
 			return false;
 		}
@@ -294,9 +295,11 @@ INT_PTR CProgramGuideTool::CProgramGuideToolDialog::DlgProc(HWND hDlg, UINT uMsg
 				}
 				InitOpenFileName(&ofn);
 				ofn.hwndOwner = hDlg;
-				ofn.lpstrFilter =
+				TCHAR szFilter[128];
+				ofn.lpstrFilter = TranslateMultiString(
 					TEXT("実行ファイル(*.exe;*.bat)\0*.exe;*.bat\0")
-					TEXT("すべてのファイル\0*.*\0");
+					TEXT("すべてのファイル\0*.*\0"),
+					szFilter, lengthof(szFilter));
 				ofn.nFilterIndex = 1;
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = MAX_PATH;

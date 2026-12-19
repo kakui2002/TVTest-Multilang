@@ -801,9 +801,7 @@ bool CTuningSpaceList::SaveToFile(LPCTSTR pszFileName) const
 
 	String Buffer;
 
-	Buffer =
-		TEXT("; ") APP_NAME TEXT(" チャンネル設定ファイル\r\n")
-		TEXT("; 名称,チューニング空間,チャンネル,リモコン番号,サービスタイプ,サービスID,ネットワークID,TSID,状態\r\n");
+	Buffer = Tr(TEXT("; TVTest チャンネル設定ファイル\r\n; 名称,チューニング空間,チャンネル,リモコン番号,サービスタイプ,サービスID,ネットワークID,TSID,状態\r\n"));
 
 	for (int i = 0; i < NumSpaces(); i++) {
 		const CChannelList *pChannelList = m_TuningSpaceList[i]->GetChannelList();

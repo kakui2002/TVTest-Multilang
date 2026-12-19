@@ -187,7 +187,7 @@ void CMainWindow::CreatePanel()
 	m_App.Panel.InfoPanel.GetItem<CInformationPanel::CSignalLevelItem>()->ShowSignalLevel(
 		!m_App.DriverOptions.IsNoSignalLevel(m_App.CoreEngine.GetDriverFileName()));
 	PageInfo.pPage = &m_App.Panel.InfoPanel;
-	PageInfo.pszTitle = TEXT("情報");
+	PageInfo.pszTitle = TR(TEXT("情報"));
 	PageInfo.ID = PANEL_ID_INFORMATION;
 	PageInfo.Icon = 0;
 	PageInfo.fVisible = true;
@@ -198,7 +198,7 @@ void CMainWindow::CreatePanel()
 	m_App.Panel.ProgramListPanel.SetUseARIBSymbol(m_App.ProgramGuideOptions.GetUseARIBSymbol());
 	m_App.Panel.ProgramListPanel.Create(m_App.Panel.Form.GetHandle(), WS_CHILD | WS_VSCROLL);
 	PageInfo.pPage = &m_App.Panel.ProgramListPanel;
-	PageInfo.pszTitle = TEXT("番組表");
+	PageInfo.pszTitle = TR(TEXT("番組表"));
 	PageInfo.ID = PANEL_ID_PROGRAMLIST;
 	PageInfo.Icon = 1;
 	m_App.Panel.Form.AddPage(PageInfo);
@@ -208,7 +208,7 @@ void CMainWindow::CreatePanel()
 	m_App.Panel.ChannelPanel.SetUseARIBSymbol(m_App.ProgramGuideOptions.GetUseARIBSymbol());
 	m_App.Panel.ChannelPanel.Create(m_App.Panel.Form.GetHandle(), WS_CHILD | WS_VSCROLL);
 	PageInfo.pPage = &m_App.Panel.ChannelPanel;
-	PageInfo.pszTitle = TEXT("チャンネル");
+	PageInfo.pszTitle = TR(TEXT("チャンネル"));
 	PageInfo.ID = PANEL_ID_CHANNEL;
 	PageInfo.Icon = 2;
 	m_App.Panel.Form.AddPage(PageInfo);
@@ -217,14 +217,14 @@ void CMainWindow::CreatePanel()
 	m_App.Panel.InitControlPanel();
 	m_App.Panel.ControlPanel.Create(m_App.Panel.Form.GetHandle(), WS_CHILD);
 	PageInfo.pPage = &m_App.Panel.ControlPanel;
-	PageInfo.pszTitle = TEXT("操作");
+	PageInfo.pszTitle = Tr(TEXT("操作"));
 	PageInfo.ID = PANEL_ID_CONTROL;
 	PageInfo.Icon = 3;
 	m_App.Panel.Form.AddPage(PageInfo);
 
 	m_App.Panel.CaptionPanel.Create(m_App.Panel.Form.GetHandle(), WS_CHILD | WS_CLIPCHILDREN);
 	PageInfo.pPage = &m_App.Panel.CaptionPanel;
-	PageInfo.pszTitle = TEXT("字幕");
+	PageInfo.pszTitle = Tr(TEXT("字幕"));
 	PageInfo.ID = PANEL_ID_CAPTION;
 	PageInfo.Icon = 4;
 	m_App.Panel.Form.AddPage(PageInfo);
@@ -237,7 +237,7 @@ void CMainWindow::CreatePanel()
 	m_App.Panel.Frame.Create(
 		m_hwnd,
 		dynamic_cast<Layout::CSplitter*>(m_LayoutBase.GetContainerByID(CONTAINER_ID_PANELSPLITTER)),
-		CONTAINER_ID_PANEL, &m_App.Panel.Form, TEXT("パネル"));
+		CONTAINER_ID_PANEL, &m_App.Panel.Form, TR(TEXT("パネル")));
 
 	if (m_fCustomFrame) {
 		HookWindows(m_App.Panel.Frame.GetPanel()->GetHandle());
@@ -1266,7 +1266,7 @@ LRESULT CMainWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 
 	case WM_POWERBROADCAST:
 		if (wParam == PBT_APMSUSPEND) {
-			m_App.AddLog(TEXT("サスペンドへの移行通知を受けました。"));
+			m_App.AddLog(TR(TEXT("サスペンドへの移行通知を受けました。")));
 			if (m_App.EpgCaptureManager.IsCapturing()) {
 				m_App.EpgCaptureManager.EndCapture(CEpgCaptureManager::EndFlag::None);
 			} else if (!m_pCore->GetStandby()) {
@@ -1276,7 +1276,7 @@ LRESULT CMainWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 			m_App.Core.CloseTuner();
 			FinalizeViewer();
 		} else if (wParam == PBT_APMRESUMESUSPEND) {
-			m_App.AddLog(TEXT("サスペンドからの復帰通知を受けました。"));
+			m_App.AddLog(TR(TEXT("サスペンドからの復帰通知を受けました。")));
 			if (!m_pCore->GetStandby()) {
 				// 遅延させた方がいいかも?
 				ResumeTuner();
@@ -1351,7 +1351,7 @@ LRESULT CMainWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 					&& !m_App.Core.IsChannelScanning()
 					&& !m_App.EpgCaptureManager.IsCapturing()) {
 				ShowNotificationBar(
-					TEXT("このチャンネルは放送休止中です"),
+					TR(TEXT("このチャンネルは放送休止中です")),
 					CNotificationBar::MessageType::Info);
 			}
 
@@ -1368,7 +1368,7 @@ LRESULT CMainWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 
 	case WM_APP_SERVICECHANGED:
 		TRACE(TEXT("WM_APP_SERVICECHANGED\n"));
-		m_App.AddLog(TEXT("サービスを変更しました。(SID {})"), static_cast<int>(wParam));
+		m_App.AddLog(TR(TEXT("サービスを変更しました。(SID {})")), static_cast<int>(wParam));
 		m_pCore->UpdateTitle();
 		m_App.StatusView.UpdateItem(STATUS_ITEM_CHANNEL);
 		m_App.Panel.InfoPanel.UpdateItem(CInformationPanel::ITEM_SERVICE);
@@ -1429,7 +1429,7 @@ LRESULT CMainWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 	case WM_APP_FILEWRITEERROR:
 		// ファイルの書き出しエラー
 		TRACE(TEXT("WM_APP_FILEWRITEERROR\n"));
-		ShowErrorMessage(TEXT("ファイルへの書き出しでエラーが発生しました。"));
+		ShowErrorMessage(TR(TEXT("ファイルへの書き出しでエラーが発生しました。")));
 		return 0;
 
 	case WM_APP_VIDEOSTREAMTYPECHANGED:
@@ -1517,10 +1517,8 @@ LRESULT CMainWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 			m_App.CoreEngine.ResetViewer();
 
 			ShowMessage(
-				TEXT("S/PDIFパススルー出力ができません。\n")
-				TEXT("デバイスがパススルー出力に対応しているか、\n")
-				TEXT("またパススルー出力できるように設定されているか確認してください。"),
-				TEXT("S/PDIFパススルー出力エラー"),
+				TR(TEXT("S/PDIFパススルー出力ができません。\nデバイスがパススルー出力に対応しているか、\nまたパススルー出力できるように設定されているか確認してください。")),
+				TR(TEXT("S/PDIFパススルー出力エラー")),
 				MB_OK | MB_ICONEXCLAMATION);
 		}
 		return 0;
@@ -1805,7 +1803,7 @@ bool CMainWindow::OnCreate(const CREATESTRUCT *pcs)
 	// 起動状況を表示するために、起動時は常にステータスバーを表示する
 	if (!m_fShowStatusBar)
 		ShowPopupStatusBar(true);
-	m_App.StatusView.SetSingleText(TEXT("起動中..."));
+	m_App.StatusView.SetSingleText(TR(TEXT("起動中...")));
 
 	m_App.OSDManager.Initialize();
 	m_App.OSDManager.SetEventHandler(this);
@@ -1840,7 +1838,7 @@ bool CMainWindow::OnCreate(const CREATESTRUCT *pcs)
 	const HMENU hSysMenu = ::GetSystemMenu(m_hwnd, FALSE);
 	::InsertMenu(
 		hSysMenu, 0, MF_BYPOSITION | MF_STRING | MF_ENABLED,
-		SC_ABOUT, TEXT("バージョン情報(&A)"));
+		SC_ABOUT, TR(TEXT("バージョン情報(&A)")));
 	::InsertMenu(hSysMenu, 1, MF_BYPOSITION | MF_SEPARATOR, 0, nullptr);
 
 	static const CIconMenu::ItemInfo AspectRatioMenuItems[] = {
@@ -2365,8 +2363,8 @@ bool CMainWindow::OnKeyDown(WPARAM KeyCode)
 			&& (::GetKeyState(VK_SHIFT) < 0 || ::GetKeyState(VK_CONTROL) < 0)
 			&& !m_App.ControllerManager.IsControllerEnabled(TEXT("HDUS Remocon"))) {
 		ShowMessage(
-			TEXT("リモコンを使用するためには、メニューの [プラグイン] -> [HDUSリモコン] でリモコンを有効にしてください。"),
-			TEXT("お知らせ"), MB_OK | MB_ICONINFORMATION);
+			TR(TEXT("リモコンを使用するためには、メニューの [プラグイン] -> [HDUSリモコン] でリモコンを有効にしてください。")),
+			TR(TEXT("お知らせ")), MB_OK | MB_ICONINFORMATION);
 	}
 
 	return false;
@@ -2889,12 +2887,12 @@ void CMainWindow::OnTimer(HWND hwnd, UINT id)
 				if (FreeSpace >= 0
 						&& static_cast<ULONGLONG>(FreeSpace) <= m_App.RecordOptions.GetLowFreeSpaceThresholdBytes()) {
 					m_App.NotifyBalloonTip.Show(
-						APP_NAME TEXT("の録画ファイルの保存先の空き容量が少なくなっています。"),
-						TEXT("空き容量が少なくなっています。"),
+						TR(TEXT("TVTestの録画ファイルの保存先の空き容量が少なくなっています。")),
+						TR(TEXT("空き容量が少なくなっています。")),
 						nullptr, CBalloonTip::ICON_WARNING);
 					m_Timer.BeginTimer(TIMER_ID_HIDETOOLTIP, 10000);
 					ShowNotificationBar(
-						TEXT("録画ファイルの保存先の空き容量が少なくなっています"),
+						TR(TEXT("録画ファイルの保存先の空き容量が少なくなっています")),
 						CNotificationBar::MessageType::Warning, 6000);
 					m_fAlertedLowFreeSpace = true;
 				}
@@ -3142,7 +3140,7 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 					pChInfo->SetName(ServiceInfo.ServiceName.c_str());
 				} else {
 					TCHAR szName[32];
-					StringFormat(szName, TEXT("サービス{}"), i + 1);
+					StringFormat(szName, TR(TEXT("サービス{}")), i + 1);
 					pChInfo->SetName(szName);
 				}
 				pChInfo->SetServiceID(ServiceInfo.ServiceID);
@@ -3179,23 +3177,23 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 					if (!Info.Text.empty()) {
 						Length = CopyToMenuText(Info.Text.c_str(), pszText, MaxText);
 					} else if (Info.Language != 0 && (!Info.IsDualMono() || Info.fMultiLingual)) {
-						LibISDB::GetLanguageText_ja(Info.Language, pszText, MaxText);
+						GetLanguageTextUI(Info.Language, pszText, MaxText);
 						Length = ::lstrlen(pszText);
 						if (Info.DualMono == CAudioManager::DualMonoMode::Both) {
 							TCHAR szLang2[LibISDB::MAX_LANGUAGE_TEXT_LENGTH];
-							LibISDB::GetLanguageText_ja(Info.Language2, szLang2, lengthof(szLang2));
+							GetLanguageTextUI(Info.Language2, szLang2, lengthof(szLang2));
 							Length += StringFormat(pszText + Length, MaxText - Length, TEXT("+{}"), szLang2);
 						}
 					} else if (Info.IsDualMono()) {
 						Length = StringVFormat(
 							pszText, MaxText,
 							Info.DualMono == CAudioManager::DualMonoMode::Main ?
-								TEXT("主音声") :
+								TR(TEXT("主音声")) :
 							Info.DualMono == CAudioManager::DualMonoMode::Sub ?
-								TEXT("副音声") :
-								TEXT("主+副音声"));
+								TR(TEXT("副音声")) :
+								TR(TEXT("主+副音声")));
 					} else {
-						Length = StringFormat(pszText, MaxText, TEXT("音声{}"), StreamNumber + 1);
+						Length = StringFormat(pszText, MaxText, TR(TEXT("音声{}")), StreamNumber + 1);
 					}
 					if (Info.ComponentType != LibISDB::COMPONENT_TYPE_INVALID) {
 						LPCTSTR pszComponentType = LibISDB::GetAudioComponentTypeText_ja(Info.ComponentType);
@@ -3237,9 +3235,9 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 										Length = CopyToMenuText(GroupInfo.Text.c_str(), szText, lengthof(szText));
 									} else {
 										if (GroupInfo.ComponentGroupID == 0)
-											Length = StringFormat(szText, TEXT("メイン"));
+											Length = StringFormat(szText, TR(TEXT("メイン")));
 										else
-											Length = StringFormat(szText, TEXT("サブ{}"), SubGroupCount + 1);
+											Length = StringFormat(szText, TR(TEXT("サブ{}")), SubGroupCount + 1);
 									}
 
 									if (!AudioInfo.IsDualMono() || AudioInfo.DualMono == CAudioManager::DualMonoMode::Main)
@@ -3356,7 +3354,7 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 		if (Menu.GetItemCount() > 0) {
 			Menu.AppendSeparator();
 		} else {
-			Menu.Append(0U, TEXT("音声なし"), MF_GRAYED);
+			Menu.Append(0U, TR(TEXT("音声なし")), MF_GRAYED);
 			Menu.AppendSeparator();
 		}
 		static const int AdditionalMenuList[] = {
@@ -3407,9 +3405,9 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 					CopyToMenuText(GroupInfo.Text.c_str(), szText, lengthof(szText));
 				} else {
 					if (GroupInfo.ComponentGroupID == 0)
-						StringCopy(szText, TEXT("メイン"));
+						StringCopy(szText, TR(TEXT("メイン")));
 					else
-						StringFormat(szText, TEXT("サブ{}"), SubGroupCount + 1);
+						StringFormat(szText, TR(TEXT("サブ{}")), SubGroupCount + 1);
 					GroupInfo.Text = szText;
 				}
 				if (GroupInfo.ComponentGroupID != 0)
@@ -3457,7 +3455,7 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 									TCHAR szText[80];
 									VideoCount++;
 									const int Length = CopyToMenuText(GroupInfo.Text.c_str(), szText, lengthof(szText));
-									StringFormat(szText + Length, lengthof(szText) - Length, TEXT(": 映像{}"), VideoCount);
+									StringFormat(szText + Length, lengthof(szText) - Length, TR(TEXT(": 映像{}")), VideoCount);
 									Menu.Append(CM_VIDEOSTREAM_FIRST + EsIndex, szText);
 									if (ComponentTag == CurVideoComponentTag)
 										CurVideoIndex = EsIndex;
@@ -3475,9 +3473,9 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 					if (EsList[i].ComponentTag != LibISDB::COMPONENT_TAG_INVALID) {
 						TCHAR szText[64];
 						VideoCount++;
-						const size_t Length = StringFormat(szText, TEXT("映像{}"), VideoCount);
+						const size_t Length = StringFormat(szText, TR(TEXT("映像{}")), VideoCount);
 						if (EsList[i].QualityLevel == 0)
-							StringCopy(szText + Length, TEXT(" (降雨対応放送)"), lengthof(szText) - Length);
+							StringCopy(szText + Length, TR(TEXT(" (降雨対応放送)")), lengthof(szText) - Length);
 						Menu.Append(CM_VIDEOSTREAM_FIRST + i, szText);
 						if (EsList[i].ComponentTag == CurVideoComponentTag)
 							CurVideoIndex = i;
@@ -3499,10 +3497,10 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 				for (int i = 0; i < static_cast<int>(EsList.size()) && CM_VIDEOSTREAM_FIRST + i <= CM_VIDEOSTREAM_LAST; i++) {
 					TCHAR szText[64];
 					const size_t Length = StringFormat(
-						szText, TEXT("{}{}: 映像{}"),
+						szText, TR(TEXT("{}{}: 映像{}")),
 						i < 9 ? TEXT("&") : TEXT(""), i + 1, i + 1);
 					if (EsList[i].QualityLevel == 0)
-						StringCopy(szText + Length, TEXT(" (降雨対応放送)"), lengthof(szText) - Length);
+						StringCopy(szText + Length, TR(TEXT(" (降雨対応放送)")), lengthof(szText) - Length);
 					Menu.Append(CM_VIDEOSTREAM_FIRST + i, szText);
 				}
 
@@ -3511,7 +3509,7 @@ bool CMainWindow::OnInitMenuPopup(HMENU hmenu)
 					CM_VIDEOSTREAM_FIRST + static_cast<int>(EsList.size()) - 1,
 					CM_VIDEOSTREAM_FIRST + m_App.CoreEngine.GetVideoStream());
 			} else {
-				Menu.Append(0U, TEXT("映像なし"), MF_GRAYED);
+				Menu.Append(0U, TR(TEXT("映像なし")), MF_GRAYED);
 			}
 		}
 	} else if (hmenu == m_App.MainMenu.GetSubMenu(CMainMenu::SUBMENU_FILTERPROPERTY)) {
@@ -3551,7 +3549,7 @@ bool CMainWindow::OnClose(HWND hwnd)
 
 	::SetCursor(::LoadCursor(nullptr, IDC_WAIT));
 
-	m_App.AddLog(TEXT("ウィンドウを閉じています..."));
+	m_App.AddLog(TR(TEXT("ウィンドウを閉じています...")));
 
 	m_Timer.EndTimer(TIMER_ID_UPDATE);
 
@@ -4154,7 +4152,7 @@ void CMainWindow::OnRecordingStarted()
 	m_Timer.EndTimer(TIMER_ID_RESETERRORCOUNT);
 	m_fAlertedLowFreeSpace = false;
 	if (m_App.OSDOptions.IsOSDEnabled(COSDOptions::OSDType::Recording))
-		m_App.OSDManager.ShowOSD(TEXT("●録画"));
+		m_App.OSDManager.ShowOSD(TR(TEXT("●録画")));
 
 	m_pCore->UpdateTitle();
 }
@@ -4169,7 +4167,7 @@ void CMainWindow::OnRecordingStopped()
 	m_App.TaskbarManager.SetRecordingStatus(false);
 	m_App.RecordManager.SetStopOnEventEnd(false);
 	if (m_App.OSDOptions.IsOSDEnabled(COSDOptions::OSDType::Recording))
-		m_App.OSDManager.ShowOSD(TEXT("■録画停止"));
+		m_App.OSDManager.ShowOSD(TR(TEXT("■録画停止")));
 	if (m_pCore->GetStandby())
 		m_App.Core.CloseTuner();
 
@@ -4684,7 +4682,7 @@ bool CMainWindow::ShowProgramGuide(bool fShow, ShowProgramGuideFlag Flags, const
 		}
 
 		if (m_App.EpgOptions.IsEpgFileLoading()) {
-			m_App.Epg.ProgramGuide.SetMessage(TEXT("EPGファイルの読み込み中..."));
+			m_App.Epg.ProgramGuide.SetMessage(TR(TEXT("EPGファイルの読み込み中...")));
 			m_App.EpgOptions.WaitEpgFileLoad();
 			m_App.Epg.ProgramGuide.SetMessage(nullptr);
 		}
@@ -5100,7 +5098,7 @@ bool CMainWindow::SetStandby(bool fStandby)
 	if (fStandby) {
 		if (m_fStandbyInit)
 			return true;
-		m_App.AddLog(TEXT("待機状態に移行します。"));
+		m_App.AddLog(TR(TEXT("待機状態に移行します。")));
 		SuspendViewer(ResumeInfo::ViewerSuspendFlag::Standby);
 		//FinalizeViewer();
 		m_Resume.fFullscreen = m_pCore->GetFullscreen();
@@ -5127,7 +5125,7 @@ bool CMainWindow::SetStandby(bool fStandby)
 				m_App.Core.CloseTuner();
 		}
 	} else {
-		m_App.AddLog(TEXT("待機状態から復帰します。"));
+		m_App.AddLog(TR(TEXT("待機状態から復帰します。")));
 		SetWindowVisible();
 		Util::CWaitCursor WaitCursor;
 		if (m_fStandbyInit) {
@@ -5975,7 +5973,7 @@ void CMainWindow::CFullscreen::ShowPanel(bool fShow)
 					m_PanelHeight = m_App.Panel.Frame.GetDockingHeight();
 				m_App.Panel.Frame.SetPanelVisible(false);
 				m_App.Panel.Frame.GetPanel()->SetWindow(nullptr, nullptr);
-				m_Panel.SetWindow(&m_App.Panel.Form, TEXT("パネル"));
+				m_Panel.SetWindow(&m_App.Panel.Form, TR(TEXT("パネル")));
 				pSplitter->SetStyle(
 					fVertical ? Layout::CSplitter::StyleFlag::Vert : Layout::CSplitter::StyleFlag::Horz);
 				pSplitter->SetPaneSize(
@@ -6006,7 +6004,7 @@ void CMainWindow::CFullscreen::RestorePanel(bool fPreventForeground)
 	if (m_Panel.GetWindow() != nullptr) {
 		m_Panel.SetWindow(nullptr, nullptr);
 		CPanel *pPanel = m_App.Panel.Frame.GetPanel();
-		pPanel->SetWindow(&m_App.Panel.Form, TEXT("パネル"));
+		pPanel->SetWindow(&m_App.Panel.Form, TR(TEXT("パネル")));
 		pPanel->SendSizeMessage();
 
 		if (m_App.Panel.fShowPanelWindow) {
@@ -6371,10 +6369,10 @@ enum {
 bool CMainWindow::CFullscreen::CPanelEventHandler::OnMenuPopup(HMENU hmenu)
 {
 	::AppendMenu(hmenu, MF_SEPARATOR, 0, nullptr);
-	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_LEFT, TEXT("左へ(&L)"));
-	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_RIGHT, TEXT("右へ(&R)"));
-	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_TOP, TEXT("上へ(&T)"));
-	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_BOTTOM, TEXT("下へ(&B)"));
+	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_LEFT, TR(TEXT("左へ(&L)")));
+	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_RIGHT, TR(TEXT("右へ(&R)")));
+	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_TOP, TR(TEXT("上へ(&T)")));
+	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_BOTTOM, TR(TEXT("下へ(&B)")));
 	::EnableMenuItem(
 		hmenu,
 		m_Fullscreen.m_PanelPlace == CPanelFrame::DockingPlace::Left ? PANEL_MENU_LEFT :

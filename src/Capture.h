@@ -166,7 +166,7 @@ namespace TVTest
 			CCaptureStatusItem(CCaptureWindow *pCaptureWindow, Theme::IconList &Icons);
 
 			LPCTSTR GetIDText() const override { return TEXT("Capture"); }
-			LPCTSTR GetName() const override { return TEXT("キャプチャ"); }
+			LPCTSTR GetName() const override { return TR(TEXT("キャプチャ")); }
 			void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 			void OnLButtonDown(int x, int y) override;
 			void OnRButtonDown(int x, int y) override;
@@ -197,7 +197,7 @@ namespace TVTest
 			CCopyStatusItem(CCaptureWindow *pCaptureWindow, Theme::IconList &Icons);
 
 			LPCTSTR GetIDText() const override { return TEXT("Copy"); }
-			LPCTSTR GetName() const override { return TEXT("コピー"); }
+			LPCTSTR GetName() const override { return TR(TEXT("コピー")); }
 			void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 			void OnLButtonDown(int x, int y) override;
 		};

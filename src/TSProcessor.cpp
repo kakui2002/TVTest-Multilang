@@ -290,7 +290,7 @@ bool CTSProcessor::ShowPropertyPage(HWND hwndOwner, HINSTANCE hinst)
 				hr = m_pTSProcessor->QueryInterface(IID_IUnknown, reinterpret_cast<void**>(&pObject));
 				if (SUCCEEDED(hr)) {
 					hr = ::OleCreatePropertyFrame(
-						hwndOwner, 0, 0, L"プロパティ",
+						hwndOwner, 0, 0, TR(TEXT("プロパティ")),
 						1, &pObject, Pages.cElems, Pages.pElems,
 						::GetUserDefaultLCID(),
 						0, nullptr);
@@ -347,7 +347,7 @@ bool CTSProcessor::GetModuleList(std::vector<String> *pList) const
 bool CTSProcessor::LoadModule(LPCWSTR pszName)
 {
 	if (m_pFilterModule == nullptr) {
-		SetHRESULTError(E_NOTIMPL, TEXT("モジュールは利用できません。"));
+		SetHRESULTError(E_NOTIMPL, TR(TEXT("モジュールは利用できません。")));
 		return false;
 	}
 
@@ -704,7 +704,7 @@ bool CTSProcessor::OpenFilter(int Device, LPCWSTR pszName)
 	}
 
 	if (m_pFilterModule == nullptr) {
-		SetHRESULTError(E_NOTIMPL, TEXT("フィルターは利用できません。"));
+		SetHRESULTError(E_NOTIMPL, TR(TEXT("フィルターは利用できません。")));
 		return false;
 	}
 

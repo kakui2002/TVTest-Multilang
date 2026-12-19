@@ -351,6 +351,8 @@ LPCTSTR GetDayOfWeekText(int DayOfWeek)
 {
 	if (DayOfWeek < 0 || DayOfWeek > 6)
 		return TEXT("？");
+	if (IsChineseUI())
+		return TEXT("日\0一\0二\0三\0四\0五\0六") + DayOfWeek * ((3 - sizeof(TCHAR)) + 1);
 	return TEXT("日\0月\0火\0水\0木\0金\0土") + DayOfWeek * ((3 - sizeof(TCHAR)) + 1);
 }
 
@@ -672,13 +674,13 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 {
 	if (pszFileName == nullptr || pszFileName[0] == _T('\0')) {
 		if (pMessage != nullptr)
-			*pMessage = TEXT("ファイル名が指定されていません。");
+			*pMessage = TR(TEXT("ファイル名が指定されていません。"));
 		return false;
 	}
 	const int Length = lstrlen(pszFileName);
 	if (Length >= MAX_PATH) {
 		if (pMessage != nullptr)
-			*pMessage = TEXT("ファイル名が長すぎます。");
+			*pMessage = TR(TEXT("ファイル名が長すぎます。"));
 		return false;
 	}
 	if (Length == 3) {
@@ -688,7 +690,7 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 		for (const LPCTSTR e : pszNGList) {
 			if (lstrcmpi(e, pszFileName) == 0) {
 				if (pMessage != nullptr)
-					*pMessage = TEXT("仮想デバイス名はファイル名に使用できません。");
+					*pMessage = TR(TEXT("仮想デバイス名はファイル名に使用できません。"));
 				return false;
 			}
 		}
@@ -699,7 +701,7 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 			StringFormat(szName, TEXT("COM{}"), i);
 			if (lstrcmpi(szName, pszFileName) == 0) {
 				if (pMessage != nullptr)
-					*pMessage = TEXT("仮想デバイス名はファイル名に使用できません。");
+					*pMessage = TR(TEXT("仮想デバイス名はファイル名に使用できません。"));
 				return false;
 			}
 		}
@@ -707,7 +709,7 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 			StringFormat(szName, TEXT("LPT{}"), i);
 			if (lstrcmpi(szName, pszFileName) == 0) {
 				if (pMessage != nullptr)
-					*pMessage = TEXT("仮想デバイス名はファイル名に使用できません。");
+					*pMessage = TR(TEXT("仮想デバイス名はファイル名に使用できません。"));
 				return false;
 			}
 		}
@@ -726,18 +728,18 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 				if (*p <= 31) {
 					StringFormat(
 						pMessage,
-						TEXT("ファイル名に使用できない文字 {:#02x} が含まれています。"), *p);
+						TR(TEXT("ファイル名に使用できない文字 {:#02x} が含まれています。")), *p);
 				} else {
 					StringFormat(
 						pMessage,
-						TEXT("ファイル名に使用できない文字 {:c} が含まれています。"), *p);
+						TR(TEXT("ファイル名に使用できない文字 {:c} が含まれています。")), *p);
 				}
 			}
 			return false;
 		}
 		if ((*p == _T(' ') || *p == _T('.')) && *(p + 1) == _T('\0')) {
 			if (pMessage != nullptr)
-				*pMessage = TEXT("ファイル名の末尾に半角空白及び . は使用できません。");
+				*pMessage = TR(TEXT("ファイル名の末尾に半角空白及び . は使用できません。"));
 			return false;
 		}
 #ifndef UNICODE

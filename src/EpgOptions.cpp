@@ -224,7 +224,7 @@ bool CEpgOptions::SaveEpgFile(LibISDB::EPGDatabase *pEPGDatabase)
 		if (pEPGDatabase->GetServiceCount() > 0) {
 			WaitEpgFileLoad();
 
-			GetAppClass().AddLog(TEXT("EPG データを \"{}\" に保存します..."), FilePath);
+			GetAppClass().AddLog(TR(TEXT("EPG データを \"{}\" に保存します...")), FilePath);
 
 			if (m_EpgDataStore.Open(pEPGDatabase, FilePath.c_str())) {
 				if (!m_EpgDataStore.Save()) {
@@ -256,9 +256,9 @@ bool CEpgOptions::LoadLogoFile()
 		if (!GetAbsolutePath(m_LogoFileName, &FilePath))
 			return false;
 		if (FilePath.IsFileExists()) {
-			App.AddLog(TEXT("ロゴデータを \"{}\" から読み込みます..."), FilePath);
+			App.AddLog(TR(TEXT("ロゴデータを \"{}\" から読み込みます...")), FilePath);
 			if (!LogoManager.LoadLogoFile(FilePath.c_str())) {
-				App.AddLog(CLogItem::LogType::Error, TEXT("ロゴファイルの読み込みでエラーが発生しました。"));
+				App.AddLog(CLogItem::LogType::Error, TR(TEXT("ロゴファイルの読み込みでエラーが発生しました。")));
 				return false;
 			}
 		}
@@ -271,7 +271,7 @@ bool CEpgOptions::LoadLogoFile()
 			if (!FilePath.IsFileExists())
 				return false;
 		}
-		App.AddLog(TEXT("ロゴ設定を \"{}\" から読み込みます..."), FilePath);
+		App.AddLog(TR(TEXT("ロゴ設定を \"{}\" から読み込みます...")), FilePath);
 		LogoManager.LoadLogoIDMap(FilePath.c_str());
 	}
 
@@ -289,16 +289,16 @@ bool CEpgOptions::SaveLogoFile()
 		if (!GetAbsolutePath(m_LogoFileName, &FilePath))
 			return false;
 		if (!FilePath.IsFileExists() || LogoManager.IsLogoDataUpdated()) {
-			App.AddLog(TEXT("ロゴデータを \"{}\" に保存します..."), FilePath);
+			App.AddLog(TR(TEXT("ロゴデータを \"{}\" に保存します...")), FilePath);
 			if (!LogoManager.SaveLogoFile(FilePath.c_str())) {
-				App.AddLog(CLogItem::LogType::Error, TEXT("ロゴファイルの保存でエラーが発生しました。"));
+				App.AddLog(CLogItem::LogType::Error, TR(TEXT("ロゴファイルの保存でエラーが発生しました。")));
 				return false;
 			}
 		}
 
 		FilePath += TEXT(".ini");
 		if (!FilePath.IsFileExists() || LogoManager.IsLogoIDMapUpdated()) {
-			App.AddLog(TEXT("ロゴ設定を \"{}\" に保存します..."), FilePath);
+			App.AddLog(TR(TEXT("ロゴ設定を \"{}\" に保存します...")), FilePath);
 			LogoManager.SaveLogoIDMap(FilePath.c_str());
 		}
 	}
@@ -386,7 +386,8 @@ INT_PTR CEpgOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 					szFileName, lengthof(szFileName));
 				InitOpenFileName(&ofn);
 				ofn.hwndOwner = hDlg;
-				ofn.lpstrFilter = TEXT("すべてのファイル\0*.*\0");
+				TCHAR szFilter[64];
+				ofn.lpstrFilter = TranslateMultiString(TEXT("すべてのファイル\0*.*\0"), szFilter, lengthof(szFilter));
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
 				if (szFileName[0] == '\0' || ::PathIsFileSpec(szFileName)) {
@@ -394,7 +395,7 @@ INT_PTR CEpgOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 					::PathRemoveFileSpec(szInitialDir);
 					ofn.lpstrInitialDir = szInitialDir;
 				}
-				ofn.lpstrTitle = TEXT("EPGファイル名");
+				ofn.lpstrTitle = TR(TEXT("EPGファイル名"));
 				ofn.Flags = OFN_EXPLORER | OFN_HIDEREADONLY;
 
 				if (FileOpenDialog(&ofn))
@@ -415,7 +416,7 @@ INT_PTR CEpgOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				TCHAR szFolder[MAX_PATH];
 
 				::GetDlgItemText(hDlg, IDC_EPGOPTIONS_EPGDATAFOLDER, szFolder, lengthof(szFolder));
-				if (BrowseFolderDialog(hDlg, szFolder, TEXT("EPGデータのフォルダ")))
+				if (BrowseFolderDialog(hDlg, szFolder, TR(TEXT("EPGデータのフォルダ"))))
 					::SetDlgItemText(hDlg, IDC_EPGOPTIONS_EPGDATAFOLDER, szFolder);
 			}
 			return TRUE;
@@ -436,7 +437,8 @@ INT_PTR CEpgOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				::GetDlgItemText(hDlg, IDC_LOGOOPTIONS_DATAFILENAME, szFileName, lengthof(szFileName));
 				InitOpenFileName(&ofn);
 				ofn.hwndOwner = hDlg;
-				ofn.lpstrFilter = TEXT("すべてのファイル\0*.*\0");
+				TCHAR szFilter[64];
+				ofn.lpstrFilter = TranslateMultiString(TEXT("すべてのファイル\0*.*\0"), szFilter, lengthof(szFilter));
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
 				if (szFileName[0] == '\0' || ::PathIsFileSpec(szFileName)) {
@@ -444,7 +446,7 @@ INT_PTR CEpgOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 					::PathRemoveFileSpec(szInitialDir);
 					ofn.lpstrInitialDir = szInitialDir;
 				}
-				ofn.lpstrTitle = TEXT("ロゴファイル名");
+				ofn.lpstrTitle = TR(TEXT("ロゴファイル名"));
 				ofn.Flags = OFN_EXPLORER | OFN_HIDEREADONLY;
 
 				if (FileOpenDialog(&ofn))
@@ -457,7 +459,7 @@ INT_PTR CEpgOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				TCHAR szFolder[MAX_PATH];
 
 				::GetDlgItemText(hDlg, IDC_LOGOOPTIONS_LOGOFOLDER, szFolder, lengthof(szFolder));
-				if (BrowseFolderDialog(hDlg, szFolder, TEXT("ロゴのフォルダ")))
+				if (BrowseFolderDialog(hDlg, szFolder, TR(TEXT("ロゴのフォルダ"))))
 					::SetDlgItemText(hDlg, IDC_LOGOOPTIONS_LOGOFOLDER, szFolder);
 			}
 			return TRUE;
@@ -649,7 +651,7 @@ void CEpgOptions::CEpgFileLoader::OnEnd(bool fSuccess, LibISDB::EPGDatabase *pEP
 void CEpgOptions::CEpgFileLoader::LoadMain()
 {
 	if (m_pEpgDataStore != nullptr) {
-		GetAppClass().AddLog(TEXT("EPG データを \"{}\" から読み込みます..."), m_EpgDataPath);
+		GetAppClass().AddLog(TR(TEXT("EPG データを \"{}\" から読み込みます...")), m_EpgDataPath);
 
 		if (m_pEpgDataStore->Open(m_pEPGDatabase, m_EpgDataPath.c_str(), CEpgDataStore::OpenFlag::LoadBackground)) {
 			m_pEpgDataStore->SetEventHandler(this);
@@ -661,7 +663,7 @@ void CEpgOptions::CEpgFileLoader::LoadMain()
 		return;
 
 	if (m_pEdcbDataLoader != nullptr) {
-		GetAppClass().AddLog(TEXT("EDCB の EPG データを \"{}\" から読み込みます..."), m_EdcbDataFolder);
+		GetAppClass().AddLog(TR(TEXT("EDCB の EPG データを \"{}\" から読み込みます...")), m_EdcbDataFolder);
 
 		m_pEdcbDataLoader->Load(m_EdcbDataFolder.c_str(), m_hAbortEvent, this);
 	}

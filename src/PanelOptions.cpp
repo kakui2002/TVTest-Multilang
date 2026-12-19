@@ -42,9 +42,9 @@ CPanelOptions::CPanelOptions()
 		LPCTSTR pszID;
 		LPCTSTR pszTitle;
 	} DefaultItemList[] = {
-		{TEXT("Information"), TEXT("情報")},
-		{TEXT("ProgramList"), TEXT("番組表")},
-		{TEXT("Channel"),     TEXT("チャンネル")},
+		{TEXT("Information"), TR(TEXT("情報"))},
+		{TEXT("ProgramList"), TR(TEXT("番組表"))},
+		{TEXT("Channel"),     TR(TEXT("チャンネル"))},
 		{TEXT("Control"),     TEXT("操作")},
 		{TEXT("Caption"),     TEXT("字幕")},
 	};
@@ -408,7 +408,7 @@ INT_PTR CPanelOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 			}
 			UpdateItemListControlsState();
 
-			DlgComboBox_AddString(hDlg, IDC_PANELOPTIONS_FIRSTTAB, TEXT("最後に表示したタブ"));
+			DlgComboBox_AddString(hDlg, IDC_PANELOPTIONS_FIRSTTAB, TR(TEXT("最後に表示したタブ")));
 			int Sel = 0;
 			if (!m_InitialTab.empty()) {
 				LPTSTR p;
@@ -426,9 +426,9 @@ INT_PTR CPanelOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 			DlgComboBox_SetCurSel(hDlg, IDC_PANELOPTIONS_FIRSTTAB, Sel);
 
 			static const LPCTSTR TabStyleList[] = {
-				TEXT("文字のみ"),
-				TEXT("アイコンのみ"),
-				TEXT("アイコンと文字"),
+				TR(TEXT("文字のみ")),
+				TR(TEXT("アイコンのみ")),
+				TR(TEXT("アイコンと文字")),
 			};
 			for (const LPCTSTR pszText : TabStyleList)
 				DlgComboBox_AddString(hDlg, IDC_PANELOPTIONS_TABSTYLE, pszText);

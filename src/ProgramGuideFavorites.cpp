@@ -114,7 +114,8 @@ void CProgramGuideFavorites::FavoriteInfo::SetDefaultColors()
 		Space |= SPACE_BS;
 	if (Label.find(TEXT("CS")) != String::npos)
 		Space |= SPACE_CS;
-	if (Label.find(TEXT("お気に入り")) != String::npos)
+	if (Label.find(TEXT("お気に入り")) != String::npos
+			|| Label.find(TEXT("收藏夹")) != String::npos)
 		Space |= SPACE_FAVORITES;
 
 	switch (Space) {

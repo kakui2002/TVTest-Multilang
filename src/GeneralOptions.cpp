@@ -243,7 +243,7 @@ INT_PTR CGeneralOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 				} else {
 					GetAppClass().GetAppDirectory(szDirectory);
 				}
-				if (BrowseFolderDialog(hDlg, szDirectory, TEXT("BonDriver の検索フォルダを選択してください。")))
+				if (BrowseFolderDialog(hDlg, szDirectory, TR(TEXT("BonDriver の検索フォルダを選択してください。"))))
 					::SetDlgItemText(hDlg, IDC_OPTIONS_DRIVERDIRECTORY, szDirectory);
 			}
 			return TRUE;
@@ -271,13 +271,15 @@ INT_PTR CGeneralOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 				}
 				InitOpenFileName(&ofn);
 				ofn.hwndOwner = hDlg;
-				ofn.lpstrFilter =
+				TCHAR szFilter[128];
+				ofn.lpstrFilter = TranslateMultiString(
 					TEXT("BonDriver(BonDriver*.dll)\0BonDriver*.dll\0")
-					TEXT("すべてのファイル\0*.*\0");
+					TEXT("すべてのファイル\0*.*\0"),
+					szFilter, lengthof(szFilter));
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
 				ofn.lpstrInitialDir = InitDir.c_str();
-				ofn.lpstrTitle = TEXT("BonDriverの選択");
+				ofn.lpstrTitle = TR(TEXT("BonDriverの選択"));
 				ofn.Flags = OFN_HIDEREADONLY | OFN_FILEMUSTEXIST | OFN_EXPLORER;
 				if (FileOpenDialog(&ofn))
 					::SetDlgItemText(hDlg, IDC_OPTIONS_DEFAULTDRIVER, szFileName);

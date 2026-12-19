@@ -76,7 +76,7 @@ CPanelForm::~CPanelForm()
 
 bool CPanelForm::Create(HWND hwndParent, DWORD Style, DWORD ExStyle, int ID)
 {
-	return CreateBasicWindow(hwndParent, Style, ExStyle, ID, m_pszClassName, TEXT("パネル"), m_hinst);
+	return CreateBasicWindow(hwndParent, Style, ExStyle, ID, m_pszClassName, TR(TEXT("パネル")), m_hinst);
 }
 
 

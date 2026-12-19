@@ -184,9 +184,9 @@ INT_PTR CViewOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 			DlgCheckBox_Check(hDlg, IDC_OPTIONS_ZOOMKEEPASPECTRATIO, m_fZoomKeepAspectRatio);
 			{
 				static const LPCTSTR AdjustWindowModeList[] = {
-					TEXT("サイズを変えない"),
-					TEXT("幅のみ変える"),
-					TEXT("幅と高さを変える"),
+					TR(TEXT("サイズを変えない")),
+					TR(TEXT("幅のみ変える")),
+					TR(TEXT("幅と高さを変える")),
 				};
 				for (const LPCTSTR e : AdjustWindowModeList) {
 					DlgComboBox_AddString(hDlg, IDC_OPTIONS_PANSCANADJUSTWINDOW, e);
@@ -245,7 +245,7 @@ INT_PTR CViewOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 				CPopupMenu Menu;
 				Menu.Create();
 				for (int i = 0; i < lengthof(TitleTextFormatPresets); i++)
-					Menu.Append(i + 1, TitleTextFormatPresets[i].pszDescript);
+					Menu.Append(i + 1, Tr(TitleTextFormatPresets[i].pszDescript));
 				const POINT pt = {rc.left, rc.bottom};
 				const int Result = Menu.Show(hDlg, &pt, TPM_RETURNCMD, &rc);
 				if (Result > 0 && Result <= lengthof(TitleTextFormatPresets)) {
@@ -289,17 +289,19 @@ INT_PTR CViewOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 				}
 				InitOpenFileName(&ofn);
 				ofn.hwndOwner = hDlg;
-				ofn.lpstrFilter =
+				TCHAR szFilter[256];
+				ofn.lpstrFilter = TranslateMultiString(
 					TEXT("画像ファイル (*.bmp;*.gif;*.jpg;*.jpeg;*.png)\0*.bmp;*.gif;*.jpg;*.jpeg;*.png\0")
 					TEXT("BMPファイル (*.bmp)\0*.bmp\0")
 					TEXT("GIFファイル (*.gif)\0*.gif\0")
 					TEXT("JPEGファイル (*.jpg;*.jpeg)\0*.jpg;*.jpeg\0")
 					TEXT("PNGファイル (*.png)\0*.png\0")
-					TEXT("すべてのファイル\0*.*\0");
+					TEXT("すべてのファイル\0*.*\0"),
+					szFilter, lengthof(szFilter));
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
 				ofn.lpstrInitialDir = InitDir.c_str();
-				ofn.lpstrTitle = TEXT("ロゴ画像の選択");
+				ofn.lpstrTitle = TR(TEXT("ロゴ画像の選択"));
 				ofn.Flags = OFN_HIDEREADONLY | OFN_FILEMUSTEXIST | OFN_EXPLORER;
 				if (FileOpenDialog(&ofn)) {
 					::SetDlgItemText(hDlg, IDC_OPTIONS_LOGOFILENAME, szFileName);

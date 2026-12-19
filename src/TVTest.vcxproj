@@ -580,6 +580,8 @@
     <ClCompile Include="InitialSettings.cpp" />
     <ClCompile Include="KeywordSearch.cpp" />
     <ClCompile Include="Layout.cpp" />
+    <ClCompile Include="Localization.cpp" />
+    <ClCompile Include="LocalizationTable.cpp" />
     <ClCompile Include="Logger.cpp" />
     <ClCompile Include="LogoManager.cpp" />
     <ClCompile Include="MainWindow.cpp" />
@@ -729,6 +731,8 @@
     <ClInclude Include="InitialSettings.h" />
     <ClInclude Include="KeywordSearch.h" />
     <ClInclude Include="Layout.h" />
+    <ClInclude Include="Localization.h" />
+    <ClInclude Include="LocalizationTable.h" />
     <ClInclude Include="Logger.h" />
     <ClInclude Include="LogoManager.h" />
     <ClInclude Include="MainWindow.h" />

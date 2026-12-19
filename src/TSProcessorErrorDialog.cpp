@@ -144,7 +144,7 @@ INT_PTR CTSProcessorErrorDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LP
 				} else if (LOWORD(wParam) == IDC_TSPROCESSORERROR_SEARCH) {
 					String Message, Text;
 
-					Message = TEXT("フィルターが見付かりません。");
+					Message = TR(TEXT("フィルターが見付かりません。"));
 					bool fAvailable;
 					if (m_pTSProcessor->CheckDeviceAvailability(0, &fAvailable, &Text)
 							&& !fAvailable
@@ -152,7 +152,7 @@ INT_PTR CTSProcessorErrorDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LP
 						Message += TEXT("\n");
 						Message += Text;
 					}
-					::MessageBox(hDlg, Message.c_str(), TEXT("結果"), MB_OK | MB_ICONINFORMATION);
+					::MessageBox(hDlg, Message.c_str(), TR(TEXT("結果")), MB_OK | MB_ICONINFORMATION);
 				}
 			}
 			return TRUE;
@@ -164,7 +164,7 @@ INT_PTR CTSProcessorErrorDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LP
 					const int FilterSel = static_cast<int>(DlgListBox_GetCurSel(hDlg, IDC_TSPROCESSORERROR_FILTERLIST));
 
 					if (DeviceSel < 0 || FilterSel < 0) {
-						::MessageBox(hDlg, TEXT("フィルターを選択してください。"), TEXT("お願い"), MB_OK | MB_ICONINFORMATION);
+						::MessageBox(hDlg, TR(TEXT("フィルターを選択してください。")), TR(TEXT("お願い")), MB_OK | MB_ICONINFORMATION);
 						return TRUE;
 					}
 

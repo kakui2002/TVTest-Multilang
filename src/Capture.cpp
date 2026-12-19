@@ -384,7 +384,7 @@ bool CCaptureWindow::Create(HWND hwndParent, DWORD Style, DWORD ExStyle, int ID)
 
 	return CreateBasicWindow(
 		hwndParent, Style, ExStyle, ID,
-		CAPTURE_WINDOW_CLASS, CAPTURE_TITLE_TEXT, m_hinst);
+		CAPTURE_WINDOW_CLASS, Tr(CAPTURE_TITLE_TEXT), m_hinst);
 }
 
 
@@ -466,7 +466,7 @@ void CCaptureWindow::SetTitle()
 	if (m_hwnd != nullptr) {
 		TCHAR szTitle[64];
 
-		StringCopy(szTitle, CAPTURE_TITLE_TEXT);
+		StringCopy(szTitle, Tr(CAPTURE_TITLE_TEXT));
 		if (m_Image) {
 			BITMAPINFOHEADER bmih;
 
@@ -474,7 +474,7 @@ void CCaptureWindow::SetTitle()
 				StringFormat(
 					szTitle,
 					TEXT("{} - {} x {} ({} bpp)"),
-					CAPTURE_TITLE_TEXT, bmih.biWidth, std::abs(bmih.biHeight), bmih.biBitCount);
+					Tr(CAPTURE_TITLE_TEXT), bmih.biWidth, std::abs(bmih.biHeight), bmih.biBitCount);
 			}
 		}
 		::SetWindowText(m_hwnd, szTitle);
@@ -553,7 +553,7 @@ LRESULT CCaptureWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lP
 			if (m_Image && m_pEventHandler != nullptr) {
 				if (!m_pEventHandler->OnSave(m_Image.get())) {
 					::MessageBox(
-						hwnd, TEXT("画像の保存ができません。"), nullptr,
+						hwnd, TR(TEXT("画像の保存ができません。")), nullptr,
 						MB_OK | MB_ICONEXCLAMATION);
 				}
 			}
@@ -563,7 +563,7 @@ LRESULT CCaptureWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lP
 			if (m_Image) {
 				if (!m_Image->SetClipboard(hwnd)) {
 					::MessageBox(
-						hwnd, TEXT("クリップボードにデータを設定できません。"), nullptr,
+						hwnd, TR(TEXT("クリップボードにデータを設定できません。")), nullptr,
 						MB_OK | MB_ICONEXCLAMATION);
 				}
 			}

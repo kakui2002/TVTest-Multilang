@@ -224,7 +224,7 @@ INT_PTR CColorSchemeOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM
 			m_PresetList.Load(Directory.c_str());
 			//m_PresetList.SortByName();
 			CColorScheme *pDefaultColorScheme = new CColorScheme;
-			pDefaultColorScheme->SetName(TEXT("デフォルトのテーマ"));
+			pDefaultColorScheme->SetName(TR(TEXT("デフォルトのテーマ")));
 			pDefaultColorScheme->SetLoaded();
 			m_PresetList.Insert(0, pDefaultColorScheme);
 			int CurPreset = -1;
@@ -236,7 +236,7 @@ INT_PTR CColorSchemeOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM
 			}
 			if (CurPreset < 0) {
 				CColorScheme *pColorScheme = new CColorScheme(*m_ColorScheme.get());
-				pColorScheme->SetName(TEXT("現在のテーマ"));
+				pColorScheme->SetName(TR(TEXT("現在のテーマ")));
 				pColorScheme->SetLoaded();
 				m_PresetList.Insert(0, pColorScheme);
 			}
@@ -556,7 +556,7 @@ INT_PTR CColorSchemeOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM
 				if (!pColorScheme->Save(pColorScheme->GetFileName())) {
 					if (fNewColorScheme)
 						delete pColorScheme;
-					::MessageBox(hDlg, TEXT("保存ができません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+					::MessageBox(hDlg, TR(TEXT("保存ができません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 					break;
 				}
 
@@ -575,7 +575,7 @@ INT_PTR CColorSchemeOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM
 				}
 				DlgComboBox_SetCurSel(hDlg, IDC_COLORSCHEME_PRESET, Index);
 
-				::MessageBox(hDlg, TEXT("テーマを保存しました。"), TEXT("保存"), MB_OK | MB_ICONINFORMATION);
+				::MessageBox(hDlg, TR(TEXT("テーマを保存しました。")), Tr(TEXT("保存")), MB_OK | MB_ICONINFORMATION);
 			}
 			return TRUE;
 
@@ -587,11 +587,11 @@ INT_PTR CColorSchemeOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM
 				if (pColorScheme == nullptr || !pColorScheme->IsLoadedFromFile())
 					break;
 				if (::MessageBox(
-							hDlg, TEXT("選択されたテーマを削除しますか?"), TEXT("削除の確認"),
+							hDlg, TR(TEXT("選択されたテーマを削除しますか?")), TR(TEXT("削除の確認")),
 							MB_OKCANCEL | MB_ICONEXCLAMATION) != IDOK)
 					break;
 				if (!::DeleteFile(pColorScheme->GetFileName())) {
-					::MessageBox(hDlg, TEXT("ファイルを削除できません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+					::MessageBox(hDlg, TR(TEXT("ファイルを削除できません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 					break;
 				}
 				DlgComboBox_DeleteItem(hDlg, IDC_COLORSCHEME_PRESET, Sel);

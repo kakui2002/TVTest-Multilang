@@ -75,14 +75,14 @@ INT_PTR CTSProcessorOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM
 				LPCTSTR pszText;
 				int Format;
 			} TunerMapColumns[] = {
-				{TEXT("チューナー"),     LVCFMT_LEFT},
-				{TEXT("ネットワークID"), LVCFMT_RIGHT},
+				{TR(TEXT("チューナー")),     LVCFMT_LEFT},
+				{TR(TEXT("ネットワークID")), LVCFMT_RIGHT},
 				{TEXT("TSID"),           LVCFMT_RIGHT},
-				{TEXT("サービスID"),     LVCFMT_RIGHT},
-				{TEXT("処理"),           LVCFMT_LEFT},
-				{TEXT("モジュール"),     LVCFMT_LEFT},
-				{TEXT("デバイス"),       LVCFMT_LEFT},
-				{TEXT("フィルター"),     LVCFMT_LEFT},
+				{TR(TEXT("サービスID")),     LVCFMT_RIGHT},
+				{TR(TEXT("処理")),           LVCFMT_LEFT},
+				{TR(TEXT("モジュール")),     LVCFMT_LEFT},
+				{TR(TEXT("デバイス")),       LVCFMT_LEFT},
+				{TR(TEXT("フィルター")),     LVCFMT_LEFT},
 			};
 			for (int i = 0; i < lengthof(TunerMapColumns); i++)
 				m_TunerMapListView.InsertColumn(i, TunerMapColumns[i].pszText, TunerMapColumns[i].Format);
@@ -118,7 +118,7 @@ INT_PTR CTSProcessorOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM
 			} else {
 				DlgComboBox_SetCueBanner(
 					hDlg, IDC_TSPROCESSOR_TSPROCESSORLIST,
-					TEXT("TSプロセッサーはありません"));
+					TR(TEXT("TSプロセッサーはありません")));
 			}
 
 			UpdateCurSettings();
@@ -535,23 +535,23 @@ void CTSProcessorOptions::UpdateTunerMapItem(int Index)
 
 	m_TunerMapListView.CheckItem(Index, Settings.fEnable);
 	m_TunerMapListView.SetItemText(
-		Index, 0, !Settings.Tuner.empty() ? Settings.Tuner.c_str() : TEXT("(指定なし)"));
+		Index, 0, !Settings.Tuner.empty() ? Settings.Tuner.c_str() : TR(TEXT("(指定なし)")));
 	if (Settings.IsNetworkIDEnabled())
 		StringFormat(szText, TEXT("{}"), Settings.NetworkID);
 	else
-		StringCopy(szText, TEXT("(指定なし)"));
+		StringCopy(szText, TR(TEXT("(指定なし)")));
 	m_TunerMapListView.SetItemText(Index, 1, szText);
 	if (Settings.IsTransportStreamIDEnabled())
 		StringFormat(szText, TEXT("{}"), Settings.TransportStreamID);
 	else
-		StringCopy(szText, TEXT("(指定なし)"));
+		StringCopy(szText, TR(TEXT("(指定なし)")));
 	m_TunerMapListView.SetItemText(Index, 2, szText);
 	if (Settings.IsServiceIDEnabled())
 		StringFormat(szText, TEXT("{}"), Settings.ServiceID);
 	else
-		StringCopy(szText, TEXT("(指定なし)"));
+		StringCopy(szText, TR(TEXT("(指定なし)")));
 	m_TunerMapListView.SetItemText(Index, 3, szText);
-	m_TunerMapListView.SetItemText(Index, 4, Settings.fEnableProcessing ? TEXT("有効") : TEXT("無効"));
+	m_TunerMapListView.SetItemText(Index, 4, Settings.fEnableProcessing ? TR(TEXT("有効")) : TR(TEXT("無効")));
 	m_TunerMapListView.SetItemText(Index, 5, Settings.Module.c_str());
 	m_TunerMapListView.SetItemText(Index, 6, Settings.Device.c_str());
 	m_TunerMapListView.SetItemText(Index, 7, Settings.Filter.c_str());

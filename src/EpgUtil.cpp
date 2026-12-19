@@ -553,58 +553,58 @@ LPCTSTR CEpgGenre::GetText(int Level1, int Level2) const
 		LPCTSTR pszSubText[16];
 	} GenreList[] = {
 		{
-			TEXT("ニュース／報道"),
+			L"ニュース／報道",
 			{
-				TEXT("定時・総合"),
-				TEXT("天気"),
-				TEXT("特集・ドキュメント"),
-				TEXT("政治・国会"),
-				TEXT("経済・市況"),
-				TEXT("海外・国際"),
-				TEXT("解説"),
-				TEXT("討論・会談"),
-				TEXT("報道特番"),
-				TEXT("ローカル・地域"),
+				L"定時・総合",
+				L"天気",
+				L"特集・ドキュメント",
+				L"政治・国会",
+				L"経済・市況",
+				L"海外・国際",
+				L"解説",
+				L"討論・会談",
+				L"報道特番",
+				L"ローカル・地域",
 				TEXT("交通"),
 				nullptr,
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("スポーツ"),
+			L"スポーツ",
 			{
-				TEXT("スポーツニュース"),
-				TEXT("野球"),
-				TEXT("サッカー"),
-				TEXT("ゴルフ"),
-				TEXT("その他の球技"),
-				TEXT("相撲・格闘技"),
-				TEXT("オリンピック・国際大会"),
-				TEXT("マラソン・陸上・水泳"),
-				TEXT("モータースポーツ"),
-				TEXT("マリン・ウィンタースポーツ"),
-				TEXT("競馬・公営競技"),
+				L"スポーツニュース",
+				L"野球",
+				L"サッカー",
+				L"ゴルフ",
+				L"その他の球技",
+				L"相撲・格闘技",
+				L"オリンピック・国際大会",
+				L"マラソン・陸上・水泳",
+				L"モータースポーツ",
+				L"マリン・ウィンタースポーツ",
+				L"競馬・公営競技",
 				nullptr,
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("情報／ワイドショー"),
+			L"情報／ワイドショー",
 			{
-				TEXT("芸能・ワイドショー"),
-				TEXT("ファッション"),
-				TEXT("暮らし・住まい"),
-				TEXT("健康・医療"),
-				TEXT("ショッピング・通販"),
-				TEXT("グルメ・料理"),
-				TEXT("イベント"),
-				TEXT("番組紹介・お知らせ"),
+				L"芸能・ワイドショー",
+				L"ファッション",
+				L"暮らし・住まい",
+				L"健康・医療",
+				L"ショッピング・通販",
+				L"グルメ・料理",
+				L"イベント",
+				L"番組紹介・お知らせ",
 				nullptr,
 				nullptr,
 				nullptr,
@@ -612,15 +612,15 @@ LPCTSTR CEpgGenre::GetText(int Level1, int Level2) const
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("ドラマ"),
+			L"ドラマ",
 			{
-				TEXT("国内ドラマ"),
-				TEXT("海外ドラマ"),
-				TEXT("時代劇"),
+				L"国内ドラマ",
+				L"海外ドラマ",
+				L"時代劇",
 				nullptr,
 				nullptr,
 				nullptr,
@@ -633,40 +633,40 @@ LPCTSTR CEpgGenre::GetText(int Level1, int Level2) const
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("音楽"),
+			L"音楽",
 			{
-				TEXT("国内ロック・ポップス"),
-				TEXT("海外ロック・ポップス"),
-				TEXT("クラシック・オペラ"),
-				TEXT("ジャズ・フュージョン"),
-				TEXT("歌謡曲・演歌"),
-				TEXT("ライブ・コンサート"),
-				TEXT("ランキング・リクエスト"),
-				TEXT("カラオケ・のど自慢"),
-				TEXT("民謡・邦楽"),
-				TEXT("童謡・キッズ"),
-				TEXT("民族音楽・ワールドミュージック"),
+				L"国内ロック・ポップス",
+				L"海外ロック・ポップス",
+				L"クラシック・オペラ",
+				L"ジャズ・フュージョン",
+				L"歌謡曲・演歌",
+				L"ライブ・コンサート",
+				L"ランキング・リクエスト",
+				L"カラオケ・のど自慢",
+				L"民謡・邦楽",
+				L"童謡・キッズ",
+				L"民族音楽・ワールドミュージック",
 				nullptr,
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("バラエティ"),
+			L"バラエティ",
 			{
-				TEXT("クイズ"),
-				TEXT("ゲーム"),
-				TEXT("トークバラエティ"),
-				TEXT("お笑い・コメディ"),
-				TEXT("音楽バラエティ"),
-				TEXT("旅バラエティ"),
-				TEXT("料理バラエティ"),
+				L"クイズ",
+				L"ゲーム",
+				L"トークバラエティ",
+				L"お笑い・コメディ",
+				L"音楽バラエティ",
+				L"旅バラエティ",
+				L"料理バラエティ",
 				nullptr,
 				nullptr,
 				nullptr,
@@ -675,15 +675,15 @@ LPCTSTR CEpgGenre::GetText(int Level1, int Level2) const
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("映画"),
+			L"映画",
 			{
-				TEXT("洋画"),
-				TEXT("邦画"),
-				TEXT("アニメ"),
+				L"洋画",
+				L"邦画",
+				L"アニメ",
 				nullptr,
 				nullptr,
 				nullptr,
@@ -696,15 +696,15 @@ LPCTSTR CEpgGenre::GetText(int Level1, int Level2) const
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("アニメ／特撮"),
+			L"アニメ／特撮",
 			{
-				TEXT("国内アニメ"),
-				TEXT("海外アニメ"),
-				TEXT("特撮"),
+				L"国内アニメ",
+				L"海外アニメ",
+				L"特撮",
 				nullptr,
 				nullptr,
 				nullptr,
@@ -717,38 +717,38 @@ LPCTSTR CEpgGenre::GetText(int Level1, int Level2) const
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("ドキュメンタリー／教養"),
+			L"ドキュメンタリー／教養",
 			{
-				TEXT("社会・時事"),
-				TEXT("歴史・紀行"),
-				TEXT("自然・動物・環境"),
-				TEXT("宇宙・科学・医学"),
-				TEXT("カルチャー・伝統文化"),
-				TEXT("文学・文芸"),
-				TEXT("スポーツ"),
-				TEXT("ドキュメンタリー全般"),
-				TEXT("インタビュー・討論"),
+				L"社会・時事",
+				L"歴史・紀行",
+				L"自然・動物・環境",
+				L"宇宙・科学・医学",
+				L"カルチャー・伝統文化",
+				L"文学・文芸",
+				L"スポーツ",
+				L"ドキュメンタリー全般",
+				L"インタビュー・討論",
 				nullptr,
 				nullptr,
 				nullptr,
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("劇場／公演"),
+			L"劇場／公演",
 			{
-				TEXT("現代劇・新劇"),
-				TEXT("ミュージカル"),
-				TEXT("ダンス・バレエ"),
-				TEXT("落語・演芸"),
-				TEXT("歌舞伎・古典"),
+				L"現代劇・新劇",
+				L"ミュージカル",
+				L"ダンス・バレエ",
+				L"落語・演芸",
+				L"歌舞伎・古典",
 				nullptr,
 				nullptr,
 				nullptr,
@@ -759,40 +759,40 @@ LPCTSTR CEpgGenre::GetText(int Level1, int Level2) const
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("趣味／教育"),
+			L"趣味／教育",
 			{
-				TEXT("旅・釣り・アウトドア"),
-				TEXT("園芸・ペット・手芸"),
-				TEXT("音楽・美術・工芸"),
-				TEXT("囲碁・将棋"),
-				TEXT("麻雀・パチンコ"),
-				TEXT("車・オートバイ"),
-				TEXT("コンピュータ・TVゲーム"),
-				TEXT("会話・語学"),
-				TEXT("幼児・小学生"),
-				TEXT("中学生・高校生"),
-				TEXT("大学生・受験"),
-				TEXT("生涯学習・資格"),
-				TEXT("教育問題"),
+				L"旅・釣り・アウトドア",
+				L"園芸・ペット・手芸",
+				L"音楽・美術・工芸",
+				L"囲碁・将棋",
+				L"麻雀・パチンコ",
+				L"車・オートバイ",
+				L"コンピュータ・TVゲーム",
+				L"会話・語学",
+				L"幼児・小学生",
+				L"中学生・高校生",
+				L"大学生・受験",
+				L"生涯学習・資格",
+				L"教育問題",
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 		{
-			TEXT("福祉"),
+			L"福祉",
 			{
-				TEXT("高齢者"),
-				TEXT("障害者"),
-				TEXT("社会福祉"),
-				TEXT("ボランティア"),
-				TEXT("手話"),
+				L"高齢者",
+				L"障害者",
+				L"社会福祉",
+				L"ボランティア",
+				L"手話",
 				TEXT("文字(字幕)"),
-				TEXT("音声解説"),
+				L"音声解説",
 				nullptr,
 				nullptr,
 				nullptr,
@@ -801,21 +801,21 @@ LPCTSTR CEpgGenre::GetText(int Level1, int Level2) const
 				nullptr,
 				nullptr,
 				nullptr,
-				TEXT("その他")
+				L"その他"
 			}
 		},
 	};
 
 	if (Level2 < 0) {
 		if (Level1 >= 0 && Level1 < lengthof(GenreList))
-			return GenreList[Level1].pszText;
+			return Tr(GenreList[Level1].pszText);
 		if (Level1 == GENRE_OTHER)
-			return TEXT("その他");
+			return Tr(TEXT("その他"));
 		return nullptr;
 	}
 	if (Level1 >= 0 && Level1 < lengthof(GenreList)
 			&& Level2 >= 0 && Level2 < 16)
-		return GenreList[Level1].pszSubText[Level2];
+		return GenreList[Level1].pszSubText[Level2] ? Tr(GenreList[Level1].pszSubText[Level2]) : nullptr;
 	return nullptr;
 }
 

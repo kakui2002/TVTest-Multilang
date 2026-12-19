@@ -122,8 +122,8 @@ INT_PTR CStreamInfoPage::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 					};
 					CPopupMenu Menu;
 					Menu.Create();
-					Menu.Append(COMMAND_COPY, TEXT("コピー(&C)"));
-					Menu.Append(COMMAND_EXPAND, TEXT("ツリーを展開(&X)"));
+					Menu.Append(COMMAND_COPY, TR(TEXT("コピー(&C)")));
+					Menu.Append(COMMAND_EXPAND, TR(TEXT("ツリーを展開(&X)")));
 
 					switch (Menu.Show(hDlg, nullptr, TPM_RIGHTBUTTON | TPM_RETURNCMD)) {
 					case COMMAND_COPY:
@@ -214,7 +214,7 @@ void CStreamInfoPage::SetService()
 	tvis.item.mask = TVIF_STATE | TVIF_TEXT | TVIF_CHILDREN;
 	tvis.item.state = TVIS_EXPANDED;
 	tvis.item.stateMask = ~0U;
-	tvis.item.pszText = const_cast<LPTSTR>(TEXT("サービス"));
+	tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("サービス")));
 	tvis.item.cChildren = !ServiceList.empty() ? 1 : 0;
 	hItem = TreeView_InsertItem(hwndTree, &tvis);
 	if (hItem != nullptr) {
@@ -225,7 +225,7 @@ void CStreamInfoPage::SetService()
 			tvis.hParent = hItem;
 			tvis.item.state = 0;
 			tvis.item.cChildren = 1;
-			size_t Length = StringFormat(szText, TEXT("サービス{}"), i + 1);
+			size_t Length = StringFormat(szText, TR(TEXT("サービス{}")), i + 1);
 			if (!ServiceInfo.ServiceName.empty())
 				Length += StringFormat(
 					szText + Length, lengthof(szText) - Length,
@@ -249,7 +249,7 @@ void CStreamInfoPage::SetService()
 			const int NumVideoStreams = static_cast<int>(ServiceInfo.VideoESList.size());
 			for (int j = 0; j < NumVideoStreams; j++) {
 				FormatEsInfo(
-					TEXT("映像"), j, ServiceInfo.VideoESList[j],
+					TR(TEXT("映像")), j, ServiceInfo.VideoESList[j],
 					szText, lengthof(szText));
 				TreeView_InsertItem(hwndTree, &tvis);
 			}
@@ -257,7 +257,7 @@ void CStreamInfoPage::SetService()
 			const int NumAudioStreams = static_cast<int>(ServiceInfo.AudioESList.size());
 			for (int j = 0; j < NumAudioStreams; j++) {
 				FormatEsInfo(
-					TEXT("音声"), j, ServiceInfo.AudioESList[j],
+					TR(TEXT("音声")), j, ServiceInfo.AudioESList[j],
 					szText, lengthof(szText));
 				TreeView_InsertItem(hwndTree, &tvis);
 			}
@@ -267,7 +267,7 @@ void CStreamInfoPage::SetService()
 				PID = ServiceInfo.CaptionESList[j].PID;
 				StringFormat(
 					szText,
-					TEXT("字幕{0} : PID {1:#04x} ({1}) / component tag {2:#02x}"),
+					TR(TEXT("字幕{0} : PID {1:#04x} ({1}) / component tag {2:#02x}")),
 					j + 1, PID, ServiceInfo.CaptionESList[j].ComponentTag);
 				TreeView_InsertItem(hwndTree, &tvis);
 			}
@@ -277,7 +277,7 @@ void CStreamInfoPage::SetService()
 				PID = ServiceInfo.DataCarrouselESList[j].PID;
 				StringFormat(
 					szText,
-					TEXT("データ{0} : PID {1:#04x} ({1}) / component tag {2:#02x}"),
+					TR(TEXT("データ{0} : PID {1:#04x} ({1}) / component tag {2:#02x}")),
 					j + 1, PID, ServiceInfo.DataCarrouselESList[j].ComponentTag);
 				TreeView_InsertItem(hwndTree, &tvis);
 			}
@@ -285,7 +285,7 @@ void CStreamInfoPage::SetService()
 			const int NumOtherStreams = static_cast<int>(ServiceInfo.OtherESList.size());
 			for (int j = 0; j < NumOtherStreams; j++) {
 				FormatEsInfo(
-					TEXT("その他"), j, ServiceInfo.OtherESList[j],
+					TR(TEXT("その他")), j, ServiceInfo.OtherESList[j],
 					szText, lengthof(szText));
 				TreeView_InsertItem(hwndTree, &tvis);
 			}
@@ -316,7 +316,7 @@ void CStreamInfoPage::SetService()
 		tvis.item.mask = TVIF_STATE | TVIF_TEXT | TVIF_CHILDREN;
 		tvis.item.state = TVIS_EXPANDED;
 		tvis.item.stateMask = ~0U;
-		tvis.item.pszText = const_cast<LPTSTR>(TEXT("チャンネルファイル用フォーマット"));
+		tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("チャンネルファイル用フォーマット")));
 		tvis.item.cChildren = !ServiceList.empty() ? 1 : 0;;
 		hItem = TreeView_InsertItem(hwndTree, &tvis);
 		if (hItem != nullptr) {
@@ -332,7 +332,7 @@ void CStreamInfoPage::SetService()
 				if (!ServiceInfo.ServiceName.empty())
 					Length = StringFormat(szText, TEXT("{}"), ServiceInfo.ServiceName);
 				else
-					Length = StringFormat(szText, TEXT("サービス{}"), i + 1);
+					Length = StringFormat(szText, TR(TEXT("サービス{}")), i + 1);
 				StringFormat(
 					szText + Length, lengthof(szText) - Length,
 					TEXT(",{},{},{},{},{},{},{}"),
@@ -355,7 +355,7 @@ void CStreamInfoPage::SetService()
 		tvis.item.mask = TVIF_STATE | TVIF_TEXT | TVIF_CHILDREN;
 		tvis.item.state = 0;
 		tvis.item.stateMask = ~0U;
-		tvis.item.pszText = const_cast<LPTSTR>(TEXT("ネットワークTS (NIT)"));
+		tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("ネットワークTS (NIT)")));
 		tvis.item.cChildren = 1;
 		hItem = TreeView_InsertItem(hwndTree, &tvis);
 		if (hItem != nullptr) {
@@ -378,7 +378,7 @@ void CStreamInfoPage::SetService()
 						const LibISDB::AnalyzerFilter::NetworkServiceInfo &ServiceInfo = TsInfo.ServiceList[j];
 						StringFormat(
 							szText,
-							TEXT("サービス{0} : SID {1:#04x} ({1}) / Type {2:#02x}"),
+							TR(TEXT("サービス{0} : SID {1:#04x} ({1}) / Type {2:#02x}")),
 							j + 1,
 							ServiceInfo.ServiceID,
 							ServiceInfo.ServiceType);
@@ -397,7 +397,7 @@ void CStreamInfoPage::SetService()
 		tvis.item.mask = TVIF_STATE | TVIF_TEXT | TVIF_CHILDREN;
 		tvis.item.state = 0;
 		tvis.item.stateMask = ~0U;
-		tvis.item.pszText = const_cast<LPTSTR>(TEXT("ネットワークサービス (SDT)"));
+		tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("ネットワークサービス (SDT)")));
 		tvis.item.cChildren = 1;
 		hItem = TreeView_InsertItem(hwndTree, &tvis);
 		if (hItem != nullptr) {
@@ -420,7 +420,7 @@ void CStreamInfoPage::SetService()
 						const LibISDB::AnalyzerFilter::SDTServiceInfo &ServiceInfo = TsInfo.ServiceList[j];
 						StringFormat(
 							szText,
-							TEXT("サービス{0} ({1}) : SID {2:#04x} ({2}) / Type {3:#02x} / CA {4}"),
+							TR(TEXT("サービス{0} ({1}) : SID {2:#04x} ({2}) / Type {3:#02x} / CA {4}")),
 							j + 1,
 							ServiceInfo.ServiceName,
 							ServiceInfo.ServiceID,
@@ -441,7 +441,7 @@ void CStreamInfoPage::SetService()
 		tvis.item.mask = TVIF_STATE | TVIF_TEXT;
 		tvis.item.state = 0;
 		tvis.item.stateMask = ~0U;
-		tvis.item.pszText = const_cast<LPTSTR>(TEXT("ブロードキャスタ (BIT)"));
+		tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("ブロードキャスタ (BIT)")));
 		hItem = TreeView_InsertItem(hwndTree, &tvis);
 		if (hItem != nullptr) {
 			for (size_t i = 0; i < BITList.size(); i++) {
@@ -449,7 +449,7 @@ void CStreamInfoPage::SetService()
 
 				StringFormat(
 					szText,
-					TEXT("ネットワーク{0} : ONID {1:#04x} ({1})"),
+					TR(TEXT("ネットワーク{0} : ONID {1:#04x} ({1})")),
 					i + 1,
 					NetworkInfo.OriginalNetworkID);
 				tvis.hParent = hItem;
@@ -457,7 +457,7 @@ void CStreamInfoPage::SetService()
 				HTREEITEM hNetworkItem = TreeView_InsertItem(hwndTree, &tvis);
 
 				tvis.hParent = hNetworkItem;
-				tvis.item.pszText = const_cast<LPTSTR>(TEXT("SI伝送パラメータ"));
+				tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("SI伝送パラメータ")));
 				HTREEITEM hSIParameterRoot = TreeView_InsertItem(hwndTree, &tvis);
 
 				tvis.item.pszText = szText;
@@ -466,7 +466,7 @@ void CStreamInfoPage::SetService()
 					const LibISDB::AnalyzerFilter::SIParameterInfo &SIParameter = NetworkInfo.SIParameterList[j];
 					StringFormat(
 						szText,
-						TEXT("バージョン {} / 更新日 {}/{:02}/{:02}"),
+						TR(TEXT("バージョン {} / 更新日 {}/{:02}/{:02}")),
 						SIParameter.ParameterVersion,
 						SIParameter.UpdateTime.Year, SIParameter.UpdateTime.Month, SIParameter.UpdateTime.Day);
 					tvis.hParent = hSIParameterRoot;
@@ -494,7 +494,7 @@ void CStreamInfoPage::SetService()
 							HTREEITEM hEITItem = TreeView_InsertItem(hwndTree, &tvis);
 							for (int MediaIndex = 0; MediaIndex < Table.EIT_Schedule.MediaTypeCount; MediaIndex++) {
 								StringFormat(
-									szText, TEXT("メディアタイプ {}({}) / 運用パターン {} / EIT[other]フラグ {} / 伝送範囲 {}日 / 周期 {}秒"),
+									szText, TR(TEXT("メディアタイプ {}({}) / 運用パターン {} / EIT[other]フラグ {} / 伝送範囲 {}日 / 周期 {}秒")),
 									Table.EIT_Schedule.MediaTypeList[MediaIndex].MediaType,
 									Table.EIT_Schedule.MediaTypeList[MediaIndex].MediaType == 1 ?
 										TEXT("TV") :
@@ -514,7 +514,7 @@ void CStreamInfoPage::SetService()
 								for (int CycleIndex = 0; CycleIndex < Table.EIT_Schedule.MediaTypeList[MediaIndex].CycleGroupCount; CycleIndex++) {
 									StringFormat(
 										szText,
-										TEXT("セグメント数 {} / 周期 {}秒"),
+										TR(TEXT("セグメント数 {} / 周期 {}秒")),
 										Table.EIT_Schedule.MediaTypeList[MediaIndex].CycleGroup[CycleIndex].NumOfSegment,
 										Table.EIT_Schedule.MediaTypeList[MediaIndex].CycleGroup[CycleIndex].Cycle);
 									TreeView_InsertItem(hwndTree, &tvis);
@@ -535,7 +535,7 @@ void CStreamInfoPage::SetService()
 								if (Table.HMLEIT.Valid) {
 									StringFormat(
 										szText,
-										TEXT("EIT[p/f actual] : H-EIT[p/f]周期 {}秒 / M-EIT周期 {}秒 / L-EIT周期 {}秒 / M-EIT番組数 {} / L-EIT番組数 {}"),
+										TR(TEXT("EIT[p/f actual] : H-EIT[p/f]周期 {}秒 / M-EIT周期 {}秒 / L-EIT周期 {}秒 / M-EIT番組数 {} / L-EIT番組数 {}")),
 										Table.HMLEIT.HEITTableCycle,
 										Table.HMLEIT.MEITTableCycle,
 										Table.HMLEIT.LEITTableCycle,
@@ -577,7 +577,7 @@ void CStreamInfoPage::SetService()
 				}
 
 				tvis.hParent = hNetworkItem;
-				tvis.item.pszText = const_cast<LPTSTR>(TEXT("ブロードキャスタ"));
+				tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("ブロードキャスタ")));
 				HTREEITEM hBroadcasterRoot = TreeView_InsertItem(hwndTree, &tvis);
 
 				tvis.item.pszText = szText;
@@ -598,7 +598,7 @@ void CStreamInfoPage::SetService()
 						}
 						StringFormat(
 							szText,
-							TEXT("地上ブロードキャスタID {} / ブロードキャスタ種別 {} / 系列ID [{}]"),
+							TR(TEXT("地上ブロードキャスタID {} / ブロードキャスタ種別 {} / 系列ID [{}]")),
 							Broadcaster.TerrestrialBroadcasterInfo.TerrestrialBroadcasterID,
 							Broadcaster.BroadcasterType,
 							AffiliationIDs);
@@ -607,7 +607,7 @@ void CStreamInfoPage::SetService()
 						for (int k = 0; k < Broadcaster.TerrestrialBroadcasterInfo.NumberOfBroadcasterIDLoop; k++) {
 							StringFormat(
 								szText,
-								TEXT("関連BS/CSブロードキャスタ{0} : ONID {1:#04x} ({1}) / ブロードキャスタID {2}"),
+								TR(TEXT("関連BS/CSブロードキャスタ{0} : ONID {1:#04x} ({1}) / ブロードキャスタID {2}")),
 								k + 1,
 								Broadcaster.TerrestrialBroadcasterInfo.BroadcasterIDList[k].OriginalNetworkID,
 								Broadcaster.TerrestrialBroadcasterInfo.BroadcasterIDList[k].BroadcasterID);
@@ -616,7 +616,7 @@ void CStreamInfoPage::SetService()
 					} else {
 						StringFormat(
 							szText,
-							TEXT("ブロードキャスタID {} / {}"),
+							TR(TEXT("ブロードキャスタID {} / {}")),
 							Broadcaster.BroadcasterID,
 							Broadcaster.BroadcasterName);
 						TreeView_InsertItem(hwndTree, &tvis);
@@ -634,7 +634,7 @@ void CStreamInfoPage::SetService()
 		tvis.item.mask = TVIF_STATE | TVIF_TEXT | TVIF_CHILDREN;
 		tvis.item.state = TVIS_EXPANDED;
 		tvis.item.stateMask = ~0U;
-		tvis.item.pszText = const_cast<LPTSTR>(TEXT("地上分配システム"));
+		tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("地上分配システム")));
 		tvis.item.cChildren = !TerrestrialList.empty() ? 1 : 0;
 		hItem = TreeView_InsertItem(hwndTree, &tvis);
 		if (hItem != nullptr) {
@@ -644,7 +644,7 @@ void CStreamInfoPage::SetService()
 
 				StringFormat(
 					szText,
-					TEXT("TSID {0:#04x} ({0}) / エリア {1} / ガードインターバル {2} / 伝送モード {3}"),
+					TR(TEXT("TSID {0:#04x} ({0}) / エリア {1} / ガードインターバル {2} / 伝送モード {3}")),
 					Info.TransportStreamID,
 					pszArea != nullptr ? pszArea : TEXT("?"),
 					Info.GuardInterval == 0 ? TEXT("1/32") :
@@ -662,7 +662,7 @@ void CStreamInfoPage::SetService()
 				tvis.item.cChildren = 0;
 				for (size_t j = 0; j < TerrestrialList[i].Frequency.size(); j++) {
 					StringFormat(
-						szText, TEXT("周波数{} : {} MHz"),
+						szText, TR(TEXT("周波数{} : {} MHz")),
 						j + 1, TerrestrialList[i].Frequency[j] / 7);
 					TreeView_InsertItem(hwndTree, &tvis);
 				}
@@ -676,7 +676,7 @@ void CStreamInfoPage::SetService()
 			tvis.item.mask = TVIF_STATE | TVIF_TEXT | TVIF_CHILDREN;
 			tvis.item.state = 0;
 			tvis.item.stateMask = ~0U;
-			tvis.item.pszText = const_cast<LPTSTR>(TEXT("衛星分配システム"));
+			tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("衛星分配システム")));
 			tvis.item.cChildren = !SatelliteList.empty() ? 1 : 0;
 			hItem = TreeView_InsertItem(hwndTree, &tvis);
 			if (hItem != nullptr) {
@@ -685,7 +685,7 @@ void CStreamInfoPage::SetService()
 
 					StringFormat(
 						szText,
-						TEXT("TS{0} : TSID {1:#04x} ({1}) / 周波数 {2}.{3:05} GHz"),
+						TR(TEXT("TS{0} : TSID {1:#04x} ({1}) / 周波数 {2}.{3:05} GHz")),
 						i + 1,
 						Info.TransportStreamID,
 						Info.Frequency / 100000,
@@ -705,7 +705,7 @@ void CStreamInfoPage::SetService()
 				tvis.item.mask = TVIF_STATE | TVIF_TEXT | TVIF_CHILDREN;
 				tvis.item.state = 0;
 				tvis.item.stateMask = ~0U;
-				tvis.item.pszText = const_cast<LPTSTR>(TEXT("有線分配システム"));
+				tvis.item.pszText = const_cast<LPTSTR>(TR(TEXT("有線分配システム")));
 				tvis.item.cChildren = !CableList.empty() ? 1 : 0;
 				hItem = TreeView_InsertItem(hwndTree, &tvis);
 				if (hItem != nullptr) {
@@ -714,14 +714,14 @@ void CStreamInfoPage::SetService()
 
 						StringFormat(
 							szText,
-							TEXT("TS{0} : TSID {1:#04x} ({1}) / 周波数 {2}.{3:04} MHz / {4} / 変調 {5}"),
+							TR(TEXT("TS{0} : TSID {1:#04x} ({1}) / 周波数 {2}.{3:04} MHz / {4} / 変調 {5}")),
 							i + 1,
 							Info.TransportStreamID,
 							Info.Frequency / 10000,
 							Info.Frequency % 10000,
 							Info.FrameType == 0x01 ? TEXT("TSMF [53,15]") :
-							Info.FrameType == 0x02 ? TEXT("TSMF [53,15] 複数TS不可") :
-							Info.FrameType == 0x0f ? TEXT("単一TS") : TEXT("?"),
+							Info.FrameType == 0x02 ? TR(TEXT("TSMF [53,15] 複数TS不可")) :
+							Info.FrameType == 0x0f ? TR(TEXT("単一TS")) : TEXT("?"),
 							Info.Modulation == 0x01 ? TEXT("16QAM") :
 							Info.Modulation == 0x02 ? TEXT("32QAM") :
 							Info.Modulation == 0x03 ? TEXT("64QAM") :
@@ -898,7 +898,7 @@ INT_PTR CPIDInfoPage::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 			lvc.mask = LVCF_FMT | LVCF_TEXT | LVCF_SUBITEM;
 
 			for (int i = 0; i < NUM_COLUMNS; i++) {
-				lvc.pszText = const_cast<LPTSTR>(m_ColumnList[i].pszText);
+				lvc.pszText = const_cast<LPTSTR>(Tr(m_ColumnList[i].pszText));
 				lvc.fmt = m_ColumnList[i].Format;
 				lvc.iSubItem = i;
 				ListView_InsertColumn(hwndList, i, &lvc);
@@ -1103,9 +1103,9 @@ void CPIDInfoPage::UpdateInfo()
 						Info.Description += ServiceText;
 
 						if (ES.StreamType == LibISDB::STREAM_TYPE_CAPTION)
-							pText = TEXT("字幕");
+							pText = Tr(TEXT("字幕"));
 						else if (ES.StreamType == LibISDB::STREAM_TYPE_DATA_CARROUSEL)
-							pText = TEXT("データ");
+							pText = TR(TEXT("データ"));
 						else
 							pText = LibISDB::GetStreamTypeText(ES.StreamType);
 						if (pText != nullptr) {
@@ -1143,12 +1143,12 @@ String CPIDInfoPage::GetListText()
 	String Text;
 
 	for (int i = 0; i < NUM_COLUMNS; i++) {
-		const int Length = static_cast<int>(StringLength(m_ColumnList[i].pszFormatText));
+		const int Length = static_cast<int>(StringLength(Tr(m_ColumnList[i].pszFormatText)));
 		ColumnDigits[i] = std::max(Length, m_ColumnList[i].Digits);
 		const int Filler = ColumnDigits[i] - Length;
 		if (m_ColumnList[i].Format == LVCFMT_RIGHT)
 			Text.append(Filler, TEXT(' '));
-		Text += m_ColumnList[i].pszFormatText;
+		Text += Tr(m_ColumnList[i].pszFormatText);
 		if (i < NUM_COLUMNS - 1) {
 			if (m_ColumnList[i].Format == LVCFMT_LEFT)
 				Text.append(Filler, TEXT(' '));
@@ -1261,7 +1261,7 @@ int CALLBACK CPIDInfoPage::ItemCompare(LPARAM lParam1, LPARAM lParam2, LPARAM lP
 
 CStreamInfo::CStreamInfo()
 {
-	m_PageList[PAGE_STREAMINFO].pszTitle = TEXT("情報");
+	m_PageList[PAGE_STREAMINFO].pszTitle = TR(TEXT("情報"));
 	m_PageList[PAGE_STREAMINFO].Dialog = std::make_unique<CStreamInfoPage>();
 	m_PageList[PAGE_PIDINFO   ].pszTitle = TEXT("PID");
 	m_PageList[PAGE_PIDINFO   ].Dialog = std::make_unique<CPIDInfoPage>();

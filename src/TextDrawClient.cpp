@@ -48,7 +48,7 @@ bool CTextDrawClient::Initialize(TextDrawEngine Engine, HWND hwnd)
 
 	case TextDrawEngine::DirectWrite:
 		if (!GetDirectWriteEngine()->Initialize(hwnd)) {
-			GetAppClass().AddLog(CLogItem::LogType::Error, TEXT("DirectWrite の初期化ができません。"));
+			GetAppClass().AddLog(CLogItem::LogType::Error, TR(TEXT("DirectWrite の初期化ができません。")));
 			return false;
 		}
 		break;

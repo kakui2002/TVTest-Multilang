@@ -90,7 +90,7 @@ bool CTotTimeAdjuster::AdjustTime()
 				OffsetSystemTime(&st, -2 * TimeConsts::SYSTEMTIME_SECOND);
 				if (::SetLocalTime(&st)) {
 					GetAppClass().AddLog(
-						TEXT("TOTで時刻合わせを行いました。({}/{}/{} {}:{:02}:{:02})"),
+						TR(TEXT("TOTで時刻合わせを行いました。({}/{}/{} {}:{:02}:{:02})")),
 						st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
 					fOK = true;
 				}
@@ -116,11 +116,11 @@ void CEpgLoadEventHandler::OnEndEpgDataLoading(bool fSuccess)
 	CAppMain &App = GetAppClass();
 
 	if (fSuccess) {
-		App.AddLog(TEXT("EPG データを読み込みました。"));
+		App.AddLog(TR(TEXT("EPG データを読み込みました。")));
 
 		App.MainWindow.PostMessage(WM_APP_EPGLOADED, 0, 0);
 	} else {
-		App.AddLog(CLogItem::LogType::Error, TEXT("EPG データを読み込めませんでした。"));
+		App.AddLog(CLogItem::LogType::Error, TR(TEXT("EPG データを読み込めませんでした。")));
 	}
 }
 
@@ -136,13 +136,13 @@ void CEpgLoadEventHandler::OnEndEdcbDataLoading(bool fSuccess, LibISDB::EPGDatab
 	CAppMain &App = GetAppClass();
 
 	if (fSuccess) {
-		GetAppClass().AddLog(TEXT("EDCB の EPG データを読み込みました。"));
+		GetAppClass().AddLog(TR(TEXT("EDCB の EPG データを読み込みました。")));
 
 		if (App.EPGDatabase.Merge(pEPGDatabase, LibISDB::EPGDatabase::MergeFlag::Database)) {
 			App.MainWindow.PostMessage(WM_APP_EPGLOADED, 0, 0);
 		}
 	} else {
-		App.AddLog(CLogItem::LogType::Error, TEXT("EDCB の EPG データを読み込めませんでした。"));
+		App.AddLog(CLogItem::LogType::Error, TR(TEXT("EDCB の EPG データを読み込めませんでした。")));
 	}
 }
 
@@ -192,6 +192,8 @@ int APIENTRY _tWinMain(
 
 	SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);
 
+	TVTest::ApplyUILanguage();
+
 	TVTest::CAppMain &App = TVTest::GetAppClass();
 
 	App.AddLog(
@@ -227,7 +229,7 @@ int APIENTRY _tWinMain(
 
 	CoUninitialize();
 
-	App.AddLog(TEXT("******** 終了 ********"));
+	App.AddLog(TR(TEXT("******** 終了 ********")));
 	if (App.CmdLineOptions.m_fSaveLog && !App.Logger.GetOutputToFile()) {
 		App.Logger.SaveToFile(nullptr, true);
 	}

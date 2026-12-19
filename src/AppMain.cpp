@@ -155,7 +155,7 @@ DWORD WINAPI CAppTerminator::WatchThread(LPVOID lpParameter)
 		if (Result == WAIT_TIMEOUT) {
 			pThis->m_App.AddLog(
 				CLogItem::LogType::Warning,
-				TEXT("終了処理がタイムアウトしました({}ms)。プロセスを強制的に終了させます。"),
+				TR(TEXT("終了処理がタイムアウトしました({}ms)。プロセスを強制的に終了させます。")),
 				pThis->m_Timeout);
 
 			if (pThis->m_hMainThread != nullptr) {
@@ -316,7 +316,7 @@ void CAppMain::Initialize()
 	const bool fExists = m_IniFileName.IsFileExists();
 	m_fFirstExecute = !fExists && CmdLineOptions.m_IniFileName.empty();
 	if (fExists) {
-		AddLog(TEXT("設定を読み込んでいます..."));
+		AddLog(TR(TEXT("設定を読み込んでいます...")));
 		LoadSettings();
 	}
 }
@@ -379,7 +379,7 @@ void CAppMain::Finalize()
 	if (FavoritesManager.GetModified())
 		FavoritesManager.Save(m_FavoritesFileName.c_str());
 
-	AddLog(TEXT("設定を保存しています..."));
+	AddLog(TR(TEXT("設定を保存しています...")));
 	SaveSettings(SaveSettingsFlag::Status | (m_fInitialSettings ? SaveSettingsFlag::Options : SaveSettingsFlag::None));
 }
 
@@ -395,7 +395,7 @@ bool CAppMain::LoadSettings()
 	CSettings &Settings = m_Settings;
 
 	if (!Settings.Open(m_IniFileName.c_str(), CSettings::OpenFlag::Read | CSettings::OpenFlag::WriteVolatile)) {
-		AddLog(CLogItem::LogType::Error, TEXT("設定ファイル \"{}\" を開けません。"), m_IniFileName);
+		AddLog(CLogItem::LogType::Error, TR(TEXT("設定ファイル \"{}\" を開けません。")), m_IniFileName);
 		return false;
 	}
 
@@ -416,6 +416,14 @@ bool CAppMain::LoadSettings()
 		int Left, Top, Width, Height;
 		bool f;
 
+		if (CmdLineOptions.m_UILanguage.empty()
+				&& Settings.Read(TEXT("UILanguage"), szText, lengthof(szText))) {
+			UILanguage Language;
+			if (ParseUILanguage(szText, &Language)) {
+				SetUILanguagePreference(Language);
+				ApplyUILanguage();
+			}
+		}
 		Settings.Read(TEXT("EnablePlay"), &m_fEnablePlaybackOnStart);
 		if (Settings.Read(TEXT("Volume"), &Value))
 			CoreEngine.SetVolume(std::clamp(Value, 0, CCoreEngine::MAX_VOLUME));
@@ -551,7 +559,7 @@ bool CAppMain::SaveSettings(SaveSettingsFlag Flags)
 		TCHAR szMessage[64 + MAX_PATH];
 		StringFormat(
 			szMessage,
-			TEXT("設定ファイル \"{}\" を開けません。"),
+			TR(TEXT("設定ファイル \"{}\" を開けません。")),
 			m_IniFileName);
 		AddLogRaw(CLogItem::LogType::Error, szMessage);
 		if (!Core.IsSilent())
@@ -561,6 +569,7 @@ bool CAppMain::SaveSettings(SaveSettingsFlag Flags)
 
 	if (Settings.SetSection(TEXT("Settings"))) {
 		Settings.Write(TEXT("Version"), VERSION_TEXT);
+		Settings.Write(TEXT("UILanguage"), GetUILanguageID(GetUILanguagePreference()));
 
 		if (!!(Flags & SaveSettingsFlag::Status)) {
 			int Left, Top, Width, Height;
@@ -699,11 +708,21 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 {
 	m_hInst = hInstance;
 
+	ApplyUILanguage();
+
 	// コマンドラインの解析
 	if (pszCmdLine[0] != _T('\0')) {
-		AddLog(TEXT("コマンドラインオプション : {}"), pszCmdLine);
-
 		CmdLineOptions.Parse(pszCmdLine);
+
+		if (!CmdLineOptions.m_UILanguage.empty()) {
+			UILanguage Language;
+			if (ParseUILanguage(CmdLineOptions.m_UILanguage.c_str(), &Language)) {
+				SetUILanguagePreference(Language);
+				ApplyUILanguage();
+			}
+		}
+
+		AddLog(TR(TEXT("コマンドラインオプション : {}")), pszCmdLine);
 
 		if (CmdLineOptions.m_TvRockDID >= 0)
 			CmdLineOptions.m_fSilent = true;
@@ -721,6 +740,7 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 	AppCommand.RegisterDefaultCommands();
 
 	Initialize();
+	ApplyUILanguage();
 
 	CAppMutex AppMutex(true);
 
@@ -730,14 +750,14 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 	// 複数起動のチェック
 	if (AppMutex.AlreadyExists()
 			&& (GeneralOptions.GetKeepSingleTask() || CmdLineOptions.m_fSingleTask)) {
-		AddLog(TEXT("複数起動が禁止されています。"));
+		AddLog(TR(TEXT("複数起動が禁止されています。")));
 		CTVTestWindowFinder Finder;
 		const HWND hwnd = Finder.FindCommandLineTarget();
 		if (::IsWindow(hwnd)) {
 			if (!SendInterprocessMessage(
 						hwnd, PROCESS_MESSAGE_EXECUTE,
 						pszCmdLine, (::lstrlen(pszCmdLine) + 1) * sizeof(TCHAR))) {
-				AddLog(CLogItem::LogType::Error, TEXT("既存のプロセスにメッセージを送信できません。"));
+				AddLog(CLogItem::LogType::Error, TR(TEXT("既存のプロセスにメッセージを送信できません。")));
 			}
 			return 0;
 		}
@@ -745,9 +765,7 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 			if (!Core.IsSilent()) {
 				::MessageBox(
 					nullptr,
-					APP_NAME TEXT(" は既に起動しています。\n")
-					TEXT("ウィンドウが見当たらない場合はタスクマネージャに隠れていますので\n")
-					TEXT("強制終了させてください。"),
+					TR(TEXT("TVTest は既に起動しています。\nウィンドウが見当たらない場合はタスクマネージャに隠れていますので\n強制終了させてください。")),
 					APP_NAME,
 					MB_OK | MB_ICONEXCLAMATION);
 			}
@@ -786,7 +804,7 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 		::GetModuleFileName(nullptr, szTunerSpecFileName, lengthof(szTunerSpecFileName));
 		::PathRenameExtension(szTunerSpecFileName, TEXT(".tuner.ini"));
 		if (::PathFileExists(szTunerSpecFileName)) {
-			AddLog(TEXT("チューナー仕様定義を \"{}\" から読み込みます..."), szTunerSpecFileName);
+			AddLog(TR(TEXT("チューナー仕様定義を \"{}\" から読み込みます...")), szTunerSpecFileName);
 			DriverManager.LoadTunerSpec(szTunerSpecFileName);
 		}
 	}
@@ -802,7 +820,7 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 			::PathRenameExtension(szStyleFileName, TEXT(".style.ini"));
 		}
 		if (::PathFileExists(szStyleFileName)) {
-			AddLog(TEXT("スタイル設定を \"{}\" から読み込みます..."), szStyleFileName);
+			AddLog(TR(TEXT("スタイル設定を \"{}\" から読み込みます...")), szStyleFileName);
 			StyleManager.Load(szStyleFileName);
 		}
 	}
@@ -915,9 +933,9 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 
 	// ウィンドウの作成
 	if (!MainWindow.Create(nullptr, WindowStyle, WindowExStyle)) {
-		AddLog(CLogItem::LogType::Error, TEXT("ウィンドウが作成できません。"));
+		AddLog(CLogItem::LogType::Error, TR(TEXT("ウィンドウが作成できません。")));
 		if (!Core.IsSilent())
-			MessageBox(nullptr, TEXT("ウィンドウが作成できません。"), nullptr, MB_OK | MB_ICONSTOP);
+			MessageBox(nullptr, TR(TEXT("ウィンドウが作成できません。")), nullptr, MB_OK | MB_ICONSTOP);
 		return 0;
 	}
 
@@ -974,14 +992,14 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 		std::vector<LPCTSTR> ExcludePlugins;
 
 		CPlugin::SetMessageWindow(MainWindow.GetHandle(), WM_APP_PLUGINMESSAGE);
-		StatusView.SetSingleText(TEXT("プラグインを読み込んでいます..."));
+		StatusView.SetSingleText(TR(TEXT("プラグインを読み込んでいます...")));
 		if (!CmdLineOptions.m_PluginsDirectory.empty()) {
 			GetAbsolutePath(CmdLineOptions.m_PluginsDirectory.c_str(), szPluginDir);
 		} else {
 			GetAppDirectory(szPluginDir);
 			::PathAppend(szPluginDir, TEXT("Plugins"));
 		}
-		AddLog(TEXT("プラグインを \"{}\" から読み込みます..."), szPluginDir);
+		AddLog(TR(TEXT("プラグインを \"{}\" から読み込みます...")), szPluginDir);
 		if (CmdLineOptions.m_NoLoadPlugins.size() > 0) {
 			for (const String &Plugin : CmdLineOptions.m_NoLoadPlugins)
 				ExcludePlugins.push_back(Plugin.c_str());
@@ -1015,17 +1033,17 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 	CoreEngine.SetDriverFileName(DriverFileName.c_str());
 	if (!CmdLineOptions.m_fNoDriver && !CmdLineOptions.m_fStandby) {
 		if (CoreEngine.IsDriverSpecified()) {
-			StatusView.SetSingleText(TEXT("BonDriverの読み込み中..."));
+			StatusView.SetSingleText(TR(TEXT("BonDriverの読み込み中...")));
 			if (Core.OpenAndInitializeTuner(
 						Core.IsSilent() ?
 							CAppCore::OpenTunerFlag::NoUI :
 							CAppCore::OpenTunerFlag::RetryDialog)) {
 				AppEventManager.OnTunerChanged();
 			} else {
-				Core.OnError(&CoreEngine, TEXT("BonDriverの初期化ができません。"));
+				Core.OnError(&CoreEngine, TR(TEXT("BonDriverの初期化ができません。")));
 			}
 		} else {
-			AddLog(TEXT("デフォルトのBonDriverはありません。"));
+			AddLog(TR(TEXT("デフォルトのBonDriverはありません。")));
 		}
 	}
 
@@ -1079,16 +1097,16 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 				CmdLineOptions.m_UDPPort > 0 ? static_cast<uint16_t>(CmdLineOptions.m_UDPPort) :
 				CoreEngine.IsUDPDriver() ? 1234_u16 : 2230_u16;
 
-			StatusView.SetSingleText(TEXT("空きポートを検索しています..."));
+			StatusView.SetSingleText(TR(TEXT("空きポートを検索しています...")));
 			PortQuery.Query(MainWindow.GetHandle(), &UDPPort, CoreEngine.IsUDPDriver() ? 1243 : 2239);
 			CmdLineOptions.m_UDPPort = UDPPort;
 		}
 	}
 
-	StatusView.SetSingleText(TEXT("チャンネル設定を読み込んでいます..."));
+	StatusView.SetSingleText(TR(TEXT("チャンネル設定を読み込んでいます...")));
 	Core.InitializeChannel();
 
-	StatusView.SetSingleText(TEXT("ロゴを読み込んでいます..."));
+	StatusView.SetSingleText(TR(TEXT("ロゴを読み込んでいます...")));
 	EpgOptions.LoadLogoFile();
 
 	{
@@ -1097,7 +1115,7 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 		GetAppDirectory(szDRCSMapName);
 		::PathAppend(szDRCSMapName, TEXT("DRCSMap.ini"));
 		if (::PathFileExists(szDRCSMapName)) {
-			StatusView.SetSingleText(TEXT("DRCSマップを読み込んでいます..."));
+			StatusView.SetSingleText(TR(TEXT("DRCSマップを読み込んでいます...")));
 			Panel.CaptionPanel.LoadDRCSMap(szDRCSMapName);
 		}
 	}
@@ -1108,7 +1126,7 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 		::GetModuleFileName(nullptr, szSearchFileName, lengthof(szSearchFileName));
 		::PathRenameExtension(szSearchFileName, TEXT(".search.ini"));
 		if (::PathFileExists(szSearchFileName)) {
-			StatusView.SetSingleText(TEXT("キーワード検索設定を読み込んでいます..."));
+			StatusView.SetSingleText(TR(TEXT("キーワード検索設定を読み込んでいます...")));
 			KeywordSearch.Load(szSearchFileName);
 		}
 	}
@@ -1150,9 +1168,8 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 		} else if (m_fFirstExecute
 				&& ChannelManager.GetFileAllChannelList()->NumChannels() == 0) {
 			if (MainWindow.ShowMessage(
-						TEXT("最初にチャンネルスキャンを行うことをおすすめします。\r\n")
-						TEXT("今すぐチャンネルスキャンを行いますか?"),
-						TEXT("チャンネルスキャンの確認"),
+						TR(TEXT("最初にチャンネルスキャンを行うことをおすすめします。\r\n今すぐチャンネルスキャンを行いますか?")),
+						TR(TEXT("チャンネルスキャンの確認")),
 						MB_YESNO | MB_ICONINFORMATION) == IDYES) {
 				ShowOptionDialog(MainWindow.GetHandle(), COptionDialog::PAGE_CHANNELSCAN);
 			}
@@ -1321,7 +1338,7 @@ CAppMain::CreateDirectoryResult CAppMain::CreateDirectory(
 	if (!GetAbsolutePath(pszDirectory, szPath)) {
 		StringFormat(
 			szMessage,
-			TEXT("フォルダ \"{}\" のパスが長過ぎます。"), szPath);
+			TR(TEXT("フォルダ \"{}\" のパスが長過ぎます。")), szPath);
 		::MessageBox(hwnd, szMessage, nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return CreateDirectoryResult::Error;
 	}
@@ -1329,7 +1346,7 @@ CAppMain::CreateDirectoryResult CAppMain::CreateDirectory(
 	if (!::PathIsDirectory(szPath)) {
 		StringVFormat(szMessage, pszMessage, szPath);
 		if (::MessageBox(
-					hwnd, szMessage, TEXT("フォルダ作成の確認"),
+					hwnd, szMessage, TR(TEXT("フォルダ作成の確認")),
 					MB_YESNO | MB_ICONINFORMATION) != IDYES)
 			return CreateDirectoryResult::Cancelled;
 
@@ -1337,13 +1354,13 @@ CAppMain::CreateDirectoryResult CAppMain::CreateDirectory(
 		if (Result != ERROR_SUCCESS && Result != ERROR_ALREADY_EXISTS) {
 			StringFormat(
 				szMessage,
-				TEXT("フォルダ \"{}\" を作成できません。(エラーコード {:#x})"), szPath, Result);
+				TR(TEXT("フォルダ \"{}\" を作成できません。(エラーコード {:#x})")), szPath, Result);
 			AddLog(CLogItem::LogType::Error, szMessage);
 			::MessageBox(hwnd, szMessage, nullptr, MB_OK | MB_ICONEXCLAMATION);
 			return CreateDirectoryResult::Error;
 		}
 
-		AddLog(CLogItem::LogType::Information, TEXT("フォルダ \"{}\" を作成しました。"), szPath);
+		AddLog(CLogItem::LogType::Information, TR(TEXT("フォルダ \"{}\" を作成しました。")), szPath);
 	}
 
 	return CreateDirectoryResult::Success;
@@ -1381,7 +1398,7 @@ LRESULT CAppMain::ReceiveInterprocessMessage(HWND hwnd, WPARAM wParam, LPARAM lP
 		break;
 
 	default:
-		AddLog(CLogItem::LogType::Warning, TEXT("未知のメッセージ {} を受信しました。"), pcds->dwData);
+		AddLog(CLogItem::LogType::Warning, TR(TEXT("未知のメッセージ {} を受信しました。")), pcds->dwData);
 		break;
 	}
 
@@ -1452,8 +1469,8 @@ bool CAppMain::GetAbsolutePath(LPCTSTR pszPath, LPTSTR pszAbsolutePath) const
 
 bool CAppMain::ProcessCommandLine(LPCTSTR pszCmdLine)
 {
-	AddLog(TEXT("新しいコマンドラインオプションを受信しました。"));
-	AddLog(TEXT("コマンドラインオプション : {}"), pszCmdLine);
+	AddLog(TR(TEXT("新しいコマンドラインオプションを受信しました。")));
+	AddLog(TR(TEXT("コマンドラインオプション : {}")), pszCmdLine);
 
 	CCommandLineOptions CmdLine;
 
@@ -1522,7 +1539,7 @@ bool CAppMain::ProcessCommandLine(LPCTSTR pszCmdLine)
 		} else {
 			AddLog(
 				CLogItem::LogType::Error,
-				TEXT("指定されたコマンド \"{}\" は無効です。"),
+				TR(TEXT("指定されたコマンド \"{}\" は無効です。")),
 				CmdLine.m_Command);
 		}
 	}

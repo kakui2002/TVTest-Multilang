@@ -59,7 +59,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Channel"); }
-		LPCTSTR GetName() const override { return TEXT("チャンネル"); }
+		LPCTSTR GetName() const override { return TR(TEXT("チャンネル")); }
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
 		void OnRButtonDown(int x, int y) override;
@@ -74,7 +74,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Video"); }
-		LPCTSTR GetName() const override { return TEXT("映像サイズ"); }
+		LPCTSTR GetName() const override { return TR(TEXT("映像サイズ")); }
 		bool UpdateContent() override;
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
@@ -124,7 +124,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Audio"); }
-		LPCTSTR GetName() const override { return TEXT("音声"); }
+		LPCTSTR GetName() const override { return TR(TEXT("音声")); }
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
 		void OnRButtonDown(int x, int y) override;
@@ -149,7 +149,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Record"); }
-		LPCTSTR GetName() const override { return TEXT("録画"); }
+		LPCTSTR GetName() const override { return TR(TEXT("録画")); }
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
 		void OnRButtonDown(int x, int y) override;
@@ -174,7 +174,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Capture"); }
-		LPCTSTR GetName() const override { return TEXT("キャプチャ"); }
+		LPCTSTR GetName() const override { return TR(TEXT("キャプチャ")); }
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
 		void OnRButtonDown(int x, int y) override;
@@ -191,7 +191,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Error"); }
-		LPCTSTR GetName() const override { return TEXT("エラー"); }
+		LPCTSTR GetName() const override { return TR(TEXT("エラー")); }
 		bool UpdateContent() override;
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
@@ -211,7 +211,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Signal"); }
-		LPCTSTR GetName() const override { return TEXT("信号レベル"); }
+		LPCTSTR GetName() const override { return TR(TEXT("信号レベル")); }
 		bool UpdateContent() override;
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 
@@ -232,7 +232,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Clock"); }
-		LPCTSTR GetName() const override { return TEXT("時計"); }
+		LPCTSTR GetName() const override { return TR(TEXT("時計")); }
 		bool UpdateContent() override;
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
@@ -274,7 +274,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Program"); }
-		LPCTSTR GetName() const override { return TEXT("番組情報"); }
+		LPCTSTR GetName() const override { return TR(TEXT("番組情報")); }
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		bool UpdateContent() override;
 		void OnLButtonDown(int x, int y) override;
@@ -306,7 +306,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Buffering"); }
-		LPCTSTR GetName() const override { return TEXT("バッファリング"); }
+		LPCTSTR GetName() const override { return TR(TEXT("バッファリング")); }
 		bool UpdateContent() override;
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
@@ -324,7 +324,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Tuner"); }
-		LPCTSTR GetName() const override { return TEXT("チューナー"); }
+		LPCTSTR GetName() const override { return TR(TEXT("チューナー")); }
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
 		void OnRButtonDown(int x, int y) override;
@@ -338,7 +338,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Bitrate"); }
-		LPCTSTR GetName() const override { return TEXT("ビットレート"); }
+		LPCTSTR GetName() const override { return TR(TEXT("ビットレート")); }
 		bool UpdateContent() override;
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 
@@ -355,7 +355,7 @@ namespace TVTest
 
 	// CStatusItem
 		LPCTSTR GetIDText() const override { return TEXT("Favorites"); }
-		LPCTSTR GetName() const override { return TEXT("お気に入り"); }
+		LPCTSTR GetName() const override { return TR(TEXT("お気に入り")); }
 		void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override;
 		void OnLButtonDown(int x, int y) override;
 		void OnRButtonDown(int x, int y) override;

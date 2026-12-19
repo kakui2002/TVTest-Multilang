@@ -276,7 +276,7 @@ static void InsertItem(HWND hwndList, int Index, CPanAndScanOptions::PanAndScanI
 	else
 		lvi.iItem = ListView_GetItemCount(hwndList);
 	lvi.iSubItem = 0;
-	lvi.pszText = pInfo->szName;
+	lvi.pszText = const_cast<LPTSTR>(Tr(pInfo->szName));
 	lvi.lParam = reinterpret_cast<LPARAM>(pInfo);
 	ListView_InsertItem(hwndList, &lvi);
 
@@ -310,7 +310,7 @@ static bool UpdateItem(HWND hwndList, int Index, const CPanAndScanOptions::PanAn
 	*pInfo = Info;
 
 	lvi.mask = LVIF_TEXT;
-	lvi.pszText = pInfo->szName;
+	lvi.pszText = const_cast<LPTSTR>(Tr(pInfo->szName));
 	ListView_SetItem(hwndList, &lvi);
 	TCHAR szText[80];
 	FormatInfo(pInfo, szText, lengthof(szText));
@@ -352,10 +352,10 @@ INT_PTR CPanAndScanOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 			lvc.mask = LVCF_FMT | LVCF_WIDTH | LVCF_TEXT | LVCF_SUBITEM;
 			lvc.fmt = LVCFMT_LEFT;
 			lvc.cx = 80;
-			lvc.pszText = const_cast<LPTSTR>(TEXT("名前"));
+			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("名前")));
 			lvc.iSubItem = 0;
 			ListView_InsertColumn(hwndList, 0, &lvc);
-			lvc.pszText = const_cast<LPTSTR>(TEXT("設定"));
+			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("設定")));
 			lvc.iSubItem = 1;
 			ListView_InsertColumn(hwndList, 1, &lvc);
 
@@ -487,12 +487,14 @@ INT_PTR CPanAndScanOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 				szFileName[0] = _T('\0');
 				InitOpenFileName(&ofn);
 				ofn.hwndOwner = hDlg;
-				ofn.lpstrFilter =
+				TCHAR szFilter[128];
+				ofn.lpstrFilter = TranslateMultiString(
 					TEXT("設定ファイル(*.ini)\0*.ini\0")
-					TEXT("すべてのファイル\0*.*\0");
+					TEXT("すべてのファイル\0*.*\0"),
+					szFilter, lengthof(szFilter));
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
-				ofn.lpstrTitle = TEXT("パン&スキャン設定の読み込み");
+				ofn.lpstrTitle = TR(TEXT("パン&スキャン設定の読み込み"));
 				ofn.Flags = OFN_HIDEREADONLY | OFN_FILEMUSTEXIST | OFN_EXPLORER;
 				if (FileOpenDialog(&ofn)) {
 					Import(szFileName);
@@ -508,12 +510,14 @@ INT_PTR CPanAndScanOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 				szFileName[0] = _T('\0');
 				InitOpenFileName(&ofn);
 				ofn.hwndOwner = hDlg;
-				ofn.lpstrFilter =
+				TCHAR szFilter[128];
+				ofn.lpstrFilter = TranslateMultiString(
 					TEXT("設定ファイル(*.ini)\0*.ini\0")
-					TEXT("すべてのファイル\0*.*\0");
+					TEXT("すべてのファイル\0*.*\0"),
+					szFilter, lengthof(szFilter));
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
-				ofn.lpstrTitle = TEXT("パン&スキャン設定の保存");
+				ofn.lpstrTitle = TR(TEXT("パン&スキャン設定の保存"));
 				ofn.Flags = OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_EXPLORER;
 				ofn.lpstrDefExt = TEXT("ini");
 				if (FileSaveDialog(&ofn)) {
@@ -634,7 +638,7 @@ INT_PTR CPanAndScanOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 							TCHAR szText[32];
 
 							m_fStateChanging = true;
-							::SetDlgItemText(hDlg, IDC_PANANDSCAN_NAME, pInfo->szName);
+							::SetDlgItemText(hDlg, IDC_PANANDSCAN_NAME, Tr(pInfo->szName));
 							FormatValue(pInfo->Info.XPos, FACTOR_PERCENTAGE, szText, lengthof(szText));
 							::SetDlgItemText(hDlg, IDC_PANANDSCAN_XPOS, szText);
 							FormatValue(pInfo->Info.YPos, FACTOR_PERCENTAGE, szText, lengthof(szText));
@@ -705,7 +709,7 @@ bool CPanAndScanOptions::GetSettings(CPanAndScanOptions::PanAndScanInfo *pInfo) 
 	::GetDlgItemText(m_hDlg, IDC_PANANDSCAN_NAME, pInfo->szName, MAX_NAME);
 
 	if (!GetPanAndScanSettings(&pInfo->Info)) {
-		::MessageBox(m_hDlg, TEXT("入力された値が正しくありません。"), nullptr, MB_OK | MB_ICONINFORMATION);
+		::MessageBox(m_hDlg, TR(TEXT("入力された値が正しくありません。")), nullptr, MB_OK | MB_ICONINFORMATION);
 		return false;
 	}
 
@@ -781,7 +785,7 @@ bool CPanAndScanOptions::Export(LPCTSTR pszFileName) const
 		pszFileName, GENERIC_WRITE, 0, nullptr,
 		CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
 	if (hFile == INVALID_HANDLE_VALUE) {
-		::MessageBox(m_hDlg, TEXT("ファイルを作成できません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(m_hDlg, TR(TEXT("ファイルを作成できません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return false;
 	}
 
@@ -823,11 +827,11 @@ bool CPanAndScanOptions::GetCommandText(int Command, LPTSTR pszText, size_t MaxL
 	if (Command < m_FirstID || Command > m_LastID)
 		return false;
 	const int Index = Command - m_FirstID;
-	const size_t Length = StringFormat(pszText, MaxLength, TEXT("パン&スキャン{}"), Index + 1);
+	const size_t Length = StringFormat(pszText, MaxLength, TR(TEXT("パン&スキャン{}")), Index + 1);
 	if (static_cast<size_t>(Index) < m_PresetList.size()) {
 		StringFormat(
 			pszText + Length, MaxLength - Length,
-			TEXT(" : {}"), m_PresetList[Index].szName);
+			TEXT(" : {}"), Tr(m_PresetList[Index].szName));
 	}
 	return true;
 }

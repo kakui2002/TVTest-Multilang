@@ -244,7 +244,7 @@ bool CProgramListPanel::Create(HWND hwndParent, DWORD Style, DWORD ExStyle, int 
 {
 	return CreateBasicWindow(
 		hwndParent, Style, ExStyle, ID,
-		m_pszClassName, TEXT("番組表"), m_hinst);
+		m_pszClassName, TR(TEXT("番組表")), m_hinst);
 }
 
 
@@ -1283,7 +1283,7 @@ void CProgramListPanel::Draw(HDC hdc, const RECT *prcPaint)
 		DrawUtil::SelectObject(hdc, m_Font);
 		::SetTextColor(hdc, m_Theme.EventTextStyle.Fore.Fill.GetSolidColor());
 		Style::Subtract(&rc, m_Style.TitlePadding);
-		DrawText.Draw(TEXT("番組表の取得中です..."), rc, LineHeight);
+		DrawText.Draw(TR(TEXT("番組表の取得中です...")), rc, LineHeight);
 	} else {
 		const HRGN hrgn = ::CreateRectRgnIndirect(&rc);
 		::SelectClipRgn(hdc, hrgn);

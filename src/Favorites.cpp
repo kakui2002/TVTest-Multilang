@@ -322,7 +322,7 @@ bool CFavoritesManager::SetMenu(HMENU hmenu)
 		int Command = CM_FAVORITECHANNEL_FIRST;
 		SetFolderMenu(hmenu, 0, &Command, &m_RootFolder);
 	} else {
-		::InsertMenu(hmenu, 0, MF_BYPOSITION | MF_STRING | MF_GRAYED, 0, TEXT("なし"));
+		::InsertMenu(hmenu, 0, MF_BYPOSITION | MF_STRING | MF_GRAYED, 0, TR(TEXT("なし")));
 	}
 
 	return true;
@@ -833,7 +833,7 @@ bool CFavoritesMenu::Create(
 	} else {
 		m_LastCommand = Command;
 
-		::AppendMenu(hmenu, MF_STRING | MF_GRAYED, 0, TEXT("なし"));
+		::AppendMenu(hmenu, MF_STRING | MF_GRAYED, 0, TR(TEXT("なし")));
 		::AppendMenu(hmenu, MF_SEPARATOR, 0, nullptr);
 		::LoadString(hinstRes, IDS_MENU_ADDTOFAVORITES, szText, lengthof(szText));
 		::AppendMenu(hmenu, MF_STRING | MF_ENABLED, CM_ADDTOFAVORITES, szText);
@@ -1541,10 +1541,10 @@ INT_PTR COrganizeFavoritesDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, L
 
 					CPopupMenu Menu;
 					Menu.Create();
-					Menu.Append(IDC_FAVORITES_DELETE, TEXT("削除(&D)"));
-					Menu.Append(IDC_FAVORITES_RENAME, TEXT("名前の変更(&R)"));
+					Menu.Append(IDC_FAVORITES_DELETE, TR(TEXT("削除(&D)")));
+					Menu.Append(IDC_FAVORITES_RENAME, TR(TEXT("名前の変更(&R)")));
 					if (pItem->GetType() == CFavoriteItem::ItemType::Channel)
-						Menu.Append(IDC_FAVORITES_PROPERTIES, TEXT("プロパティ(&P)..."));
+						Menu.Append(IDC_FAVORITES_PROPERTIES, TR(TEXT("プロパティ(&P)...")));
 
 					const int Result = Menu.Show(hDlg, &pt, TPM_RIGHTBUTTON | TPM_RETURNCMD);
 					switch (Result) {
@@ -1601,7 +1601,7 @@ INT_PTR COrganizeFavoritesDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, L
 				const HTREEITEM hSelItem = TreeView_GetSelection(hwndTree);
 
 				CFavoriteFolder *pNewFolder = new CFavoriteFolder;
-				pNewFolder->SetName(TEXT("新規フォルダ"));
+				pNewFolder->SetName(TR(TEXT("新規フォルダ")));
 
 				TVINSERTSTRUCT tvis;
 				if (hSelItem == nullptr) {

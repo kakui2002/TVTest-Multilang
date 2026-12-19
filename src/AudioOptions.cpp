@@ -267,7 +267,7 @@ INT_PTR CAudioOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 	case WM_INITDIALOG:
 		{
 			int Sel = 0;
-			DlgComboBox_AddString(hDlg, IDC_OPTIONS_AUDIODEVICE, TEXT("デフォルト"));
+			DlgComboBox_AddString(hDlg, IDC_OPTIONS_AUDIODEVICE, TR(TEXT("デフォルト")));
 			LibISDB::DirectShow::DeviceEnumerator DevEnum;
 			if (DevEnum.EnumDevice(CLSID_AudioRendererCategory)
 					&& DevEnum.GetFilterList(&m_AudioDeviceList)) {
@@ -301,7 +301,7 @@ INT_PTR CAudioOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 			DlgComboBox_SetCurSel(hDlg, IDC_OPTIONS_AUDIODEVICE, Sel);
 
 			Sel = 0;
-			DlgComboBox_AddString(hDlg, IDC_OPTIONS_AUDIOFILTER, TEXT("なし"));
+			DlgComboBox_AddString(hDlg, IDC_OPTIONS_AUDIOFILTER, TR(TEXT("なし")));
 			LibISDB::DirectShow::FilterFinder FilterFinder;
 			static const GUID InputTypes[] = {
 				MEDIATYPE_Audio, MEDIASUBTYPE_PCM
@@ -347,9 +347,9 @@ INT_PTR CAudioOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 			DlgComboBox_SetCurSel(hDlg, IDC_OPTIONS_AACDECODER, static_cast<int>(m_AACDecoder));
 
 			static const LPCTSTR SpdifModeList[] = {
-				TEXT("パススルー出力を行わない"),
-				TEXT("常にパススルー出力を行う"),
-				TEXT("音声の形式に応じてパススルー出力を行う"),
+				TR(TEXT("パススルー出力を行わない")),
+				TR(TEXT("常にパススルー出力を行う")),
+				TR(TEXT("音声の形式に応じてパススルー出力を行う")),
 			};
 			for (LPCTSTR pszMode : SpdifModeList)
 				DlgComboBox_AddString(hDlg, IDC_OPTIONS_SPDIFMODE, pszMode);
@@ -578,9 +578,9 @@ INT_PTR CAudioOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 
 void CAudioOptions::GetLanguageText(DWORD Language, bool fSub, LPTSTR pszText, int MaxText) const
 {
-	LibISDB::GetLanguageText_ja(Language, pszText, MaxText);
+	GetLanguageTextUI(Language, pszText, MaxText);
 	if (fSub)
-		::StrCatBuff(pszText, TEXT("(副音声)"), MaxText);
+		::StrCatBuff(pszText, TR(TEXT("(副音声)")), MaxText);
 }
 
 

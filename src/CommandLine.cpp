@@ -393,6 +393,7 @@ static bool GetIniEntry(LPCWSTR pszText, CCommandLineOptions::IniEntry *pEntry)
 	/d              ドライバの指定 (e.g. /d BonDriver.dll)
 	/f /fullscreen  フルスクリーン
 	/ini            INIファイル名
+	/uilang         UI言語 (ja / zh-CN / auto)
 	/init           初期設定ダイアログを表示する
 	/inikey         INIファイルの値を設定
 	/log            終了時にログを保存する
@@ -507,6 +508,7 @@ void CCommandLineOptions::Parse(LPCWSTR pszCmdLine)
 					&& !Args.GetOption(TEXT("style"), &m_StyleFileName)
 					&& !Args.GetOption(TEXT("tray"), &m_fTray)
 					&& !Args.GetOption(TEXT("tsid"), &m_TransportStreamID)
+					&& !Args.GetOption(TEXT("uilang"), &m_UILanguage)
 					&& !Args.GetOption(TEXT("volume"), &m_Volume)
 					&& !Args.GetOption(TEXT("width"), &m_WindowWidth)) {
 				if (Args.IsOption(TEXT("inikey"))) {

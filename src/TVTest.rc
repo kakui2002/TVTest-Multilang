@@ -2226,3 +2226,5 @@ BEGIN
 		VALUE "Translation", 0x411, 1200
 	END
 END
+
+#include "TVTest.zh-CN.rc"

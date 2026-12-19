@@ -72,6 +72,7 @@ namespace TVTest
 
 
 #include "Util.h"
+#include "Localization.h"
 
 
 #define lengthof _countof

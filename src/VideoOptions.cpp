@@ -52,6 +52,7 @@ bool CVideoOptions::GetRendererInfo(int Index, RendererInfo *pInfo)
 	if (Index < 0 || Index >= lengthof(m_RendererList))
 		return false;
 	*pInfo = m_RendererList[Index];
+	pInfo->pszName = Tr(pInfo->pszName);
 	return true;
 }
 
@@ -294,7 +295,7 @@ INT_PTR CVideoOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 					if (!LibISDB::DirectShow::VideoRenderer::IsAvailable(Renderer)) {
 						SettingError();
 						::MessageBox(
-							hDlg, TEXT("選択されたレンダラはこの環境で利用可能になっていません。"),
+							hDlg, TR(TEXT("選択されたレンダラはこの環境で利用可能になっていません。")),
 							nullptr, MB_OK | MB_ICONEXCLAMATION);
 						return TRUE;
 					}
@@ -386,7 +387,7 @@ void CVideoOptions::SetVideoDecoderList(
 			m_hDlg, ID,
 			pszDefaultDecoderName != nullptr ?
 			pszDefaultDecoderName :
-			TEXT("<デコーダが見付かりません>"));
+			TR(TEXT("<デコーダが見付かりません>")));
 	} else {
 		if (pszDefaultDecoderName != nullptr)
 			DlgComboBox_AddString(m_hDlg, ID, pszDefaultDecoderName);
@@ -407,7 +408,7 @@ void CVideoOptions::SetVideoDecoderList(
 
 		String Text;
 
-		Text = TEXT("自動");
+		Text = TR(TEXT("自動"));
 		if (!DecoderName.empty()) {
 			Sel = static_cast<int>(DlgComboBox_FindStringExact(m_hDlg, ID, -1, DecoderName.c_str())) + 1;
 		} else {

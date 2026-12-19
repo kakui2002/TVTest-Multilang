@@ -208,7 +208,7 @@ INT_PTR COperationOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM l
 
 			int LeftDoubleClick = 0, RightClick = 0, MiddleClick = 0;
 			for (int i = IDC_OPTIONS_MOUSECOMMAND_FIRST; i <= IDC_OPTIONS_MOUSECOMMAND_LAST; i++) {
-				DlgComboBox_AddString(hDlg, i, TEXT("なし"));
+				DlgComboBox_AddString(hDlg, i, TR(TEXT("なし")));
 				DlgComboBox_SetItemData(hDlg, i, 0, 0);
 			}
 			CCommandManager::CCommandLister CommandLister(*m_pCommandManager);
@@ -239,8 +239,8 @@ INT_PTR COperationOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM l
 			DlgUpDown_SetRange(hDlg, IDC_OPTIONS_AUDIODELAYSTEP_UD, 1, 1000);
 
 			static const LPCTSTR ChannelUpDownOrderList[] = {
-				TEXT("リストの並び順"),
-				TEXT("チャンネル番号順"),
+				TR(TEXT("リストの並び順")),
+				TR(TEXT("チャンネル番号順")),
 			};
 			for (LPCTSTR pszText : ChannelUpDownOrderList) {
 				DlgComboBox_AddString(hDlg, IDC_OPTIONS_CHANNELUPDOWNORDER, pszText);
@@ -320,7 +320,7 @@ void COperationOptions::InitWheelSettings(int ID, int CurCommand) const
 	const int CommandCount = m_WheelCommandManager.GetCommandCount();
 	int Sel = 0;
 
-	DlgComboBox_AddString(m_hDlg, ID, TEXT("何もしない"));
+	DlgComboBox_AddString(m_hDlg, ID, TR(TEXT("何もしない")));
 	DlgComboBox_SetItemData(m_hDlg, ID, 0, 0);
 
 	for (int i = 0; i < CommandCount; i++) {

@@ -83,7 +83,7 @@ INT_PTR CMessageDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPar
 				CRichEditUtil::AppendText(hwndEdit, m_Text.c_str(), &cf);
 			}
 			if (!m_SystemMessage.empty()) {
-				CRichEditUtil::AppendText(hwndEdit, TEXT("\n\nWindowsのエラーメッセージ :\n"), &cfBold);
+				CRichEditUtil::AppendText(hwndEdit, TR(TEXT("\n\nWindowsのエラーメッセージ :\n")), &cfBold);
 				CRichEditUtil::AppendText(hwndEdit, m_SystemMessage.c_str(), &cf);
 			}
 			const int MaxWidth = CRichEditUtil::GetMaxLineWidth(hwndEdit) + 8;
@@ -187,7 +187,7 @@ INT_PTR CMessageDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPar
 				CPopupMenu Menu;
 
 				Menu.Create();
-				Menu.Append(IDC_ERROR_COPY, TEXT("コピー(&C)"));
+				Menu.Append(IDC_ERROR_COPY, TR(TEXT("コピー(&C)")));
 				Menu.Show(hDlg, nullptr, TPM_RIGHTBUTTON);
 			}
 			return TRUE;
@@ -248,7 +248,7 @@ bool CMessageDialog::Show(HWND hwndOwner, MessageType Type, LPCTSTR pszText, LPC
 		if (pszSystemMessage != nullptr) {
 			if (!Formatter.IsEmpty())
 				Formatter.Append(TEXT("\n\n"));
-			Formatter.Append(TEXT("Windowsのエラーメッセージ:\n"));
+			Formatter.Append(TR(TEXT("Windowsのエラーメッセージ:\n")));
 			Formatter.Append(pszSystemMessage);
 		}
 		return ::MessageBox(

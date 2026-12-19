@@ -767,6 +767,16 @@ bool GetDefaultUIFont(LOGFONT *pFont)
 
 	LOGFONT MessageFont;
 	if (GetSystemFont(FontType::Message, &MessageFont)) {
+		if (IsChineseUI()) {
+			pFont->lfHeight = -std::abs(MessageFont.lfHeight);
+			pFont->lfWeight = FW_NORMAL;
+			StringCopy(pFont->lfFaceName, TEXT("Microsoft YaHei UI"));
+			if (IsFontAvailable(*pFont))
+				return true;
+			StringCopy(pFont->lfFaceName, TEXT("Microsoft YaHei"));
+			if (IsFontAvailable(*pFont))
+				return true;
+		}
 		// メイリオだと行間が空きすぎるのが…
 		if (::lstrcmp(MessageFont.lfFaceName, TEXT("メイリオ")) == 0
 				|| ::lstrcmpi(MessageFont.lfFaceName, TEXT("Meiryo")) == 0) {

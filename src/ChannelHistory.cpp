@@ -171,7 +171,7 @@ bool CRecentChannelList::SetMenu(HWND hwnd, HMENU hmenu)
 			CChannelMenu::CreateFlag::IncludeDisabled);
 		m_ChannelMenu.RegisterExtraItem(CM_CHANNELHISTORY_CLEAR);
 	} else {
-		::InsertMenu(hmenu, 0, MF_GRAYED, 0, TEXT("なし"));
+		::InsertMenu(hmenu, 0, MF_GRAYED, 0, TR(TEXT("なし")));
 	}
 
 	::EnableMenuItem(hmenu, CM_CHANNELHISTORY_CLEAR, ChannelList.NumChannels() > 0 ? MF_ENABLED : MF_GRAYED);

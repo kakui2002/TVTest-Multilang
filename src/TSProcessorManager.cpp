@@ -577,14 +577,14 @@ void CTSProcessorManager::OpenFilter(
 					|| !IsEqualFileName(pTSProcessor->GetModuleName().c_str(), Filter.Module.c_str())) {
 				if (!pTSProcessor->LoadModule(Filter.Module.c_str())) {
 					pSettings->m_fLastOpenFailed = true;
-					App.AddLog(CLogItem::LogType::Error, TEXT("\"{}\" を読み込めません。"), Filter.Module);
+					App.AddLog(CLogItem::LogType::Error, TR(TEXT("\"{}\" を読み込めません。")), Filter.Module);
 					return;
 				}
 
 				CTSProcessor::FilterModuleInfo ModuleInfo;
 				pTSProcessor->GetModuleInfo(&ModuleInfo);
 				App.AddLog(
-					TEXT("モジュール \"{}\" ({} {}) を読み込みました。"),
+					TR(TEXT("モジュール \"{}\" ({} {}) を読み込みました。")),
 					Filter.Module, ModuleInfo.Name, ModuleInfo.Version);
 			}
 		} else {
@@ -598,7 +598,7 @@ void CTSProcessorManager::OpenFilter(
 	if (DeviceName.empty()) {
 		const int DeviceNo = pTSProcessor->GetDefaultDevice();
 		if (DeviceNo < 0) {
-			App.AddLog(CLogItem::LogType::Error, TEXT("TSフィルターのデフォルトデバイスがありません。"));
+			App.AddLog(CLogItem::LogType::Error, TR(TEXT("TSフィルターのデフォルトデバイスがありません。")));
 			return;
 		}
 		pTSProcessor->GetDeviceName(DeviceNo, &DeviceName);
@@ -608,9 +608,9 @@ void CTSProcessorManager::OpenFilter(
 	pSettings->m_fLastOpenFailed = !fResult;
 	if (!fResult) {
 		if (!Filter.Filter.empty())
-			App.AddLog(CLogItem::LogType::Error, TEXT("TSフィルター \"{}\" : \"{}\" をオープンできません。"), DeviceName, Filter.Filter);
+			App.AddLog(CLogItem::LogType::Error, TR(TEXT("TSフィルター \"{}\" : \"{}\" をオープンできません。")), DeviceName, Filter.Filter);
 		else
-			App.AddLog(CLogItem::LogType::Error, TEXT("TSフィルター \"{}\" をオープンできません。"), DeviceName);
+			App.AddLog(CLogItem::LogType::Error, TR(TEXT("TSフィルター \"{}\" をオープンできません。")), DeviceName);
 
 		if (!!(FilterOpenFlags & FilterOpenFlag::RetryDialog)) {
 			String Message;
@@ -627,7 +627,7 @@ void CTSProcessorManager::OpenFilter(
 			}
 
 			Dialog.SetMessage(
-				!Message.empty() ? Message.c_str() : TEXT("TSフィルターをオープンできません。"));
+				!Message.empty() ? Message.c_str() : TR(TEXT("TSフィルターをオープンできません。")));
 			Dialog.SetDevice(DeviceName);
 			Dialog.SetFilter(Filter.Filter);
 
@@ -644,7 +644,7 @@ void CTSProcessorManager::OpenFilter(
 		} else {
 			if (!!(FilterOpenFlags & FilterOpenFlag::NotifyError)) {
 				App.UICore.GetSkin()->ShowNotificationBar(
-					TEXT("TSフィルターをオープンできません。"),
+					TR(TEXT("TSフィルターをオープンできません。")),
 					CNotificationBar::MessageType::Error, 6000);
 			}
 
@@ -664,7 +664,7 @@ void CTSProcessorManager::CloseFilter(CTSProcessor *pTSProcessor)
 	if (pTSProcessor->IsModuleLoaded()) {
 		String ModuleName = pTSProcessor->GetModuleName();
 		pTSProcessor->UnloadModule();
-		GetAppClass().AddLog(TEXT("モジュール \"{}\" を開放しました。"), ModuleName);
+		GetAppClass().AddLog(TR(TEXT("モジュール \"{}\" を開放しました。")), ModuleName);
 	}
 #endif
 }
