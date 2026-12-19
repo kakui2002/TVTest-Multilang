@@ -98,7 +98,17 @@ bool CCaptureImage::SetClipboard(HWND hwnd)
 	const HGLOBAL hCopy = ::GlobalAlloc(GMEM_MOVEABLE | GMEM_SHARE, Size);
 	if (hCopy == nullptr)
 		return false;
-	std::memcpy(::GlobalLock(hCopy), ::GlobalLock(m_hData), Size);
+	void *pDst = ::GlobalLock(hCopy);
+	void *pSrc = ::GlobalLock(m_hData);
+	if (pDst == nullptr || pSrc == nullptr) {
+		if (pDst != nullptr)
+			::GlobalUnlock(hCopy);
+		if (pSrc != nullptr)
+			::GlobalUnlock(m_hData);
+		::GlobalFree(hCopy);
+		return false;
+	}
+	std::memcpy(pDst, pSrc, Size);
 	::GlobalUnlock(hCopy);
 	::GlobalUnlock(m_hData);
 	if (!::OpenClipboard(hwnd)) {

@@ -304,6 +304,8 @@ bool CEventSearchSettings::FromString(LPCTSTR pszString)
 
 		case 1:
 			StringUtility::Decode(Value[i].c_str(), &Keyword);
+			if (Keyword.length() >= MAX_KEYWORD_LENGTH)
+				Keyword.resize(MAX_KEYWORD_LENGTH - 1);
 			break;
 
 		case 2:
@@ -733,9 +735,13 @@ bool CEventSearcher::MatchKeyword(const LibISDB::EventInfo *pEventInfo, LPCTSTR 
 			Delimiter = ' ';
 		}
 		int i;
-		for (i = 0; *p != Delimiter && *p != '|' && *p != '\0'; i++) {
+		for (i = 0; i < static_cast<int>(lengthof(szWord)) - 1
+				&& *p != Delimiter && *p != '|' && *p != '\0'; i++) {
 			szWord[i] = *p++;
 		}
+		szWord[i] = _T('\0');
+		while (*p != Delimiter && *p != '|' && *p != '\0')
+			p++;
 		if (*p == Delimiter)
 			p++;
 		while (*p == ' ')
@@ -2514,8 +2520,12 @@ void CProgramSearchDialog::HighlightKeyword()
 						Delimiter = _T(' ');
 					}
 					int KeywordLength;
-					for (KeywordLength = 0; *p != Delimiter && *p != _T('|') && *p != _T('\0'); KeywordLength++)
+					for (KeywordLength = 0; KeywordLength < static_cast<int>(lengthof(szWord)) - 1
+							&& *p != Delimiter && *p != _T('|') && *p != _T('\0'); KeywordLength++)
 						szWord[KeywordLength] = *p++;
+					szWord[KeywordLength] = _T('\0');
+					while (*p != Delimiter && *p != _T('|') && *p != _T('\0'))
+						p++;
 					if (*p == Delimiter)
 						p++;
 					if (!fMinus && KeywordLength > 0) {

@@ -279,7 +279,15 @@ bool CChannelScan::ReadSettings(CSettings &Settings)
 {
 	Settings.Read(TEXT("ChannelScanIgnoreSignalLevel"), &m_fIgnoreSignalLevel);
 	Settings.Read(TEXT("ChannelScanWait"), &m_ScanWait);
+	if (m_ScanWait < 1000)
+		m_ScanWait = 1000;
+	else if (m_ScanWait > 10000)
+		m_ScanWait = 10000;
 	Settings.Read(TEXT("ChannelScanRetry"), &m_RetryCount);
+	if (m_RetryCount < 0)
+		m_RetryCount = 0;
+	else if (m_RetryCount > 10)
+		m_RetryCount = 10;
 	int Value;
 	if (Settings.Read(TEXT("ChannelScanSignalLevelThreshold"), &Value))
 		m_SignalLevelThreshold = static_cast<float>(Value) / 100.0f;
@@ -329,7 +337,8 @@ bool CChannelScan::AutoUpdateChannelList(CTuningSpaceList *pTuningSpaceList, std
 	const LibISDB::AnalyzerFilter *pAnalyzer = GetAppClass().CoreEngine.GetFilter<LibISDB::AnalyzerFilter>();
 	LibISDB::AnalyzerFilter::SDTStreamList TsList;
 
-	if (!pAnalyzer->IsSDTComplete()
+	if (pAnalyzer == nullptr
+			|| !pAnalyzer->IsSDTComplete()
 			|| !pAnalyzer->GetSDTStreamList(&TsList)
 			|| TsList.empty())
 		return false;
@@ -551,9 +560,10 @@ void CChannelScan::InsertChannelInfo(int Index, const CChannelInfo *pChInfo, boo
 	ListView_SetItem(hwndList, &lvi);
 
 	lvi.iSubItem = COLUMN_CHANNELNAME;
-	LPCTSTR pszChannelName =
-		GetAppClass().CoreEngine.GetFilter<LibISDB::BonDriverSourceFilter>()->GetChannelName(
-			pChInfo->GetSpace(), pChInfo->GetChannelIndex());
+	const LibISDB::BonDriverSourceFilter *pSourceFilter =
+		GetAppClass().CoreEngine.GetFilter<LibISDB::BonDriverSourceFilter>();
+	LPCTSTR pszChannelName = (pSourceFilter != nullptr) ?
+		pSourceFilter->GetChannelName(pChInfo->GetSpace(), pChInfo->GetChannelIndex()) : nullptr;
 	StringCopy(szText, !IsStringEmpty(pszChannelName) ? pszChannelName : TEXT("\?\?\?"));
 	ListView_SetItem(hwndList, &lvi);
 
@@ -751,8 +761,11 @@ INT_PTR CChannelScan::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 			LPCTSTR pszName;
 
 			m_TuningSpaceList = *m_pOriginalTuningSpaceList;
-			for (NumSpaces = 0; (pszName = pSourceFilter->GetSpaceName(NumSpaces)) != nullptr; NumSpaces++) {
-				DlgComboBox_AddString(hDlg, IDC_CHANNELSCAN_SPACE, pszName);
+			NumSpaces = 0;
+			if (pSourceFilter != nullptr) {
+				for (; (pszName = pSourceFilter->GetSpaceName(NumSpaces)) != nullptr; NumSpaces++) {
+					DlgComboBox_AddString(hDlg, IDC_CHANNELSCAN_SPACE, pszName);
+				}
 			}
 			if (NumSpaces > 0) {
 				const CChannelInfo *pCurChannel = App.ChannelManager.GetCurrentChannelInfo();
@@ -844,7 +857,9 @@ INT_PTR CChannelScan::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 					return TRUE;
 
 				m_ScanSpace = Space;
-				LPCTSTR pszName = GetAppClass().CoreEngine.GetFilter<LibISDB::BonDriverSourceFilter>()->GetSpaceName(Space);
+				const LibISDB::BonDriverSourceFilter *pSourceFilter =
+					GetAppClass().CoreEngine.GetFilter<LibISDB::BonDriverSourceFilter>();
+				LPCTSTR pszName = (pSourceFilter != nullptr) ? pSourceFilter->GetSpaceName(Space) : nullptr;
 				bool fBS = false, fCS = false;
 				if (pszName != nullptr) {
 					fBS = ::StrStrI(pszName, TEXT("BS")) != nullptr;
@@ -886,7 +901,7 @@ INT_PTR CChannelScan::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 				if (Space >= 0) {
 					const LibISDB::BonDriverSourceFilter *pSourceFilter =
 						GetAppClass().CoreEngine.GetFilter<LibISDB::BonDriverSourceFilter>();
-					if (pSourceFilter->GetChannelName(Space, 0) == nullptr) {
+					if (pSourceFilter == nullptr || pSourceFilter->GetChannelName(Space, 0) == nullptr) {
 						::MessageBox(
 							hDlg,
 							TEXT("このチューニング空間にはチャンネルがありません。\n")
@@ -971,8 +986,12 @@ INT_PTR CChannelScan::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 							ListSort.Sort(hwndList);
 							ListSort.UpdateChannelList(hwndList, m_TuningSpaceList.GetChannelList(Space));
 							if (IsStringEmpty(m_TuningSpaceList.GetTuningSpaceName(Space))) {
-								m_TuningSpaceList.GetTuningSpaceInfo(Space)->SetName(
-									GetAppClass().CoreEngine.GetFilter<LibISDB::BonDriverSourceFilter>()->GetSpaceName(Space));
+								{
+									const LibISDB::BonDriverSourceFilter *pSourceFilter =
+										GetAppClass().CoreEngine.GetFilter<LibISDB::BonDriverSourceFilter>();
+									if (pSourceFilter != nullptr)
+										m_TuningSpaceList.GetTuningSpaceInfo(Space)->SetName(pSourceFilter->GetSpaceName(Space));
+								}
 							}
 							m_SortColumn = SortColumn;
 							m_fSortDescending = false;
@@ -1280,9 +1299,11 @@ INT_PTR CChannelScan::ScanDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 			m_BonDriverChannelList.clear();
 			if (m_ScanChannel > 0)
 				m_BonDriverChannelList.resize(m_ScanChannel);
-			LPCTSTR pszName;
-			for (int i = m_ScanChannel; (pszName = pSourceFilter->GetChannelName(m_ScanSpace, i)) != nullptr; i++) {
-				m_BonDriverChannelList.emplace_back(pszName);
+			if (pSourceFilter != nullptr) {
+				LPCTSTR pszName;
+				for (int i = m_ScanChannel; (pszName = pSourceFilter->GetChannelName(m_ScanSpace, i)) != nullptr; i++) {
+					m_BonDriverChannelList.emplace_back(pszName);
+				}
 			}
 
 			m_ChannelSignalLevel.clear();
@@ -1507,6 +1528,13 @@ void CChannelScan::Scan()
 	m_MaxSignalLevel = 0.0f;
 	m_ChannelMaxSignalLevel = 0.0f;
 	m_MaxBitRate = 0;
+
+	if (pAnalyzer == nullptr || pSource == nullptr) {
+		::PostMessage(
+			m_hScanDlg, WM_APP_ENDSCAN,
+			static_cast<WPARAM>(ScanResult::Cancelled), MAKELPARAM(0, 0));
+		return;
+	}
 
 	const bool fPurgeStream = pSource->IsPurgeStreamOnChannelChange();
 	if (!fPurgeStream)
@@ -1754,6 +1782,8 @@ float CChannelScan::GetSignalLevel()
 {
 	const LibISDB::BonDriverSourceFilter *pSource =
 		GetAppClass().CoreEngine.GetFilter<LibISDB::BonDriverSourceFilter>();
+	if (pSource == nullptr)
+		return 0.0f;
 
 	const float SignalLevel = pSource->GetSignalLevel();
 	if (SignalLevel > m_MaxSignalLevel)
@@ -1822,9 +1852,14 @@ INT_PTR CChannelScan::CScanSettingsDialog::DlgProc(
 				StringFormat(szText, TEXT("{} 秒"), i);
 				DlgComboBox_AddString(hDlg, IDC_CHANNELSCANSETTINGS_SCANWAIT, szText);
 			}
-			DlgComboBox_SetCurSel(
-				hDlg, IDC_CHANNELSCANSETTINGS_SCANWAIT,
-				m_pChannelScan->m_ScanWait / 1000 - 1);
+			{
+				int WaitIndex = static_cast<int>(m_pChannelScan->m_ScanWait / 1000) - 1;
+				if (WaitIndex < 0)
+					WaitIndex = 0;
+				else if (WaitIndex > 9)
+					WaitIndex = 9;
+				DlgComboBox_SetCurSel(hDlg, IDC_CHANNELSCANSETTINGS_SCANWAIT, WaitIndex);
+			}
 			for (int i = 0; i <= 10; i++) {
 				StringFormat(szText, TEXT("{} 秒"), i);
 				DlgComboBox_AddString(hDlg, IDC_CHANNELSCANSETTINGS_RETRYCOUNT, szText);

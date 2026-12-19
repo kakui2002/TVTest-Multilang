@@ -61,7 +61,7 @@ namespace TVTest
 		String m_Folder;
 		CEventHandler *m_pEventHandler = nullptr;
 
-		bool LoadFromFile(LPCTSTR pszFileName);
+		bool LoadFromFile(LPCTSTR pszFileName, HANDLE hAbortEvent = nullptr);
 		static unsigned int __stdcall LoadThread(void *pParameter);
 	};
 

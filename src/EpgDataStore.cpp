@@ -71,7 +71,7 @@ void CEpgDataStore::Close()
 		if (::WaitForSingleObject(m_hThread, 0) == WAIT_TIMEOUT) {
 			GetAppClass().AddLog(TEXT("EPGデータ読み込みスレッドの終了を待っています..."));
 			::CancelSynchronousIo(m_hThread);
-			if (::WaitForSingleObject(m_hThread, 10000) == WAIT_TIMEOUT) {
+			if (::WaitForSingleObject(m_hThread, 30000) == WAIT_TIMEOUT) {
 				GetAppClass().AddLog(CLogItem::LogType::Warning, TEXT("EPGデータ読み込みスレッドを強制終了します。"));
 				::TerminateThread(m_hThread, -1);
 			}

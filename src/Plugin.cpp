@@ -316,10 +316,10 @@ void CEpgDataConverter::ConvertEventInfo(
 	pEventInfo->Reserved = 0;
 	pEventInfo->StartTime = EventData.StartTime.ToSYSTEMTIME();
 	pEventInfo->Duration = EventData.Duration;
-	pEventInfo->VideoListLength = static_cast<BYTE>(EventData.VideoList.size());
-	pEventInfo->AudioListLength = static_cast<BYTE>(EventData.AudioList.size());
-	pEventInfo->ContentListLength = static_cast<BYTE>(EventData.ContentNibble.NibbleCount);
-	pEventInfo->EventGroupListLength = static_cast<BYTE>(EventData.EventGroupList.size());
+	pEventInfo->VideoListLength = static_cast<BYTE>(std::min<size_t>(EventData.VideoList.size(), 255));
+	pEventInfo->AudioListLength = static_cast<BYTE>(std::min<size_t>(EventData.AudioList.size(), 255));
+	pEventInfo->ContentListLength = static_cast<BYTE>(std::min(EventData.ContentNibble.NibbleCount, 255));
+	pEventInfo->EventGroupListLength = static_cast<BYTE>(std::min<size_t>(EventData.EventGroupList.size(), 255));
 	if (!EventData.EventName.empty()) {
 		pEventInfo->pszEventName = pString;
 		pString = CopyString(pString, EventData.EventName.c_str());
@@ -425,7 +425,7 @@ void CEpgDataConverter::ConvertEventInfo(
 			p += sizeof(EpgEventGroupInfo);
 			pEventInfo->EventGroupList[i] = pGroupInfo;
 			pGroupInfo->GroupType = Group.GroupType;
-			pGroupInfo->EventListLength = static_cast<BYTE>(Group.EventList.size());
+			pGroupInfo->EventListLength = static_cast<BYTE>(std::min<size_t>(Group.EventList.size(), 255));
 			::ZeroMemory(pGroupInfo->Reserved, sizeof(pGroupInfo->Reserved));
 			pGroupInfo->EventList = reinterpret_cast<EpgGroupEventInfo*>(p);
 			for (size_t j = 0; j < Group.EventList.size(); j++) {
@@ -1518,6 +1518,8 @@ LRESULT CPlugin::OnCallback(PluginParam *pParam, MessageCode Message, LPARAM lPa
 
 			if (Image) {
 				const size_t Size = CalcDIBSize(reinterpret_cast<BITMAPINFOHEADER*>(Image.get()));
+				if (Size == 0)
+					return reinterpret_cast<LRESULT>(nullptr);
 				void *pDib;
 
 				pDib = std::malloc(Size);

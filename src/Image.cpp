@@ -23,6 +23,7 @@
 #include "Image.h"
 #include "Util.h"
 #include "Common/DebugDef.h"
+#include <limits>
 
 #ifdef TVTEST_IMAGE_STATIC
 #pragma comment(lib,"ImageLib.lib")
@@ -51,7 +52,14 @@ size_t CalcDIBInfoSize(const BITMAPINFOHEADER *pbmih)
 
 size_t CalcDIBBitsSize(const BITMAPINFOHEADER *pbmih)
 {
-	return DIB_ROW_BYTES(pbmih->biWidth, pbmih->biBitCount) * std::abs(pbmih->biHeight);
+	if (pbmih == nullptr || pbmih->biWidth <= 0 || pbmih->biBitCount == 0)
+		return 0;
+
+	const size_t RowBytes = DIB_ROW_BYTES(pbmih->biWidth, pbmih->biBitCount);
+	const size_t Height = static_cast<size_t>(std::abs(pbmih->biHeight));
+	if (Height != 0 && RowBytes > (std::numeric_limits<size_t>::max)() / Height)
+		return 0;
+	return RowBytes * Height;
 }
 
 

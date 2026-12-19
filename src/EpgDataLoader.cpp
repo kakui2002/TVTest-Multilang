@@ -44,7 +44,7 @@ CEpgDataLoader::~CEpgDataLoader()
 
 			::CancelSynchronousIo(m_hThread);
 
-			if (::WaitForSingleObject(m_hThread, 10000) == WAIT_TIMEOUT) {
+			if (::WaitForSingleObject(m_hThread, 30000) == WAIT_TIMEOUT) {
 				TRACE(TEXT("Terminate EPG data loading thread\n"));
 				::TerminateThread(m_hThread, -1);
 			}
@@ -57,7 +57,7 @@ CEpgDataLoader::~CEpgDataLoader()
 }
 
 
-bool CEpgDataLoader::LoadFromFile(LPCTSTR pszFileName)
+bool CEpgDataLoader::LoadFromFile(LPCTSTR pszFileName, HANDLE hAbortEvent)
 {
 	if (pszFileName == nullptr)
 		return false;
@@ -99,6 +99,11 @@ bool CEpgDataLoader::LoadFromFile(LPCTSTR pszFileName)
 
 	for (RemainSize = ReadSize; RemainSize >= 188; RemainSize -= Size) {
 		Size = std::min(RemainSize, BUFFER_SIZE);
+		if (hAbortEvent != nullptr
+				&& ::WaitForSingleObject(hAbortEvent, 0) == WAIT_OBJECT_0) {
+			::CloseHandle(hFile);
+			return false;
+		}
 		if (!::ReadFile(hFile, Buffer.get(), Size, &Read, nullptr))
 			break;
 
@@ -223,7 +228,7 @@ bool CEpgDataLoader::Load(LPCTSTR pszFolder, HANDLE hAbortEvent, CEventHandler *
 			TCHAR szFilePath[MAX_PATH];
 
 			::PathCombine(szFilePath, pszFolder, fd.cFileName);
-			LoadFromFile(szFilePath);
+			LoadFromFile(szFilePath, hAbortEvent);
 			if (hAbortEvent != nullptr
 					&& ::WaitForSingleObject(hAbortEvent, 0) == WAIT_OBJECT_0)
 				break;

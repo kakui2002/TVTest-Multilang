@@ -292,7 +292,9 @@ void CAppMain::Initialize()
 {
 	TCHAR szModuleFileName[MAX_PATH];
 
-	::GetModuleFileName(nullptr, szModuleFileName, MAX_PATH);
+	const DWORD ModuleFileNameLength = ::GetModuleFileName(nullptr, szModuleFileName, MAX_PATH);
+	if (ModuleFileNameLength == 0 || ModuleFileNameLength >= MAX_PATH)
+		szModuleFileName[0] = _T('\0');
 
 	if (CmdLineOptions.m_IniFileName.empty()) {
 		m_IniFileName = szModuleFileName;
