@@ -205,7 +205,7 @@ INT_PTR CProgramGuideFavoritesDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
 
 				lvi.iItem = static_cast<int>(i);
 				lvi.lParam = reinterpret_cast<LPARAM>(pInfo);
-				lvi.pszText = const_cast<LPTSTR>(pInfo->Label.c_str());
+				lvi.pszText = const_cast<LPTSTR>(Tr(pInfo->Label.c_str()));
 				ListView_InsertItem(hwndList, &lvi);
 			}
 
@@ -382,7 +382,7 @@ INT_PTR CProgramGuideFavoritesDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
 					const COLORREF OldTextColor = ::SetTextColor(pdis->hDC, pInfo->TextColor);
 					const int OldBkMode = ::SetBkMode(pdis->hDC, TRANSPARENT);
 					::DrawText(
-						pdis->hDC, pInfo->Label.c_str(), -1, &pdis->rcItem,
+						pdis->hDC, Tr(pInfo->Label.c_str()), -1, &pdis->rcItem,
 						DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
 					::SetBkMode(pdis->hDC, OldBkMode);
 					::SetTextColor(pdis->hDC, OldTextColor);

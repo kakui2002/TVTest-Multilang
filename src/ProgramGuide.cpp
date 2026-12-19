@@ -3090,7 +3090,10 @@ bool CProgramGuide::GetChannelGroupName(int Group, LPTSTR pszName, int MaxName) 
 {
 	if (m_pChannelProvider == nullptr)
 		return false;
-	return m_pChannelProvider->GetGroupName(Group, pszName, MaxName);
+	if (!m_pChannelProvider->GetGroupName(Group, pszName, MaxName))
+		return false;
+	TranslateInPlace(pszName, static_cast<size_t>(MaxName));
+	return true;
 }
 
 
@@ -4928,6 +4931,7 @@ void CProgramGuide::ShowPopupMenu(int x, int y)
 			::AppendMenu(hmenuChannelGroup, MF_SEPARATOR, 0, nullptr);
 			for (int i = 0; i < ProviderCount; i++) {
 				if (EnumChannelProvider(i, szText, lengthof(szText))) {
+					TranslateInPlace(szText, lengthof(szText));
 					CopyToMenuText(szText, szMenu, lengthof(szMenu));
 					::AppendMenu(
 						hmenuChannelGroup, MF_STRING | MF_ENABLED,
@@ -5584,8 +5588,10 @@ public:
 				m_Menu.AppendItem(new CDropDownMenu::CItem(CM_PROGRAMGUIDE_CHANNELGROUP_FIRST + i, szText));
 			m_Menu.AppendSeparator();
 			for (int i = 0; i < MAX_CHANNEL_PROVIDER_MENU_ITEMS
-					&& m_pProgramGuide->EnumChannelProvider(i, szText, lengthof(szText)); i++)
+					&& m_pProgramGuide->EnumChannelProvider(i, szText, lengthof(szText)); i++) {
+				TranslateInPlace(szText, lengthof(szText));
 				m_Menu.AppendItem(new CDropDownMenu::CItem(CM_PROGRAMGUIDE_CHANNELPROVIDER_FIRST + i, szText));
+			}
 			RECT rc;
 			GetRect(&rc);
 			POINT pt = {rc.left, rc.bottom};
@@ -6362,7 +6368,7 @@ void CFavoritesToolbar::SetButtons()
 	for (size_t i = 0; i < Count && tbb.idCommand <= CM_PROGRAMGUIDE_FAVORITE_LAST; i++) {
 		const CProgramGuideFavorites::FavoriteInfo *pInfo = pFavorites->Get(i);
 
-		tbb.iString = reinterpret_cast<INT_PTR>(pInfo->Label.c_str());
+		tbb.iString = reinterpret_cast<INT_PTR>(Tr(pInfo->Label.c_str()));
 		tbb.dwData = i;
 		::SendMessage(m_hwnd, TB_ADDBUTTONS, 1, reinterpret_cast<LPARAM>(&tbb));
 		tbb.idCommand++;
@@ -6441,7 +6447,7 @@ void CFavoritesToolbar::OnCustomDraw(NMTBCUSTOMDRAW *pnmtb, HDC hdc)
 		RECT rc = pnmtb->nmcd.rc;
 		Style::Subtract(&rc, m_Padding);
 		::DrawText(
-			hdc, pInfo->Label.c_str(), -1, &rc,
+			hdc, Tr(pInfo->Label.c_str()), -1, &rc,
 			DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
 
 		::SetTextColor(hdc, OldTextColor);

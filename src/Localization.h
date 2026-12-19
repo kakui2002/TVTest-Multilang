@@ -22,6 +22,9 @@
 #define TVTEST_LOCALIZATION_H
 
 
+#include "LibISDB/LibISDB/TS/TSInformation.hpp"
+
+
 namespace TVTest
 {
 
