@@ -78,7 +78,7 @@ bool CMainDisplay::EnableViewer(bool fEnable)
 }
 
 
-bool CMainDisplay::BuildViewer(BYTE VideoStreamType)
+bool CMainDisplay::BuildViewer(BYTE VideoStreamType, bool fForceRebuild)
 {
 	if (VideoStreamType == 0) {
 		VideoStreamType = m_App.CoreEngine.GetVideoStreamType();
@@ -107,15 +107,6 @@ bool CMainDisplay::BuildViewer(BYTE VideoStreamType)
 		break;
 	}
 
-	if (m_fViewerEnabled)
-		EnableViewer(false);
-
-	m_App.AddLog(
-		TR(TEXT("DirectShowの初期化を行います({})...")),
-		VideoStreamType == LibISDB::STREAM_TYPE_INVALID ?
-			TR(TEXT("映像なし")) :
-			LibISDB::GetStreamTypeText(VideoStreamType));
-
 	LibISDB::ViewerFilter *pViewer = m_App.CoreEngine.GetFilter<LibISDB::ViewerFilter>();
 	if (pViewer == nullptr)
 		return false;
@@ -131,6 +122,21 @@ bool CMainDisplay::BuildViewer(BYTE VideoStreamType)
 	OpenSettings.AudioDevice.MonikerName = m_App.AudioOptions.GetAudioDeviceMoniker();
 	if (m_App.AudioOptions.GetAudioFilterName() != nullptr)
 		OpenSettings.AudioFilterList.emplace_back(m_App.AudioOptions.GetAudioFilterName());
+
+	if (!fForceRebuild && m_App.CoreEngine.IsSameMediaViewerSettings(OpenSettings)) {
+		pViewer->SetAACDecoderType(m_App.AudioOptions.GetAACDecoder());
+		m_App.AudioOptions.ApplyMediaViewerOptions();
+		return true;
+	}
+
+	if (m_fViewerEnabled)
+		EnableViewer(false);
+
+	m_App.AddLog(
+		TR(TEXT("DirectShowの初期化を行います({})...")),
+		VideoStreamType == LibISDB::STREAM_TYPE_INVALID ?
+			TR(TEXT("映像なし")) :
+			LibISDB::GetStreamTypeText(VideoStreamType));
 
 	pViewer->SetAACDecoderType(m_App.AudioOptions.GetAACDecoder());
 

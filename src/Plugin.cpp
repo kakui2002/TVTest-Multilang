@@ -5771,11 +5771,10 @@ bool CPluginOptions::Create(HWND hwndOwner)
 bool CPluginOptions::RestorePluginOptions()
 {
 	for (const String &Name : m_EnablePluginList) {
-		for (int j = 0; j < m_pPluginManager->NumPlugins(); j++) {
-			CPlugin *pPlugin = m_pPluginManager->GetPlugin(j);
-
-			if (!pPlugin->IsDisableOnStart()
-					&& IsEqualFileName(Name.c_str(), ::PathFindFileName(pPlugin->GetFileName())))
+		const int Index = m_pPluginManager->FindPluginByFileName(Name.c_str());
+		if (Index >= 0) {
+			CPlugin *pPlugin = m_pPluginManager->GetPlugin(Index);
+			if (pPlugin != nullptr && !pPlugin->IsDisableOnStart())
 				pPlugin->Enable(true);
 		}
 	}

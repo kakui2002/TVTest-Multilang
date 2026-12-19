@@ -64,7 +64,7 @@ namespace TVTest
 		bool Create(HWND hwndParent, int ViewID, int ContainerID, HWND hwndMessage);
 		bool EnableViewer(bool fEnable);
 		bool IsViewerEnabled() const { return m_fViewerEnabled; }
-		bool BuildViewer(BYTE VideoStreamType = 0);
+		bool BuildViewer(BYTE VideoStreamType = 0, bool fForceRebuild = false);
 		bool CloseViewer();
 		CViewWindow &GetViewWindow() { return m_ViewWindow; }
 		const CViewWindow &GetViewWindow() const { return m_ViewWindow; }

@@ -443,6 +443,16 @@ void CProgramListPanel::ClearProgramList()
 
 void CProgramListPanel::SelectChannel(const CChannelInfo *pChannelInfo, bool fUpdate)
 {
+	if (pChannelInfo != nullptr
+			&& m_ItemList.NumItems() > 0
+			&& m_SelectedChannel.GetNetworkID() == pChannelInfo->GetNetworkID()
+			&& m_SelectedChannel.GetTransportStreamID() == pChannelInfo->GetTransportStreamID()
+			&& m_SelectedChannel.GetServiceID() == pChannelInfo->GetServiceID()) {
+		if (fUpdate)
+			UpdateProgramList(pChannelInfo);
+		return;
+	}
+
 	ClearProgramList();
 	if (pChannelInfo != nullptr) {
 		m_SelectedChannel = *pChannelInfo;

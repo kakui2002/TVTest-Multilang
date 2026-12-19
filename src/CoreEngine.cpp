@@ -202,17 +202,64 @@ void CCoreEngine::EnableTSProcessor(bool fEnable)
 }
 
 
+namespace
+{
+
+bool EqualText(LPCWSTR pszLeft, const String &Right)
+{
+	if (pszLeft == nullptr)
+		return Right.empty();
+	return Right == pszLeft;
+}
+
+}
+
+bool CCoreEngine::IsSameMediaViewerSettings(const LibISDB::ViewerFilter::OpenSettings &Settings) const
+{
+	if (!m_fMediaViewerSettingsValid || !IsViewerOpen() || m_pViewer == nullptr)
+		return false;
+	if (Settings.hwndRender != m_MediaViewerRenderWindow
+			|| Settings.hwndMessageDrain != m_MediaViewerMessageWindow
+			|| Settings.VideoRenderer != m_MediaViewerRenderer
+			|| Settings.VideoStreamType != m_MediaViewerStreamType
+			|| !EqualText(Settings.pszVideoDecoder, m_MediaViewerVideoDecoder)
+			|| Settings.AudioDevice.FriendlyName != m_MediaViewerAudioFriendlyName
+			|| Settings.AudioDevice.MonikerName != m_MediaViewerAudioMonikerName
+			|| Settings.AudioFilterList.size() != m_MediaViewerAudioFilters.size()
+			|| m_pViewer->GetUseAudioRendererClock() != m_MediaViewerUseAudioRendererClock)
+		return false;
+	for (size_t i = 0; i < Settings.AudioFilterList.size(); i++) {
+		if (Settings.AudioFilterList[i] != m_MediaViewerAudioFilters[i])
+			return false;
+	}
+	return true;
+}
+
+
 bool CCoreEngine::BuildMediaViewer(const LibISDB::ViewerFilter::OpenSettings &Settings)
 {
 	if (!IsViewerOpen()) {
 		if (!BuildViewer(Settings)) {
+			m_fMediaViewerSettingsValid = false;
 			return false;
 		}
 	} else {
 		if (!RebuildViewer(Settings)) {
+			m_fMediaViewerSettingsValid = false;
 			return false;
 		}
 	}
+
+	m_MediaViewerRenderWindow = Settings.hwndRender;
+	m_MediaViewerMessageWindow = Settings.hwndMessageDrain;
+	m_MediaViewerRenderer = Settings.VideoRenderer;
+	m_MediaViewerStreamType = Settings.VideoStreamType;
+	m_MediaViewerVideoDecoder = Settings.pszVideoDecoder != nullptr ? Settings.pszVideoDecoder : TEXT("");
+	m_MediaViewerAudioFriendlyName = Settings.AudioDevice.FriendlyName;
+	m_MediaViewerAudioMonikerName = Settings.AudioDevice.MonikerName;
+	m_MediaViewerAudioFilters = Settings.AudioFilterList;
+	m_MediaViewerUseAudioRendererClock = m_pViewer->GetUseAudioRendererClock();
+	m_fMediaViewerSettingsValid = true;
 
 	m_pViewer->SetVolume(m_fMute ? -100.0f : LevelToDeciBel(m_Volume));
 	m_pViewer->SetAudioGainControl(
@@ -227,6 +274,7 @@ bool CCoreEngine::BuildMediaViewer(const LibISDB::ViewerFilter::OpenSettings &Se
 
 bool CCoreEngine::CloseMediaViewer()
 {
+	m_fMediaViewerSettingsValid = false;
 	return CloseViewer();
 }
 

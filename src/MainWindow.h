@@ -209,6 +209,7 @@ namespace TVTest
 			TIMER_ID_HIDETOOLTIP         = 0x0100U,
 			TIMER_ID_CHANNELNO           = 0x0200U,
 			TIMER_ID_HIDECURSOR          = 0x0400U,
+			TIMER_ID_UPDATEJUMPLIST      = 0x0800U,
 		};
 
 		struct MainWindowStyle
@@ -577,6 +578,7 @@ namespace TVTest
 
 		bool m_fCreated = false;
 		bool m_fClosing = false;
+		bool m_fForceViewerRebuild = false;
 
 		CMouseWheelHandler m_WheelHandler;
 		int m_WheelCount = 0;

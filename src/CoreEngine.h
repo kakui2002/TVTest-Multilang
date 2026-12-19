@@ -105,6 +105,7 @@ namespace TVTest
 		void EnableTSProcessor(bool fEnable);
 		bool IsTSProcessorEnabled() const { return m_fEnableTSProcessor; }
 		bool BuildMediaViewer(const LibISDB::ViewerFilter::OpenSettings &Settings);
+		bool IsSameMediaViewerSettings(const LibISDB::ViewerFilter::OpenSettings &Settings) const;
 		bool CloseMediaViewer();
 		bool EnableMediaViewer(bool fEnable);
 
@@ -258,6 +259,18 @@ namespace TVTest
 		int m_PacketBufferFillPercentage = 0;
 		UINT m_TimerResolution = 0;
 		bool m_fNoEpg = false;
+
+		bool m_fMediaViewerSettingsValid = false;
+		HWND m_MediaViewerRenderWindow = nullptr;
+		HWND m_MediaViewerMessageWindow = nullptr;
+		LibISDB::DirectShow::VideoRenderer::RendererType m_MediaViewerRenderer =
+			LibISDB::DirectShow::VideoRenderer::RendererType::Default;
+		uint8_t m_MediaViewerStreamType = 0;
+		String m_MediaViewerVideoDecoder;
+		String m_MediaViewerAudioFriendlyName;
+		String m_MediaViewerAudioMonikerName;
+		std::vector<String> m_MediaViewerAudioFilters;
+		bool m_MediaViewerUseAudioRendererClock = true;
 
 		std::atomic<std::underlying_type_t<StatusFlag>> m_AsyncStatusUpdatedFlags{0};
 

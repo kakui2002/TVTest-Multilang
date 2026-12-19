@@ -248,10 +248,12 @@ void CMainWindow::CreatePanel()
 bool CMainWindow::InitializeViewer(BYTE VideoStreamType)
 {
 	const bool fEnableViewer = IsViewerEnabled();
+	const bool fForceRebuild = m_fForceViewerRebuild;
+	m_fForceViewerRebuild = false;
 
 	m_pCore->SetStatusBarTrace(true);
 
-	if (m_Display.BuildViewer(VideoStreamType)) {
+	if (m_Display.BuildViewer(VideoStreamType, fForceRebuild)) {
 		const LibISDB::ViewerFilter *pViewer =
 			m_App.CoreEngine.GetFilter<LibISDB::ViewerFilter>();
 
@@ -2375,6 +2377,7 @@ bool CMainWindow::HandleCommand(CCommandManager::InvokeParameters &Params)
 {
 	switch (Params.ID) {
 	case CM_REBUILDVIEWER:
+		m_fForceViewerRebuild = true;
 		InitializeViewer();
 		return true;
 
@@ -3022,6 +3025,11 @@ void CMainWindow::OnTimer(HWND hwnd, UINT id)
 		}
 		return;
 
+	case TIMER_ID_UPDATEJUMPLIST:
+		m_Timer.EndTimer(TIMER_ID_UPDATEJUMPLIST);
+		m_App.TaskbarManager.UpdateJumpList();
+		break;
+
 	case TIMER_ID_HIDECURSOR:
 		if (m_App.ViewOptions.GetHideCursor()) {
 			if (!m_fNoHideCursor && !m_Display.GetDisplayBase().IsVisible()) {
@@ -3551,6 +3559,11 @@ bool CMainWindow::OnClose(HWND hwnd)
 
 	m_App.AddLog(TR(TEXT("ウィンドウを閉じています...")));
 
+	if (m_Timer.IsTimerEnabled(TIMER_ID_UPDATEJUMPLIST)) {
+		m_Timer.EndTimer(TIMER_ID_UPDATEJUMPLIST);
+		m_App.TaskbarManager.UpdateJumpList();
+	}
+
 	m_Timer.EndTimer(TIMER_ID_UPDATE);
 
 	//m_App.CoreEngine.EnableMediaViewer(false);
@@ -3744,7 +3757,7 @@ void CMainWindow::OnChannelChanged(AppEvent::ChannelChangeStatus Status)
 		m_App.RecentChannelList.Add(pszDriverFileName, pCurChannel);
 		m_App.ChannelHistory.SetCurrentChannel(pszDriverFileName, pCurChannel);
 		m_App.TaskbarManager.AddRecentChannel(CTunerChannelInfo(*pCurChannel, pszDriverFileName));
-		m_App.TaskbarManager.UpdateJumpList();
+		m_Timer.BeginTimer(TIMER_ID_UPDATEJUMPLIST, 500);
 	}
 	if (m_App.DriverOptions.IsResetChannelChangeErrorCount(pszDriverFileName))
 		m_Timer.BeginTimer(TIMER_ID_RESETERRORCOUNT, 5000);
