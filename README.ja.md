@@ -6,6 +6,8 @@ TVTest-Multilang は [TVTest](https://github.com/DBCTRADO/TVTest) の独立し�
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
+インストールと使い方: [日本語ガイド](docs/guide/ja.md) | [简体中文指南](docs/guide/zh-CN.md) | [English guide](docs/guide/en.md)
+
 ## 上流との違い
 
 - 日本語 UI は `TVTest.exe` に内蔵され、欠落時のフォールバックになります。
