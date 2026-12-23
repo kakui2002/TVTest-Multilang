@@ -106,7 +106,7 @@ void CProgramGuideFavorites::FavoriteInfo::SetDefaultColors()
 	};
 	unsigned int Space = 0;
 
-	if (Label.find(TEXT("地")) != String::npos
+	if (Label.find(UiString(40612)) != String::npos
 			|| Label.find(TEXT("UHF")) != String::npos
 			|| Label.find(TEXT("VHF")) != String::npos)
 		Space |= SPACE_TERRESTRIAL;
@@ -114,8 +114,8 @@ void CProgramGuideFavorites::FavoriteInfo::SetDefaultColors()
 		Space |= SPACE_BS;
 	if (Label.find(TEXT("CS")) != String::npos)
 		Space |= SPACE_CS;
-	if (Label.find(TEXT("お気に入り")) != String::npos
-			|| Label.find(TEXT("收藏夹")) != String::npos)
+	if (Label.find(UiString(40231)) != String::npos
+			|| Label.find(UiString(40672)) != String::npos)
 		Space |= SPACE_FAVORITES;
 
 	switch (Space) {

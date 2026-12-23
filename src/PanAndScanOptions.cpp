@@ -352,10 +352,10 @@ INT_PTR CPanAndScanOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 			lvc.mask = LVCF_FMT | LVCF_WIDTH | LVCF_TEXT | LVCF_SUBITEM;
 			lvc.fmt = LVCFMT_LEFT;
 			lvc.cx = 80;
-			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("名前")));
+			lvc.pszText = const_cast<LPTSTR>(UiString(40606));
 			lvc.iSubItem = 0;
 			ListView_InsertColumn(hwndList, 0, &lvc);
-			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("設定")));
+			lvc.pszText = const_cast<LPTSTR>(UiString(40837));
 			lvc.iSubItem = 1;
 			ListView_InsertColumn(hwndList, 1, &lvc);
 
@@ -494,7 +494,7 @@ INT_PTR CPanAndScanOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 					szFilter, lengthof(szFilter));
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
-				ofn.lpstrTitle = TR(TEXT("パン&スキャン設定の読み込み"));
+				ofn.lpstrTitle = UiString(40479);
 				ofn.Flags = OFN_HIDEREADONLY | OFN_FILEMUSTEXIST | OFN_EXPLORER;
 				if (FileOpenDialog(&ofn)) {
 					Import(szFileName);
@@ -517,7 +517,7 @@ INT_PTR CPanAndScanOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 					szFilter, lengthof(szFilter));
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
-				ofn.lpstrTitle = TR(TEXT("パン&スキャン設定の保存"));
+				ofn.lpstrTitle = UiString(40478);
 				ofn.Flags = OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_EXPLORER;
 				ofn.lpstrDefExt = TEXT("ini");
 				if (FileSaveDialog(&ofn)) {
@@ -709,7 +709,7 @@ bool CPanAndScanOptions::GetSettings(CPanAndScanOptions::PanAndScanInfo *pInfo) 
 	::GetDlgItemText(m_hDlg, IDC_PANANDSCAN_NAME, pInfo->szName, MAX_NAME);
 
 	if (!GetPanAndScanSettings(&pInfo->Info)) {
-		::MessageBox(m_hDlg, TR(TEXT("入力された値が正しくありません。")), nullptr, MB_OK | MB_ICONINFORMATION);
+		::MessageBox(m_hDlg, UiString(40579), nullptr, MB_OK | MB_ICONINFORMATION);
 		return false;
 	}
 
@@ -785,7 +785,7 @@ bool CPanAndScanOptions::Export(LPCTSTR pszFileName) const
 		pszFileName, GENERIC_WRITE, 0, nullptr,
 		CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
 	if (hFile == INVALID_HANDLE_VALUE) {
-		::MessageBox(m_hDlg, TR(TEXT("ファイルを作成できません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(m_hDlg, UiString(40483), nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return false;
 	}
 
@@ -827,7 +827,7 @@ bool CPanAndScanOptions::GetCommandText(int Command, LPTSTR pszText, size_t MaxL
 	if (Command < m_FirstID || Command > m_LastID)
 		return false;
 	const int Index = Command - m_FirstID;
-	const size_t Length = StringFormat(pszText, MaxLength, TR(TEXT("パン&スキャン{}")), Index + 1);
+	const size_t Length = UiStringFormat(pszText, MaxLength, 40477, Index + 1);
 	if (static_cast<size_t>(Index) < m_PresetList.size()) {
 		StringFormat(
 			pszText + Length, MaxLength - Length,

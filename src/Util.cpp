@@ -353,6 +353,11 @@ LPCTSTR GetDayOfWeekText(int DayOfWeek)
 		return TEXT("？");
 	if (IsChineseUI())
 		return TEXT("日\0一\0二\0三\0四\0五\0六") + DayOfWeek * ((3 - sizeof(TCHAR)) + 1);
+	if (IsEnglishUI()) {
+		static const TCHAR EnglishDays[] =
+			TEXT("Sun\0Mon\0Tue\0Wed\0Thu\0Fri\0Sat");
+		return EnglishDays + DayOfWeek * 4;
+	}
 	return TEXT("日\0月\0火\0水\0木\0金\0土") + DayOfWeek * ((3 - sizeof(TCHAR)) + 1);
 }
 
@@ -674,13 +679,13 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 {
 	if (pszFileName == nullptr || pszFileName[0] == _T('\0')) {
 		if (pMessage != nullptr)
-			*pMessage = TR(TEXT("ファイル名が指定されていません。"));
+			*pMessage = UiString(40487);
 		return false;
 	}
 	const int Length = lstrlen(pszFileName);
 	if (Length >= MAX_PATH) {
 		if (pMessage != nullptr)
-			*pMessage = TR(TEXT("ファイル名が長すぎます。"));
+			*pMessage = UiString(40488);
 		return false;
 	}
 	if (Length == 3) {
@@ -690,7 +695,7 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 		for (const LPCTSTR e : pszNGList) {
 			if (lstrcmpi(e, pszFileName) == 0) {
 				if (pMessage != nullptr)
-					*pMessage = TR(TEXT("仮想デバイス名はファイル名に使用できません。"));
+					*pMessage = TEXT("仮想デバイス名はファイル名に使用できません。");
 				return false;
 			}
 		}
@@ -701,7 +706,7 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 			StringFormat(szName, TEXT("COM{}"), i);
 			if (lstrcmpi(szName, pszFileName) == 0) {
 				if (pMessage != nullptr)
-					*pMessage = TR(TEXT("仮想デバイス名はファイル名に使用できません。"));
+					*pMessage = UiString(40564);
 				return false;
 			}
 		}
@@ -709,7 +714,7 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 			StringFormat(szName, TEXT("LPT{}"), i);
 			if (lstrcmpi(szName, pszFileName) == 0) {
 				if (pMessage != nullptr)
-					*pMessage = TR(TEXT("仮想デバイス名はファイル名に使用できません。"));
+					*pMessage = UiString(40564);
 				return false;
 			}
 		}
@@ -726,27 +731,27 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 				|| (!fAllowDelimiter && *p == _T('\\'))) {
 			if (pMessage != nullptr) {
 				if (*p <= 31) {
-					StringFormat(
+					UiStringFormat(
 						pMessage,
-						TR(TEXT("ファイル名に使用できない文字 {:#02x} が含まれています。")), *p);
+						40489, *p);
 				} else {
-					StringFormat(
+					UiStringFormat(
 						pMessage,
-						TR(TEXT("ファイル名に使用できない文字 {:c} が含まれています。")), *p);
+						40490, *p);
 				}
 			}
 			return false;
 		}
 		if ((*p == _T(' ') || *p == _T('.')) && *(p + 1) == _T('\0')) {
 			if (pMessage != nullptr)
-				*pMessage = TR(TEXT("ファイル名の末尾に半角空白及び . は使用できません。"));
+				*pMessage = UiString(40491);
 			return false;
 		}
 #ifndef UNICODE
 		if (IsDBCSLeadByteEx(CP_ACP, *p)) {
 			if (*(p + 1) == _T('\0')) {
 				if (pMessage != nullptr)
-					*pMessage = TEXT("2バイト文字の2バイト目が欠けています。");
+					*pMessage = UiString(40039);
 				return false;
 			}
 			p++;

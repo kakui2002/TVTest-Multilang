@@ -516,7 +516,7 @@ void CDriverOptions::InitDlgItem(int Driver)
 				if (NumSpaces < pDriverInfo->GetDriverSpaceList()->NumSpaces())
 					NumSpaces = pDriverInfo->GetDriverSpaceList()->NumSpaces();
 			}
-			DlgComboBox_AddString(m_hDlg, IDC_DRIVEROPTIONS_INITCHANNEL_SPACE, TR(TEXT("すべて")));
+			DlgComboBox_AddString(m_hDlg, IDC_DRIVEROPTIONS_INITCHANNEL_SPACE, UiString(40241));
 			for (int i = 0; i < NumSpaces; i++) {
 				LPCTSTR pszName = pTuningSpaceList->GetTuningSpaceName(i);
 				TCHAR szName[16];
@@ -612,7 +612,7 @@ void CDriverOptions::SetChannelList(int Driver)
 		pDriverInfo = m_pDriverManager->GetDriverInfo(Driver);
 	}
 	if (pSettings->GetAllChannels()) {
-		DlgComboBox_AddString(m_hDlg, IDC_DRIVEROPTIONS_INITCHANNEL_CHANNEL, TR(TEXT("指定なし")));
+		DlgComboBox_AddString(m_hDlg, IDC_DRIVEROPTIONS_INITCHANNEL_CHANNEL, UiString(40655));
 		DlgComboBox_SetItemData(m_hDlg, IDC_DRIVEROPTIONS_INITCHANNEL_CHANNEL, 0, -1);
 		for (int i = 0;; i++) {
 			const CChannelList *pChannelList;
@@ -635,7 +635,7 @@ void CDriverOptions::SetChannelList(int Driver)
 			else
 				pChannelList = pDriverInfo->GetChannelList(i);
 			if (pChannelList != nullptr) {
-				DlgComboBox_AddString(m_hDlg, IDC_DRIVEROPTIONS_INITCHANNEL_CHANNEL, TR(TEXT("指定なし")));
+				DlgComboBox_AddString(m_hDlg, IDC_DRIVEROPTIONS_INITCHANNEL_CHANNEL, UiString(40655));
 				DlgComboBox_SetItemData(m_hDlg, IDC_DRIVEROPTIONS_INITCHANNEL_CHANNEL, 0, -1);
 				AddChannelList(pChannelList);
 			}
@@ -704,7 +704,7 @@ INT_PTR CDriverOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPar
 				DlgComboBox_SetCurSel(hDlg, IDC_DRIVEROPTIONS_DRIVERLIST, CurDriver);
 				DlgComboBox_SetCueBanner(
 					hDlg, IDC_DRIVEROPTIONS_DRIVERLIST,
-					TR(TEXT("設定する BonDriver を選択してください")));
+					UiString(40840));
 				InitDlgItem(CurDriver);
 			} else {
 				EnableDlgItems(hDlg, IDC_DRIVEROPTIONS_FIRST, IDC_DRIVEROPTIONS_LAST, false);

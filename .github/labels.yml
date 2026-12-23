@@ -1,0 +1,27 @@
+- name: bug
+  color: d73a4a
+  description: Something is broken
+- name: enhancement
+  color: a2eeef
+  description: New feature or improvement
+- name: translation
+  color: 0e8a16
+  description: Translation wording or completeness
+- name: core
+  color: 1d76db
+  description: Core playback and application behavior
+- name: epg
+  color: 5319e7
+  description: Program guide and EPG data
+- name: recording
+  color: b60205
+  description: Recording
+- name: captions
+  color: fbca04
+  description: Captions
+- name: plugin
+  color: c5def5
+  description: Plugins
+- name: i18n
+  color: 006b75
+  description: Language packs and UI language

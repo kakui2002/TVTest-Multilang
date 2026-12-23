@@ -133,20 +133,20 @@ bool CMainDisplay::BuildViewer(BYTE VideoStreamType, bool fForceRebuild)
 		EnableViewer(false);
 
 	m_App.AddLog(
-		TR(TEXT("DirectShowの初期化を行います({})...")),
+		UiString(40069),
 		VideoStreamType == LibISDB::STREAM_TYPE_INVALID ?
-			TR(TEXT("映像なし")) :
+			UiString(40699) :
 			LibISDB::GetStreamTypeText(VideoStreamType));
 
 	pViewer->SetAACDecoderType(m_App.AudioOptions.GetAACDecoder());
 
 	if (!m_App.CoreEngine.BuildMediaViewer(OpenSettings)) {
-		m_App.Core.OnError(&m_App.CoreEngine, TR(TEXT("DirectShowの初期化ができません。")));
+		m_App.Core.OnError(&m_App.CoreEngine, UiString(40067));
 		return false;
 	}
 	m_App.AudioOptions.ApplyMediaViewerOptions();
 
-	m_App.AddLog(TR(TEXT("DirectShowの初期化を行いました。")));
+	m_App.AddLog(UiString(40068));
 
 	return true;
 }

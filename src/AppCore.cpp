@@ -97,10 +97,10 @@ bool CAppCore::InitializeChannel()
 	if (!ChannelFilePath.empty()) {
 		if (m_App.ChannelManager.LoadChannelList(ChannelFilePath.c_str())) {
 			m_App.AddLog(
-				TR(TEXT("チャンネル設定を \"{}\" から読み込みました。")),
+				UiString(40420),
 				ChannelFilePath);
 			if (!m_App.ChannelManager.ChannelFileHasStreamIDs())
-				m_App.AddLog(CLogItem::LogType::Warning, TR(TEXT("チャンネルファイルが古いので再スキャンをお薦めします。")));
+				m_App.AddLog(CLogItem::LogType::Warning, UiString(40408));
 		}
 	}
 
@@ -373,7 +373,7 @@ bool CAppCore::SetChannel(int Space, int Channel, int ServiceID/* = -1*/, bool f
 
 		LPCTSTR pszTuningSpace = m_App.ChannelManager.GetDriverTuningSpaceList()->GetTuningSpaceName(pChInfo->GetSpace());
 		m_App.AddLog(
-			TR(TEXT("BonDriverにチャンネル変更を要求します。(チューニング空間 {}[{}] / Ch {}[{}] / Sv {})")),
+			UiString(40056),
 			pChInfo->GetSpace(), pszTuningSpace != nullptr ? pszTuningSpace : TEXT("\?\?\?"),
 			pChInfo->GetChannelIndex(), pChInfo->GetName(), ServiceID);
 
@@ -658,7 +658,7 @@ bool CAppCore::SetCommandLineChannel(const CCommandLineOptions *pCmdLine)
 		}
 	}
 
-	m_App.AddLog(CLogItem::LogType::Error, TR(TEXT("コマンドラインで指定されたチャンネルが見付かりません。")));
+	m_App.AddLog(CLogItem::LogType::Error, UiString(40285));
 
 	return false;
 }
@@ -695,7 +695,7 @@ bool CAppCore::FollowChannelChange(WORD TransportStreamID, WORD ServiceID)
 	const CChannelInfo *pCurChInfo = m_App.ChannelManager.GetCurrentChannelInfo();
 	if (pCurChInfo == nullptr
 			|| pCurChInfo->GetTransportStreamID() != TransportStreamID) {
-		m_App.AddLog(TR(TEXT("ストリームの変化を検知しました。(TSID {} / SID {})")), TransportStreamID, ServiceID);
+		m_App.AddLog(UiString(40349), TransportStreamID, ServiceID);
 	}
 	const bool fSpaceChanged = Space != m_App.ChannelManager.GetCurrentSpace();
 	if (!m_App.ChannelManager.SetCurrentChannel(Space, Channel))
@@ -751,20 +751,20 @@ bool CAppCore::SetServiceByID(WORD ServiceID, SetServiceFlag Flags)
 	bool fResult;
 
 	if (ServiceSel.ServiceID == LibISDB::SERVICE_ID_INVALID) {
-		m_App.AddLog(TR(TEXT("デフォルトのサービスを選択します...")));
+		m_App.AddLog(UiString(40440));
 		fResult = m_App.CoreEngine.SetService(ServiceSel);
 		if (fResult) {
 			ServiceID = m_App.CoreEngine.GetServiceID();
 		}
 	} else {
 		if (ServiceSel.OneSegSelect == LibISDB::TSEngine::OneSegSelectType::HighPriority)
-			m_App.AddLog(TR(TEXT("サービスを選択します...")));
+			m_App.AddLog(UiString(40316));
 		else
-			m_App.AddLog(TR(TEXT("サービスを選択します(SID {})...")), ServiceSel.ServiceID);
+			m_App.AddLog(UiString(40315), ServiceSel.ServiceID);
 		fResult = m_App.CoreEngine.SetService(ServiceSel);
 	}
 	if (!fResult) {
-		m_App.AddLog(CLogItem::LogType::Error, TR(TEXT("サービスを選択できません。")));
+		m_App.AddLog(CLogItem::LogType::Error, UiString(40317));
 		return false;
 	}
 
@@ -954,7 +954,7 @@ bool CAppCore::OpenTuner(LPCTSTR pszFileName)
 		::SetCursor(hcurOld);
 	} else {
 		::SetCursor(hcurOld);
-		OnError(&m_App.CoreEngine, TR(TEXT("BonDriverの初期化ができません。")));
+		OnError(&m_App.CoreEngine, UiString(40058));
 	}
 
 	m_App.UICore.SetStatusBarTrace(false);
@@ -978,7 +978,7 @@ bool CAppCore::OpenTuner()
 		if (OpenAndInitializeTuner(OpenTunerFlag::NoUI)) {
 			m_App.AppEventManager.OnTunerOpened();
 		} else {
-			OnError(&m_App.CoreEngine, TR(TEXT("BonDriverの初期化ができません。")));
+			OnError(&m_App.CoreEngine, UiString(40058));
 			fOK = false;
 		}
 	}
@@ -999,7 +999,7 @@ bool CAppCore::OpenAndInitializeTuner(OpenTunerFlag OpenFlags)
 	if (!m_App.CoreEngine.OpenTuner())
 		return false;
 
-	m_App.AddLog(TR(TEXT("{} を読み込みました。")), m_App.CoreEngine.GetDriverFileName());
+	m_App.AddLog(UiString(40214), m_App.CoreEngine.GetDriverFileName());
 
 	ApplyBonDriverOptions();
 
@@ -1059,7 +1059,7 @@ bool CAppCore::Set1SegMode(bool f1Seg, bool fServiceChange)
 	if (m_f1SegMode != f1Seg) {
 		m_f1SegMode = f1Seg;
 
-		m_App.AddLog(TR(TEXT("ワンセグモードを{}にします。")), f1Seg ? TR(TEXT("オン")) : TR(TEXT("オフ")));
+		m_App.AddLog(UiString(40548), f1Seg ? UiString(40269) : UiString(40268));
 
 		if (fServiceChange) {
 			if (m_f1SegMode) {
@@ -1173,11 +1173,11 @@ bool CAppCore::GenerateRecordFileName(LPTSTR pszFileName, int MaxFileName)
 
 	String Path;
 	if (!m_App.RecordManager.GenerateFilePath(FormatInfo, nullptr, &Path)) {
-		OnError(TR(TEXT("録画ファイルのパスを作成できません。")));
+		OnError(UiString(40873));
 		return false;
 	}
 	if (!GetAbsolutePath(Path.c_str(), pszFileName, MaxFileName)) {
-		OnError(TR(TEXT("録画ファイルの保存先フォルダの指定が正しくないか、パスが長過ぎます。")));
+		OnError(UiString(40878));
 		return false;
 	}
 
@@ -1187,7 +1187,7 @@ bool CAppCore::GenerateRecordFileName(LPTSTR pszFileName, int MaxFileName)
 	if (!::PathIsDirectory(szDir)) {
 		const int Result = ::SHCreateDirectoryEx(nullptr, szDir, nullptr);
 		if (Result != ERROR_SUCCESS && Result != ERROR_ALREADY_EXISTS) {
-			OnError(TR(TEXT("録画ファイルの保存先フォルダ \"{}\" を作成できません。")), szDir);
+			OnError(UiString(40876), szDir);
 			return false;
 		}
 	}
@@ -1239,13 +1239,13 @@ bool CAppCore::StartRecord(
 	m_App.AppEventManager.OnRecordingStart(&RecStartInfo);
 	m_App.CoreEngine.ResetErrorCount();
 	if (!m_App.RecordManager.StartRecord(szFileName, fTimeShift)) {
-		OnError(&m_App.RecordManager, TR(TEXT("録画を開始できません。")));
+		OnError(&m_App.RecordManager, UiString(40872));
 		return false;
 	}
 	m_App.TaskTrayManager.SetStatus(
 		CTaskTrayManager::StatusFlag::Recording,
 		CTaskTrayManager::StatusFlag::Recording);
-	m_App.AddLog(TR(TEXT("録画開始 {}")), szFileName);
+	m_App.AddLog(UiString(40887), szFileName);
 	m_App.AppEventManager.OnRecordingStarted();
 	return true;
 }
@@ -1302,12 +1302,12 @@ bool CAppCore::StartReservedRecord()
 	m_App.CoreEngine.ResetErrorCount();
 	if (!m_App.RecordManager.StartRecord(szFileName, false, true)) {
 		m_App.RecordManager.CancelReserve();
-		OnError(&m_App.RecordManager, TR(TEXT("録画を開始できません。")));
+		OnError(&m_App.RecordManager, UiString(40872));
 		return false;
 	}
 	String ActualFileName;
 	m_App.RecordManager.GetRecordTask()->GetFileName(&ActualFileName);
-	m_App.AddLog(TR(TEXT("録画開始 {}")), ActualFileName);
+	m_App.AddLog(UiString(40887), ActualFileName);
 
 	m_App.TaskTrayManager.SetStatus(
 		CTaskTrayManager::StatusFlag::Recording,
@@ -1341,7 +1341,7 @@ bool CAppCore::StopRecord()
 	LibISDB::RecorderFilter::RecordingStatistics Stats;
 	pTask->GetStatistics(&Stats);
 	m_App.AddLog(
-		TR(TEXT("録画停止 {} (出力TSサイズ {} Bytes / 書き出しエラー回数 {})")),
+		UiString(40885),
 		FileName, Stats.OutputBytes, Stats.WriteErrorCount);
 
 	m_App.TaskTrayManager.SetStatus(CTaskTrayManager::StatusFlag::None, CTaskTrayManager::StatusFlag::Recording);
@@ -1361,10 +1361,10 @@ bool CAppCore::PauseResumeRecording()
 		return false;
 
 	if (m_App.RecordManager.IsPaused()) {
-		m_App.AddLog(TR(TEXT("録画一時停止")));
+		m_App.AddLog(UiString(40881));
 		m_App.AppEventManager.OnRecordingPaused();
 	} else {
-		m_App.AddLog(TR(TEXT("録画再開")));
+		m_App.AddLog(UiString(40886));
 		m_App.AppEventManager.OnRecordingResumed();
 	}
 
@@ -1377,10 +1377,10 @@ bool CAppCore::RelayRecord(LPCTSTR pszFileName)
 	if (IsStringEmpty(pszFileName) || !m_App.RecordManager.IsRecording())
 		return false;
 	if (!m_App.RecordManager.RelayFile(pszFileName)) {
-		OnError(&m_App.RecordManager, TR(TEXT("録画ファイルを切り替えできません。")));
+		OnError(&m_App.RecordManager, UiString(40879));
 		return false;
 	}
-	m_App.AddLog(TR(TEXT("録画ファイルを切り替えました {}")), pszFileName);
+	m_App.AddLog(UiString(40880), pszFileName);
 	m_App.AppEventManager.OnRecordingFileChanged(pszFileName);
 	return true;
 }
@@ -1411,15 +1411,15 @@ bool CAppCore::CommandLineRecord(LPCTSTR pszFileName, const SYSTEMTIME *pStartTi
 		SYSTEMTIME st;
 		::SystemTimeToTzSpecificLocalTime(nullptr, &StartTime.Time.DateTime, &st);
 		m_App.AddLog(
-			TR(TEXT("コマンドラインから録画指定されました。({}/{}/{} {}:{:02}:{:02} 開始)")),
+			UiString(40284),
 			st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
 	} else if (Delay > 0) {
 		StartTime.Type = CRecordManager::TimeSpecType::Duration;
 		StartTime.Time.Duration = Delay * 1000;
-		m_App.AddLog(TR(TEXT("コマンドラインから録画指定されました。({} 秒後開始)")), Delay);
+		m_App.AddLog(UiString(40283), Delay);
 	} else {
 		StartTime.Type = CRecordManager::TimeSpecType::NotSpecified;
-		m_App.AddLog(TR(TEXT("コマンドラインから録画指定されました。")));
+		m_App.AddLog(UiString(40282));
 	}
 	if (Duration > 0) {
 		StopTime.Type = CRecordManager::TimeSpecType::Duration;

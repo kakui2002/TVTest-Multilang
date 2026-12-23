@@ -1,0 +1,5420 @@
+[
+  {
+    "id": 40000,
+    "ja": "\n\nWindowsのエラーメッセージ :\n",
+    "zh-CN": "\n\nWindows 错误消息 :\n",
+    "en": "\n\nWindows error message :\n"
+  },
+  {
+    "id": 40001,
+    "ja": "\n(押したキーとデータを教えてもらえれば対応できるかも知れません。)",
+    "zh-CN": "\n(如果告诉我按下的键和数据，也许可以对应。)",
+    "en": "\n(If you can tell us which key was pressed and the data, we may be able to help.)"
+  },
+  {
+    "id": 40002,
+    "ja": "\n[信号レベルを無視する] をチェックしてスキャンしてみてください。",
+    "zh-CN": "\n请尝试勾选 [忽略信号强度] 后再扫描。",
+    "en": "\nTry scanning with [Ignore signal level] checked."
+  },
+  {
+    "id": 40003,
+    "ja": "\nストリームを受信できません。",
+    "zh-CN": "\n无法接收数据流。",
+    "en": "\nCannot receive the stream."
+  },
+  {
+    "id": 40004,
+    "ja": "\n信号レベルが低すぎるか、取得できません。",
+    "zh-CN": "\n信号强度过低或无法获取。",
+    "en": "\nThe signal level is too low or cannot be obtained."
+  },
+  {
+    "id": 40005,
+    "ja": "\n検出されなかったチャンネルを残しますか？",
+    "zh-CN": "\n要保留未检测到的频道吗?",
+    "en": "\nKeep channels that were not detected?"
+  },
+  {
+    "id": 40006,
+    "ja": "\r\n\r\n(シリーズ",
+    "zh-CN": "\r\n\r\n(系列",
+    "en": "\r\n\r\n(Series"
+  },
+  {
+    "id": 40007,
+    "ja": "\r\n■ イベントID： {:#04x}",
+    "zh-CN": "\r\n■ 事件ID： {:#04x}",
+    "en": "\r\n■ Event ID: {:#04x}"
+  },
+  {
+    "id": 40008,
+    "ja": "\r\n■ ジャンル： {}",
+    "zh-CN": "\r\n■ 分类： {}",
+    "en": "\r\n■ Genre: {}"
+  },
+  {
+    "id": 40009,
+    "ja": "\r\n■ 映像： {}",
+    "zh-CN": "\r\n■ 视频： {}",
+    "en": "\r\n■ Video: {}"
+  },
+  {
+    "id": 40010,
+    "ja": "\r\n■ 音声： ",
+    "zh-CN": "\r\n■ 音频： ",
+    "en": "\r\n■ Audio: "
+  },
+  {
+    "id": 40011,
+    "ja": "\r\nサイズ: {}.{:02} MB",
+    "zh-CN": "\r\n大小: {}.{:02} MB",
+    "en": "\r\nSize: {}.{:02} MB"
+  },
+  {
+    "id": 40012,
+    "ja": "\r\n空き容量: {}.{:02} GB",
+    "zh-CN": "\r\n可用空间: {}.{:02} GB",
+    "en": "\r\nFree space: {}.{:02} GB"
+  },
+  {
+    "id": 40013,
+    "ja": " (イベント共有 サービスID {:#04x} / イベントID {:#04x})",
+    "zh-CN": " (事件共享 服务ID {:#04x} / 事件ID {:#04x})",
+    "en": " (Shared event Service ID {:#04x} / Event ID {:#04x})"
+  },
+  {
+    "id": 40014,
+    "ja": " (降雨対応放送)",
+    "zh-CN": " (抗雨衰广播)",
+    "en": " (Rain fade compatible)"
+  },
+  {
+    "id": 40015,
+    "ja": " / {}.{:02} GB空き",
+    "zh-CN": " / {}.{:02} GB可用",
+    "en": " / {}.{:02} GB free"
+  },
+  {
+    "id": 40016,
+    "ja": " / 副: ",
+    "zh-CN": " / 副: ",
+    "en": " / Sub: "
+  },
+  {
+    "id": 40017,
+    "ja": " / 音声 {} kbps",
+    "zh-CN": " / 音频 {} kbps",
+    "en": " / Audio {} kbps"
+  },
+  {
+    "id": 40018,
+    "ja": " [再]",
+    "zh-CN": " [重播]",
+    "en": " [Rerun]"
+  },
+  {
+    "id": 40019,
+    "ja": " {} 件 ({}.{:02} 秒)",
+    "zh-CN": " {} 项 ({}.{:02} 秒)",
+    "en": " {} items ({}.{:02} sec)"
+  },
+  {
+    "id": 40020,
+    "ja": " {}/{}({}) {}時～",
+    "zh-CN": " {}/{}({}) {}时～",
+    "en": " {}/{}({}) {}:00-"
+  },
+  {
+    "id": 40021,
+    "ja": " 第{}回 / 全{}回",
+    "zh-CN": " 第{}集 / 共{}集",
+    "en": " Episode {} / {}"
+  },
+  {
+    "id": 40022,
+    "ja": " 終了予定{}/{}/{}",
+    "zh-CN": " 预计结束 {}/{}/{}",
+    "en": " Ends {}/{}/{}"
+  },
+  {
+    "id": 40023,
+    "ja": "\"{}\" を読み込めません。",
+    "zh-CN": "无法加载 \"{}\"。",
+    "en": "Cannot load \"{}\"."
+  },
+  {
+    "id": 40024,
+    "ja": "&A: すべて",
+    "zh-CN": "&A: 全部",
+    "en": "&A: All"
+  },
+  {
+    "id": 40025,
+    "ja": "(副音声)",
+    "zh-CN": "(副音频)",
+    "en": "(Sub audio)"
+  },
+  {
+    "id": 40026,
+    "ja": "(区切り)",
+    "zh-CN": "(分隔符)",
+    "en": "(Separator)"
+  },
+  {
+    "id": 40027,
+    "ja": "(指定なし)",
+    "zh-CN": "(未指定)",
+    "en": "(Unspecified)"
+  },
+  {
+    "id": 40028,
+    "ja": "(終了未定)",
+    "zh-CN": "(结束时间未定)",
+    "en": "(End time unknown)"
+  },
+  {
+    "id": 40029,
+    "ja": ") 起動 ********",
+    "zh-CN": ") 启动 ********",
+    "en": ") started ********"
+  },
+  {
+    "id": 40030,
+    "ja": "******** 終了 ********",
+    "zh-CN": "******** 结束 ********",
+    "en": "******** ended ********"
+  },
+  {
+    "id": 40031,
+    "ja": "-(ハイフン)区切り",
+    "zh-CN": "-(连字符)分隔",
+    "en": "-(hyphen) separator"
+  },
+  {
+    "id": 40032,
+    "ja": "/(スラッシュ)区切り",
+    "zh-CN": "/(斜杠)分隔",
+    "en": "/(slash) separator"
+  },
+  {
+    "id": 40033,
+    "ja": "1.66:1 ビスタ(欧)",
+    "zh-CN": "1.66:1 遮幅(欧)",
+    "en": "1.66:1 Vista (EU)"
+  },
+  {
+    "id": 40034,
+    "ja": "1.85:1 ビスタ(米)",
+    "zh-CN": "1.85:1 遮幅(美)",
+    "en": "1.85:1 Vista (US)"
+  },
+  {
+    "id": 40035,
+    "ja": "1:00～1:30 今日のニュース",
+    "zh-CN": "1:00～1:30 今日新闻",
+    "en": "1:00-1:30 Today's News"
+  },
+  {
+    "id": 40036,
+    "ja": "1週間表示",
+    "zh-CN": "1周视图",
+    "en": "Week view"
+  },
+  {
+    "id": 40037,
+    "ja": "2.35:1 シネスコ",
+    "zh-CN": "2.35:1 宽银幕",
+    "en": "2.35:1 CinemaScope"
+  },
+  {
+    "id": 40038,
+    "ja": "2.39:1 シネスコ",
+    "zh-CN": "2.39:1 宽银幕",
+    "en": "2.39:1 CinemaScope"
+  },
+  {
+    "id": 40039,
+    "ja": "2バイト文字の2バイト目が欠けています。",
+    "zh-CN": "双字节字符缺少第二个字节。",
+    "en": "The second byte of a double-byte character is missing."
+  },
+  {
+    "id": 40040,
+    "ja": "2日後",
+    "zh-CN": "2天后",
+    "en": "In 2 days"
+  },
+  {
+    "id": 40041,
+    "ja": "3日後",
+    "zh-CN": "3天后",
+    "en": "In 3 days"
+  },
+  {
+    "id": 40042,
+    "ja": "4日後",
+    "zh-CN": "4天后",
+    "en": "In 4 days"
+  },
+  {
+    "id": 40043,
+    "ja": "5日後",
+    "zh-CN": "5天后",
+    "en": "In 5 days"
+  },
+  {
+    "id": 40044,
+    "ja": "6日後",
+    "zh-CN": "6天后",
+    "en": "In 6 days"
+  },
+  {
+    "id": 40045,
+    "ja": "7日後",
+    "zh-CN": "7天后",
+    "en": "In 7 days"
+  },
+  {
+    "id": 40046,
+    "ja": ": 映像{}",
+    "zh-CN": ": 视频{}",
+    "en": ": Video{}"
+  },
+  {
+    "id": 40047,
+    "ja": "; TVTest チャンネル設定ファイル\r\n; 名称,チューニング空間,チャンネル,リモコン番号,サービスタイプ,サービスID,ネットワークID,TSID,状態\r\n",
+    "zh-CN": "; TVTest 频道设置文件\r\n; 名称,调谐空间,频道,遥控器号,服务类型,服务ID,网络ID,TSID,状态\r\n",
+    "en": "; TVTest channel settings file\r\n; Name,Tuning space,Channel,Remote control number,Service type,Service ID,Network ID,TSID,Status\r\n"
+  },
+  {
+    "id": 40048,
+    "ja": "<チャンネル>",
+    "zh-CN": "<频道>",
+    "en": "<Channel>"
+  },
+  {
+    "id": 40049,
+    "ja": "<チューナー>",
+    "zh-CN": "<调谐器>",
+    "en": "<Tuner>"
+  },
+  {
+    "id": 40050,
+    "ja": "<デコーダが見付かりません>",
+    "zh-CN": "<未找到解码器>",
+    "en": "<Decoder not found>"
+  },
+  {
+    "id": 40051,
+    "ja": "<音声>",
+    "zh-CN": "<音频>",
+    "en": "<Audio>"
+  },
+  {
+    "id": 40052,
+    "ja": "AppID \"{}\" を設定できません。({:08x})",
+    "zh-CN": "无法设置 AppID \"{}\"。({:08x})",
+    "en": "Cannot set AppID \"{}\". ({:08x})"
+  },
+  {
+    "id": 40053,
+    "ja": "BIT : 周期 {}秒",
+    "zh-CN": "BIT : 周期 {} 秒",
+    "en": "BIT : Interval {} sec"
+  },
+  {
+    "id": 40054,
+    "ja": "BMPファイル (*.bmp)\u0000*.bmp\u0000",
+    "zh-CN": "BMP 文件 (*.bmp)\u0000*.bmp\u0000",
+    "en": "BMP files (*.bmp)\u0000*.bmp\u0000"
+  },
+  {
+    "id": 40055,
+    "ja": "BonDriver の検索フォルダを選択してください。",
+    "zh-CN": "请选择 BonDriver 的搜索文件夹。",
+    "en": "Select the BonDriver search folder."
+  },
+  {
+    "id": 40056,
+    "ja": "BonDriverにチャンネル変更を要求します。(チューニング空間 {}[{}] / Ch {}[{}] / Sv {})",
+    "zh-CN": "向BonDriver请求切换频道。(调谐空间 {}[{}] / Ch {}[{}] / Sv {})",
+    "en": "Requesting a channel change from BonDriver. (Tuning space {}[{}] / Ch {}[{}] / Sv {})"
+  },
+  {
+    "id": 40057,
+    "ja": "BonDriverのパスを取得できません。",
+    "zh-CN": "无法获取 BonDriver 路径。",
+    "en": "Cannot get the BonDriver path."
+  },
+  {
+    "id": 40058,
+    "ja": "BonDriverの初期化ができません。",
+    "zh-CN": "无法初始化 BonDriver。",
+    "en": "Cannot initialize BonDriver."
+  },
+  {
+    "id": 40059,
+    "ja": "BonDriverの読み込み中...",
+    "zh-CN": "正在加载 BonDriver...",
+    "en": "Loading BonDriver..."
+  },
+  {
+    "id": 40060,
+    "ja": "BonDriverの選択",
+    "zh-CN": "选择 BonDriver",
+    "en": "Select BonDriver"
+  },
+  {
+    "id": 40061,
+    "ja": "BonDriver切替 : {}",
+    "zh-CN": "切换BonDriver : {}",
+    "en": "BonDriver switch : {}"
+  },
+  {
+    "id": 40062,
+    "ja": "BonDriver設定",
+    "zh-CN": "BonDriver设置",
+    "en": "BonDriver Settings"
+  },
+  {
+    "id": 40063,
+    "ja": "CDT : 周期 {}秒",
+    "zh-CN": "CDT : 周期 {} 秒",
+    "en": "CDT : Interval {} sec"
+  },
+  {
+    "id": 40064,
+    "ja": "CyberLink のデコーダとデフォルトレンダラの組み合わせで、\n一部の番組で比率がおかしくなる現象が出る事があるため、\nレンダラをデフォルト以外にすることをお奨めします。\n現在の設定を変更しますか?",
+    "zh-CN": "CyberLink 解码器与默认渲染器组合时，\n部分节目可能出现画面比例异常，\n建议更换为非默认渲染器。\n要更改当前设置吗?",
+    "en": "The CyberLink decoder combined with the default renderer\ncan cause incorrect aspect ratios on some programs.\nUsing a renderer other than the default is recommended.\nChange the current settings?"
+  },
+  {
+    "id": 40065,
+    "ja": "DLLがロードできません。(エラーコード {:#x})",
+    "zh-CN": "无法加载DLL。(错误代码 {:#x})",
+    "en": "Cannot load the DLL. (Error code {:#x})"
+  },
+  {
+    "id": 40066,
+    "ja": "DRCSマップを読み込んでいます...",
+    "zh-CN": "正在读取 DRCS 映射...",
+    "en": "Loading DRCS map..."
+  },
+  {
+    "id": 40067,
+    "ja": "DirectShowの初期化ができません。",
+    "zh-CN": "无法初始化 DirectShow。",
+    "en": "Cannot initialize DirectShow."
+  },
+  {
+    "id": 40068,
+    "ja": "DirectShowの初期化を行いました。",
+    "zh-CN": "已完成 DirectShow 初始化。",
+    "en": "DirectShow initialized."
+  },
+  {
+    "id": 40069,
+    "ja": "DirectShowの初期化を行います({})...",
+    "zh-CN": "正在初始化 DirectShow({})...",
+    "en": "Initializing DirectShow({})..."
+  },
+  {
+    "id": 40070,
+    "ja": "DirectWrite の初期化ができません。",
+    "zh-CN": "无法初始化 DirectWrite。",
+    "en": "Cannot initialize DirectWrite."
+  },
+  {
+    "id": 40071,
+    "ja": "EDCB の EPG データを \"{}\" から読み込みます...",
+    "zh-CN": "正在从 \"{}\" 读取 EDCB 的 EPG 数据...",
+    "en": "Loading EDCB EPG data from \"{}\"..."
+  },
+  {
+    "id": 40072,
+    "ja": "EDCB の EPG データを読み込みました。",
+    "zh-CN": "已读取 EDCB 的 EPG 数据。",
+    "en": "EDCB EPG data loaded."
+  },
+  {
+    "id": 40073,
+    "ja": "EDCB の EPG データを読み込めませんでした。",
+    "zh-CN": "无法读取 EDCB 的 EPG 数据。",
+    "en": "Could not load EDCB EPG data."
+  },
+  {
+    "id": 40074,
+    "ja": "EIT[p/f actual] : H-EIT[p/f]周期 {}秒 / M-EIT周期 {}秒 / L-EIT周期 {}秒 / M-EIT番組数 {} / L-EIT番組数 {}",
+    "zh-CN": "EIT[p/f actual] : H-EIT[p/f]周期 {}秒 / M-EIT周期 {}秒 / L-EIT周期 {}秒 / M-EIT节目数 {} / L-EIT节目数 {}",
+    "en": "EIT[p/f actual] : H-EIT[p/f] interval {} sec / M-EIT interval {} sec / L-EIT interval {} sec / M-EIT programs {} / L-EIT programs {}"
+  },
+  {
+    "id": 40075,
+    "ja": "EIT[p/f actual] : 周期 {}秒",
+    "zh-CN": "EIT[p/f actual] : 周期 {} 秒",
+    "en": "EIT[p/f actual] : Interval {} sec"
+  },
+  {
+    "id": 40076,
+    "ja": "EIT[p/f other] : 周期 {}秒",
+    "zh-CN": "EIT[p/f other] : 周期 {} 秒",
+    "en": "EIT[p/f other] : Interval {} sec"
+  },
+  {
+    "id": 40077,
+    "ja": "EPG データを \"{}\" から読み込みます...",
+    "zh-CN": "正在从 \"{}\" 读取 EPG 数据...",
+    "en": "Loading EPG data from \"{}\"..."
+  },
+  {
+    "id": 40078,
+    "ja": "EPG データを \"{}\" に保存します...",
+    "zh-CN": "正在将 EPG 数据保存到 \"{}\"...",
+    "en": "Saving EPG data to \"{}\"..."
+  },
+  {
+    "id": 40079,
+    "ja": "EPG データを読み込みました。",
+    "zh-CN": "已读取 EPG 数据。",
+    "en": "EPG data loaded."
+  },
+  {
+    "id": 40080,
+    "ja": "EPG データを読み込めませんでした。",
+    "zh-CN": "无法读取 EPG 数据。",
+    "en": "Could not load EPG data."
+  },
+  {
+    "id": 40081,
+    "ja": "EPG/番組情報",
+    "zh-CN": "EPG/节目信息",
+    "en": "EPG/Program Info"
+  },
+  {
+    "id": 40082,
+    "ja": "EPGデータのフォルダ",
+    "zh-CN": "EPG数据文件夹",
+    "en": "EPG data folder"
+  },
+  {
+    "id": 40083,
+    "ja": "EPGデータ読み込みスレッドの終了を待っています...",
+    "zh-CN": "正在等待EPG数据读取线程结束...",
+    "en": "Waiting for the EPG data load thread to finish..."
+  },
+  {
+    "id": 40084,
+    "ja": "EPGデータ読み込みスレッドを強制終了します。",
+    "zh-CN": "正在强制终止EPG数据读取线程。",
+    "en": "Forcing the EPG data load thread to stop."
+  },
+  {
+    "id": 40085,
+    "ja": "EPGファイルがロックされているため保存できません。",
+    "zh-CN": "EPG文件已被锁定，无法保存。",
+    "en": "Cannot save because the EPG file is locked."
+  },
+  {
+    "id": 40086,
+    "ja": "EPGファイルがロックされているため読み込めません。",
+    "zh-CN": "EPG文件已被锁定，无法读取。",
+    "en": "Cannot load because the EPG file is locked."
+  },
+  {
+    "id": 40087,
+    "ja": "EPGファイルの読み込み中...",
+    "zh-CN": "正在读取EPG文件...",
+    "en": "Loading EPG file..."
+  },
+  {
+    "id": 40088,
+    "ja": "EPGファイル名",
+    "zh-CN": "EPG文件名",
+    "en": "EPG file name"
+  },
+  {
+    "id": 40089,
+    "ja": "EPG番組表",
+    "zh-CN": "EPG节目表",
+    "en": "Program Guide"
+  },
+  {
+    "id": 40090,
+    "ja": "EPG番組表 - {} {}/{}({}) ～ {}/{}({})",
+    "zh-CN": "EPG节目表 - {} {}/{}({}) ～ {}/{}({})",
+    "en": "Program Guide - {} {}/{}({}) - {}/{}({})"
+  },
+  {
+    "id": 40091,
+    "ja": "EPG番組表 - {}{}{}/{}({}) {}時 ～ {}/{}({}) {}時",
+    "zh-CN": "EPG节目表 - {}{}{}/{}({}) {}时 ～ {}/{}({}) {}时",
+    "en": "Program Guide - {}{}{}/{}({}) {}:00 - {}/{}({}) {}:00"
+  },
+  {
+    "id": 40092,
+    "ja": "EPG番組表 - 番組表の取得中... [{}/{}] 残り約{}分",
+    "zh-CN": "EPG节目表 - 正在获取节目表... [{}/{}] 剩余约{}分",
+    "en": "Program Guide - Getting guide... [{}/{}] About {} min remaining"
+  },
+  {
+    "id": 40093,
+    "ja": "EPG番組表 - 番組表を作成しています...",
+    "zh-CN": "EPG节目表 - 正在生成节目表...",
+    "en": "Program Guide - Building guide..."
+  },
+  {
+    "id": 40094,
+    "ja": "EPG番組表 0～2時背景1",
+    "zh-CN": "EPG节目表 0～2时背景1",
+    "en": "Program Guide 0:00-2:00 Background 1"
+  },
+  {
+    "id": 40095,
+    "ja": "EPG番組表 0～2時背景2",
+    "zh-CN": "EPG节目表 0～2时背景2",
+    "en": "Program Guide 0:00-2:00 Background 2"
+  },
+  {
+    "id": 40096,
+    "ja": "EPG番組表 12～14時背景1",
+    "zh-CN": "EPG节目表 12～14时背景1",
+    "en": "Program Guide 12:00-14:00 Background 1"
+  },
+  {
+    "id": 40097,
+    "ja": "EPG番組表 12～14時背景2",
+    "zh-CN": "EPG节目表 12～14时背景2",
+    "en": "Program Guide 12:00-14:00 Background 2"
+  },
+  {
+    "id": 40098,
+    "ja": "EPG番組表 15～17時背景1",
+    "zh-CN": "EPG节目表 15～17时背景1",
+    "en": "Program Guide 15:00-17:00 Background 1"
+  },
+  {
+    "id": 40099,
+    "ja": "EPG番組表 15～17間背景2",
+    "zh-CN": "EPG节目表 15～17时背景2",
+    "en": "Program Guide 15:00-17:00 Background 2"
+  },
+  {
+    "id": 40100,
+    "ja": "EPG番組表 18～20時背景1",
+    "zh-CN": "EPG节目表 18～20时背景1",
+    "en": "Program Guide 18:00-20:00 Background 1"
+  },
+  {
+    "id": 40101,
+    "ja": "EPG番組表 18～20時背景2",
+    "zh-CN": "EPG节目表 18～20时背景2",
+    "en": "Program Guide 18:00-20:00 Background 2"
+  },
+  {
+    "id": 40102,
+    "ja": "EPG番組表 21～23時背景1",
+    "zh-CN": "EPG节目表 21～23时背景1",
+    "en": "Program Guide 21:00-23:00 Background 1"
+  },
+  {
+    "id": 40103,
+    "ja": "EPG番組表 21～23時背景2",
+    "zh-CN": "EPG节目表 21～23时背景2",
+    "en": "Program Guide 21:00-23:00 Background 2"
+  },
+  {
+    "id": 40104,
+    "ja": "EPG番組表 3～5時背景1",
+    "zh-CN": "EPG节目表 3～5时背景1",
+    "en": "Program Guide 3:00-5:00 Background 1"
+  },
+  {
+    "id": 40105,
+    "ja": "EPG番組表 3～5時背景2",
+    "zh-CN": "EPG节目表 3～5时背景2",
+    "en": "Program Guide 3:00-5:00 Background 2"
+  },
+  {
+    "id": 40106,
+    "ja": "EPG番組表 6～8時背景1",
+    "zh-CN": "EPG节目表 6～8时背景1",
+    "en": "Program Guide 6:00-8:00 Background 1"
+  },
+  {
+    "id": 40107,
+    "ja": "EPG番組表 6～8時背景2",
+    "zh-CN": "EPG节目表 6～8时背景2",
+    "en": "Program Guide 6:00-8:00 Background 2"
+  },
+  {
+    "id": 40108,
+    "ja": "EPG番組表 9～11時背景1",
+    "zh-CN": "EPG节目表 9～11时背景1",
+    "en": "Program Guide 9:00-11:00 Background 1"
+  },
+  {
+    "id": 40109,
+    "ja": "EPG番組表 9～11時背景2",
+    "zh-CN": "EPG节目表 9～11时背景2",
+    "en": "Program Guide 9:00-11:00 Background 2"
+  },
+  {
+    "id": 40110,
+    "ja": "EPG番組表 その他の番組",
+    "zh-CN": "EPG节目表 其他节目",
+    "en": "Program Guide Other programs"
+  },
+  {
+    "id": 40111,
+    "ja": "EPG番組表 アニメ/特撮",
+    "zh-CN": "EPG节目表 动画/特摄",
+    "en": "Program Guide Anime/Tokusatsu"
+  },
+  {
+    "id": 40112,
+    "ja": "EPG番組表 スポーツ番組",
+    "zh-CN": "EPG节目表 体育节目",
+    "en": "Program Guide Sports"
+  },
+  {
+    "id": 40113,
+    "ja": "EPG番組表 チャンネル名強調文字",
+    "zh-CN": "EPG节目表 频道名高亮文字",
+    "en": "Program Guide Channel name highlight text"
+  },
+  {
+    "id": 40114,
+    "ja": "EPG番組表 チャンネル名文字",
+    "zh-CN": "EPG节目表 频道名文字",
+    "en": "Program Guide Channel name text"
+  },
+  {
+    "id": 40115,
+    "ja": "EPG番組表 チャンネル名背景1",
+    "zh-CN": "EPG节目表 频道名背景1",
+    "en": "Program Guide Channel name background 1"
+  },
+  {
+    "id": 40116,
+    "ja": "EPG番組表 チャンネル名背景2",
+    "zh-CN": "EPG节目表 频道名背景2",
+    "en": "Program Guide Channel name background 2"
+  },
+  {
+    "id": 40117,
+    "ja": "EPG番組表 チャンネル名選択文字",
+    "zh-CN": "EPG节目表 频道名选中文字",
+    "en": "Program Guide Channel name selected text"
+  },
+  {
+    "id": 40118,
+    "ja": "EPG番組表 チャンネル名選択背景1",
+    "zh-CN": "EPG节目表 频道名选中背景1",
+    "en": "Program Guide Channel name selected background 1"
+  },
+  {
+    "id": 40119,
+    "ja": "EPG番組表 チャンネル名選択背景2",
+    "zh-CN": "EPG节目表 频道名选中背景2",
+    "en": "Program Guide Channel name selected background 2"
+  },
+  {
+    "id": 40120,
+    "ja": "EPG番組表 ドキュメンタリー/教養番組",
+    "zh-CN": "EPG节目表 纪录片/科教节目",
+    "en": "Program Guide Documentary/Culture"
+  },
+  {
+    "id": 40121,
+    "ja": "EPG番組表 ドラマ",
+    "zh-CN": "EPG节目表 电视剧",
+    "en": "Program Guide Drama"
+  },
+  {
+    "id": 40122,
+    "ja": "EPG番組表 ニュース番組",
+    "zh-CN": "EPG节目表 新闻节目",
+    "en": "Program Guide News"
+  },
+  {
+    "id": 40123,
+    "ja": "EPG番組表 バラエティ番組",
+    "zh-CN": "EPG节目表 综艺节目",
+    "en": "Program Guide Variety"
+  },
+  {
+    "id": 40124,
+    "ja": "EPG番組表 劇場/公演",
+    "zh-CN": "EPG节目表 剧场/公演",
+    "en": "Program Guide Theater/Performance"
+  },
+  {
+    "id": 40125,
+    "ja": "EPG番組表 情報番組",
+    "zh-CN": "EPG节目表 资讯节目",
+    "en": "Program Guide Information"
+  },
+  {
+    "id": 40126,
+    "ja": "EPG番組表 日付ボタンホット外枠",
+    "zh-CN": "EPG节目表 日期按钮悬停边框",
+    "en": "Program Guide Date button hot border"
+  },
+  {
+    "id": 40127,
+    "ja": "EPG番組表 日付ボタンホット文字",
+    "zh-CN": "EPG节目表 日期按钮悬停文字",
+    "en": "Program Guide Date button hot text"
+  },
+  {
+    "id": 40128,
+    "ja": "EPG番組表 日付ボタンホット背景1",
+    "zh-CN": "EPG节目表 日期按钮悬停背景1",
+    "en": "Program Guide Date button hot background 1"
+  },
+  {
+    "id": 40129,
+    "ja": "EPG番組表 日付ボタンホット背景2",
+    "zh-CN": "EPG节目表 日期按钮悬停背景2",
+    "en": "Program Guide Date button hot background 2"
+  },
+  {
+    "id": 40130,
+    "ja": "EPG番組表 日付ボタン土曜文字",
+    "zh-CN": "EPG节目表 日期按钮周六文字",
+    "en": "Program Guide Date button Saturday text"
+  },
+  {
+    "id": 40131,
+    "ja": "EPG番組表 日付ボタン外枠",
+    "zh-CN": "EPG节目表 日期按钮边框",
+    "en": "Program Guide Date button border"
+  },
+  {
+    "id": 40132,
+    "ja": "EPG番組表 日付ボタン文字",
+    "zh-CN": "EPG节目表 日期按钮文字",
+    "en": "Program Guide Date button text"
+  },
+  {
+    "id": 40133,
+    "ja": "EPG番組表 日付ボタン日曜文字",
+    "zh-CN": "EPG节目表 日期按钮周日文字",
+    "en": "Program Guide Date button Sunday text"
+  },
+  {
+    "id": 40134,
+    "ja": "EPG番組表 日付ボタン背景1",
+    "zh-CN": "EPG节目表 日期按钮背景1",
+    "en": "Program Guide Date button background 1"
+  },
+  {
+    "id": 40135,
+    "ja": "EPG番組表 日付ボタン背景2",
+    "zh-CN": "EPG节目表 日期按钮背景2",
+    "en": "Program Guide Date button background 2"
+  },
+  {
+    "id": 40136,
+    "ja": "EPG番組表 日付ボタン選択外枠",
+    "zh-CN": "EPG节目表 日期按钮选中边框",
+    "en": "Program Guide Date button selected border"
+  },
+  {
+    "id": 40137,
+    "ja": "EPG番組表 日付ボタン選択文字",
+    "zh-CN": "EPG节目表 日期按钮选中文字",
+    "en": "Program Guide Date button selected text"
+  },
+  {
+    "id": 40138,
+    "ja": "EPG番組表 日付ボタン選択背景1",
+    "zh-CN": "EPG节目表 日期按钮选中背景1",
+    "en": "Program Guide Date button selected background 1"
+  },
+  {
+    "id": 40139,
+    "ja": "EPG番組表 日付ボタン選択背景2",
+    "zh-CN": "EPG节目表 日期按钮选中背景2",
+    "en": "Program Guide Date button selected background 2"
+  },
+  {
+    "id": 40140,
+    "ja": "EPG番組表 日時背景1",
+    "zh-CN": "EPG节目表 日期背景1",
+    "en": "Program Guide Date/time background 1"
+  },
+  {
+    "id": 40141,
+    "ja": "EPG番組表 日時背景2",
+    "zh-CN": "EPG节目表 日期背景2",
+    "en": "Program Guide Date/time background 2"
+  },
+  {
+    "id": 40142,
+    "ja": "EPG番組表 映画",
+    "zh-CN": "EPG节目表 电影",
+    "en": "Program Guide Movies"
+  },
+  {
+    "id": 40143,
+    "ja": "EPG番組表 時間文字",
+    "zh-CN": "EPG节目表 时间文字",
+    "en": "Program Guide Time text"
+  },
+  {
+    "id": 40144,
+    "ja": "EPG番組表 時間線",
+    "zh-CN": "EPG节目表 时间线",
+    "en": "Program Guide Time line"
+  },
+  {
+    "id": 40145,
+    "ja": "EPG番組表 検索番組内容",
+    "zh-CN": "EPG节目表 搜索节目内容",
+    "en": "Program Guide Search program description"
+  },
+  {
+    "id": 40146,
+    "ja": "EPG番組表 検索番組名",
+    "zh-CN": "EPG节目表 搜索节目名",
+    "en": "Program Guide Search program title"
+  },
+  {
+    "id": 40147,
+    "ja": "EPG番組表 検索番組枠",
+    "zh-CN": "EPG节目表 搜索节目框",
+    "en": "Program Guide Search program frame"
+  },
+  {
+    "id": 40148,
+    "ja": "EPG番組表 検索番組背景",
+    "zh-CN": "EPG节目表 搜索节目背景",
+    "en": "Program Guide Search program background"
+  },
+  {
+    "id": 40149,
+    "ja": "EPG番組表 注目マーク外枠",
+    "zh-CN": "EPG节目表 关注标记边框",
+    "en": "Program Guide Featured mark border"
+  },
+  {
+    "id": 40150,
+    "ja": "EPG番組表 注目マーク背景1",
+    "zh-CN": "EPG节目表 关注标记背景1",
+    "en": "Program Guide Featured mark background 1"
+  },
+  {
+    "id": 40151,
+    "ja": "EPG番組表 注目マーク背景2",
+    "zh-CN": "EPG节目表 关注标记背景2",
+    "en": "Program Guide Featured mark background 2"
+  },
+  {
+    "id": 40152,
+    "ja": "EPG番組表 現在時刻線",
+    "zh-CN": "EPG节目表 当前时间线",
+    "en": "Program Guide Current time line"
+  },
+  {
+    "id": 40153,
+    "ja": "EPG番組表 番組内容",
+    "zh-CN": "EPG节目表 节目内容",
+    "en": "Program Guide Program description"
+  },
+  {
+    "id": 40154,
+    "ja": "EPG番組表 番組名",
+    "zh-CN": "EPG节目表 节目名",
+    "en": "Program Guide Program title"
+  },
+  {
+    "id": 40155,
+    "ja": "EPG番組表 福祉番組",
+    "zh-CN": "EPG节目表 福利节目",
+    "en": "Program Guide Welfare"
+  },
+  {
+    "id": 40156,
+    "ja": "EPG番組表 背景",
+    "zh-CN": "EPG节目表 背景",
+    "en": "Program Guide Background"
+  },
+  {
+    "id": 40157,
+    "ja": "EPG番組表 趣味/教育番組",
+    "zh-CN": "EPG节目表 兴趣/教育节目",
+    "en": "Program Guide Hobby/Education"
+  },
+  {
+    "id": 40158,
+    "ja": "EPG番組表 音楽番組",
+    "zh-CN": "EPG节目表 音乐节目",
+    "en": "Program Guide Music"
+  },
+  {
+    "id": 40159,
+    "ja": "GDI互換",
+    "zh-CN": "GDI兼容",
+    "en": "GDI compatible"
+  },
+  {
+    "id": 40160,
+    "ja": "GDI互換(2値互換)",
+    "zh-CN": "GDI兼容(二值)",
+    "en": "GDI compatible (1-bit compatible)"
+  },
+  {
+    "id": 40161,
+    "ja": "GIFファイル (*.gif)\u0000*.gif\u0000",
+    "zh-CN": "GIF 文件 (*.gif)\u0000*.gif\u0000",
+    "en": "GIF files (*.gif)\u0000*.gif\u0000"
+  },
+  {
+    "id": 40162,
+    "ja": "JPEGファイル (*.jpg;*.jpeg)\u0000*.jpg;*.jpeg\u0000",
+    "zh-CN": "JPEG 文件 (*.jpg;*.jpeg)\u0000*.jpg;*.jpeg\u0000",
+    "en": "JPEG files (*.jpg;*.jpeg)\u0000*.jpg;*.jpeg\u0000"
+  },
+  {
+    "id": 40163,
+    "ja": "LDT : 周期 {}秒",
+    "zh-CN": "LDT : 周期 {} 秒",
+    "en": "LDT : Interval {} sec"
+  },
+  {
+    "id": 40164,
+    "ja": "Mono 二カ国語",
+    "zh-CN": "Mono 双语",
+    "en": "Mono bilingual"
+  },
+  {
+    "id": 40165,
+    "ja": "NBIT[msg] : 周期 {}秒",
+    "zh-CN": "NBIT[msg] : 周期 {} 秒",
+    "en": "NBIT[msg] : Interval {} sec"
+  },
+  {
+    "id": 40166,
+    "ja": "NBIT[ref] : 周期 {}秒",
+    "zh-CN": "NBIT[ref] : 周期 {} 秒",
+    "en": "NBIT[ref] : Interval {} sec"
+  },
+  {
+    "id": 40167,
+    "ja": "NIT : 周期 {}秒",
+    "zh-CN": "NIT : 周期 {} 秒",
+    "en": "NIT : Interval {} sec"
+  },
+  {
+    "id": 40168,
+    "ja": "PNGファイル (*.png)\u0000*.png\u0000",
+    "zh-CN": "PNG 文件 (*.png)\u0000*.png\u0000",
+    "en": "PNG files (*.png)\u0000*.png\u0000"
+  },
+  {
+    "id": 40169,
+    "ja": "S/PDIFパススルー出力ができません。\nデバイスがパススルー出力に対応しているか、\nまたパススルー出力できるように設定されているか確認してください。",
+    "zh-CN": "无法进行 S/PDIF 直通输出。\n请确认设备是否支持直通输出，\n以及是否已正确配置直通输出。",
+    "en": "Cannot output S/PDIF passthrough.\nCheck that the device supports passthrough\nand that it is configured for passthrough output."
+  },
+  {
+    "id": 40170,
+    "ja": "S/PDIFパススルー出力エラー",
+    "zh-CN": "S/PDIF直通输出错误",
+    "en": "S/PDIF passthrough output error"
+  },
+  {
+    "id": 40171,
+    "ja": "SDTT : 周期 {}秒",
+    "zh-CN": "SDTT : 周期 {} 秒",
+    "en": "SDTT : Interval {} sec"
+  },
+  {
+    "id": 40172,
+    "ja": "SDT[actual] : 周期 {}秒",
+    "zh-CN": "SDT[actual] : 周期 {} 秒",
+    "en": "SDT[actual] : Interval {} sec"
+  },
+  {
+    "id": 40173,
+    "ja": "SDT[other] : 周期 {}秒",
+    "zh-CN": "SDT[other] : 周期 {} 秒",
+    "en": "SDT[other] : Interval {} sec"
+  },
+  {
+    "id": 40174,
+    "ja": "SI伝送パラメータ",
+    "zh-CN": "SI传输参数",
+    "en": "SI transmission parameters"
+  },
+  {
+    "id": 40175,
+    "ja": "TOTで時刻合わせを行いました。({}/{}/{} {}:{:02}:{:02})",
+    "zh-CN": "已通过TOT校时。({}/{}/{} {}:{:02}:{:02})",
+    "en": "Clock synchronized from TOT. ({}/{}/{} {}:{:02}:{:02})"
+  },
+  {
+    "id": 40176,
+    "ja": "TOT日時",
+    "zh-CN": "TOT时间",
+    "en": "TOT date/time"
+  },
+  {
+    "id": 40177,
+    "ja": "TSID {0:#04x} ({0}) / エリア {1} / ガードインターバル {2} / 伝送モード {3}",
+    "zh-CN": "TSID {0:#04x} ({0}) / 区域 {1} / 保护间隔 {2} / 传输模式 {3}",
+    "en": "TSID {0:#04x} ({0}) / Area {1} / Guard interval {2} / Transmission mode {3}"
+  },
+  {
+    "id": 40178,
+    "ja": "TSMF [53,15] 複数TS不可",
+    "zh-CN": "TSMF [53,15] 不支持多TS",
+    "en": "TSMF [53,15] Multiple TS not allowed"
+  },
+  {
+    "id": 40179,
+    "ja": "TS{0} : TSID {1:#04x} ({1}) / 周波数 {2}.{3:04} MHz / {4} / 変調 {5}",
+    "zh-CN": "TS{0} : TSID {1:#04x} ({1}) / 频率 {2}.{3:04} MHz / {4} / 调制 {5}",
+    "en": "TS{0} : TSID {1:#04x} ({1}) / Frequency {2}.{3:04} MHz / {4} / Modulation {5}"
+  },
+  {
+    "id": 40180,
+    "ja": "TS{0} : TSID {1:#04x} ({1}) / 周波数 {2}.{3:05} GHz",
+    "zh-CN": "TS{0} : TSID {1:#04x} ({1}) / 频率 {2}.{3:05} GHz",
+    "en": "TS{0} : TSID {1:#04x} ({1}) / Frequency {2}.{3:05} GHz"
+  },
+  {
+    "id": 40181,
+    "ja": "TSファイル(*.ts)\u0000*.ts\u0000すべてのファイル\u0000*.*\u0000",
+    "zh-CN": "TS 文件(*.ts)\u0000*.ts\u0000所有文件\u0000*.*\u0000",
+    "en": "TS files (*.ts)\u0000*.ts\u0000All files\u0000*.*\u0000"
+  },
+  {
+    "id": 40182,
+    "ja": "TSフィルター \"{}\" : \"{}\" をオープンできません。",
+    "zh-CN": "无法打开TS滤镜 \"{}\" : \"{}\"。",
+    "en": "TS filter \"{}\" : Cannot open \"{}\"."
+  },
+  {
+    "id": 40183,
+    "ja": "TSフィルター \"{}\" をオープンできません。",
+    "zh-CN": "无法打开TS滤镜 \"{}\"。",
+    "en": "Cannot open TS filter \"{}\"."
+  },
+  {
+    "id": 40184,
+    "ja": "TSフィルターのデフォルトデバイスがありません。",
+    "zh-CN": "没有TS滤镜的默认设备。",
+    "en": "There is no default device for the TS filter."
+  },
+  {
+    "id": 40185,
+    "ja": "TSフィルターをオープンできません。",
+    "zh-CN": "无法打开TS滤镜。",
+    "en": "Cannot open the TS filter."
+  },
+  {
+    "id": 40186,
+    "ja": "TSプロセッサー",
+    "zh-CN": "TS处理器",
+    "en": "TS Processor"
+  },
+  {
+    "id": 40187,
+    "ja": "TSプロセッサーはありません",
+    "zh-CN": "没有TS处理器",
+    "en": "No TS processor"
+  },
+  {
+    "id": 40188,
+    "ja": "TVTGetPluginInfo()関数のアドレスを取得できません。",
+    "zh-CN": "无法获取 TVTGetPluginInfo() 函数地址。",
+    "en": "Cannot get the address of TVTGetPluginInfo()."
+  },
+  {
+    "id": 40189,
+    "ja": "TVTGetVersion()関数のアドレスを取得できません。",
+    "zh-CN": "无法获取 TVTGetVersion() 函数地址。",
+    "en": "Cannot get the address of TVTGetVersion()."
+  },
+  {
+    "id": 40190,
+    "ja": "TVTInitialize()関数のアドレスを取得できません。",
+    "zh-CN": "无法获取 TVTInitialize() 函数地址。",
+    "en": "Cannot get the address of TVTInitialize()."
+  },
+  {
+    "id": 40191,
+    "ja": "TVTest は既に起動しています。\nウィンドウが見当たらない場合はタスクマネージャに隠れていますので\n強制終了させてください。",
+    "zh-CN": "TVTest 已在运行。\n若找不到窗口，可能隐藏在任务管理器中，\n请强制结束进程。",
+    "en": "TVTest is already running.\nIf you cannot find the window, it may be hidden in Task Manager.\nEnd the process from there."
+  },
+  {
+    "id": 40192,
+    "ja": "TVTest を再起動できません。",
+    "zh-CN": "无法重新启动 TVTest。",
+    "en": "Cannot restart TVTest."
+  },
+  {
+    "id": 40193,
+    "ja": "TVTestの録画ファイルの保存先の空き容量が少なくなっています。",
+    "zh-CN": "TVTest 录制文件保存位置的可用空间不足。",
+    "en": "Free space on the TVTest recording drive is running low."
+  },
+  {
+    "id": 40194,
+    "ja": "Web検索",
+    "zh-CN": "Web搜索",
+    "en": "Web search"
+  },
+  {
+    "id": 40195,
+    "ja": "Windowsのエラーメッセージ:\n",
+    "zh-CN": "Windows 错误消息:\n",
+    "en": "Windows error message:\n"
+  },
+  {
+    "id": 40196,
+    "ja": "[二] ",
+    "zh-CN": "[双] ",
+    "en": "[Dual] "
+  },
+  {
+    "id": 40197,
+    "ja": "[二][字]今日のニュース",
+    "zh-CN": "[二][字]今日新闻",
+    "en": "[Dual][CC] Today's News"
+  },
+  {
+    "id": 40198,
+    "ja": "[再]",
+    "zh-CN": "[重播]",
+    "en": "[Rerun]"
+  },
+  {
+    "id": 40199,
+    "ja": "[新]",
+    "zh-CN": "[新]",
+    "en": "[New]"
+  },
+  {
+    "id": 40200,
+    "ja": "\\(バックスラッシュ)区切り",
+    "zh-CN": "\\(反斜杠)分隔",
+    "en": "\\(backslash) separator"
+  },
+  {
+    "id": 40201,
+    "ja": "iEPGファイル",
+    "zh-CN": "iEPG文件",
+    "en": "iEPG file"
+  },
+  {
+    "id": 40202,
+    "ja": "iEPGファイルの書き出しができません。",
+    "zh-CN": "无法写入 iEPG 文件。",
+    "en": "Cannot write the iEPG file."
+  },
+  {
+    "id": 40203,
+    "ja": "iEPG関連付け実行",
+    "zh-CN": "执行iEPG关联程序",
+    "en": "Run iEPG association"
+  },
+  {
+    "id": 40204,
+    "ja": "{0}\r\nサービス: {1} ({1:#04x})\r\nネットワークID: {2} ({2:#04x})\r\nTSID: {3} ({3:#04x})",
+    "zh-CN": "{0}\r\n服务: {1} ({1:#04x})\r\n网络ID: {2} ({2:#04x})\r\nTSID: {3} ({3:#04x})",
+    "en": "{0}\r\nService: {1} ({1:#04x})\r\nNetwork ID: {2} ({2:#04x})\r\nTSID: {3} ({3:#04x})"
+  },
+  {
+    "id": 40205,
+    "ja": "{0} のデコーダが見付からないため、{0} の映像は再生できません。\n映像を再生するにはデコーダをインストールしてください。",
+    "zh-CN": "未找到 {0} 解码器，无法播放 {0} 视频。\n请安装解码器以播放视频。",
+    "en": "The {0} decoder was not found, so {0} video cannot be played.\nInstall a decoder to play the video."
+  },
+  {
+    "id": 40206,
+    "ja": "{:02}時～",
+    "zh-CN": "{:02}时～",
+    "en": "{:02}:00-"
+  },
+  {
+    "id": 40207,
+    "ja": "{} で検索",
+    "zh-CN": "用{}搜索",
+    "en": "Search with {}"
+  },
+  {
+    "id": 40208,
+    "ja": "{} に一致する番組",
+    "zh-CN": "匹配 {} 的节目",
+    "en": "Programs matching {}"
+  },
+  {
+    "id": 40209,
+    "ja": "{} のTVTFinalize()関数のアドレスを取得できません。",
+    "zh-CN": "无法获取 {} 的 TVTFinalize() 函数地址。",
+    "en": "Cannot get the address of {} TVTFinalize()."
+  },
+  {
+    "id": 40210,
+    "ja": "{} のチャンネルスキャン結果を\n以下の BonDriver にも反映させますか？\n\n",
+    "zh-CN": "是否将 {} 的频道扫描结果\n也应用到以下 BonDriver?\n\n",
+    "en": "Apply the channel scan results for {}\nto the following BonDriver as well?\n\n"
+  },
+  {
+    "id": 40211,
+    "ja": "{} の終了処理を行っています...",
+    "zh-CN": "正在执行 {} 的结束处理...",
+    "en": "Shutting down {}..."
+  },
+  {
+    "id": 40212,
+    "ja": "{} は除外指定されているため読み込まれません。",
+    "zh-CN": "{} 已被排除，不会加载。",
+    "en": "{} is excluded and will not be loaded."
+  },
+  {
+    "id": 40213,
+    "ja": "{} を解放しました。",
+    "zh-CN": "已释放 {}。",
+    "en": "Released {}."
+  },
+  {
+    "id": 40214,
+    "ja": "{} を読み込みました。",
+    "zh-CN": "已加载 {}。",
+    "en": "Loaded {}."
+  },
+  {
+    "id": 40215,
+    "ja": "{} 個選択",
+    "zh-CN": "已选{}项",
+    "en": "{} selected"
+  },
+  {
+    "id": 40216,
+    "ja": "{} 有効/無効",
+    "zh-CN": "{} 启用/禁用",
+    "en": "{} Enable/Disable"
+  },
+  {
+    "id": 40217,
+    "ja": "{} 秒",
+    "zh-CN": "{} 秒",
+    "en": "{} seconds"
+  },
+  {
+    "id": 40218,
+    "ja": "{}/{}({}) {}時",
+    "zh-CN": "{}/{}({}) {}时",
+    "en": "{}/{}({}) {}:00"
+  },
+  {
+    "id": 40219,
+    "ja": "{}{}: 映像{}",
+    "zh-CN": "{}{}: 视频{}",
+    "en": "{}{}: Video{}"
+  },
+  {
+    "id": 40220,
+    "ja": "{}{}{}/{}({}) {}時～",
+    "zh-CN": "{}{}{}/{}({}) {}时～",
+    "en": "{}{}{}/{}({}) {}:00-"
+  },
+  {
+    "id": 40221,
+    "ja": "{}チャンネルのうち、{}回のチャンネル変更が BonDriver に受け付けられませんでした。\n(受信できるチャンネルが全てスキャンできていれば問題はありません)",
+    "zh-CN": "共{}个频道中，有{}次切台请求未被 BonDriver 接受。\n(只要可接收的频道都已扫出即无问题)",
+    "en": "Of {} channels, {} channel changes were rejected by BonDriver.\n(This is not a problem if every receivable channel was scanned.)"
+  },
+  {
+    "id": 40222,
+    "ja": "{}時",
+    "zh-CN": "{}时",
+    "en": "{}:00"
+  },
+  {
+    "id": 40223,
+    "ja": "{}時～",
+    "zh-CN": "{}时～",
+    "en": "{}:00-"
+  },
+  {
+    "id": 40224,
+    "ja": "※コマンドラインで指定",
+    "zh-CN": "※已由命令行指定",
+    "en": "* Specified on the command line"
+  },
+  {
+    "id": 40225,
+    "ja": "■ <録画>",
+    "zh-CN": "■ <录制>",
+    "en": "■ <Recording>"
+  },
+  {
+    "id": 40226,
+    "ja": "■ <録画していません>",
+    "zh-CN": "■ <未在录制>",
+    "en": "■ <Not recording>"
+  },
+  {
+    "id": 40227,
+    "ja": "■ 録画待機",
+    "zh-CN": "■ 录制待机",
+    "en": "■ Record standby"
+  },
+  {
+    "id": 40228,
+    "ja": "■録画停止",
+    "zh-CN": "■停止录制",
+    "en": "■ Stop recording"
+  },
+  {
+    "id": 40229,
+    "ja": "●録画",
+    "zh-CN": "●录制",
+    "en": "● Record"
+  },
+  {
+    "id": 40230,
+    "ja": "　<区切り>",
+    "zh-CN": "　<分隔符>",
+    "en": "　<Separator>"
+  },
+  {
+    "id": 40231,
+    "ja": "お気に入り",
+    "zh-CN": "收藏夹",
+    "en": "Favorites"
+  },
+  {
+    "id": 40232,
+    "ja": "お気に入りチャンネル",
+    "zh-CN": "收藏夹频道",
+    "en": "Favorite channels"
+  },
+  {
+    "id": 40233,
+    "ja": "お気に入りチャンネル更新 : {} -> {} / NID {} -> {} / TSID {:04x} -> {:04x} / SID {} -> {}\n",
+    "zh-CN": "收藏频道更新 : {} -> {} / NID {} -> {} / TSID {:04x} -> {:04x} / SID {} -> {}\n",
+    "en": "Favorite channel updated : {} -> {} / NID {} -> {} / TSID {:04x} -> {:04x} / SID {} -> {}\n"
+  },
+  {
+    "id": 40234,
+    "ja": "お知らせ",
+    "zh-CN": "通知",
+    "en": "Notice"
+  },
+  {
+    "id": 40235,
+    "ja": "お願い",
+    "zh-CN": "提示",
+    "en": "Please note"
+  },
+  {
+    "id": 40236,
+    "ja": "この BonDriver はプリセットとチャンネルが異なっている可能性があります。\nプリセットを使用せずに、スキャンを行うことをお勧めします。\nプリセットを読み込みますか？",
+    "zh-CN": "此 BonDriver 的频道可能与预设不同。\n建议不使用预设而进行频道扫描。\n确定要读取预设吗?",
+    "en": "This BonDriver may not match the preset channels.\nScanning without using the preset is recommended.\nLoad the preset?"
+  },
+  {
+    "id": 40237,
+    "ja": "このチャンネルは放送休止中です",
+    "zh-CN": "该频道当前停播",
+    "en": "This channel is off the air"
+  },
+  {
+    "id": 40238,
+    "ja": "このチューニング空間にはチャンネルがありません。\n正しいチューニング空間が選択されているか、\nチューナーが正しく設定されているか確認してください。",
+    "zh-CN": "此调谐空间中没有频道。\n请确认是否选择了正确的调谐空间，\n以及调谐器设置是否正确。",
+    "en": "There are no channels in this tuning space.\nCheck that the correct tuning space is selected\nand that the tuner is configured correctly."
+  },
+  {
+    "id": 40239,
+    "ja": "この番組表から",
+    "zh-CN": "从当前节目表中",
+    "en": "From this Program Guide"
+  },
+  {
+    "id": 40240,
+    "ja": "ごめん",
+    "zh-CN": "抱歉",
+    "en": "Sorry"
+  },
+  {
+    "id": 40241,
+    "ja": "すべて",
+    "zh-CN": "全部",
+    "en": "All"
+  },
+  {
+    "id": 40242,
+    "ja": "すべてのチャンネル",
+    "zh-CN": "所有频道",
+    "en": "All channels"
+  },
+  {
+    "id": 40243,
+    "ja": "すべてのファイル\u0000*.*\u0000",
+    "zh-CN": "所有文件\u0000*.*\u0000",
+    "en": "All files\u0000*.*\u0000"
+  },
+  {
+    "id": 40244,
+    "ja": "すべての番組",
+    "zh-CN": "所有节目",
+    "en": "All programs"
+  },
+  {
+    "id": 40245,
+    "ja": "すべて解除",
+    "zh-CN": "全部取消",
+    "en": "Clear all"
+  },
+  {
+    "id": 40246,
+    "ja": "すべて選択",
+    "zh-CN": "全选",
+    "en": "Select all"
+  },
+  {
+    "id": 40247,
+    "ja": "すべて選択(&A)",
+    "zh-CN": "全选(&A)",
+    "en": "Select all(&A)"
+  },
+  {
+    "id": 40248,
+    "ja": "その他",
+    "zh-CN": "其他",
+    "en": "Other"
+  },
+  {
+    "id": 40249,
+    "ja": "つ",
+    "zh-CN": "个",
+    "en": ""
+  },
+  {
+    "id": 40250,
+    "ja": "なし",
+    "zh-CN": "无",
+    "en": "None"
+  },
+  {
+    "id": 40251,
+    "ja": "やり直し",
+    "zh-CN": "重做",
+    "en": "Redo"
+  },
+  {
+    "id": 40252,
+    "ja": "アイコンと文字",
+    "zh-CN": "图标和文字",
+    "en": "Icons and text"
+  },
+  {
+    "id": 40253,
+    "ja": "アイコンのみ",
+    "zh-CN": "仅图标",
+    "en": "Icons only"
+  },
+  {
+    "id": 40254,
+    "ja": "アウトライン",
+    "zh-CN": "轮廓",
+    "en": "Outline"
+  },
+  {
+    "id": 40255,
+    "ja": "アフテレ1",
+    "zh-CN": "示例台1",
+    "en": "Sample Ch. 1"
+  },
+  {
+    "id": 40256,
+    "ja": "アフリカ中央テレビ",
+    "zh-CN": "示例电视台",
+    "en": "Sample Station"
+  },
+  {
+    "id": 40257,
+    "ja": "アンチエイリアシングなし",
+    "zh-CN": "无抗锯齿",
+    "en": "No anti-aliasing"
+  },
+  {
+    "id": 40258,
+    "ja": "イベント",
+    "zh-CN": "活动",
+    "en": "Event"
+  },
+  {
+    "id": 40259,
+    "ja": "イベントID",
+    "zh-CN": "事件ID",
+    "en": "Event ID"
+  },
+  {
+    "id": 40260,
+    "ja": "インデックス",
+    "zh-CN": "索引",
+    "en": "Index"
+  },
+  {
+    "id": 40261,
+    "ja": "ウィンドウ アクティブ細枠",
+    "zh-CN": "窗口 活动细边框",
+    "en": "Window active thin border"
+  },
+  {
+    "id": 40262,
+    "ja": "ウィンドウ アクティブ細枠の境界",
+    "zh-CN": "窗口 活动细边框边界",
+    "en": "Window active thin border edge"
+  },
+  {
+    "id": 40263,
+    "ja": "ウィンドウ 細枠",
+    "zh-CN": "窗口 细边框",
+    "en": "Window thin border"
+  },
+  {
+    "id": 40264,
+    "ja": "ウィンドウ 細枠の境界",
+    "zh-CN": "窗口 细边框边界",
+    "en": "Window thin border edge"
+  },
+  {
+    "id": 40265,
+    "ja": "ウィンドウが作成できません。",
+    "zh-CN": "无法创建窗口。",
+    "en": "Cannot create the window."
+  },
+  {
+    "id": 40266,
+    "ja": "ウィンドウを閉じています...",
+    "zh-CN": "正在关闭窗口...",
+    "en": "Closing window..."
+  },
+  {
+    "id": 40267,
+    "ja": "エラー",
+    "zh-CN": "错误",
+    "en": "Error"
+  },
+  {
+    "id": 40268,
+    "ja": "オフ",
+    "zh-CN": "关闭",
+    "en": "Off"
+  },
+  {
+    "id": 40269,
+    "ja": "オン",
+    "zh-CN": "开启",
+    "en": "On"
+  },
+  {
+    "id": 40270,
+    "ja": "キャプチャ",
+    "zh-CN": "截图",
+    "en": "Capture"
+  },
+  {
+    "id": 40271,
+    "ja": "キャプチャの保存先フォルダ \"{}\" を作成できません。",
+    "zh-CN": "无法创建截图保存文件夹 \"{}\"。",
+    "en": "Cannot create the capture save folder \"{}\"."
+  },
+  {
+    "id": 40272,
+    "ja": "キャプチャ画像の保存先フォルダ \"{}\" がありません。\n作成しますか?",
+    "zh-CN": "截图保存文件夹 \"{}\" 不存在。\n要创建吗?",
+    "en": "The capture save folder \"{}\" does not exist.\nCreate it?"
+  },
+  {
+    "id": 40273,
+    "ja": "キャンセル",
+    "zh-CN": "取消",
+    "en": "Cancel"
+  },
+  {
+    "id": 40274,
+    "ja": "キー",
+    "zh-CN": "按键",
+    "en": "Key"
+  },
+  {
+    "id": 40275,
+    "ja": "キーワード",
+    "zh-CN": "关键词",
+    "en": "Keyword"
+  },
+  {
+    "id": 40276,
+    "ja": "キーワード検索設定を読み込んでいます...",
+    "zh-CN": "正在读取关键词搜索设置...",
+    "en": "Loading keyword search settings..."
+  },
+  {
+    "id": 40277,
+    "ja": "キー割り当て",
+    "zh-CN": "快捷键设置",
+    "en": "Keyboard shortcuts"
+  },
+  {
+    "id": 40278,
+    "ja": "クリップボードにデータを設定できません。",
+    "zh-CN": "无法将数据写入剪贴板。",
+    "en": "Cannot set clipboard data."
+  },
+  {
+    "id": 40279,
+    "ja": "コピー",
+    "zh-CN": "复制",
+    "en": "Copy"
+  },
+  {
+    "id": 40280,
+    "ja": "コピー(&C)",
+    "zh-CN": "复制(&C)",
+    "en": "Copy(&C)"
+  },
+  {
+    "id": 40281,
+    "ja": "コマンド",
+    "zh-CN": "命令",
+    "en": "Command"
+  },
+  {
+    "id": 40282,
+    "ja": "コマンドラインから録画指定されました。",
+    "zh-CN": "已通过命令行指定录制。",
+    "en": "Recording was requested from the command line."
+  },
+  {
+    "id": 40283,
+    "ja": "コマンドラインから録画指定されました。({} 秒後開始)",
+    "zh-CN": "已通过命令行指定录制。({} 秒后开始)",
+    "en": "Recording was requested from the command line. (Starts in {} seconds)"
+  },
+  {
+    "id": 40284,
+    "ja": "コマンドラインから録画指定されました。({}/{}/{} {}:{:02}:{:02} 開始)",
+    "zh-CN": "已通过命令行指定录制。({}/{}/{} {}:{:02}:{:02} 开始)",
+    "en": "Recording was requested from the command line. (Starts {}/{}/{} {}:{:02}:{:02})"
+  },
+  {
+    "id": 40285,
+    "ja": "コマンドラインで指定されたチャンネルが見付かりません。",
+    "zh-CN": "未找到命令行指定的频道。",
+    "en": "The channel specified on the command line was not found."
+  },
+  {
+    "id": 40286,
+    "ja": "コマンドラインオプション : {}",
+    "zh-CN": "命令行选项 : {}",
+    "en": "Command-line option : {}"
+  },
+  {
+    "id": 40287,
+    "ja": "コマンドラインオプションでEPG情報を取得しないように指定されているため、\n番組表の取得ができません。",
+    "zh-CN": "命令行选项指定了不获取EPG信息，\n因此无法获取节目表。",
+    "en": "The Program Guide cannot be obtained because a command-line option\ndisables EPG information retrieval."
+  },
+  {
+    "id": 40288,
+    "ja": "サイズを変えない",
+    "zh-CN": "不改变尺寸",
+    "en": "Do not change size"
+  },
+  {
+    "id": 40289,
+    "ja": "サイドバー",
+    "zh-CN": "侧边栏",
+    "en": "Side Bar"
+  },
+  {
+    "id": 40290,
+    "ja": "サイドバー アイコン",
+    "zh-CN": "侧边栏 图标",
+    "en": "Side Bar icon"
+  },
+  {
+    "id": 40291,
+    "ja": "サイドバー チェックアイコン",
+    "zh-CN": "侧边栏 勾选图标",
+    "en": "Side Bar check icon"
+  },
+  {
+    "id": 40292,
+    "ja": "サイドバー チェック外枠",
+    "zh-CN": "侧边栏 勾选边框",
+    "en": "Side Bar check border"
+  },
+  {
+    "id": 40293,
+    "ja": "サイドバー チェック背景1",
+    "zh-CN": "侧边栏 勾选背景1",
+    "en": "Side Bar check background 1"
+  },
+  {
+    "id": 40294,
+    "ja": "サイドバー チェック背景2",
+    "zh-CN": "侧边栏 勾选背景2",
+    "en": "Side Bar check background 2"
+  },
+  {
+    "id": 40295,
+    "ja": "サイドバー 外枠",
+    "zh-CN": "侧边栏 边框",
+    "en": "Side Bar border"
+  },
+  {
+    "id": 40296,
+    "ja": "サイドバー 背景1",
+    "zh-CN": "侧边栏 背景1",
+    "en": "Side Bar background 1"
+  },
+  {
+    "id": 40297,
+    "ja": "サイドバー 背景2",
+    "zh-CN": "侧边栏 背景2",
+    "en": "Side Bar background 2"
+  },
+  {
+    "id": 40298,
+    "ja": "サイドバー 選択アイコン",
+    "zh-CN": "侧边栏 选中图标",
+    "en": "Side Bar selected icon"
+  },
+  {
+    "id": 40299,
+    "ja": "サイドバー 選択外枠",
+    "zh-CN": "侧边栏 选中边框",
+    "en": "Side Bar selected border"
+  },
+  {
+    "id": 40300,
+    "ja": "サイドバー 選択背景1",
+    "zh-CN": "侧边栏 选中背景1",
+    "en": "Side Bar selected background 1"
+  },
+  {
+    "id": 40301,
+    "ja": "サイドバー 選択背景2",
+    "zh-CN": "侧边栏 选中背景2",
+    "en": "Side Bar selected background 2"
+  },
+  {
+    "id": 40302,
+    "ja": "サイドバー 項目外枠",
+    "zh-CN": "侧边栏 项目边框",
+    "en": "Side Bar item border"
+  },
+  {
+    "id": 40303,
+    "ja": "サスペンドからの復帰通知を受けました。",
+    "zh-CN": "收到从休眠恢复的通知。",
+    "en": "Received a resume-from-suspend notification."
+  },
+  {
+    "id": 40304,
+    "ja": "サスペンドへの移行通知を受けました。",
+    "zh-CN": "收到进入休眠的通知。",
+    "en": "Received a suspend notification."
+  },
+  {
+    "id": 40305,
+    "ja": "サブ{}",
+    "zh-CN": "子{}",
+    "en": "Sub{}"
+  },
+  {
+    "id": 40306,
+    "ja": "サービス",
+    "zh-CN": "服务",
+    "en": "Service"
+  },
+  {
+    "id": 40307,
+    "ja": "サービス {} \"{}\" が TS {:#04x} から {:#04x} に移動しました。",
+    "zh-CN": "服务 {} \"{}\" 已从 TS {:#04x} 移动到 {:#04x}。",
+    "en": "Service {} \"{}\" moved from TS {:#04x} to {:#04x}."
+  },
+  {
+    "id": 40308,
+    "ja": "サービス {} \"{}\" の TS {:#04x} から {:#04x} への移動を検出しましたが、移動先 TS が見付かりません。",
+    "zh-CN": "检测到服务 {} \"{}\" 从 TS {:#04x} 移动到 {:#04x}，但未找到目标 TS。",
+    "en": "Detected that service {} \"{}\" moved from TS {:#04x} to {:#04x}, but the destination TS was not found."
+  },
+  {
+    "id": 40309,
+    "ja": "サービス {} \"{}\" は削除されました。",
+    "zh-CN": "服务 {} \"{}\" 已被删除。",
+    "en": "Service {} \"{}\" was removed."
+  },
+  {
+    "id": 40310,
+    "ja": "サービスID",
+    "zh-CN": "服务ID",
+    "en": "Service ID"
+  },
+  {
+    "id": 40311,
+    "ja": "サービス{0} ({1}) : SID {2:#04x} ({2}) / Type {3:#02x} / CA {4}",
+    "zh-CN": "服务{0} ({1}) : SID {2:#04x} ({2}) / 类型 {3:#02x} / CA {4}",
+    "en": "Service{0} ({1}) : SID {2:#04x} ({2}) / Type {3:#02x} / CA {4}"
+  },
+  {
+    "id": 40312,
+    "ja": "サービス{0} : SID {1:#04x} ({1}) / Type {2:#02x}",
+    "zh-CN": "服务{0} : SID {1:#04x} ({1}) / 类型 {2:#02x}",
+    "en": "Service{0} : SID {1:#04x} ({1}) / Type {2:#02x}"
+  },
+  {
+    "id": 40313,
+    "ja": "サービス{}",
+    "zh-CN": "服务{}",
+    "en": "Service{}"
+  },
+  {
+    "id": 40314,
+    "ja": "サービスを変更しました。(SID {})",
+    "zh-CN": "已切换服务。(SID {})",
+    "en": "Service changed. (SID {})"
+  },
+  {
+    "id": 40315,
+    "ja": "サービスを選択します(SID {})...",
+    "zh-CN": "正在选择服务(SID {})...",
+    "en": "Selecting service (SID {})..."
+  },
+  {
+    "id": 40316,
+    "ja": "サービスを選択します...",
+    "zh-CN": "正在选择服务...",
+    "en": "Selecting service..."
+  },
+  {
+    "id": 40317,
+    "ja": "サービスを選択できません。",
+    "zh-CN": "无法选择服务。",
+    "en": "Cannot select the service."
+  },
+  {
+    "id": 40318,
+    "ja": "サービス名",
+    "zh-CN": "服务名称",
+    "en": "Service name"
+  },
+  {
+    "id": 40319,
+    "ja": "サービス名 / 番組名 - ",
+    "zh-CN": "服务名 / 节目名 - ",
+    "en": "Service name / Program title - "
+  },
+  {
+    "id": 40320,
+    "ja": "サービス名 / 番組時間 番組名 - ",
+    "zh-CN": "服务名 / 节目时间 节目名 - ",
+    "en": "Service name / Program time Program title - "
+  },
+  {
+    "id": 40321,
+    "ja": "システムデフォルト",
+    "zh-CN": "系统默认",
+    "en": "System default"
+  },
+  {
+    "id": 40322,
+    "ja": "ジャンプリストアイコンフォルダ \"{}\" が作成できません。",
+    "zh-CN": "无法创建跳转列表图标文件夹 \"{}\"。",
+    "en": "Cannot create the Jump List icon folder \"{}\"."
+  },
+  {
+    "id": 40323,
+    "ja": "ジャンプリストアイコンフォルダ \"{}\" を作成しました。",
+    "zh-CN": "已创建跳转列表图标文件夹 \"{}\"。",
+    "en": "Created the Jump List icon folder \"{}\"."
+  },
+  {
+    "id": 40324,
+    "ja": "ジャンル",
+    "zh-CN": "分类",
+    "en": "Genre"
+  },
+  {
+    "id": 40325,
+    "ja": "スキャン結果",
+    "zh-CN": "扫描结果",
+    "en": "Scan results"
+  },
+  {
+    "id": 40326,
+    "ja": "スタイル設定を \"{}\" から読み込みます...",
+    "zh-CN": "正在从 \"{}\" 读取样式设置...",
+    "en": "Loading style settings from \"{}\"..."
+  },
+  {
+    "id": 40327,
+    "ja": "ステータスバー",
+    "zh-CN": "状态栏",
+    "en": "Status Bar"
+  },
+  {
+    "id": 40328,
+    "ja": "ステータスバー 下段外枠",
+    "zh-CN": "状态栏 下栏边框",
+    "en": "Status Bar lower border"
+  },
+  {
+    "id": 40329,
+    "ja": "ステータスバー 下段文字",
+    "zh-CN": "状态栏 下栏文字",
+    "en": "Status Bar lower text"
+  },
+  {
+    "id": 40330,
+    "ja": "ステータスバー 下段背景1",
+    "zh-CN": "状态栏 下栏背景1",
+    "en": "Status Bar lower background 1"
+  },
+  {
+    "id": 40331,
+    "ja": "ステータスバー 下段背景2",
+    "zh-CN": "状态栏 下栏背景2",
+    "en": "Status Bar lower background 2"
+  },
+  {
+    "id": 40332,
+    "ja": "ステータスバー 外枠",
+    "zh-CN": "状态栏 边框",
+    "en": "Status Bar border"
+  },
+  {
+    "id": 40333,
+    "ja": "ステータスバー 文字",
+    "zh-CN": "状态栏 文字",
+    "en": "Status Bar text"
+  },
+  {
+    "id": 40334,
+    "ja": "ステータスバー 番組経過時間バー1",
+    "zh-CN": "状态栏 节目进度条1",
+    "en": "Status Bar program progress bar 1"
+  },
+  {
+    "id": 40335,
+    "ja": "ステータスバー 番組経過時間バー2",
+    "zh-CN": "状态栏 节目进度条2",
+    "en": "Status Bar program progress bar 2"
+  },
+  {
+    "id": 40336,
+    "ja": "ステータスバー 番組経過時間バー外枠",
+    "zh-CN": "状态栏 节目进度条边框",
+    "en": "Status Bar program progress bar border"
+  },
+  {
+    "id": 40337,
+    "ja": "ステータスバー 番組経過時間外枠",
+    "zh-CN": "状态栏 节目已播时间边框",
+    "en": "Status Bar program elapsed time border"
+  },
+  {
+    "id": 40338,
+    "ja": "ステータスバー 番組経過時間背景1",
+    "zh-CN": "状态栏 节目已播时间背景1",
+    "en": "Status Bar program elapsed time background 1"
+  },
+  {
+    "id": 40339,
+    "ja": "ステータスバー 番組経過時間背景2",
+    "zh-CN": "状态栏 节目已播时间背景2",
+    "en": "Status Bar program elapsed time background 2"
+  },
+  {
+    "id": 40340,
+    "ja": "ステータスバー 背景1",
+    "zh-CN": "状态栏 背景1",
+    "en": "Status Bar background 1"
+  },
+  {
+    "id": 40341,
+    "ja": "ステータスバー 背景2",
+    "zh-CN": "状态栏 背景2",
+    "en": "Status Bar background 2"
+  },
+  {
+    "id": 40342,
+    "ja": "ステータスバー 選択外枠",
+    "zh-CN": "状态栏 选中边框",
+    "en": "Status Bar selected border"
+  },
+  {
+    "id": 40343,
+    "ja": "ステータスバー 選択文字",
+    "zh-CN": "状态栏 选中文字",
+    "en": "Status Bar selected text"
+  },
+  {
+    "id": 40344,
+    "ja": "ステータスバー 選択背景1",
+    "zh-CN": "状态栏 选中背景1",
+    "en": "Status Bar selected background 1"
+  },
+  {
+    "id": 40345,
+    "ja": "ステータスバー 選択背景2",
+    "zh-CN": "状态栏 选中背景2",
+    "en": "Status Bar selected background 2"
+  },
+  {
+    "id": 40346,
+    "ja": "ステータスバー 録画●",
+    "zh-CN": "状态栏 录制●",
+    "en": "Status Bar record ●"
+  },
+  {
+    "id": 40347,
+    "ja": "ステータスバー 項目外枠",
+    "zh-CN": "状态栏 项目边框",
+    "en": "Status Bar item border"
+  },
+  {
+    "id": 40348,
+    "ja": "ストリームID",
+    "zh-CN": "流ID",
+    "en": "Stream ID"
+  },
+  {
+    "id": 40349,
+    "ja": "ストリームの変化を検知しました。(TSID {} / SID {})",
+    "zh-CN": "检测到流变化。(TSID {} / SID {})",
+    "en": "Stream change detected. (TSID {} / SID {})"
+  },
+  {
+    "id": 40350,
+    "ja": "スペルチェック",
+    "zh-CN": "拼写检查",
+    "en": "Spell check"
+  },
+  {
+    "id": 40351,
+    "ja": "セグメント数 {} / 周期 {}秒",
+    "zh-CN": "段数 {} / 周期 {}秒",
+    "en": "Segments {} / Interval {} sec"
+  },
+  {
+    "id": 40352,
+    "ja": "タイトルバー アイコン",
+    "zh-CN": "标题栏 图标",
+    "en": "Title Bar icon"
+  },
+  {
+    "id": 40353,
+    "ja": "タイトルバー アイコン外枠",
+    "zh-CN": "标题栏 图标边框",
+    "en": "Title Bar icon border"
+  },
+  {
+    "id": 40354,
+    "ja": "タイトルバー アイコン背景1",
+    "zh-CN": "标题栏 图标背景1",
+    "en": "Title Bar icon background 1"
+  },
+  {
+    "id": 40355,
+    "ja": "タイトルバー アイコン背景2",
+    "zh-CN": "标题栏 图标背景2",
+    "en": "Title Bar icon background 2"
+  },
+  {
+    "id": 40356,
+    "ja": "タイトルバー 外枠",
+    "zh-CN": "标题栏 边框",
+    "en": "Title Bar border"
+  },
+  {
+    "id": 40357,
+    "ja": "タイトルバー 文字",
+    "zh-CN": "标题栏 文字",
+    "en": "Title Bar text"
+  },
+  {
+    "id": 40358,
+    "ja": "タイトルバー 文字外枠",
+    "zh-CN": "标题栏 文字边框",
+    "en": "Title Bar text border"
+  },
+  {
+    "id": 40359,
+    "ja": "タイトルバー 背景1",
+    "zh-CN": "标题栏 背景1",
+    "en": "Title Bar background 1"
+  },
+  {
+    "id": 40360,
+    "ja": "タイトルバー 背景2",
+    "zh-CN": "标题栏 背景2",
+    "en": "Title Bar background 2"
+  },
+  {
+    "id": 40361,
+    "ja": "タイトルバー 選択アイコン",
+    "zh-CN": "标题栏 选中图标",
+    "en": "Title Bar selected icon"
+  },
+  {
+    "id": 40362,
+    "ja": "タイトルバー 選択アイコン外枠",
+    "zh-CN": "标题栏 选中图标边框",
+    "en": "Title Bar selected icon border"
+  },
+  {
+    "id": 40363,
+    "ja": "タイトルバー 選択背景1",
+    "zh-CN": "标题栏 选中背景1",
+    "en": "Title Bar selected background 1"
+  },
+  {
+    "id": 40364,
+    "ja": "タイトルバー 選択背景2",
+    "zh-CN": "标题栏 选中背景2",
+    "en": "Title Bar selected background 2"
+  },
+  {
+    "id": 40365,
+    "ja": "タイムアウトのためチャンネル変更ができません。",
+    "zh-CN": "因超时无法切换频道。",
+    "en": "Cannot change the channel because of a timeout."
+  },
+  {
+    "id": 40366,
+    "ja": "チャンネル",
+    "zh-CN": "频道",
+    "en": "Channel"
+  },
+  {
+    "id": 40367,
+    "ja": "チャンネル {}/{} をスキャンしています... (残り時間 {}:{:02})",
+    "zh-CN": "正在扫描频道 {}/{}... (剩余时间 {}:{:02})",
+    "en": "Scanning channel {}/{}... (Time remaining {}:{:02})"
+  },
+  {
+    "id": 40368,
+    "ja": "チャンネル+",
+    "zh-CN": "频道+",
+    "en": "Channel+"
+  },
+  {
+    "id": 40369,
+    "ja": "チャンネル-",
+    "zh-CN": "频道-",
+    "en": "Channel-"
+  },
+  {
+    "id": 40370,
+    "ja": "チャンネルが検出できませんでした。",
+    "zh-CN": "未能检测到频道。",
+    "en": "No channels were detected."
+  },
+  {
+    "id": 40371,
+    "ja": "チャンネルスキャン",
+    "zh-CN": "频道扫描",
+    "en": "Channel Scan"
+  },
+  {
+    "id": 40372,
+    "ja": "チャンネルスキャンの確認",
+    "zh-CN": "确认频道扫描",
+    "en": "Confirm Channel Scan"
+  },
+  {
+    "id": 40373,
+    "ja": "チャンネルスキャンスレッドを強制終了します。",
+    "zh-CN": "正在强制终止频道扫描线程。",
+    "en": "Forcing the Channel Scan thread to stop."
+  },
+  {
+    "id": 40374,
+    "ja": "チャンネルパネル 局名外枠",
+    "zh-CN": "频道面板 台名边框",
+    "en": "Channel Panel station name border"
+  },
+  {
+    "id": 40375,
+    "ja": "チャンネルパネル 局名文字",
+    "zh-CN": "频道面板 台名文字",
+    "en": "Channel Panel station name text"
+  },
+  {
+    "id": 40376,
+    "ja": "チャンネルパネル 局名背景1",
+    "zh-CN": "频道面板 台名背景1",
+    "en": "Channel Panel station name background 1"
+  },
+  {
+    "id": 40377,
+    "ja": "チャンネルパネル 局名背景2",
+    "zh-CN": "频道面板 台名背景2",
+    "en": "Channel Panel station name background 2"
+  },
+  {
+    "id": 40378,
+    "ja": "チャンネルパネル 注目マーク外枠",
+    "zh-CN": "频道面板 关注标记边框",
+    "en": "Channel Panel featured mark border"
+  },
+  {
+    "id": 40379,
+    "ja": "チャンネルパネル 注目マーク背景1",
+    "zh-CN": "频道面板 关注标记背景1",
+    "en": "Channel Panel featured mark background 1"
+  },
+  {
+    "id": 40380,
+    "ja": "チャンネルパネル 注目マーク背景2",
+    "zh-CN": "频道面板 关注标记背景2",
+    "en": "Channel Panel featured mark background 2"
+  },
+  {
+    "id": 40381,
+    "ja": "チャンネルパネル 現在局名外枠",
+    "zh-CN": "频道面板 当前台名边框",
+    "en": "Channel Panel current station name border"
+  },
+  {
+    "id": 40382,
+    "ja": "チャンネルパネル 現在局名文字",
+    "zh-CN": "频道面板 当前台名文字",
+    "en": "Channel Panel current station name text"
+  },
+  {
+    "id": 40383,
+    "ja": "チャンネルパネル 現在局名背景1",
+    "zh-CN": "频道面板 当前台名背景1",
+    "en": "Channel Panel current station name background 1"
+  },
+  {
+    "id": 40384,
+    "ja": "チャンネルパネル 現在局名背景2",
+    "zh-CN": "频道面板 当前台名背景2",
+    "en": "Channel Panel current station name background 2"
+  },
+  {
+    "id": 40385,
+    "ja": "チャンネルパネル 番組名1外枠",
+    "zh-CN": "频道面板 节目名1边框",
+    "en": "Channel Panel program title 1 border"
+  },
+  {
+    "id": 40386,
+    "ja": "チャンネルパネル 番組名1文字",
+    "zh-CN": "频道面板 节目名1文字",
+    "en": "Channel Panel program title 1 text"
+  },
+  {
+    "id": 40387,
+    "ja": "チャンネルパネル 番組名1背景1",
+    "zh-CN": "频道面板 节目名1背景1",
+    "en": "Channel Panel program title 1 background 1"
+  },
+  {
+    "id": 40388,
+    "ja": "チャンネルパネル 番組名1背景2",
+    "zh-CN": "频道面板 节目名1背景2",
+    "en": "Channel Panel program title 1 background 2"
+  },
+  {
+    "id": 40389,
+    "ja": "チャンネルパネル 番組名2外枠",
+    "zh-CN": "频道面板 节目名2边框",
+    "en": "Channel Panel program title 2 border"
+  },
+  {
+    "id": 40390,
+    "ja": "チャンネルパネル 番組名2文字",
+    "zh-CN": "频道面板 节目名2文字",
+    "en": "Channel Panel program title 2 text"
+  },
+  {
+    "id": 40391,
+    "ja": "チャンネルパネル 番組名2背景1",
+    "zh-CN": "频道面板 节目名2背景1",
+    "en": "Channel Panel program title 2 background 1"
+  },
+  {
+    "id": 40392,
+    "ja": "チャンネルパネル 番組名2背景2",
+    "zh-CN": "频道面板 节目名2背景2",
+    "en": "Channel Panel program title 2 background 2"
+  },
+  {
+    "id": 40393,
+    "ja": "チャンネルパネル 番組経過時間バー1",
+    "zh-CN": "频道面板 节目进度条1",
+    "en": "Channel Panel program progress bar 1"
+  },
+  {
+    "id": 40394,
+    "ja": "チャンネルパネル 番組経過時間バー2",
+    "zh-CN": "频道面板 节目进度条2",
+    "en": "Channel Panel program progress bar 2"
+  },
+  {
+    "id": 40395,
+    "ja": "チャンネルパネル 番組経過時間バー外枠",
+    "zh-CN": "频道面板 节目进度条边框",
+    "en": "Channel Panel program progress bar border"
+  },
+  {
+    "id": 40396,
+    "ja": "チャンネルパネル 選択番組名1外枠",
+    "zh-CN": "频道面板 选中节目名1边框",
+    "en": "Channel Panel selected program title 1 border"
+  },
+  {
+    "id": 40397,
+    "ja": "チャンネルパネル 選択番組名1文字",
+    "zh-CN": "频道面板 选中节目名1文字",
+    "en": "Channel Panel selected program title 1 text"
+  },
+  {
+    "id": 40398,
+    "ja": "チャンネルパネル 選択番組名1背景1",
+    "zh-CN": "频道面板 选中节目名1背景1",
+    "en": "Channel Panel selected program title 1 background 1"
+  },
+  {
+    "id": 40399,
+    "ja": "チャンネルパネル 選択番組名1背景2",
+    "zh-CN": "频道面板 选中节目名1背景2",
+    "en": "Channel Panel selected program title 1 background 2"
+  },
+  {
+    "id": 40400,
+    "ja": "チャンネルパネル 選択番組名2外枠",
+    "zh-CN": "频道面板 选中节目名2边框",
+    "en": "Channel Panel selected program title 2 border"
+  },
+  {
+    "id": 40401,
+    "ja": "チャンネルパネル 選択番組名2文字",
+    "zh-CN": "频道面板 选中节目名2文字",
+    "en": "Channel Panel selected program title 2 text"
+  },
+  {
+    "id": 40402,
+    "ja": "チャンネルパネル 選択番組名2背景1",
+    "zh-CN": "频道面板 选中节目名2背景1",
+    "en": "Channel Panel selected program title 2 background 1"
+  },
+  {
+    "id": 40403,
+    "ja": "チャンネルパネル 選択番組名2背景2",
+    "zh-CN": "频道面板 选中节目名2背景2",
+    "en": "Channel Panel selected program title 2 background 2"
+  },
+  {
+    "id": 40404,
+    "ja": "チャンネルパネル 選択番組経過時間バー1",
+    "zh-CN": "频道面板 选中节目进度条1",
+    "en": "Channel Panel selected program progress bar 1"
+  },
+  {
+    "id": 40405,
+    "ja": "チャンネルパネル 選択番組経過時間バー2",
+    "zh-CN": "频道面板 选中节目进度条2",
+    "en": "Channel Panel selected program progress bar 2"
+  },
+  {
+    "id": 40406,
+    "ja": "チャンネルパネル 選択番組経過時間バー外枠",
+    "zh-CN": "频道面板 选中节目进度条边框",
+    "en": "Channel Panel selected program progress bar border"
+  },
+  {
+    "id": 40407,
+    "ja": "チャンネルファイル \"{}\" を保存できません。",
+    "zh-CN": "无法保存频道文件 \"{}\"。",
+    "en": "Cannot save the channel file \"{}\"."
+  },
+  {
+    "id": 40408,
+    "ja": "チャンネルファイルが古いので再スキャンをお薦めします。",
+    "zh-CN": "频道文件过旧，建议重新扫描。",
+    "en": "The channel file is outdated. Rescanning is recommended."
+  },
+  {
+    "id": 40409,
+    "ja": "チャンネルファイルを \"{}\" に保存しました。",
+    "zh-CN": "已将频道文件保存到 \"{}\"。",
+    "en": "Saved the channel file to \"{}\"."
+  },
+  {
+    "id": 40410,
+    "ja": "チャンネルファイル用フォーマット",
+    "zh-CN": "频道文件格式",
+    "en": "Channel file format"
+  },
+  {
+    "id": 40411,
+    "ja": "チャンネルリストの自動更新を行いました。",
+    "zh-CN": "已自动更新频道列表。",
+    "en": "Channel list updated automatically."
+  },
+  {
+    "id": 40412,
+    "ja": "チャンネル一覧表示へ",
+    "zh-CN": "切换到频道列表视图",
+    "en": "Go to channel list"
+  },
+  {
+    "id": 40413,
+    "ja": "チャンネル名",
+    "zh-CN": "频道名称",
+    "en": "Channel name"
+  },
+  {
+    "id": 40414,
+    "ja": "チャンネル変更の確認",
+    "zh-CN": "确认切换频道",
+    "en": "Confirm channel change"
+  },
+  {
+    "id": 40415,
+    "ja": "チャンネル変更の要求が BonDriver に受け付けられないため、スキャンを行えませんでした。",
+    "zh-CN": "由于 BonDriver 不接受切台请求，无法执行扫描。",
+    "en": "Scan failed because BonDriver rejected the channel change request."
+  },
+  {
+    "id": 40416,
+    "ja": "チャンネル番号",
+    "zh-CN": "频道编号",
+    "en": "Channel number"
+  },
+  {
+    "id": 40417,
+    "ja": "チャンネル番号(2桁)",
+    "zh-CN": "频道编号(2位)",
+    "en": "Channel number (2 digits)"
+  },
+  {
+    "id": 40418,
+    "ja": "チャンネル番号(3桁)",
+    "zh-CN": "频道编号(3位)",
+    "en": "Channel number (3 digits)"
+  },
+  {
+    "id": 40419,
+    "ja": "チャンネル番号順",
+    "zh-CN": "按频道编号顺序",
+    "en": "By channel number"
+  },
+  {
+    "id": 40420,
+    "ja": "チャンネル設定を \"{}\" から読み込みました。",
+    "zh-CN": "已从 \"{}\" 读取频道设置。",
+    "en": "Loaded channel settings from \"{}\"."
+  },
+  {
+    "id": 40421,
+    "ja": "チャンネル設定を読み込んでいます...",
+    "zh-CN": "正在读取频道设置...",
+    "en": "Loading channel settings..."
+  },
+  {
+    "id": 40422,
+    "ja": "チューナが既に開かれています。",
+    "zh-CN": "调谐器已打开。",
+    "en": "The tuner is already open."
+  },
+  {
+    "id": 40423,
+    "ja": "チューナー",
+    "zh-CN": "调谐器",
+    "en": "Tuner"
+  },
+  {
+    "id": 40424,
+    "ja": "チューナーファイル名",
+    "zh-CN": "调谐器文件名",
+    "en": "Tuner file name"
+  },
+  {
+    "id": 40425,
+    "ja": "チューナーメニュー",
+    "zh-CN": "调谐器菜单",
+    "en": "Tuner menu"
+  },
+  {
+    "id": 40426,
+    "ja": "チューナー仕様定義を \"{}\" から読み込みます...",
+    "zh-CN": "正在从 \"{}\" 读取调谐器规格定义...",
+    "en": "Loading tuner specifications from \"{}\"..."
+  },
+  {
+    "id": 40427,
+    "ja": "チューナー名",
+    "zh-CN": "调谐器名称",
+    "en": "Tuner name"
+  },
+  {
+    "id": 40428,
+    "ja": "チューニング空間 {}",
+    "zh-CN": "调谐空间 {}",
+    "en": "Tuning space {}"
+  },
+  {
+    "id": 40429,
+    "ja": "チューニング空間{}",
+    "zh-CN": "调谐空间{}",
+    "en": "Tuning space{}"
+  },
+  {
+    "id": 40430,
+    "ja": "ツリーを展開(&X)",
+    "zh-CN": "展开树(&X)",
+    "en": "Expand tree(&X)"
+  },
+  {
+    "id": 40431,
+    "ja": "テキストのみ",
+    "zh-CN": "仅文字",
+    "en": "Text only"
+  },
+  {
+    "id": 40432,
+    "ja": "テキストファイル(Shift_JIS)(*.*)\u0000*.*\u0000",
+    "zh-CN": "文本文件(Shift_JIS)(*.*)\u0000*.*\u0000",
+    "en": "Text files (Shift_JIS) (*.*)\u0000*.*\u0000"
+  },
+  {
+    "id": 40433,
+    "ja": "テキストファイル(UTF-16 LE)(*.*)\u0000*.*\u0000",
+    "zh-CN": "文本文件(UTF-16 LE)(*.*)\u0000*.*\u0000",
+    "en": "Text files (UTF-16 LE) (*.*)\u0000*.*\u0000"
+  },
+  {
+    "id": 40434,
+    "ja": "テキストファイル(UTF-8)(*.*)\u0000*.*\u0000",
+    "zh-CN": "文本文件(UTF-8)(*.*)\u0000*.*\u0000",
+    "en": "Text files (UTF-8) (*.*)\u0000*.*\u0000"
+  },
+  {
+    "id": 40435,
+    "ja": "テーマ/配色",
+    "zh-CN": "主题与配色",
+    "en": "Theme/Colors"
+  },
+  {
+    "id": 40436,
+    "ja": "テーマを保存しました。",
+    "zh-CN": "已保存主题。",
+    "en": "Theme saved."
+  },
+  {
+    "id": 40437,
+    "ja": "デバイス",
+    "zh-CN": "设备",
+    "en": "Device"
+  },
+  {
+    "id": 40438,
+    "ja": "デフォルト",
+    "zh-CN": "默认",
+    "en": "Default"
+  },
+  {
+    "id": 40439,
+    "ja": "デフォルトのBonDriverはありません。",
+    "zh-CN": "没有默认的 BonDriver。",
+    "en": "There is no default BonDriver."
+  },
+  {
+    "id": 40440,
+    "ja": "デフォルトのサービスを選択します...",
+    "zh-CN": "正在选择默认服务...",
+    "en": "Selecting the default service..."
+  },
+  {
+    "id": 40441,
+    "ja": "デフォルトのテーマ",
+    "zh-CN": "默认主题",
+    "en": "Default theme"
+  },
+  {
+    "id": 40442,
+    "ja": "データ",
+    "zh-CN": "数据",
+    "en": "Data"
+  },
+  {
+    "id": 40443,
+    "ja": "データ : ",
+    "zh-CN": "数据 : ",
+    "en": "Data : "
+  },
+  {
+    "id": 40444,
+    "ja": "データ/ワンセグ",
+    "zh-CN": "数据/1seg",
+    "en": "Data/One-Seg"
+  },
+  {
+    "id": 40445,
+    "ja": "データ{0} : PID {1:#04x} ({1}) / component tag {2:#02x}",
+    "zh-CN": "数据{0} : PID {1:#04x} ({1}) / 组件标签 {2:#02x}",
+    "en": "Data{0} : PID {1:#04x} ({1}) / component tag {2:#02x}"
+  },
+  {
+    "id": 40446,
+    "ja": "ドッキング(&D)",
+    "zh-CN": "停靠(&D)",
+    "en": "Dock(&D)"
+  },
+  {
+    "id": 40447,
+    "ja": "ドロップ",
+    "zh-CN": "丢包",
+    "en": "Dropped"
+  },
+  {
+    "id": 40448,
+    "ja": "ネットワークID",
+    "zh-CN": "网络ID",
+    "en": "Network ID"
+  },
+  {
+    "id": 40449,
+    "ja": "ネットワークTS (NIT)",
+    "zh-CN": "网络TS (NIT)",
+    "en": "Network TS (NIT)"
+  },
+  {
+    "id": 40450,
+    "ja": "ネットワーク{0} : ONID {1:#04x} ({1})",
+    "zh-CN": "网络{0} : ONID {1:#04x} ({1})",
+    "en": "Network{0} : ONID {1:#04x} ({1})"
+  },
+  {
+    "id": 40451,
+    "ja": "ネットワークサービス (SDT)",
+    "zh-CN": "网络服务 (SDT)",
+    "en": "Network services (SDT)"
+  },
+  {
+    "id": 40452,
+    "ja": "ネットワーク再生及びファイル再生では番組表の取得はできません。",
+    "zh-CN": "网络播放及文件播放时无法获取节目表。",
+    "en": "The Program Guide cannot be obtained during network or file playback."
+  },
+  {
+    "id": 40453,
+    "ja": "バッファリング",
+    "zh-CN": "缓冲",
+    "en": "Buffering"
+  },
+  {
+    "id": 40454,
+    "ja": "バージョン {} / 更新日 {}/{:02}/{:02}",
+    "zh-CN": "版本 {} / 更新日 {}/{:02}/{:02}",
+    "en": "Version {} / Updated {}/{:02}/{:02}"
+  },
+  {
+    "id": 40455,
+    "ja": "バージョン情報(&A)",
+    "zh-CN": "版本信息(&A)",
+    "en": "About(&A)"
+  },
+  {
+    "id": 40456,
+    "ja": "パスが長すぎます。",
+    "zh-CN": "路径过长。",
+    "en": "The path is too long."
+  },
+  {
+    "id": 40457,
+    "ja": "パススルー出力を行わない",
+    "zh-CN": "不进行直通输出",
+    "en": "Do not use passthrough output"
+  },
+  {
+    "id": 40458,
+    "ja": "パネル",
+    "zh-CN": "面板",
+    "en": "Panel"
+  },
+  {
+    "id": 40459,
+    "ja": "パネル タイトル外枠",
+    "zh-CN": "面板 标题边框",
+    "en": "Panel title border"
+  },
+  {
+    "id": 40460,
+    "ja": "パネル タイトル文字",
+    "zh-CN": "面板 标题文字",
+    "en": "Panel title text"
+  },
+  {
+    "id": 40461,
+    "ja": "パネル タイトル背景1",
+    "zh-CN": "面板 标题背景1",
+    "en": "Panel title background 1"
+  },
+  {
+    "id": 40462,
+    "ja": "パネル タイトル背景2",
+    "zh-CN": "面板 标题背景2",
+    "en": "Panel title background 2"
+  },
+  {
+    "id": 40463,
+    "ja": "パネル タブ余白1",
+    "zh-CN": "面板 标签空白1",
+    "en": "Panel tab margin 1"
+  },
+  {
+    "id": 40464,
+    "ja": "パネル タブ余白2",
+    "zh-CN": "面板 标签空白2",
+    "en": "Panel tab margin 2"
+  },
+  {
+    "id": 40465,
+    "ja": "パネル タブ余白外枠",
+    "zh-CN": "面板 标签空白边框",
+    "en": "Panel tab margin border"
+  },
+  {
+    "id": 40466,
+    "ja": "パネル タブ外枠",
+    "zh-CN": "面板 标签边框",
+    "en": "Panel tab border"
+  },
+  {
+    "id": 40467,
+    "ja": "パネル タブ文字",
+    "zh-CN": "面板 标签文字",
+    "en": "Panel tab text"
+  },
+  {
+    "id": 40468,
+    "ja": "パネル タブ線",
+    "zh-CN": "面板 标签线",
+    "en": "Panel tab line"
+  },
+  {
+    "id": 40469,
+    "ja": "パネル タブ背景1",
+    "zh-CN": "面板 标签背景1",
+    "en": "Panel tab background 1"
+  },
+  {
+    "id": 40470,
+    "ja": "パネル タブ背景2",
+    "zh-CN": "面板 标签背景2",
+    "en": "Panel tab background 2"
+  },
+  {
+    "id": 40471,
+    "ja": "パネル 文字",
+    "zh-CN": "面板 文字",
+    "en": "Panel text"
+  },
+  {
+    "id": 40472,
+    "ja": "パネル 背景",
+    "zh-CN": "面板 背景",
+    "en": "Panel background"
+  },
+  {
+    "id": 40473,
+    "ja": "パネル 選択タブ外枠",
+    "zh-CN": "面板 选中标签边框",
+    "en": "Panel selected tab border"
+  },
+  {
+    "id": 40474,
+    "ja": "パネル 選択タブ文字",
+    "zh-CN": "面板 选中标签文字",
+    "en": "Panel selected tab text"
+  },
+  {
+    "id": 40475,
+    "ja": "パネル 選択タブ背景1",
+    "zh-CN": "面板 选中标签背景1",
+    "en": "Panel selected tab background 1"
+  },
+  {
+    "id": 40476,
+    "ja": "パネル 選択タブ背景2",
+    "zh-CN": "面板 选中标签背景2",
+    "en": "Panel selected tab background 2"
+  },
+  {
+    "id": 40477,
+    "ja": "パン&スキャン{}",
+    "zh-CN": "平移与扫描{}",
+    "en": "Pan & Scan{}"
+  },
+  {
+    "id": 40478,
+    "ja": "パン&スキャン設定の保存",
+    "zh-CN": "保存平移与扫描设置",
+    "en": "Save Pan & Scan settings"
+  },
+  {
+    "id": 40479,
+    "ja": "パン&スキャン設定の読み込み",
+    "zh-CN": "读取平移与扫描设置",
+    "en": "Load Pan & Scan settings"
+  },
+  {
+    "id": 40480,
+    "ja": "ビットレート",
+    "zh-CN": "码率",
+    "en": "Bit rate"
+  },
+  {
+    "id": 40481,
+    "ja": "ビット用のプラグインではないか、ファイルが破損している可能性があります。",
+    "zh-CN": " 位插件，或者文件可能已损坏。",
+    "en": "-bit plugin may be required, or the file may be damaged."
+  },
+  {
+    "id": 40482,
+    "ja": "ファイルへの書き出しでエラーが発生しました。",
+    "zh-CN": "写入文件时发生错误。",
+    "en": "An error occurred while writing the file."
+  },
+  {
+    "id": 40483,
+    "ja": "ファイルを作成できません。",
+    "zh-CN": "无法创建文件。",
+    "en": "Cannot create the file."
+  },
+  {
+    "id": 40484,
+    "ja": "ファイルを保存できません。",
+    "zh-CN": "无法保存文件。",
+    "en": "Cannot save the file."
+  },
+  {
+    "id": 40485,
+    "ja": "ファイルを削除できません。",
+    "zh-CN": "无法删除文件。",
+    "en": "Cannot delete the file."
+  },
+  {
+    "id": 40486,
+    "ja": "ファイル名",
+    "zh-CN": "文件名",
+    "en": "File name"
+  },
+  {
+    "id": 40487,
+    "ja": "ファイル名が指定されていません。",
+    "zh-CN": "未指定文件名。",
+    "en": "No file name was specified."
+  },
+  {
+    "id": 40488,
+    "ja": "ファイル名が長すぎます。",
+    "zh-CN": "文件名过长。",
+    "en": "The file name is too long."
+  },
+  {
+    "id": 40489,
+    "ja": "ファイル名に使用できない文字 {:#02x} が含まれています。",
+    "zh-CN": "包含不能用于文件名的字符 {:#02x}。",
+    "en": "The file name contains an invalid character {:#02x}."
+  },
+  {
+    "id": 40490,
+    "ja": "ファイル名に使用できない文字 {:c} が含まれています。",
+    "zh-CN": "包含不能用于文件名的字符 {:c}。",
+    "en": "The file name contains an invalid character {:c}."
+  },
+  {
+    "id": 40491,
+    "ja": "ファイル名の末尾に半角空白及び . は使用できません。",
+    "zh-CN": "文件名末尾不能使用半角空格或 . 。",
+    "en": "A file name cannot end with a space or a period."
+  },
+  {
+    "id": 40492,
+    "ja": "ファイル名を入力してください。",
+    "zh-CN": "请输入文件名。",
+    "en": "Enter a file name."
+  },
+  {
+    "id": 40493,
+    "ja": "フィルター",
+    "zh-CN": "滤镜",
+    "en": "Filter"
+  },
+  {
+    "id": 40494,
+    "ja": "フィルターが見付かりません。",
+    "zh-CN": "未找到滤镜。",
+    "en": "Filter not found."
+  },
+  {
+    "id": 40495,
+    "ja": "フィルターは利用できません。",
+    "zh-CN": "滤镜不可用。",
+    "en": "The filter is not available."
+  },
+  {
+    "id": 40496,
+    "ja": "フィルターを選択してください。",
+    "zh-CN": "请选择滤镜。",
+    "en": "Select a filter."
+  },
+  {
+    "id": 40497,
+    "ja": "フォルダ \"{}\" のパスが長過ぎます。",
+    "zh-CN": "文件夹 \"{}\" 的路径过长。",
+    "en": "The path of folder \"{}\" is too long."
+  },
+  {
+    "id": 40498,
+    "ja": "フォルダ \"{}\" を作成しました。",
+    "zh-CN": "已创建文件夹 \"{}\"。",
+    "en": "Created folder \"{}\"."
+  },
+  {
+    "id": 40499,
+    "ja": "フォルダ \"{}\" を作成できません。(エラーコード {:#x})",
+    "zh-CN": "无法创建文件夹 \"{}\"。(错误代码 {:#x})",
+    "en": "Cannot create folder \"{}\". (Error code {:#x})"
+  },
+  {
+    "id": 40500,
+    "ja": "フォルダ作成の確認",
+    "zh-CN": "确认创建文件夹",
+    "en": "Confirm folder creation"
+  },
+  {
+    "id": 40501,
+    "ja": "フラット",
+    "zh-CN": "扁平",
+    "en": "Flat"
+  },
+  {
+    "id": 40502,
+    "ja": "ブロードキャスタ",
+    "zh-CN": "广播商",
+    "en": "Broadcaster"
+  },
+  {
+    "id": 40503,
+    "ja": "ブロードキャスタ (BIT)",
+    "zh-CN": "广播商 (BIT)",
+    "en": "Broadcaster (BIT)"
+  },
+  {
+    "id": 40504,
+    "ja": "ブロードキャスタID {} / {}",
+    "zh-CN": "广播商ID {} / {}",
+    "en": "Broadcaster ID {} / {}"
+  },
+  {
+    "id": 40505,
+    "ja": "プラグイン",
+    "zh-CN": "插件",
+    "en": "Plugin"
+  },
+  {
+    "id": 40506,
+    "ja": "プラグインの初期化でエラー発生しました。",
+    "zh-CN": "插件初始化时发生错误。",
+    "en": "An error occurred while initializing the plugin."
+  },
+  {
+    "id": 40507,
+    "ja": "プラグインの情報を取得できません。",
+    "zh-CN": "无法获取插件信息。",
+    "en": "Cannot get plugin information."
+  },
+  {
+    "id": 40508,
+    "ja": "プラグインを \"{}\" から読み込みます...",
+    "zh-CN": "正在从 \"{}\" 加载插件...",
+    "en": "Loading plugin from \"{}\"..."
+  },
+  {
+    "id": 40509,
+    "ja": "プラグインを読み込めません。",
+    "zh-CN": "无法加载插件。",
+    "en": "Cannot load the plugin."
+  },
+  {
+    "id": 40510,
+    "ja": "プラグインを読み込んでいます...",
+    "zh-CN": "正在加载插件...",
+    "en": "Loading plugins..."
+  },
+  {
+    "id": 40511,
+    "ja": "プラグイン名",
+    "zh-CN": "插件名称",
+    "en": "Plugin name"
+  },
+  {
+    "id": 40512,
+    "ja": "プラグイン有効/無効 : {}",
+    "zh-CN": "插件启用/禁用 : {}",
+    "en": "Plugin enable/disable : {}"
+  },
+  {
+    "id": 40513,
+    "ja": "プリセット読み込み",
+    "zh-CN": "读取预设",
+    "en": "Load preset"
+  },
+  {
+    "id": 40514,
+    "ja": "プロパティ",
+    "zh-CN": "属性",
+    "en": "Properties"
+  },
+  {
+    "id": 40515,
+    "ja": "プロパティ(&P)...",
+    "zh-CN": "属性(&P)...",
+    "en": "Properties(&P)..."
+  },
+  {
+    "id": 40516,
+    "ja": "プロモーション映像",
+    "zh-CN": "宣传视频",
+    "en": "Promotional video"
+  },
+  {
+    "id": 40517,
+    "ja": "ヘルプ",
+    "zh-CN": "帮助",
+    "en": "Help"
+  },
+  {
+    "id": 40518,
+    "ja": "ホーム",
+    "zh-CN": "主页",
+    "en": "Home"
+  },
+  {
+    "id": 40519,
+    "ja": "ボタン",
+    "zh-CN": "按钮",
+    "en": "Button"
+  },
+  {
+    "id": 40520,
+    "ja": "ボーダー設定をコピー(&B)",
+    "zh-CN": "复制边框设置(&B)",
+    "en": "Copy border settings(&B)"
+  },
+  {
+    "id": 40521,
+    "ja": "マルチメディアキー",
+    "zh-CN": "多媒体键",
+    "en": "Multimedia keys"
+  },
+  {
+    "id": 40522,
+    "ja": "メイン",
+    "zh-CN": "主画面",
+    "en": "Main"
+  },
+  {
+    "id": 40523,
+    "ja": "メディアタイプ {}({}) / 運用パターン {} / EIT[other]フラグ {} / 伝送範囲 {}日 / 周期 {}秒",
+    "zh-CN": "媒体类型 {}({}) / 运营模式 {} / EIT[other]标志 {} / 传输范围 {}天 / 周期 {}秒",
+    "en": "Media type {}({}) / Operation pattern {} / EIT[other] flag {} / Transmission range {} days / Interval {} sec"
+  },
+  {
+    "id": 40524,
+    "ja": "メニュー",
+    "zh-CN": "菜单",
+    "en": "Menu"
+  },
+  {
+    "id": 40525,
+    "ja": "モジュール",
+    "zh-CN": "模块",
+    "en": "Module"
+  },
+  {
+    "id": 40526,
+    "ja": "モジュール \"{}\" ({} {}) を読み込みました。",
+    "zh-CN": "已加载模块 \"{}\" ({} {})。",
+    "en": "Loaded module \"{}\" ({} {})."
+  },
+  {
+    "id": 40527,
+    "ja": "モジュール \"{}\" を開放しました。",
+    "zh-CN": "已释放模块 \"{}\"。",
+    "en": "Released module \"{}\"."
+  },
+  {
+    "id": 40528,
+    "ja": "モジュールは利用できません。",
+    "zh-CN": "模块不可用。",
+    "en": "The module is not available."
+  },
+  {
+    "id": 40529,
+    "ja": "リストの並び順",
+    "zh-CN": "按列表顺序",
+    "en": "List order"
+  },
+  {
+    "id": 40530,
+    "ja": "リモコン",
+    "zh-CN": "遥控器",
+    "en": "Remote control"
+  },
+  {
+    "id": 40531,
+    "ja": "リモコンを使用するためには、メニューの [プラグイン] -> [HDUSリモコン] でリモコンを有効にしてください。",
+    "zh-CN": "要使用遥控器，请在菜单的 [插件] -> [HDUS遥控器] 中启用遥控器。",
+    "en": "To use the remote control, enable it from [Plugins] -> [HDUS Remote] on the menu."
+  },
+  {
+    "id": 40532,
+    "ja": "リモコンキー",
+    "zh-CN": "遥控器键",
+    "en": "Remote control key"
+  },
+  {
+    "id": 40533,
+    "ja": "ログ",
+    "zh-CN": "日志",
+    "en": "Log"
+  },
+  {
+    "id": 40534,
+    "ja": "ログを \"{}\" に保存しました。",
+    "zh-CN": "已将日志保存到 \"{}\"。",
+    "en": "Saved the log to \"{}\"."
+  },
+  {
+    "id": 40535,
+    "ja": "ログ保存",
+    "zh-CN": "保存日志",
+    "en": "Save log"
+  },
+  {
+    "id": 40536,
+    "ja": "ロゴとテキスト",
+    "zh-CN": "台标和文字",
+    "en": "Logo and text"
+  },
+  {
+    "id": 40537,
+    "ja": "ロゴのみ",
+    "zh-CN": "仅台标",
+    "en": "Logo only"
+  },
+  {
+    "id": 40538,
+    "ja": "ロゴのフォルダ",
+    "zh-CN": "台标文件夹",
+    "en": "Logo folder"
+  },
+  {
+    "id": 40539,
+    "ja": "ロゴを読み込んでいます...",
+    "zh-CN": "正在读取台标...",
+    "en": "Loading logos..."
+  },
+  {
+    "id": 40540,
+    "ja": "ロゴデータを \"{}\" から読み込みます...",
+    "zh-CN": "正在从 \"{}\" 读取台标数据...",
+    "en": "Loading logo data from \"{}\"..."
+  },
+  {
+    "id": 40541,
+    "ja": "ロゴデータを \"{}\" に保存します...",
+    "zh-CN": "正在将台标数据保存到 \"{}\"...",
+    "en": "Saving logo data to \"{}\"..."
+  },
+  {
+    "id": 40542,
+    "ja": "ロゴファイルの保存でエラーが発生しました。",
+    "zh-CN": "保存台标文件时发生错误。",
+    "en": "An error occurred while saving the logo file."
+  },
+  {
+    "id": 40543,
+    "ja": "ロゴファイルの読み込みでエラーが発生しました。",
+    "zh-CN": "读取台标文件时发生错误。",
+    "en": "An error occurred while loading the logo file."
+  },
+  {
+    "id": 40544,
+    "ja": "ロゴファイル名",
+    "zh-CN": "台标文件名",
+    "en": "Logo file name"
+  },
+  {
+    "id": 40545,
+    "ja": "ロゴ画像の選択",
+    "zh-CN": "选择台标图像",
+    "en": "Select logo image"
+  },
+  {
+    "id": 40546,
+    "ja": "ロゴ設定を \"{}\" から読み込みます...",
+    "zh-CN": "正在从 \"{}\" 读取台标设置...",
+    "en": "Loading logo settings from \"{}\"..."
+  },
+  {
+    "id": 40547,
+    "ja": "ロゴ設定を \"{}\" に保存します...",
+    "zh-CN": "正在将台标设置保存到 \"{}\"...",
+    "en": "Saving logo settings to \"{}\"..."
+  },
+  {
+    "id": 40548,
+    "ja": "ワンセグモードを{}にします。",
+    "zh-CN": "将1seg模式设为{}。",
+    "en": "Setting One-Seg mode to {}."
+  },
+  {
+    "id": 40549,
+    "ja": "・{}\n",
+    "zh-CN": "·{}\n",
+    "en": "• {}\n"
+  },
+  {
+    "id": 40550,
+    "ja": "一日前へ",
+    "zh-CN": "前一天",
+    "en": "Previous day"
+  },
+  {
+    "id": 40551,
+    "ja": "一日後へ",
+    "zh-CN": "后一天",
+    "en": "Next day"
+  },
+  {
+    "id": 40552,
+    "ja": "一時停止",
+    "zh-CN": "暂停",
+    "en": "Pause"
+  },
+  {
+    "id": 40553,
+    "ja": "一般",
+    "zh-CN": "常规",
+    "en": "General"
+  },
+  {
+    "id": 40554,
+    "ja": "上へ(&T)",
+    "zh-CN": "向上(&T)",
+    "en": "Move up(&T)"
+  },
+  {
+    "id": 40555,
+    "ja": "上書き",
+    "zh-CN": "覆盖",
+    "en": "Overwrite"
+  },
+  {
+    "id": 40556,
+    "ja": "下へ(&B)",
+    "zh-CN": "向下(&B)",
+    "en": "Move down(&B)"
+  },
+  {
+    "id": 40557,
+    "ja": "中止",
+    "zh-CN": "中止",
+    "en": "Abort"
+  },
+  {
+    "id": 40558,
+    "ja": "主+副音声",
+    "zh-CN": "主+副音频",
+    "en": "Main+Sub audio"
+  },
+  {
+    "id": 40559,
+    "ja": "主: ",
+    "zh-CN": "主: ",
+    "en": "Main: "
+  },
+  {
+    "id": 40560,
+    "ja": "主音声",
+    "zh-CN": "主音轨",
+    "en": "Main audio"
+  },
+  {
+    "id": 40561,
+    "ja": "交通",
+    "zh-CN": "交通",
+    "en": "Traffic"
+  },
+  {
+    "id": 40562,
+    "ja": "今日",
+    "zh-CN": "今天",
+    "en": "Today"
+  },
+  {
+    "id": 40563,
+    "ja": "他({:02x})",
+    "zh-CN": "另({:02x})",
+    "en": "Other ({:02x})"
+  },
+  {
+    "id": 40564,
+    "ja": "仮想デバイス名はファイル名に使用できません。",
+    "zh-CN": "不能将虚拟设备名用作文件名。",
+    "en": "A reserved device name cannot be used as a file name."
+  },
+  {
+    "id": 40565,
+    "ja": "何もしない",
+    "zh-CN": "无操作",
+    "en": "Do nothing"
+  },
+  {
+    "id": 40566,
+    "ja": "使用しない (TS出力)",
+    "zh-CN": "不使用 (TS输出)",
+    "en": "Do not use (TS output)"
+  },
+  {
+    "id": 40567,
+    "ja": "保存",
+    "zh-CN": "保存",
+    "en": "Save"
+  },
+  {
+    "id": 40568,
+    "ja": "保存ができません。",
+    "zh-CN": "无法保存。",
+    "en": "Cannot save."
+  },
+  {
+    "id": 40569,
+    "ja": "保存ファイル名",
+    "zh-CN": "保存文件名",
+    "en": "Save file name"
+  },
+  {
+    "id": 40570,
+    "ja": "保存先フォルダを入力してください。",
+    "zh-CN": "请输入保存文件夹。",
+    "en": "Enter the destination folder."
+  },
+  {
+    "id": 40571,
+    "ja": "信号レベル",
+    "zh-CN": "信号强度",
+    "en": "Signal level"
+  },
+  {
+    "id": 40572,
+    "ja": "停止",
+    "zh-CN": "停止",
+    "en": "Stop"
+  },
+  {
+    "id": 40573,
+    "ja": "停止の確認",
+    "zh-CN": "确认停止",
+    "en": "Confirm stop"
+  },
+  {
+    "id": 40574,
+    "ja": "元あったチャンネルのうち、以下の{}{}のチャンネルが検出されませんでした。\n\n",
+    "zh-CN": "原有频道中，以下{}{}频道未被检测到。\n\n",
+    "en": "Of the previous channels, the following {}{} channels were not detected.\n\n"
+  },
+  {
+    "id": 40575,
+    "ja": "元に戻す",
+    "zh-CN": "撤销",
+    "en": "Undo"
+  },
+  {
+    "id": 40576,
+    "ja": "元のサイズに戻す",
+    "zh-CN": "还原窗口大小",
+    "en": "Restore original size"
+  },
+  {
+    "id": 40577,
+    "ja": "元の大きさ",
+    "zh-CN": "原始尺寸",
+    "en": "Original size"
+  },
+  {
+    "id": 40578,
+    "ja": "入力",
+    "zh-CN": "输入",
+    "en": "Input"
+  },
+  {
+    "id": 40579,
+    "ja": "入力された値が正しくありません。",
+    "zh-CN": "输入的值不正确。",
+    "en": "The entered value is invalid."
+  },
+  {
+    "id": 40580,
+    "ja": "全ての番組から",
+    "zh-CN": "从所有节目中",
+    "en": "From all programs"
+  },
+  {
+    "id": 40581,
+    "ja": "全画面表示",
+    "zh-CN": "全屏显示",
+    "en": "Full screen"
+  },
+  {
+    "id": 40582,
+    "ja": "全画面表示解除",
+    "zh-CN": "退出全屏",
+    "en": "Exit full screen"
+  },
+  {
+    "id": 40583,
+    "ja": "共有メモリ({})を作成できません。",
+    "zh-CN": "无法创建共享内存({})。",
+    "en": "Cannot create shared memory ({})."
+  },
+  {
+    "id": 40584,
+    "ja": "内容",
+    "zh-CN": "内容",
+    "en": "Description"
+  },
+  {
+    "id": 40585,
+    "ja": "再生",
+    "zh-CN": "播放",
+    "en": "Play"
+  },
+  {
+    "id": 40586,
+    "ja": "再生/一時停止",
+    "zh-CN": "播放/暂停",
+    "en": "Play/Pause"
+  },
+  {
+    "id": 40587,
+    "ja": "処理",
+    "zh-CN": "处理",
+    "en": "Processing"
+  },
+  {
+    "id": 40588,
+    "ja": "出力",
+    "zh-CN": "输出",
+    "en": "Output"
+  },
+  {
+    "id": 40589,
+    "ja": "出力プラグイン \"{}\" がロードできないため、TS出力を行います。",
+    "zh-CN": "无法加载输出插件 \"{}\"，将改为TS输出。",
+    "en": "Cannot load the output plugin \"{}\", so TS output will be used."
+  },
+  {
+    "id": 40590,
+    "ja": "分",
+    "zh-CN": "分",
+    "en": "Minute"
+  },
+  {
+    "id": 40591,
+    "ja": "分(2桁)",
+    "zh-CN": "分(2位)",
+    "en": "Minute (2 digits)"
+  },
+  {
+    "id": 40592,
+    "ja": "分割線",
+    "zh-CN": "分隔线",
+    "en": "Splitter"
+  },
+  {
+    "id": 40593,
+    "ja": "切り取り",
+    "zh-CN": "剪切",
+    "en": "Cut"
+  },
+  {
+    "id": 40594,
+    "ja": "切り離す(&F)",
+    "zh-CN": "分离(&F)",
+    "en": "Undock(&F)"
+  },
+  {
+    "id": 40595,
+    "ja": "削除(&D)",
+    "zh-CN": "删除(&D)",
+    "en": "Delete(&D)"
+  },
+  {
+    "id": 40596,
+    "ja": "削除の確認",
+    "zh-CN": "确认删除",
+    "en": "Confirm delete"
+  },
+  {
+    "id": 40597,
+    "ja": "前のトラック",
+    "zh-CN": "上一曲目",
+    "en": "Previous track"
+  },
+  {
+    "id": 40598,
+    "ja": "前へ",
+    "zh-CN": "向前",
+    "en": "Back"
+  },
+  {
+    "id": 40599,
+    "ja": "副音声",
+    "zh-CN": "副音轨",
+    "en": "Sub audio"
+  },
+  {
+    "id": 40600,
+    "ja": "区切り",
+    "zh-CN": "分隔符",
+    "en": "Separator"
+  },
+  {
+    "id": 40601,
+    "ja": "単キー",
+    "zh-CN": "单键",
+    "en": "Single key"
+  },
+  {
+    "id": 40602,
+    "ja": "単一TS",
+    "zh-CN": "单一TS",
+    "en": "Single TS"
+  },
+  {
+    "id": 40603,
+    "ja": "印刷",
+    "zh-CN": "打印",
+    "en": "Print"
+  },
+  {
+    "id": 40604,
+    "ja": "参照...",
+    "zh-CN": "浏览...",
+    "en": "Browse..."
+  },
+  {
+    "id": 40605,
+    "ja": "右へ(&R)",
+    "zh-CN": "向右(&R)",
+    "en": "Move right(&R)"
+  },
+  {
+    "id": 40606,
+    "ja": "名前",
+    "zh-CN": "名称",
+    "en": "Name"
+  },
+  {
+    "id": 40607,
+    "ja": "名前の変更(&R)",
+    "zh-CN": "重命名(&R)",
+    "en": "Rename(&R)"
+  },
+  {
+    "id": 40608,
+    "ja": "名前を入力してください。",
+    "zh-CN": "请输入名称。",
+    "en": "Enter a name."
+  },
+  {
+    "id": 40609,
+    "ja": "周波数{} : {} MHz",
+    "zh-CN": "频率{} : {} MHz",
+    "en": "Frequency{} : {} MHz"
+  },
+  {
+    "id": 40610,
+    "ja": "呼び出しが不正です。",
+    "zh-CN": "调用无效。",
+    "en": "Invalid call."
+  },
+  {
+    "id": 40611,
+    "ja": "問い合わせ",
+    "zh-CN": "询问",
+    "en": "Question"
+  },
+  {
+    "id": 40612,
+    "ja": "地",
+    "zh-CN": "地",
+    "en": "Terrestrial"
+  },
+  {
+    "id": 40613,
+    "ja": "地デジ",
+    "zh-CN": "地面波",
+    "en": "Digital terrestrial"
+  },
+  {
+    "id": 40614,
+    "ja": "地上",
+    "zh-CN": "地面",
+    "en": "Terrestrial"
+  },
+  {
+    "id": 40615,
+    "ja": "地上ブロードキャスタID {} / ブロードキャスタ種別 {} / 系列ID [{}]",
+    "zh-CN": "地面广播商ID {} / 广播商类型 {} / 联播网ID [{}]",
+    "en": "Terrestrial broadcaster ID {} / Broadcaster type {} / Affiliation ID [{}]"
+  },
+  {
+    "id": 40616,
+    "ja": "地上分配システム",
+    "zh-CN": "地面分配系统",
+    "en": "Terrestrial distribution system"
+  },
+  {
+    "id": 40617,
+    "ja": "変更の確認",
+    "zh-CN": "确认更改",
+    "en": "Confirm change"
+  },
+  {
+    "id": 40618,
+    "ja": "字幕",
+    "zh-CN": "字幕",
+    "en": "Captions"
+  },
+  {
+    "id": 40619,
+    "ja": "字幕{0} : PID {1:#04x} ({1}) / component tag {2:#02x}",
+    "zh-CN": "字幕{0} : PID {1:#04x} ({1}) / 组件标签 {2:#02x}",
+    "en": "Captions{0} : PID {1:#04x} ({1}) / component tag {2:#02x}"
+  },
+  {
+    "id": 40620,
+    "ja": "字幕の保存",
+    "zh-CN": "保存字幕",
+    "en": "Save captions"
+  },
+  {
+    "id": 40621,
+    "ja": "字幕パネル 文字",
+    "zh-CN": "字幕面板 文字",
+    "en": "Caption Panel text"
+  },
+  {
+    "id": 40622,
+    "ja": "字幕パネル 背景",
+    "zh-CN": "字幕面板 背景",
+    "en": "Caption Panel background"
+  },
+  {
+    "id": 40623,
+    "ja": "実行ファイル(*.exe;*.bat)\u0000*.exe;*.bat\u0000",
+    "zh-CN": "可执行文件(*.exe;*.bat)\u0000*.exe;*.bat\u0000",
+    "en": "Executable files (*.exe;*.bat)\u0000*.exe;*.bat\u0000"
+  },
+  {
+    "id": 40624,
+    "ja": "対応していないキーが押されました。",
+    "zh-CN": "按下了不支持的键。",
+    "en": "An unsupported key was pressed."
+  },
+  {
+    "id": 40625,
+    "ja": "対応していないバージョンです。",
+    "zh-CN": "不支持该版本。",
+    "en": "Unsupported version."
+  },
+  {
+    "id": 40626,
+    "ja": "左へ(&L)",
+    "zh-CN": "向左(&L)",
+    "en": "Move left(&L)"
+  },
+  {
+    "id": 40627,
+    "ja": "巻き戻し",
+    "zh-CN": "快退",
+    "en": "Rewind"
+  },
+  {
+    "id": 40628,
+    "ja": "常にパススルー出力を行う",
+    "zh-CN": "始终直通输出",
+    "en": "Always use passthrough output"
+  },
+  {
+    "id": 40629,
+    "ja": "幅と高さを変える",
+    "zh-CN": "改变宽度和高度",
+    "en": "Change width and height"
+  },
+  {
+    "id": 40630,
+    "ja": "幅のみ変える",
+    "zh-CN": "仅改变宽度",
+    "en": "Change width only"
+  },
+  {
+    "id": 40631,
+    "ja": "平均画素法",
+    "zh-CN": "平均像素法",
+    "en": "Average pixel"
+  },
+  {
+    "id": 40632,
+    "ja": "年",
+    "zh-CN": "年",
+    "en": "Year"
+  },
+  {
+    "id": 40633,
+    "ja": "年(下2桁)",
+    "zh-CN": "年(后2位)",
+    "en": "Year (2 digits)"
+  },
+  {
+    "id": 40634,
+    "ja": "年月日",
+    "zh-CN": "年月日",
+    "en": "Year/Month/Day"
+  },
+  {
+    "id": 40635,
+    "ja": "待機状態から復帰します。",
+    "zh-CN": "从待机状态恢复。",
+    "en": "Resuming from standby."
+  },
+  {
+    "id": 40636,
+    "ja": "待機状態に移行します。",
+    "zh-CN": "进入待机状态。",
+    "en": "Entering standby."
+  },
+  {
+    "id": 40637,
+    "ja": "必要なランタイムがインストールされていない可能性があります。",
+    "zh-CN": "可能未安装所需的运行库。",
+    "en": "The required runtime may not be installed."
+  },
+  {
+    "id": 40638,
+    "ja": "応答が無いためプラグインからのメッセージを処理できません。({} : {})",
+    "zh-CN": "因无响应，无法处理来自插件的消息。({} : {})",
+    "en": "Cannot process the plugin message because there was no response. ({} : {})"
+  },
+  {
+    "id": 40639,
+    "ja": "情報",
+    "zh-CN": "信息",
+    "en": "Information"
+  },
+  {
+    "id": 40640,
+    "ja": "情報パネル ボタン境界",
+    "zh-CN": "信息面板 按钮边界",
+    "en": "Information Panel button border"
+  },
+  {
+    "id": 40641,
+    "ja": "情報パネル ボタン文字",
+    "zh-CN": "信息面板 按钮文字",
+    "en": "Information Panel button text"
+  },
+  {
+    "id": 40642,
+    "ja": "情報パネル ボタン背景1",
+    "zh-CN": "信息面板 按钮背景1",
+    "en": "Information Panel button background 1"
+  },
+  {
+    "id": 40643,
+    "ja": "情報パネル ボタン背景2",
+    "zh-CN": "信息面板 按钮背景2",
+    "en": "Information Panel button background 2"
+  },
+  {
+    "id": 40644,
+    "ja": "情報パネル 番組情報外枠",
+    "zh-CN": "信息面板 节目信息边框",
+    "en": "Information Panel program info border"
+  },
+  {
+    "id": 40645,
+    "ja": "情報パネル 番組情報文字",
+    "zh-CN": "信息面板 节目信息文字",
+    "en": "Information Panel program info text"
+  },
+  {
+    "id": 40646,
+    "ja": "情報パネル 番組情報背景",
+    "zh-CN": "信息面板 节目信息背景",
+    "en": "Information Panel program info background"
+  },
+  {
+    "id": 40647,
+    "ja": "情報パネル 選択ボタン境界",
+    "zh-CN": "信息面板 选中按钮边界",
+    "en": "Information Panel selected button border"
+  },
+  {
+    "id": 40648,
+    "ja": "情報パネル 選択ボタン文字",
+    "zh-CN": "信息面板 选中按钮文字",
+    "en": "Information Panel selected button text"
+  },
+  {
+    "id": 40649,
+    "ja": "情報パネル 選択ボタン背景1",
+    "zh-CN": "信息面板 选中按钮背景1",
+    "en": "Information Panel selected button background 1"
+  },
+  {
+    "id": 40650,
+    "ja": "情報パネル 選択ボタン背景2",
+    "zh-CN": "信息面板 选中按钮背景2",
+    "en": "Information Panel selected button background 2"
+  },
+  {
+    "id": 40651,
+    "ja": "戻る",
+    "zh-CN": "后退",
+    "en": "Back"
+  },
+  {
+    "id": 40652,
+    "ja": "指定されたコマンド \"{}\" は無効です。",
+    "zh-CN": "指定的命令 \"{}\" 无效。",
+    "en": "The specified command \"{}\" is invalid."
+  },
+  {
+    "id": 40653,
+    "ja": "指定された停止時刻を既に過ぎています。",
+    "zh-CN": "指定的停止时间已过。",
+    "en": "The specified stop time has already passed."
+  },
+  {
+    "id": 40654,
+    "ja": "指定された開始時刻を既に過ぎています。",
+    "zh-CN": "指定的开始时间已过。",
+    "en": "The specified start time has already passed."
+  },
+  {
+    "id": 40655,
+    "ja": "指定なし",
+    "zh-CN": "未指定",
+    "en": "Unspecified"
+  },
+  {
+    "id": 40656,
+    "ja": "指定ジャンルから ",
+    "zh-CN": "从指定分类中 ",
+    "en": "From selected genres "
+  },
+  {
+    "id": 40657,
+    "ja": "指定ジャンルの番組",
+    "zh-CN": "指定分类的节目",
+    "en": "Programs in selected genres"
+  },
+  {
+    "id": 40658,
+    "ja": "操作",
+    "zh-CN": "操作",
+    "en": "Controls"
+  },
+  {
+    "id": 40659,
+    "ja": "操作パネル チェック文字",
+    "zh-CN": "操作面板 勾选文字",
+    "en": "Control Panel check text"
+  },
+  {
+    "id": 40660,
+    "ja": "操作パネル チェック背景1",
+    "zh-CN": "操作面板 勾选背景1",
+    "en": "Control Panel check background 1"
+  },
+  {
+    "id": 40661,
+    "ja": "操作パネル チェック背景2",
+    "zh-CN": "操作面板 勾选背景2",
+    "en": "Control Panel check background 2"
+  },
+  {
+    "id": 40662,
+    "ja": "操作パネル チェック項目外枠",
+    "zh-CN": "操作面板 勾选项边框",
+    "en": "Control Panel check item border"
+  },
+  {
+    "id": 40663,
+    "ja": "操作パネル 余白",
+    "zh-CN": "操作面板 空白",
+    "en": "Control Panel margin"
+  },
+  {
+    "id": 40664,
+    "ja": "操作パネル 文字",
+    "zh-CN": "操作面板 文字",
+    "en": "Control Panel text"
+  },
+  {
+    "id": 40665,
+    "ja": "操作パネル 背景1",
+    "zh-CN": "操作面板 背景1",
+    "en": "Control Panel background 1"
+  },
+  {
+    "id": 40666,
+    "ja": "操作パネル 背景2",
+    "zh-CN": "操作面板 背景2",
+    "en": "Control Panel background 2"
+  },
+  {
+    "id": 40667,
+    "ja": "操作パネル 選択文字",
+    "zh-CN": "操作面板 选中文字",
+    "en": "Control Panel selected text"
+  },
+  {
+    "id": 40668,
+    "ja": "操作パネル 選択背景1",
+    "zh-CN": "操作面板 选中背景1",
+    "en": "Control Panel selected background 1"
+  },
+  {
+    "id": 40669,
+    "ja": "操作パネル 選択背景2",
+    "zh-CN": "操作面板 选中背景2",
+    "en": "Control Panel selected background 2"
+  },
+  {
+    "id": 40670,
+    "ja": "操作パネル 選択項目外枠",
+    "zh-CN": "操作面板 选中项边框",
+    "en": "Control Panel selected item border"
+  },
+  {
+    "id": 40671,
+    "ja": "操作パネル 項目外枠",
+    "zh-CN": "操作面板 项目边框",
+    "en": "Control Panel item border"
+  },
+  {
+    "id": 40672,
+    "ja": "收藏夹",
+    "zh-CN": "收藏夹",
+    "en": "收藏夹"
+  },
+  {
+    "id": 40673,
+    "ja": "文字(字幕)",
+    "zh-CN": "文字(字幕)",
+    "en": "Text (captions)"
+  },
+  {
+    "id": 40674,
+    "ja": "文字のみ",
+    "zh-CN": "仅文字",
+    "en": "Text only"
+  },
+  {
+    "id": 40675,
+    "ja": "新しいコマンドラインオプションを受信しました。",
+    "zh-CN": "收到新的命令行选项。",
+    "en": "Received new command-line options."
+  },
+  {
+    "id": 40676,
+    "ja": "新しいサービス {} \"{}\" (NID {} TSID {:#04x}) が検出されましたが、当該 TS が見付かりません。",
+    "zh-CN": "检测到新服务 {} \"{}\" (NID {} TSID {:#04x})，但未找到对应的 TS。",
+    "en": "New service {} \"{}\" (NID {} TSID {:#04x}) was detected, but the corresponding TS was not found."
+  },
+  {
+    "id": 40677,
+    "ja": "新しいサービス {} \"{}\" (NID {} TSID {:#04x}) を追加しました。",
+    "zh-CN": "已添加新服务 {} \"{}\" (NID {} TSID {:#04x})。",
+    "en": "Added new service {} \"{}\" (NID {} TSID {:#04x})."
+  },
+  {
+    "id": 40678,
+    "ja": "新規フォルダ",
+    "zh-CN": "新建文件夹",
+    "en": "New folder"
+  },
+  {
+    "id": 40679,
+    "ja": "新規作成",
+    "zh-CN": "新建",
+    "en": "New"
+  },
+  {
+    "id": 40680,
+    "ja": "既に [{}] に割り当てられています。\n割り当て直しますか?",
+    "zh-CN": "已分配给 [{}]。\n要重新分配吗?",
+    "en": "Already assigned to [{}].\nReassign it?"
+  },
+  {
+    "id": 40681,
+    "ja": "既に設定されている録画があります。\n録画を開始すると既存の設定が破棄されます。\n録画を開始してもいいですか?",
+    "zh-CN": "已有预设的录制任务。\n开始录制将丢弃现有设置。\n确定要开始录制吗?",
+    "en": "A recording is already configured.\nStarting a recording will discard the existing settings.\nStart recording anyway?"
+  },
+  {
+    "id": 40682,
+    "ja": "既に起動しているTVTestが見付かりました。(UDPポート {})",
+    "zh-CN": "检测到已在运行的 TVTest。(UDP端口 {})",
+    "en": "An already running TVTest was found. (UDP port {})"
+  },
+  {
+    "id": 40683,
+    "ja": "既に録画中です。",
+    "zh-CN": "正在录制中。",
+    "en": "Already recording."
+  },
+  {
+    "id": 40684,
+    "ja": "既存のプロセスにメッセージを送信できません。",
+    "zh-CN": "无法向已有进程发送消息。",
+    "en": "Cannot send a message to the existing process."
+  },
+  {
+    "id": 40685,
+    "ja": "日",
+    "zh-CN": "日",
+    "en": "Day"
+  },
+  {
+    "id": 40686,
+    "ja": "日\u0000一\u0000二\u0000三\u0000四\u0000五\u0000六",
+    "zh-CN": "日\u0000一\u0000二\u0000三\u0000四\u0000五\u0000六",
+    "en": "Sun\u0000Mon\u0000Tue\u0000Wed\u0000Thu\u0000Fri\u0000Sat"
+  },
+  {
+    "id": 40687,
+    "ja": "日\u0000月\u0000火\u0000水\u0000木\u0000金\u0000土",
+    "zh-CN": "日\u0000一\u0000二\u0000三\u0000四\u0000五\u0000六",
+    "en": "Sun\u0000Mon\u0000Tue\u0000Wed\u0000Thu\u0000Fri\u0000Sat"
+  },
+  {
+    "id": 40688,
+    "ja": "日(2桁)",
+    "zh-CN": "日(2位)",
+    "en": "Day (2 digits)"
+  },
+  {
+    "id": 40689,
+    "ja": "日付バー",
+    "zh-CN": "日期栏",
+    "en": "Date Bar"
+  },
+  {
+    "id": 40690,
+    "ja": "日付メニュー",
+    "zh-CN": "日期菜单",
+    "en": "Date menu"
+  },
+  {
+    "id": 40691,
+    "ja": "日時",
+    "zh-CN": "日期",
+    "en": "Date/Time"
+  },
+  {
+    "id": 40692,
+    "ja": "日本語",
+    "zh-CN": "日语",
+    "en": "日本語"
+  },
+  {
+    "id": 40693,
+    "ja": "早送り",
+    "zh-CN": "快进",
+    "en": "Fast forward"
+  },
+  {
+    "id": 40694,
+    "ja": "明日",
+    "zh-CN": "明天",
+    "en": "Tomorrow"
+  },
+  {
+    "id": 40695,
+    "ja": "映像",
+    "zh-CN": "视频",
+    "en": "Video"
+  },
+  {
+    "id": 40696,
+    "ja": "映像 {:.2f} Mbps",
+    "zh-CN": "视频 {:.2f} Mbps",
+    "en": "Video {:.2f} Mbps"
+  },
+  {
+    "id": 40697,
+    "ja": "映像 {} kbps",
+    "zh-CN": "视频 {} kbps",
+    "en": "Video {} kbps"
+  },
+  {
+    "id": 40698,
+    "ja": "映像{}",
+    "zh-CN": "视频{}",
+    "en": "Video{}"
+  },
+  {
+    "id": 40699,
+    "ja": "映像なし",
+    "zh-CN": "无视频",
+    "en": "No video"
+  },
+  {
+    "id": 40700,
+    "ja": "映像サイズ",
+    "zh-CN": "视频尺寸",
+    "en": "Video size"
+  },
+  {
+    "id": 40701,
+    "ja": "時",
+    "zh-CN": "时",
+    "en": "Hour"
+  },
+  {
+    "id": 40702,
+    "ja": "時(2桁)",
+    "zh-CN": "时(2位)",
+    "en": "Hour (2 digits)"
+  },
+  {
+    "id": 40703,
+    "ja": "時刻(時+分+秒)",
+    "zh-CN": "时间(时+分+秒)",
+    "en": "Time (hour+minute+second)"
+  },
+  {
+    "id": 40704,
+    "ja": "時刻バー",
+    "zh-CN": "时间栏",
+    "en": "Time Bar"
+  },
+  {
+    "id": 40705,
+    "ja": "時計",
+    "zh-CN": "时钟",
+    "en": "Clock"
+  },
+  {
+    "id": 40706,
+    "ja": "時間",
+    "zh-CN": "小时",
+    "en": "Hour"
+  },
+  {
+    "id": 40707,
+    "ja": "時間(2桁)",
+    "zh-CN": "小时(2位)",
+    "en": "Hour (2 digits)"
+  },
+  {
+    "id": 40708,
+    "ja": "曜日(漢字)",
+    "zh-CN": "星期(汉字)",
+    "en": "Weekday (kanji)"
+  },
+  {
+    "id": 40709,
+    "ja": "更新",
+    "zh-CN": "刷新",
+    "en": "Refresh"
+  },
+  {
+    "id": 40710,
+    "ja": "最初にチャンネルスキャンを行うことをおすすめします。\r\n今すぐチャンネルスキャンを行いますか?",
+    "zh-CN": "建议先进行频道扫描。\r\n现在立即进行频道扫描吗?",
+    "en": "Running a Channel Scan first is recommended.\r\nRun a Channel Scan now?"
+  },
+  {
+    "id": 40711,
+    "ja": "最大化",
+    "zh-CN": "最大化",
+    "en": "Maximize"
+  },
+  {
+    "id": 40712,
+    "ja": "最小化",
+    "zh-CN": "最小化",
+    "en": "Minimize"
+  },
+  {
+    "id": 40713,
+    "ja": "最後に表示したタブ",
+    "zh-CN": "上次显示的标签页",
+    "en": "Last displayed tab"
+  },
+  {
+    "id": 40714,
+    "ja": "最近傍法",
+    "zh-CN": "最近邻法",
+    "en": "Nearest neighbor"
+  },
+  {
+    "id": 40715,
+    "ja": "最近見たチャンネル",
+    "zh-CN": "最近观看频道",
+    "en": "Recently viewed channels"
+  },
+  {
+    "id": 40716,
+    "ja": "最高 (録画優先)",
+    "zh-CN": "最高 (录制优先)",
+    "en": "Highest (recording priority)"
+  },
+  {
+    "id": 40717,
+    "ja": "月",
+    "zh-CN": "月",
+    "en": "Month"
+  },
+  {
+    "id": 40718,
+    "ja": "月(2桁)",
+    "zh-CN": "月(2位)",
+    "en": "Month (2 digits)"
+  },
+  {
+    "id": 40719,
+    "ja": "有効",
+    "zh-CN": "启用",
+    "en": "Enabled"
+  },
+  {
+    "id": 40720,
+    "ja": "有効にするよ",
+    "zh-CN": "要启用",
+    "en": "I'll enable it"
+  },
+  {
+    "id": 40721,
+    "ja": "有料",
+    "zh-CN": "付费",
+    "en": "Paid"
+  },
+  {
+    "id": 40722,
+    "ja": "有線分配システム",
+    "zh-CN": "有线分配系统",
+    "en": "Cable distribution system"
+  },
+  {
+    "id": 40723,
+    "ja": "未知のメッセージ {} を受信しました。",
+    "zh-CN": "收到未知消息 {}。",
+    "en": "Received unknown message {}."
+  },
+  {
+    "id": 40724,
+    "ja": "本日のニュースをお伝えします。",
+    "zh-CN": "为您播报今日新闻。",
+    "en": "Here is today's news."
+  },
+  {
+    "id": 40725,
+    "ja": "検索",
+    "zh-CN": "搜索",
+    "en": "Search"
+  },
+  {
+    "id": 40726,
+    "ja": "検索された番組はありません",
+    "zh-CN": "没有搜索到符合条件的节目",
+    "en": "No programs were found"
+  },
+  {
+    "id": 40727,
+    "ja": "検索された番組はありません。",
+    "zh-CN": "没有搜索到符合条件的节目。",
+    "en": "No programs were found."
+  },
+  {
+    "id": 40728,
+    "ja": "概要",
+    "zh-CN": "概要",
+    "en": "Overview"
+  },
+  {
+    "id": 40729,
+    "ja": "機能",
+    "zh-CN": "功能",
+    "en": "Feature"
+  },
+  {
+    "id": 40730,
+    "ja": "次 : ",
+    "zh-CN": "下 : ",
+    "en": "Next : "
+  },
+  {
+    "id": 40731,
+    "ja": "次: ",
+    "zh-CN": "下: ",
+    "en": "Next: "
+  },
+  {
+    "id": 40732,
+    "ja": "次のトラック",
+    "zh-CN": "下一曲目",
+    "en": "Next track"
+  },
+  {
+    "id": 40733,
+    "ja": "次の番組",
+    "zh-CN": "下个节目",
+    "en": "Next program"
+  },
+  {
+    "id": 40734,
+    "ja": "次へ",
+    "zh-CN": "向后",
+    "en": "Next"
+  },
+  {
+    "id": 40735,
+    "ja": "正規表現が利用できません。",
+    "zh-CN": "无法使用正则表达式。",
+    "en": "Regular expressions are not available."
+  },
+  {
+    "id": 40736,
+    "ja": "水平/垂直アンチエイリアシング",
+    "zh-CN": "水平/垂直抗锯齿",
+    "en": "Horizontal/vertical anti-aliasing"
+  },
+  {
+    "id": 40737,
+    "ja": "水平アンチエイリアシング",
+    "zh-CN": "水平抗锯齿",
+    "en": "Horizontal anti-aliasing"
+  },
+  {
+    "id": 40738,
+    "ja": "注意",
+    "zh-CN": "注意",
+    "en": "Warning"
+  },
+  {
+    "id": 40739,
+    "ja": "注目の番組",
+    "zh-CN": "关注的节目",
+    "en": "Featured programs"
+  },
+  {
+    "id": 40740,
+    "ja": "注目の番組を表示するには、右クリックメニューの [注目の番組の設定] から検索条件を登録します。",
+    "zh-CN": "要显示关注的节目，请在右键菜单的 [关注的节目设置] 中添加搜索条件。",
+    "en": "To show featured programs, register search conditions from [Featured program settings] on the right-click menu."
+  },
+  {
+    "id": 40741,
+    "ja": "消音",
+    "zh-CN": "静音",
+    "en": "Mute"
+  },
+  {
+    "id": 40742,
+    "ja": "無効",
+    "zh-CN": "禁用",
+    "en": "Disabled"
+  },
+  {
+    "id": 40743,
+    "ja": "無料",
+    "zh-CN": "免费",
+    "en": "Free"
+  },
+  {
+    "id": 40744,
+    "ja": "現在",
+    "zh-CN": "现在",
+    "en": "Now"
+  },
+  {
+    "id": 40745,
+    "ja": "現在のサービスのみ録画中です。\r\nサービスの変更をすると正常に再生できなくなるかも知れません。\r\nサービスを変更しますか?",
+    "zh-CN": "当前仅录制所选服务。\r\n切换服务可能导致无法正常播放。\r\n确定要切换服务吗?",
+    "en": "Only the current service is being recorded.\r\nChanging the service may prevent normal playback.\r\nChange the service?"
+  },
+  {
+    "id": 40746,
+    "ja": "現在のテーマ",
+    "zh-CN": "当前主题",
+    "en": "Current theme"
+  },
+  {
+    "id": 40747,
+    "ja": "現在の画像を取得できません。\nレンダラやデコーダを変えてみてください。",
+    "zh-CN": "无法获取当前图像。\n请尝试更换渲染器或解码器。",
+    "en": "Cannot capture the current image.\nTry changing the renderer or decoder."
+  },
+  {
+    "id": 40748,
+    "ja": "現在の番組",
+    "zh-CN": "当前节目",
+    "en": "Current program"
+  },
+  {
+    "id": 40749,
+    "ja": "現在日時",
+    "zh-CN": "当前时间",
+    "en": "Current date/time"
+  },
+  {
+    "id": 40750,
+    "ja": "現在時",
+    "zh-CN": "当前时",
+    "en": "Current hour"
+  },
+  {
+    "id": 40751,
+    "ja": "現在録画中です。\r\n終了してもいいですか?",
+    "zh-CN": "正在录制中。\r\n确定要退出吗?",
+    "en": "Recording is in progress.\r\nExit anyway?"
+  },
+  {
+    "id": 40752,
+    "ja": "画像の保存ができません。",
+    "zh-CN": "无法保存图像。",
+    "en": "Cannot save the image."
+  },
+  {
+    "id": 40753,
+    "ja": "画像の保存でエラーが発生しました。",
+    "zh-CN": "保存图像时发生错误。",
+    "en": "An error occurred while saving the image."
+  },
+  {
+    "id": 40754,
+    "ja": "画像の保存先フォルダ:",
+    "zh-CN": "图像保存文件夹:",
+    "en": "Image save folder:"
+  },
+  {
+    "id": 40755,
+    "ja": "画像の幅",
+    "zh-CN": "图像宽度",
+    "en": "Image width"
+  },
+  {
+    "id": 40756,
+    "ja": "画像の高さ",
+    "zh-CN": "图像高度",
+    "en": "Image height"
+  },
+  {
+    "id": 40757,
+    "ja": "画像キャプチャ",
+    "zh-CN": "图像截图",
+    "en": "Image capture"
+  },
+  {
+    "id": 40758,
+    "ja": "画像ファイル (*.bmp;*.gif;*.jpg;*.jpeg;*.png)\u0000*.bmp;*.gif;*.jpg;*.jpeg;*.png\u0000",
+    "zh-CN": "图像文件 (*.bmp;*.gif;*.jpg;*.jpeg;*.png)\u0000*.bmp;*.gif;*.jpg;*.jpeg;*.png\u0000",
+    "en": "Image files (*.bmp;*.gif;*.jpg;*.jpeg;*.png)\u0000*.bmp;*.gif;*.jpg;*.jpeg;*.png\u0000"
+  },
+  {
+    "id": 40759,
+    "ja": "画面の外枠",
+    "zh-CN": "画面外框",
+    "en": "Screen border"
+  },
+  {
+    "id": 40760,
+    "ja": "番組の長さ",
+    "zh-CN": "节目时长",
+    "en": "Program length"
+  },
+  {
+    "id": 40761,
+    "ja": "番組の長さ(分単位)",
+    "zh-CN": "节目时长(分)",
+    "en": "Program length (minutes)"
+  },
+  {
+    "id": 40762,
+    "ja": "番組の長さ(秒単位)",
+    "zh-CN": "节目时长(秒)",
+    "en": "Program length (seconds)"
+  },
+  {
+    "id": 40763,
+    "ja": "番組タイトル",
+    "zh-CN": "节目标题",
+    "en": "Program title"
+  },
+  {
+    "id": 40764,
+    "ja": "番組内容",
+    "zh-CN": "节目内容",
+    "en": "Program description"
+  },
+  {
+    "id": 40765,
+    "ja": "番組名",
+    "zh-CN": "节目名",
+    "en": "Program title"
+  },
+  {
+    "id": 40766,
+    "ja": "番組名と番組情報",
+    "zh-CN": "节目名和节目信息",
+    "en": "Program title and info"
+  },
+  {
+    "id": 40767,
+    "ja": "番組名をコピー(&C)",
+    "zh-CN": "复制节目名(&C)",
+    "en": "Copy program title(&C)"
+  },
+  {
+    "id": 40768,
+    "ja": "番組名をコピー(&E)",
+    "zh-CN": "复制节目名(&E)",
+    "en": "Copy program title(&E)"
+  },
+  {
+    "id": 40769,
+    "ja": "番組情報",
+    "zh-CN": "节目信息",
+    "en": "Program info"
+  },
+  {
+    "id": 40770,
+    "ja": "番組情報ポップアップ 文字",
+    "zh-CN": "节目信息弹窗 文字",
+    "en": "Program info popup text"
+  },
+  {
+    "id": 40771,
+    "ja": "番組情報ポップアップ 番組名",
+    "zh-CN": "节目信息弹窗 节目名",
+    "en": "Program info popup title"
+  },
+  {
+    "id": 40772,
+    "ja": "番組情報ポップアップ 背景",
+    "zh-CN": "节目信息弹窗 背景",
+    "en": "Program info popup background"
+  },
+  {
+    "id": 40773,
+    "ja": "番組情報マーク",
+    "zh-CN": "节目信息标记",
+    "en": "Program info mark"
+  },
+  {
+    "id": 40774,
+    "ja": "番組終了日時",
+    "zh-CN": "节目结束时间",
+    "en": "Program end date/time"
+  },
+  {
+    "id": 40775,
+    "ja": "番組表",
+    "zh-CN": "节目表",
+    "en": "Program Guide"
+  },
+  {
+    "id": 40776,
+    "ja": "番組表の取得を終了します。",
+    "zh-CN": "结束获取节目表。",
+    "en": "Stopping Program Guide retrieval."
+  },
+  {
+    "id": 40777,
+    "ja": "番組表の取得を開始します。",
+    "zh-CN": "开始获取节目表。",
+    "en": "Starting Program Guide retrieval."
+  },
+  {
+    "id": 40778,
+    "ja": "番組表の取得中です...",
+    "zh-CN": "正在获取节目表...",
+    "en": "Getting Program Guide..."
+  },
+  {
+    "id": 40779,
+    "ja": "番組表を作成しています...",
+    "zh-CN": "正在生成节目表...",
+    "en": "Building Program Guide..."
+  },
+  {
+    "id": 40780,
+    "ja": "番組表パネル ボタン外枠",
+    "zh-CN": "节目表面板 按钮边框",
+    "en": "Program Guide Panel button border"
+  },
+  {
+    "id": 40781,
+    "ja": "番組表パネル ボタン文字",
+    "zh-CN": "节目表面板 按钮文字",
+    "en": "Program Guide Panel button text"
+  },
+  {
+    "id": 40782,
+    "ja": "番組表パネル ボタン背景1",
+    "zh-CN": "节目表面板 按钮背景1",
+    "en": "Program Guide Panel button background 1"
+  },
+  {
+    "id": 40783,
+    "ja": "番組表パネル ボタン背景2",
+    "zh-CN": "节目表面板 按钮背景2",
+    "en": "Program Guide Panel button background 2"
+  },
+  {
+    "id": 40784,
+    "ja": "番組表パネル 局名外枠",
+    "zh-CN": "节目表面板 台名边框",
+    "en": "Program Guide Panel station name border"
+  },
+  {
+    "id": 40785,
+    "ja": "番組表パネル 局名文字",
+    "zh-CN": "节目表面板 台名文字",
+    "en": "Program Guide Panel station name text"
+  },
+  {
+    "id": 40786,
+    "ja": "番組表パネル 局名背景1",
+    "zh-CN": "节目表面板 台名背景1",
+    "en": "Program Guide Panel station name background 1"
+  },
+  {
+    "id": 40787,
+    "ja": "番組表パネル 局名背景2",
+    "zh-CN": "节目表面板 台名背景2",
+    "en": "Program Guide Panel station name background 2"
+  },
+  {
+    "id": 40788,
+    "ja": "番組表パネル 現在局名外枠",
+    "zh-CN": "节目表面板 当前台名边框",
+    "en": "Program Guide Panel current station name border"
+  },
+  {
+    "id": 40789,
+    "ja": "番組表パネル 現在局名文字",
+    "zh-CN": "节目表面板 当前台名文字",
+    "en": "Program Guide Panel current station name text"
+  },
+  {
+    "id": 40790,
+    "ja": "番組表パネル 現在局名背景1",
+    "zh-CN": "节目表面板 当前台名背景1",
+    "en": "Program Guide Panel current station name background 1"
+  },
+  {
+    "id": 40791,
+    "ja": "番組表パネル 現在局名背景2",
+    "zh-CN": "节目表面板 当前台名背景2",
+    "en": "Program Guide Panel current station name background 2"
+  },
+  {
+    "id": 40792,
+    "ja": "番組表パネル 現在番組内容外枠",
+    "zh-CN": "节目表面板 当前节目内容边框",
+    "en": "Program Guide Panel current program description border"
+  },
+  {
+    "id": 40793,
+    "ja": "番組表パネル 現在番組内容文字",
+    "zh-CN": "节目表面板 当前节目内容文字",
+    "en": "Program Guide Panel current program description text"
+  },
+  {
+    "id": 40794,
+    "ja": "番組表パネル 現在番組内容背景1",
+    "zh-CN": "节目表面板 当前节目内容背景1",
+    "en": "Program Guide Panel current program description background 1"
+  },
+  {
+    "id": 40795,
+    "ja": "番組表パネル 現在番組内容背景2",
+    "zh-CN": "节目表面板 当前节目内容背景2",
+    "en": "Program Guide Panel current program description background 2"
+  },
+  {
+    "id": 40796,
+    "ja": "番組表パネル 現在番組名外枠",
+    "zh-CN": "节目表面板 当前节目名边框",
+    "en": "Program Guide Panel current program title border"
+  },
+  {
+    "id": 40797,
+    "ja": "番組表パネル 現在番組名文字",
+    "zh-CN": "节目表面板 当前节目名文字",
+    "en": "Program Guide Panel current program title text"
+  },
+  {
+    "id": 40798,
+    "ja": "番組表パネル 現在番組名背景1",
+    "zh-CN": "节目表面板 当前节目名背景1",
+    "en": "Program Guide Panel current program title background 1"
+  },
+  {
+    "id": 40799,
+    "ja": "番組表パネル 現在番組名背景2",
+    "zh-CN": "节目表面板 当前节目名背景2",
+    "en": "Program Guide Panel current program title background 2"
+  },
+  {
+    "id": 40800,
+    "ja": "番組表パネル 番組内容外枠",
+    "zh-CN": "节目表面板 节目内容边框",
+    "en": "Program Guide Panel program description border"
+  },
+  {
+    "id": 40801,
+    "ja": "番組表パネル 番組内容文字",
+    "zh-CN": "节目表面板 节目内容文字",
+    "en": "Program Guide Panel program description text"
+  },
+  {
+    "id": 40802,
+    "ja": "番組表パネル 番組内容背景1",
+    "zh-CN": "节目表面板 节目内容背景1",
+    "en": "Program Guide Panel program description background 1"
+  },
+  {
+    "id": 40803,
+    "ja": "番組表パネル 番組内容背景2",
+    "zh-CN": "节目表面板 节目内容背景2",
+    "en": "Program Guide Panel program description background 2"
+  },
+  {
+    "id": 40804,
+    "ja": "番組表パネル 番組名外枠",
+    "zh-CN": "节目表面板 节目名边框",
+    "en": "Program Guide Panel program title border"
+  },
+  {
+    "id": 40805,
+    "ja": "番組表パネル 番組名文字",
+    "zh-CN": "节目表面板 节目名文字",
+    "en": "Program Guide Panel program title text"
+  },
+  {
+    "id": 40806,
+    "ja": "番組表パネル 番組名背景1",
+    "zh-CN": "节目表面板 节目名背景1",
+    "en": "Program Guide Panel program title background 1"
+  },
+  {
+    "id": 40807,
+    "ja": "番組表パネル 番組名背景2",
+    "zh-CN": "节目表面板 节目名背景2",
+    "en": "Program Guide Panel program title background 2"
+  },
+  {
+    "id": 40808,
+    "ja": "番組表パネル 選択ボタン外枠",
+    "zh-CN": "节目表面板 选中按钮边框",
+    "en": "Program Guide Panel selected button border"
+  },
+  {
+    "id": 40809,
+    "ja": "番組表パネル 選択ボタン文字",
+    "zh-CN": "节目表面板 选中按钮文字",
+    "en": "Program Guide Panel selected button text"
+  },
+  {
+    "id": 40810,
+    "ja": "番組表パネル 選択ボタン背景1",
+    "zh-CN": "节目表面板 选中按钮背景1",
+    "en": "Program Guide Panel selected button background 1"
+  },
+  {
+    "id": 40811,
+    "ja": "番組表パネル 選択ボタン背景2",
+    "zh-CN": "节目表面板 选中按钮背景2",
+    "en": "Program Guide Panel selected button background 2"
+  },
+  {
+    "id": 40812,
+    "ja": "番組表選択ボタン",
+    "zh-CN": "节目表筛选按钮",
+    "en": "Program Guide selector"
+  },
+  {
+    "id": 40813,
+    "ja": "番組開始日時",
+    "zh-CN": "节目开始时间",
+    "en": "Program start date/time"
+  },
+  {
+    "id": 40814,
+    "ja": "番組開始～終了時間",
+    "zh-CN": "节目开始～结束时间",
+    "en": "Program start-end time"
+  },
+  {
+    "id": 40815,
+    "ja": "確定",
+    "zh-CN": "确定",
+    "en": "OK"
+  },
+  {
+    "id": 40816,
+    "ja": "確認",
+    "zh-CN": "确认",
+    "en": "Confirm"
+  },
+  {
+    "id": 40817,
+    "ja": "秒",
+    "zh-CN": "秒",
+    "en": "Second"
+  },
+  {
+    "id": 40818,
+    "ja": "秒(2桁)",
+    "zh-CN": "秒(2位)",
+    "en": "Second (2 digits)"
+  },
+  {
+    "id": 40819,
+    "ja": "種別",
+    "zh-CN": "类型",
+    "en": "Type"
+  },
+  {
+    "id": 40820,
+    "ja": "空きポートを検索しています...",
+    "zh-CN": "正在搜索空闲端口...",
+    "en": "Searching for a free port..."
+  },
+  {
+    "id": 40821,
+    "ja": "空き容量が少なくなっています。",
+    "zh-CN": "可用空间不足。",
+    "en": "Free space is running low."
+  },
+  {
+    "id": 40822,
+    "ja": "简体中文",
+    "zh-CN": "简体中文",
+    "en": "简体中文"
+  },
+  {
+    "id": 40823,
+    "ja": "終了の確認",
+    "zh-CN": "确认退出",
+    "en": "Confirm exit"
+  },
+  {
+    "id": 40824,
+    "ja": "終了処理がタイムアウトしました({}ms)。プロセスを強制的に終了させます。",
+    "zh-CN": "结束处理超时({}ms)。将强制终止进程。",
+    "en": "Shutdown timed out ({} ms). The process will be terminated."
+  },
+  {
+    "id": 40825,
+    "ja": "結果",
+    "zh-CN": "结果",
+    "en": "Result"
+  },
+  {
+    "id": 40826,
+    "ja": "線形補間法",
+    "zh-CN": "线性插值法",
+    "en": "Linear interpolation"
+  },
+  {
+    "id": 40827,
+    "ja": "自動",
+    "zh-CN": "自动",
+    "en": "Auto"
+  },
+  {
+    "id": 40828,
+    "ja": "自動 (システムに従う)",
+    "zh-CN": "自动 (跟随系统)",
+    "en": "Auto (follow system)"
+  },
+  {
+    "id": 40829,
+    "ja": "著作権",
+    "zh-CN": "版权",
+    "en": "Copyright"
+  },
+  {
+    "id": 40830,
+    "ja": "衛星分配システム",
+    "zh-CN": "卫星分配系统",
+    "en": "Satellite distribution system"
+  },
+  {
+    "id": 40831,
+    "ja": "表示",
+    "zh-CN": "显示",
+    "en": "Display"
+  },
+  {
+    "id": 40832,
+    "ja": "表示されている大きさ",
+    "zh-CN": "当前显示尺寸",
+    "en": "Displayed size"
+  },
+  {
+    "id": 40833,
+    "ja": "複数起動が禁止されています。",
+    "zh-CN": "禁止多开。",
+    "en": "Multiple instances are not allowed."
+  },
+  {
+    "id": 40834,
+    "ja": "言語{}",
+    "zh-CN": "语言{}",
+    "en": "Language{}"
+  },
+  {
+    "id": 40835,
+    "ja": "言語の変更は再起動後に有効になります。\n今すぐ再起動しますか？",
+    "zh-CN": "语言更改将在重新启动后生效。\n是否立即重新启动？",
+    "en": "The language change takes effect after a restart.\nRestart now?"
+  },
+  {
+    "id": 40836,
+    "ja": "訂正候補",
+    "zh-CN": "更正候选",
+    "en": "Correction candidates"
+  },
+  {
+    "id": 40837,
+    "ja": "設定",
+    "zh-CN": "设置",
+    "en": "Settings"
+  },
+  {
+    "id": 40838,
+    "ja": "設定 \"{}\" を{}しました。",
+    "zh-CN": "设置 \"{}\" 已{}。",
+    "en": "Settings \"{}\": {}."
+  },
+  {
+    "id": 40839,
+    "ja": "設定 \"{}\" を削除しました。",
+    "zh-CN": "已删除设置 \"{}\"。",
+    "en": "Deleted settings \"{}\"."
+  },
+  {
+    "id": 40840,
+    "ja": "設定する BonDriver を選択してください",
+    "zh-CN": "请选择要设置的 BonDriver",
+    "en": "Select the BonDriver to configure"
+  },
+  {
+    "id": 40841,
+    "ja": "設定でファイル名を指定してください。",
+    "zh-CN": "请在设置中指定文件名。",
+    "en": "Specify a file name in Settings."
+  },
+  {
+    "id": 40842,
+    "ja": "設定で保存先フォルダを指定してください。",
+    "zh-CN": "请在设置中指定保存文件夹。",
+    "en": "Specify a destination folder in Settings."
+  },
+  {
+    "id": 40843,
+    "ja": "設定の保存",
+    "zh-CN": "保存设置",
+    "en": "Save settings"
+  },
+  {
+    "id": 40844,
+    "ja": "設定の削除",
+    "zh-CN": "删除设置",
+    "en": "Delete settings"
+  },
+  {
+    "id": 40845,
+    "ja": "設定を保存しています...",
+    "zh-CN": "正在保存设置...",
+    "en": "Saving settings..."
+  },
+  {
+    "id": 40846,
+    "ja": "設定を読み込んでいます...",
+    "zh-CN": "正在读取设置...",
+    "en": "Loading settings..."
+  },
+  {
+    "id": 40847,
+    "ja": "設定ファイル \"{}\" を開けません。",
+    "zh-CN": "无法打开设置文件 \"{}\"。",
+    "en": "Cannot open the settings file \"{}\"."
+  },
+  {
+    "id": 40848,
+    "ja": "設定ファイル(*.ini)\u0000*.ini\u0000",
+    "zh-CN": "设置文件(*.ini)\u0000*.ini\u0000",
+    "en": "Settings files (*.ini)\u0000*.ini\u0000"
+  },
+  {
+    "id": 40849,
+    "ja": "設定名",
+    "zh-CN": "设置名",
+    "en": "Settings name"
+  },
+  {
+    "id": 40850,
+    "ja": "説明",
+    "zh-CN": "说明",
+    "en": "Description"
+  },
+  {
+    "id": 40851,
+    "ja": "貼り付け",
+    "zh-CN": "粘贴",
+    "en": "Paste"
+  },
+  {
+    "id": 40852,
+    "ja": "起動中...",
+    "zh-CN": "启动中...",
+    "en": "Starting..."
+  },
+  {
+    "id": 40853,
+    "ja": "通常 (再生優先)",
+    "zh-CN": "正常 (播放优先)",
+    "en": "Normal (playback priority)"
+  },
+  {
+    "id": 40854,
+    "ja": "通知バー",
+    "zh-CN": "通知栏",
+    "en": "Notification Bar"
+  },
+  {
+    "id": 40855,
+    "ja": "通知バー エラー文字",
+    "zh-CN": "通知栏 错误文字",
+    "en": "Notification Bar error text"
+  },
+  {
+    "id": 40856,
+    "ja": "通知バー 文字",
+    "zh-CN": "通知栏 文字",
+    "en": "Notification Bar text"
+  },
+  {
+    "id": 40857,
+    "ja": "通知バー 背景1",
+    "zh-CN": "通知栏 背景1",
+    "en": "Notification Bar background 1"
+  },
+  {
+    "id": 40858,
+    "ja": "通知バー 背景2",
+    "zh-CN": "通知栏 背景2",
+    "en": "Notification Bar background 2"
+  },
+  {
+    "id": 40859,
+    "ja": "通知バー 警告文字",
+    "zh-CN": "通知栏 警告文字",
+    "en": "Notification Bar warning text"
+  },
+  {
+    "id": 40860,
+    "ja": "連続入力",
+    "zh-CN": "连续输入",
+    "en": "Continuous input"
+  },
+  {
+    "id": 40861,
+    "ja": "進む",
+    "zh-CN": "前进",
+    "en": "Forward"
+  },
+  {
+    "id": 40862,
+    "ja": "選択",
+    "zh-CN": "选择",
+    "en": "Select"
+  },
+  {
+    "id": 40863,
+    "ja": "選択されたテーマを削除しますか?",
+    "zh-CN": "确定要删除所选主题吗?",
+    "en": "Delete the selected theme?"
+  },
+  {
+    "id": 40864,
+    "ja": "選択されたレンダラはこの環境で利用可能になっていません。",
+    "zh-CN": "所选渲染器在此环境中不可用。",
+    "en": "The selected renderer is not available in this environment."
+  },
+  {
+    "id": 40865,
+    "ja": "選択の反転",
+    "zh-CN": "反选",
+    "en": "Invert selection"
+  },
+  {
+    "id": 40866,
+    "ja": "選択文字列を検索(&S)",
+    "zh-CN": "搜索选中文本(&S)",
+    "en": "Search selected text(&S)"
+  },
+  {
+    "id": 40867,
+    "ja": "配色コードをコピー(&C)",
+    "zh-CN": "复制配色代码(&C)",
+    "en": "Copy color code(&C)"
+  },
+  {
+    "id": 40868,
+    "ja": "録画",
+    "zh-CN": "录制",
+    "en": "Record"
+  },
+  {
+    "id": 40869,
+    "ja": "録画●",
+    "zh-CN": "录制●",
+    "en": "Record ●"
+  },
+  {
+    "id": 40870,
+    "ja": "録画の設定がされています。\r\n終了すると録画は行われません。\r\n終了してもいいですか?",
+    "zh-CN": "已设置了录制任务。\r\n退出后将不会进行录制。\r\n确定要退出吗?",
+    "en": "A recording is scheduled.\r\nIf you exit, the recording will not run.\r\nExit anyway?"
+  },
+  {
+    "id": 40871,
+    "ja": "録画を停止しますか?",
+    "zh-CN": "确定要停止录制吗?",
+    "en": "Stop recording?"
+  },
+  {
+    "id": 40872,
+    "ja": "録画を開始できません。",
+    "zh-CN": "无法开始录制。",
+    "en": "Cannot start recording."
+  },
+  {
+    "id": 40873,
+    "ja": "録画ファイルのパスを作成できません。",
+    "zh-CN": "无法生成录制文件路径。",
+    "en": "Cannot create the recording file path."
+  },
+  {
+    "id": 40874,
+    "ja": "録画ファイルの保存先の空き容量が少なくなっています",
+    "zh-CN": "录制文件保存位置的可用空间不足",
+    "en": "Free space on the recording drive is running low"
+  },
+  {
+    "id": 40875,
+    "ja": "録画ファイルの保存先フォルダ \"{}\" がありません。\n作成しますか?",
+    "zh-CN": "录制文件保存文件夹 \"{}\" 不存在。\n要创建吗?",
+    "en": "The recording save folder \"{}\" does not exist.\nCreate it?"
+  },
+  {
+    "id": 40876,
+    "ja": "録画ファイルの保存先フォルダ \"{}\" を作成できません。",
+    "zh-CN": "无法创建录制保存文件夹 \"{}\"。",
+    "en": "Cannot create the recording save folder \"{}\"."
+  },
+  {
+    "id": 40877,
+    "ja": "録画ファイルの保存先フォルダ:",
+    "zh-CN": "录制文件保存文件夹:",
+    "en": "Recording save folder:"
+  },
+  {
+    "id": 40878,
+    "ja": "録画ファイルの保存先フォルダの指定が正しくないか、パスが長過ぎます。",
+    "zh-CN": "录制文件保存文件夹设置不正确，或路径过长。",
+    "en": "The recording save folder is invalid, or the path is too long."
+  },
+  {
+    "id": 40879,
+    "ja": "録画ファイルを切り替えできません。",
+    "zh-CN": "无法切换录制文件。",
+    "en": "Cannot switch the recording file."
+  },
+  {
+    "id": 40880,
+    "ja": "録画ファイルを切り替えました {}",
+    "zh-CN": "已切换录制文件 {}",
+    "en": "Switched recording file {}"
+  },
+  {
+    "id": 40881,
+    "ja": "録画一時停止",
+    "zh-CN": "暂停录制",
+    "en": "Pause recording"
+  },
+  {
+    "id": 40882,
+    "ja": "録画中",
+    "zh-CN": "录制中",
+    "en": "Recording"
+  },
+  {
+    "id": 40883,
+    "ja": "録画中です。チャンネル変更しますか?",
+    "zh-CN": "正在录制中。确定要切换频道吗?",
+    "en": "Recording is in progress. Change the channel?"
+  },
+  {
+    "id": 40884,
+    "ja": "録画中は番組表の取得を行えません。",
+    "zh-CN": "录制期间无法获取节目表。",
+    "en": "The Program Guide cannot be obtained while recording."
+  },
+  {
+    "id": 40885,
+    "ja": "録画停止 {} (出力TSサイズ {} Bytes / 書き出しエラー回数 {})",
+    "zh-CN": "停止录制 {} (输出TS大小 {} Bytes / 写入错误次数 {})",
+    "en": "Recording stopped {} (Output TS size {} Bytes / Write errors {})"
+  },
+  {
+    "id": 40886,
+    "ja": "録画再開",
+    "zh-CN": "恢复录制",
+    "en": "Resume recording"
+  },
+  {
+    "id": 40887,
+    "ja": "録画開始 {}",
+    "zh-CN": "开始录制 {}",
+    "en": "Recording started {}"
+  },
+  {
+    "id": 40888,
+    "ja": "録画開始の確認",
+    "zh-CN": "确认开始录制",
+    "en": "Confirm start recording"
+  },
+  {
+    "id": 40889,
+    "ja": "録音/録画",
+    "zh-CN": "录音/录像",
+    "en": "Audio/video recording"
+  },
+  {
+    "id": 40890,
+    "ja": "閉じる",
+    "zh-CN": "关闭",
+    "en": "Close"
+  },
+  {
+    "id": 40891,
+    "ja": "閉じる(&C)",
+    "zh-CN": "关闭(&C)",
+    "en": "Close(&C)"
+  },
+  {
+    "id": 40892,
+    "ja": "開く",
+    "zh-CN": "打开",
+    "en": "Open"
+  },
+  {
+    "id": 40893,
+    "ja": "関連BS/CSブロードキャスタ{0} : ONID {1:#04x} ({1}) / ブロードキャスタID {2}",
+    "zh-CN": "相关BS/CS广播商{0} : ONID {1:#04x} ({1}) / 广播商ID {2}",
+    "en": "Related BS/CS broadcaster{0} : ONID {1:#04x} ({1}) / Broadcaster ID {2}"
+  },
+  {
+    "id": 40894,
+    "ja": "音声",
+    "zh-CN": "音频",
+    "en": "Audio"
+  },
+  {
+    "id": 40895,
+    "ja": "音声{}",
+    "zh-CN": "音频{}",
+    "en": "Audio{}"
+  },
+  {
+    "id": 40896,
+    "ja": "音声{}: {}",
+    "zh-CN": "音频{}: {}",
+    "en": "Audio{}: {}"
+  },
+  {
+    "id": 40897,
+    "ja": "音声なし",
+    "zh-CN": "无音频",
+    "en": "No audio"
+  },
+  {
+    "id": 40898,
+    "ja": "音声の形式に応じてパススルー出力を行う",
+    "zh-CN": "根据音频格式直通输出",
+    "en": "Use passthrough output according to the audio format"
+  },
+  {
+    "id": 40899,
+    "ja": "音量",
+    "zh-CN": "音量",
+    "en": "Volume"
+  },
+  {
+    "id": 40900,
+    "ja": "音量+",
+    "zh-CN": "音量+",
+    "en": "Volume+"
+  },
+  {
+    "id": 40901,
+    "ja": "音量-",
+    "zh-CN": "音量-",
+    "en": "Volume-"
+  },
+  {
+    "id": 40902,
+    "ja": "高め",
+    "zh-CN": "较高",
+    "en": "Above normal"
+  }
+]

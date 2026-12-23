@@ -90,7 +90,7 @@ bool CTotTimeAdjuster::AdjustTime()
 				OffsetSystemTime(&st, -2 * TimeConsts::SYSTEMTIME_SECOND);
 				if (::SetLocalTime(&st)) {
 					GetAppClass().AddLog(
-						TR(TEXT("TOTで時刻合わせを行いました。({}/{}/{} {}:{:02}:{:02})")),
+						UiString(40175),
 						st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
 					fOK = true;
 				}
@@ -116,11 +116,11 @@ void CEpgLoadEventHandler::OnEndEpgDataLoading(bool fSuccess)
 	CAppMain &App = GetAppClass();
 
 	if (fSuccess) {
-		App.AddLog(TR(TEXT("EPG データを読み込みました。")));
+		App.AddLog(UiString(40079));
 
 		App.MainWindow.PostMessage(WM_APP_EPGLOADED, 0, 0);
 	} else {
-		App.AddLog(CLogItem::LogType::Error, TR(TEXT("EPG データを読み込めませんでした。")));
+		App.AddLog(CLogItem::LogType::Error, UiString(40080));
 	}
 }
 
@@ -136,13 +136,13 @@ void CEpgLoadEventHandler::OnEndEdcbDataLoading(bool fSuccess, LibISDB::EPGDatab
 	CAppMain &App = GetAppClass();
 
 	if (fSuccess) {
-		GetAppClass().AddLog(TR(TEXT("EDCB の EPG データを読み込みました。")));
+		GetAppClass().AddLog(UiString(40072));
 
 		if (App.EPGDatabase.Merge(pEPGDatabase, LibISDB::EPGDatabase::MergeFlag::Database)) {
 			App.MainWindow.PostMessage(WM_APP_EPGLOADED, 0, 0);
 		}
 	} else {
-		App.AddLog(CLogItem::LogType::Error, TR(TEXT("EDCB の EPG データを読み込めませんでした。")));
+		App.AddLog(CLogItem::LogType::Error, UiString(40073));
 	}
 }
 
@@ -192,6 +192,7 @@ int APIENTRY _tWinMain(
 
 	SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);
 
+	TVTest::SetFallbackResourceInstance(hInstance);
 	TVTest::ApplyUILanguage();
 
 	TVTest::CAppMain &App = TVTest::GetAppClass();
@@ -231,7 +232,7 @@ int APIENTRY _tWinMain(
 		if (!App.RestartWithoutUILanguageOverride()) {
 			::MessageBox(
 				nullptr,
-				TR(TEXT("TVTest を再起動できません。")),
+				TVTest::UiString(40192),
 				APP_NAME,
 				MB_OK | MB_ICONEXCLAMATION);
 		}
@@ -239,7 +240,7 @@ int APIENTRY _tWinMain(
 
 	CoUninitialize();
 
-	App.AddLog(TR(TEXT("******** 終了 ********")));
+	App.AddLog(TVTest::UiString(40030));
 	if (App.CmdLineOptions.m_fSaveLog && !App.Logger.GetOutputToFile()) {
 		App.Logger.SaveToFile(nullptr, true);
 	}

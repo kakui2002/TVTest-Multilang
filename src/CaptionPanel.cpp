@@ -344,7 +344,7 @@ void CCaptionPanel::OnCommand(int Command)
 				ofn.nFilterIndex = static_cast<int>(m_SaveCharEncoding) + 1;
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
-				ofn.lpstrTitle = TR(TEXT("字幕の保存"));
+				ofn.lpstrTitle = UiString(40620);
 				ofn.Flags = OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_EXPLORER;
 				if (FileSaveDialog(&ofn)) {
 					m_SaveCharEncoding = static_cast<CharEncoding>(ofn.nFilterIndex - 1);
@@ -388,7 +388,7 @@ void CCaptionPanel::OnCommand(int Command)
 
 					if (!fOK) {
 						::MessageBox(
-							m_hwnd, TR(TEXT("ファイルを保存できません。")), nullptr,
+							m_hwnd, UiString(40484), nullptr,
 							MB_OK | MB_ICONEXCLAMATION);
 					}
 				}
@@ -708,7 +708,7 @@ LRESULT CCaptionPanel::CEditSubclass::OnMessage(
 						m_pCaptionPanel->m_LanguageList[i].LanguageCode,
 						szText, lengthof(szText));
 					if (szText[0] == _T('\0'))
-						StringFormat(szText, TR(TEXT("言語{}")), i + 1);
+						UiStringFormat(szText, 40834, i + 1);
 					Menu.Append(CM_CAPTIONPANEL_LANGUAGE_FIRST + i, szText);
 				}
 				Menu.CheckRadioItem(

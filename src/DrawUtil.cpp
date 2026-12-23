@@ -777,6 +777,13 @@ bool GetDefaultUIFont(LOGFONT *pFont)
 			if (IsFontAvailable(*pFont))
 				return true;
 		}
+		if (IsEnglishUI()) {
+			pFont->lfHeight = -std::abs(MessageFont.lfHeight);
+			pFont->lfWeight = FW_NORMAL;
+			StringCopy(pFont->lfFaceName, TEXT("Segoe UI"));
+			if (IsFontAvailable(*pFont))
+				return true;
+		}
 		// メイリオだと行間が空きすぎるのが…
 		if (::lstrcmp(MessageFont.lfFaceName, TEXT("メイリオ")) == 0
 				|| ::lstrcmpi(MessageFont.lfFaceName, TEXT("Meiryo")) == 0) {

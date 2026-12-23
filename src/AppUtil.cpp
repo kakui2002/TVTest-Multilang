@@ -178,7 +178,7 @@ BOOL CALLBACK CPortQuery::EnumProc(HWND hwnd, LPARAM lParam)
 			const WORD UDPPort = LOWORD(Result);
 
 			pThis->m_UDPPortList.push_back(UDPPort);
-			GetAppClass().AddLog(TR(TEXT("既に起動しているTVTestが見付かりました。(UDPポート {})")), UDPPort);
+			GetAppClass().AddLog(UiString(40682), UDPPort);
 		}
 	}
 	return TRUE;

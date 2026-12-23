@@ -378,8 +378,9 @@ namespace TVTest
 		bool m_fEnablePlaybackOnStart = true;
 		bool m_fIncrementNetworkPort = true;
 		bool m_fPendingUILanguageChange = false;
-		UILanguage m_PendingUILanguage = UILanguage::ChineseSimplified;
+		UILanguage m_PendingUILanguage = UILanguage::Auto;
 		bool m_fRestartForUILanguage = false;
+		bool m_fUILanguageSaved = false;
 		String m_StartupCommandLine;
 
 		void ApplyPendingUILanguageChange(HWND hwndOwner);

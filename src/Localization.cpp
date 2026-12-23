@@ -19,9 +19,12 @@
 
 
 #include "stdafx.h"
+#include <unordered_map>
+#include <vector>
 #include "TVTest.h"
 #include "Localization.h"
-#include "LocalizationTable.h"
+#include "UiStringIds.h"
+#include "resource.h"
 #include "Common/DebugDef.h"
 
 
@@ -32,41 +35,119 @@ namespace TVTest
 namespace
 {
 
-UILanguage g_Preference = UILanguage::ChineseSimplified;
-bool g_ChineseUI = true;
+UILanguage g_Preference = UILanguage::Auto;
+UILanguage g_Resolved = UILanguage::Japanese;
+HINSTANCE g_hFallbackInst = nullptr;
+HINSTANCE g_hLangPack = nullptr;
+std::unordered_map<UINT, String> g_StringCache;
+std::unordered_map<String, UINT> g_JapaneseIndex;
+bool g_JapaneseIndexBuilt = false;
+
+HINSTANCE FallbackInstance()
+{
+	if (g_hFallbackInst != nullptr)
+		return g_hFallbackInst;
+	return ::GetModuleHandle(nullptr);
+}
+
+void ClearLanguagePack()
+{
+	if (g_hLangPack != nullptr) {
+		::FreeLibrary(g_hLangPack);
+		g_hLangPack = nullptr;
+	}
+	g_StringCache.clear();
+}
+
+bool LoadLanguagePack(LPCTSTR pszFileName)
+{
+	ClearLanguagePack();
+	if (pszFileName == nullptr || pszFileName[0] == _T('\0'))
+		return false;
+
+	TCHAR szPath[MAX_PATH];
+	const DWORD Length = ::GetModuleFileName(FallbackInstance(), szPath, MAX_PATH);
+	if (Length == 0 || Length >= MAX_PATH)
+		return false;
+	if (!::PathRemoveFileSpec(szPath))
+		return false;
+	if (!::PathAppend(szPath, pszFileName))
+		return false;
+
+	g_hLangPack = ::LoadLibraryEx(szPath, nullptr, LOAD_LIBRARY_AS_DATAFILE);
+	return g_hLangPack != nullptr;
+}
+
+int LoadStringFrom(HINSTANCE hinst, UINT id, LPTSTR pszText, int MaxText)
+{
+	if (hinst == nullptr || pszText == nullptr || MaxText <= 0)
+		return 0;
+	return ::LoadString(hinst, id, pszText, MaxText);
+}
+
+void BuildJapaneseIndex()
+{
+	if (g_JapaneseIndexBuilt)
+		return;
+	g_JapaneseIndexBuilt = true;
+
+	const HINSTANCE hinst = FallbackInstance();
+	TCHAR szText[4096];
+	for (UINT id = IDS_UI_FIRST; id < IDS_UI_FIRST + IDS_UI_COUNT; id++) {
+		const int Length = LoadStringFrom(hinst, id, szText, lengthof(szText));
+		if (Length > 0)
+			g_JapaneseIndex.emplace(szText, id);
+	}
+}
 
 UILanguage ResolveLanguage(UILanguage Preference)
 {
 	if (Preference != UILanguage::Auto)
 		return Preference;
-
-	const LANGID LangID = ::GetUserDefaultUILanguage();
-	if (PRIMARYLANGID(LangID) == LANG_CHINESE)
-		return UILanguage::ChineseSimplified;
-	return UILanguage::Japanese;
+	return GetSystemDefaultUILanguage();
 }
 
-const LocalizationEntry *FindEntry(LPCTSTR pszJapanese)
+INT_PTR CALLBACK LanguageChooserProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
-	int Low = 0;
-	int High = g_LocalizationEntryCount - 1;
+	switch (uMsg) {
+	case WM_INITDIALOG:
+		{
+			::SetWindowLongPtr(hDlg, GWLP_USERDATA, lParam);
+			const UILanguage DefaultLanguage = static_cast<UILanguage>(lParam);
+			int Sel = IDC_LANGUAGESELECT_JA;
+			if (DefaultLanguage == UILanguage::ChineseSimplified)
+				Sel = IDC_LANGUAGESELECT_ZH;
+			else if (DefaultLanguage == UILanguage::English)
+				Sel = IDC_LANGUAGESELECT_EN;
+			::CheckRadioButton(hDlg, IDC_LANGUAGESELECT_JA, IDC_LANGUAGESELECT_EN, Sel);
+			::SetFocus(::GetDlgItem(hDlg, Sel));
+		}
+		return FALSE;
 
-	while (Low <= High) {
-		const int Mid = Low + (High - Low) / 2;
-		const int Cmp = ::wcscmp(pszJapanese, g_LocalizationTable[Mid].pszJapanese);
-		if (Cmp == 0)
-			return &g_LocalizationTable[Mid];
-		if (Cmp < 0)
-			High = Mid - 1;
-		else
-			Low = Mid + 1;
+	case WM_COMMAND:
+		switch (LOWORD(wParam)) {
+		case IDOK:
+			{
+				UILanguage Selected = UILanguage::Japanese;
+				if (::IsDlgButtonChecked(hDlg, IDC_LANGUAGESELECT_ZH) == BST_CHECKED)
+					Selected = UILanguage::ChineseSimplified;
+				else if (::IsDlgButtonChecked(hDlg, IDC_LANGUAGESELECT_EN) == BST_CHECKED)
+					Selected = UILanguage::English;
+				::EndDialog(hDlg, static_cast<INT_PTR>(Selected) + 1);
+			}
+			return TRUE;
+
+		case IDCANCEL:
+			::EndDialog(hDlg, 0);
+			return TRUE;
+		}
+		break;
 	}
 
-	return nullptr;
+	return FALSE;
 }
 
 }
-
 
 void SetUILanguagePreference(UILanguage Language)
 {
@@ -99,6 +180,13 @@ bool ParseUILanguage(LPCTSTR pszText, UILanguage *pLanguage)
 		*pLanguage = UILanguage::ChineseSimplified;
 		return true;
 	}
+	if (::lstrcmpi(pszText, TEXT("en")) == 0
+			|| ::lstrcmpi(pszText, TEXT("en-US")) == 0
+			|| ::lstrcmpi(pszText, TEXT("en-GB")) == 0
+			|| ::lstrcmpi(pszText, TEXT("english")) == 0) {
+		*pLanguage = UILanguage::English;
+		return true;
+	}
 	if (::lstrcmpi(pszText, TEXT("auto")) == 0) {
 		*pLanguage = UILanguage::Auto;
 		return true;
@@ -115,10 +203,24 @@ LPCTSTR GetUILanguageID(UILanguage Language)
 		return TEXT("ja");
 	case UILanguage::ChineseSimplified:
 		return TEXT("zh-CN");
+	case UILanguage::English:
+		return TEXT("en");
 	case UILanguage::Auto:
 	default:
 		return TEXT("auto");
 	}
+}
+
+
+UILanguage GetSystemDefaultUILanguage()
+{
+	const LANGID LangID = ::GetUserDefaultUILanguage();
+	const WORD Primary = PRIMARYLANGID(LangID);
+	if (Primary == LANG_CHINESE)
+		return UILanguage::ChineseSimplified;
+	if (Primary == LANG_ENGLISH)
+		return UILanguage::English;
+	return UILanguage::Japanese;
 }
 
 
@@ -130,13 +232,23 @@ UILanguage ResolveUILanguage(UILanguage Preference)
 
 void ApplyResolvedUILanguage(UILanguage Language)
 {
-	const UILanguage Resolved = (Language == UILanguage::ChineseSimplified) ?
-		UILanguage::ChineseSimplified : UILanguage::Japanese;
-	g_ChineseUI = (Resolved == UILanguage::ChineseSimplified);
+	UILanguage Resolved = Language;
+	if (Resolved == UILanguage::Auto)
+		Resolved = GetSystemDefaultUILanguage();
+	if (Resolved != UILanguage::ChineseSimplified && Resolved != UILanguage::English)
+		Resolved = UILanguage::Japanese;
 
-	const LANGID LangID = g_ChineseUI ?
-		MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED) :
-		MAKELANGID(LANG_JAPANESE, SUBLANG_DEFAULT);
+	g_Resolved = Resolved;
+	ClearLanguagePack();
+
+	LANGID LangID = MAKELANGID(LANG_JAPANESE, SUBLANG_DEFAULT);
+	if (Resolved == UILanguage::ChineseSimplified) {
+		LoadLanguagePack(TEXT("TVTest_zh-CN.dll"));
+		LangID = MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED);
+	} else if (Resolved == UILanguage::English) {
+		LoadLanguagePack(TEXT("TVTest_en.dll"));
+		LangID = MAKELANGID(LANG_ENGLISH, SUBLANG_DEFAULT);
+	}
 	::SetThreadUILanguage(LangID);
 }
 
@@ -147,21 +259,90 @@ void ApplyUILanguage()
 }
 
 
+UILanguage GetResolvedUILanguage()
+{
+	return g_Resolved;
+}
+
+
 bool IsChineseUI()
 {
-	return g_ChineseUI;
+	return g_Resolved == UILanguage::ChineseSimplified;
+}
+
+
+bool IsEnglishUI()
+{
+	return g_Resolved == UILanguage::English;
+}
+
+
+HINSTANCE GetLanguageResourceInstance()
+{
+	if (g_hLangPack != nullptr)
+		return g_hLangPack;
+	return FallbackInstance();
+}
+
+
+HINSTANCE GetFallbackResourceInstance()
+{
+	return FallbackInstance();
+}
+
+
+void SetFallbackResourceInstance(HINSTANCE hinst)
+{
+	g_hFallbackInst = hinst;
+}
+
+
+LPCTSTR UiString(UINT id)
+{
+	const auto it = g_StringCache.find(id);
+	if (it != g_StringCache.end())
+		return it->second.c_str();
+
+	TCHAR szText[4096];
+	int Length = 0;
+	if (g_hLangPack != nullptr)
+		Length = LoadStringFrom(g_hLangPack, id, szText, lengthof(szText));
+	if (Length <= 0)
+		Length = LoadStringFrom(FallbackInstance(), id, szText, lengthof(szText));
+	if (Length <= 0) {
+		szText[0] = _T('\0');
+	}
+
+	auto Inserted = g_StringCache.emplace(id, szText);
+	return Inserted.first->second.c_str();
+}
+
+
+bool UiStringCopy(UINT id, LPTSTR pszText, size_t MaxText)
+{
+	if (pszText == nullptr || MaxText == 0)
+		return false;
+	StringCopy(pszText, UiString(id), MaxText);
+	return pszText[0] != _T('\0');
 }
 
 
 LPCTSTR Tr(LPCTSTR pszJapanese)
 {
-	if (pszJapanese == nullptr || !g_ChineseUI || pszJapanese[0] == _T('\0'))
+	if (pszJapanese == nullptr || pszJapanese[0] == _T('\0'))
+		return pszJapanese;
+	if (g_Resolved == UILanguage::Japanese)
 		return pszJapanese;
 
-	const LocalizationEntry *pEntry = FindEntry(pszJapanese);
-	if (pEntry != nullptr)
-		return pEntry->pszChinese;
-	return pszJapanese;
+	BuildJapaneseIndex();
+	const auto it = g_JapaneseIndex.find(pszJapanese);
+	if (it == g_JapaneseIndex.end())
+		return pszJapanese;
+
+	const LPCTSTR pszTranslated = UiString(it->second);
+	if (pszTranslated == nullptr || pszTranslated[0] == _T('\0'))
+		return pszJapanese;
+	return pszTranslated;
 }
 
 
@@ -169,7 +350,7 @@ LPCTSTR TranslateMultiString(LPCTSTR pszJapanese, LPTSTR pszBuffer, size_t Buffe
 {
 	if (pszJapanese == nullptr || pszBuffer == nullptr || BufferLength == 0)
 		return pszJapanese;
-	if (!g_ChineseUI)
+	if (g_Resolved == UILanguage::Japanese)
 		return pszJapanese;
 
 	size_t OutPos = 0;
@@ -215,6 +396,27 @@ bool GetLanguageTextUI(
 	if (fOK)
 		TranslateInPlace(pszText, MaxText);
 	return fOK;
+}
+
+
+bool ShowLanguageChooser(HWND hwndOwner, UILanguage DefaultLanguage, UILanguage *pSelected)
+{
+	if (pSelected == nullptr)
+		return false;
+
+	// The chooser is always shown with the built-in Japanese dialog template,
+	// whose labels are written in Japanese, Simplified Chinese, and English.
+	const INT_PTR Result = ::DialogBoxParam(
+		FallbackInstance(),
+		MAKEINTRESOURCE(IDD_LANGUAGESELECT),
+		hwndOwner,
+		LanguageChooserProc,
+		static_cast<LPARAM>(DefaultLanguage));
+	if (Result <= 0)
+		return false;
+
+	*pSelected = static_cast<UILanguage>(Result - 1);
+	return true;
 }
 
 

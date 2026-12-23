@@ -263,8 +263,8 @@ static void InitServiceListView(
 	lvg.mask |= LVGF_STATE | LVGF_TASK;
 	lvg.stateMask = ~0U;
 	lvg.state = LVGS_COLLAPSIBLE;
-	lvg.pszTask = const_cast<LPTSTR>(TR(TEXT("選択")));
-	lvg.pszHeader = const_cast<LPTSTR>(Tr(TEXT("地上")));
+	lvg.pszTask = const_cast<LPTSTR>(UiString(40862));
+	lvg.pszHeader = const_cast<LPTSTR>(UiString(40614));
 	lvg.iGroupId = GROUP_ID_TERRESTRIAL;
 	ListView_InsertGroup(hwndList, -1, &lvg);
 	lvg.pszHeader = const_cast<LPTSTR>(TEXT("BS"));
@@ -346,9 +346,9 @@ static BOOL ServiceListViewGetInfoTip(
 	if (pChannelInfo == nullptr)
 		return FALSE;
 
-	StringFormat(
+	UiStringFormat(
 		pGetInfoTip->pszText, pGetInfoTip->cchTextMax,
-		TR(TEXT("{0}\r\nサービス: {1} ({1:#04x})\r\nネットワークID: {2} ({2:#04x})\r\nTSID: {3} ({3:#04x})")),
+		40204,
 		pChannelInfo->GetName(),
 		pChannelInfo->GetServiceID(),
 		pChannelInfo->GetNetworkID(),
@@ -374,9 +374,9 @@ static BOOL ServiceListViewOnLinkClick(HWND hDlg, NMLVLINK *pLink)
 		int ID;
 		LPCTSTR pszText;
 	} CommandList[] = {
-		{COMMAND_CHECKALL,    TR(TEXT("すべて選択"))},
-		{COMMAND_UNCHECKALL,  TR(TEXT("すべて解除"))},
-		{COMMAND_INVERTCHECK, TR(TEXT("選択の反転"))},
+		{COMMAND_CHECKALL,    TEXT("すべて選択")},
+		{COMMAND_UNCHECKALL,  TEXT("すべて解除")},
+		{COMMAND_INVERTCHECK, TEXT("選択の反転")},
 	};
 
 	CPopupMenu Menu;
@@ -659,15 +659,15 @@ INT_PTR CFeaturedEventsDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPAR
 			lvc.mask = LVCF_FMT | LVCF_WIDTH | LVCF_TEXT | LVCF_SUBITEM;
 			lvc.fmt = LVCFMT_LEFT;
 			lvc.cx = m_SettingsColumnWidth[SETTINGS_COLUMN_NAME];
-			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("名前")));
+			lvc.pszText = const_cast<LPTSTR>(UiString(40606));
 			lvc.iSubItem = 0;
 			ListView_InsertColumn(hwndList, 0, &lvc);
 			lvc.cx = m_SettingsColumnWidth[SETTINGS_COLUMN_KEYWORD];
-			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("キーワード")));
+			lvc.pszText = const_cast<LPTSTR>(UiString(40275));
 			lvc.iSubItem = 1;
 			ListView_InsertColumn(hwndList, 1, &lvc);
 			lvc.cx = m_SettingsColumnWidth[SETTINGS_COLUMN_GENRE];
-			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("ジャンル")));
+			lvc.pszText = const_cast<LPTSTR>(UiString(40324));
 			lvc.iSubItem = 2;
 			ListView_InsertColumn(hwndList, 2, &lvc);
 

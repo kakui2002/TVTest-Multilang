@@ -188,7 +188,7 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
 				ofn.lpstrInitialDir = InitDir.c_str();
-				ofn.lpstrTitle = TR(TEXT("BonDriverの選択"));
+				ofn.lpstrTitle = UiString(40060);
 				ofn.Flags = OFN_HIDEREADONLY | OFN_FILEMUSTEXIST | OFN_EXPLORER;
 				if (FileOpenDialog(&ofn)) {
 					::SetDlgItemText(hDlg, IDC_INITIALSETTINGS_DRIVER, szFileName);
@@ -203,7 +203,7 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 				::GetDlgItemText(hDlg, IDC_INITIALSETTINGS_RECORDFOLDER, szFolder, lengthof(szFolder));
 				if (BrowseFolderDialog(
 							hDlg, szFolder,
-							TR(TEXT("録画ファイルの保存先フォルダ:"))))
+							UiString(40877)))
 					::SetDlgItemText(hDlg, IDC_INITIALSETTINGS_RECORDFOLDER, szFolder);
 			}
 			return TRUE;
@@ -234,11 +234,11 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 							Codecs += TEXT("/");
 						Codecs += TEXT("H.265(HEVC)");
 					}
-					StringFormat(
+					UiStringFormat(
 						&Message,
-						TR(TEXT("{0} のデコーダが見付からないため、{0} の映像は再生できません。\n映像を再生するにはデコーダをインストールしてください。")),
+						40205,
 						Codecs);
-					::MessageBox(hDlg, Message.c_str(), TR(TEXT("お知らせ")), MB_OK | MB_ICONINFORMATION);
+					::MessageBox(hDlg, Message.c_str(), UiString(40234), MB_OK | MB_ICONINFORMATION);
 				}
 
 				String Mpeg2DecoderName, H264DecoderName, H265DecoderName;
@@ -263,7 +263,7 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 				} ConflictList[] = {
 					{
 						TEXT("CyberLink"), LibISDB::DirectShow::VideoRenderer::RendererType::Default,
-						TR(TEXT("CyberLink のデコーダとデフォルトレンダラの組み合わせで、\n一部の番組で比率がおかしくなる現象が出る事があるため、\nレンダラをデフォルト以外にすることをお奨めします。\n現在の設定を変更しますか?"))
+						TEXT("CyberLink のデコーダとデフォルトレンダラの組み合わせで、\n一部の番組で比率がおかしくなる現象が出る事があるため、\nレンダラをデフォルト以外にすることをお奨めします。\n現在の設定を変更しますか?")
 					},
 				};
 				for (const auto &e : ConflictList) {
@@ -273,7 +273,7 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 								|| ::StrCmpNI(H264DecoderName.c_str(), e.pszDecoder, Length) == 0)
 							|| ::StrCmpNI(H265DecoderName.c_str(), e.pszDecoder, Length) == 0) {
 						if (::MessageBox(
-									hDlg, e.pszMessage, Tr(TEXT("注意")),
+									hDlg, e.pszMessage, TEXT("注意"),
 									MB_YESNO | MB_ICONINFORMATION) == IDYES)
 							return TRUE;
 						break;
@@ -282,7 +282,7 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 
 				if (!LibISDB::DirectShow::VideoRenderer::IsAvailable(VideoRenderer)) {
 					::MessageBox(
-						hDlg, TR(TEXT("選択されたレンダラはこの環境で利用可能になっていません。")),
+						hDlg, UiString(40864),
 						nullptr, MB_OK | MB_ICONEXCLAMATION);
 					return TRUE;
 				}
@@ -302,7 +302,7 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 				const CAppMain::CreateDirectoryResult CreateDirResult =
 					GetAppClass().CreateDirectory(
 						hDlg, szRecordFolder,
-						TR(TEXT("録画ファイルの保存先フォルダ \"{}\" がありません。\n作成しますか?")));
+						UiString(40875));
 				if (CreateDirResult == CAppMain::CreateDirectoryResult::Error) {
 					SetDlgItemFocus(hDlg, IDC_INITIALSETTINGS_RECORDFOLDER);
 					return TRUE;
@@ -411,7 +411,7 @@ void CInitialSettings::InitDecoderList(int ID, const GUID &SubType, LPCTSTR pszD
 
 	DlgComboBox_InsertString(
 		m_hDlg, ID,
-		0, !FilterList.empty() || pszDefaultDecoderName != nullptr ? TR(TEXT("自動")) : TR(TEXT("<デコーダが見付かりません>")));
+		0, !FilterList.empty() || pszDefaultDecoderName != nullptr ? UiString(40827) : UiString(40050));
 	DlgComboBox_SetCurSel(m_hDlg, ID, Sel);
 }
 

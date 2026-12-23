@@ -271,9 +271,16 @@ int CBasicDialog::ShowDialog(HWND hwndOwner, HINSTANCE hinst, LPCTSTR pszTemplat
 	if (m_hDlg != nullptr)
 		return -1;
 
-	return static_cast<int>(::DialogBoxParam(
+	INT_PTR Result = ::DialogBoxParam(
 		hinst, pszTemplate, hwndOwner, DialogProc,
-		reinterpret_cast<LPARAM>(this)));
+		reinterpret_cast<LPARAM>(this));
+	if (Result == -1 && hinst != GetFallbackResourceInstance()
+			&& ::FindResource(hinst, pszTemplate, RT_DIALOG) == nullptr) {
+		Result = ::DialogBoxParam(
+			GetFallbackResourceInstance(), pszTemplate, hwndOwner, DialogProc,
+			reinterpret_cast<LPARAM>(this));
+	}
+	return static_cast<int>(Result);
 }
 
 
@@ -284,8 +291,14 @@ bool CBasicDialog::CreateDialogWindow(HWND hwndOwner, HINSTANCE hinst, LPCTSTR p
 
 	if (::CreateDialogParam(
 				hinst, pszTemplate, hwndOwner, DialogProc,
-				reinterpret_cast<LPARAM>(this)) == nullptr)
-		return false;
+				reinterpret_cast<LPARAM>(this)) == nullptr) {
+		if (hinst == GetFallbackResourceInstance()
+				|| ::FindResource(hinst, pszTemplate, RT_DIALOG) != nullptr
+				|| ::CreateDialogParam(
+					GetFallbackResourceInstance(), pszTemplate, hwndOwner, DialogProc,
+					reinterpret_cast<LPARAM>(this)) == nullptr)
+			return false;
+	}
 	m_fModeless = true;
 	return true;
 }

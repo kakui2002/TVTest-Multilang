@@ -295,7 +295,7 @@ INT_PTR CVideoOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 					if (!LibISDB::DirectShow::VideoRenderer::IsAvailable(Renderer)) {
 						SettingError();
 						::MessageBox(
-							hDlg, TR(TEXT("選択されたレンダラはこの環境で利用可能になっていません。")),
+							hDlg, UiString(40864),
 							nullptr, MB_OK | MB_ICONEXCLAMATION);
 						return TRUE;
 					}
@@ -387,7 +387,7 @@ void CVideoOptions::SetVideoDecoderList(
 			m_hDlg, ID,
 			pszDefaultDecoderName != nullptr ?
 			pszDefaultDecoderName :
-			TR(TEXT("<デコーダが見付かりません>")));
+			UiString(40050));
 	} else {
 		if (pszDefaultDecoderName != nullptr)
 			DlgComboBox_AddString(m_hDlg, ID, pszDefaultDecoderName);
@@ -408,7 +408,7 @@ void CVideoOptions::SetVideoDecoderList(
 
 		String Text;
 
-		Text = TR(TEXT("自動"));
+		Text = UiString(40827);
 		if (!DecoderName.empty()) {
 			Sel = static_cast<int>(DlgComboBox_FindStringExact(m_hDlg, ID, -1, DecoderName.c_str())) + 1;
 		} else {

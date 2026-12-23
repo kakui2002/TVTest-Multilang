@@ -1,0 +1,15 @@
+EXPORTS
+	InitializeCP	@1
+	UnInitializeCP	@2
+	AddTSPacketCP	@3
+	ClearCP			@4
+	GetTagInfoCP	@5
+	GetCaptionDataCP	@6
+	InitializeUNICODE	@7
+	InitializeCPW	@8
+	GetCaptionDataCPW	@9
+	GetDRCSPatternCP	@10
+	SetGaijiCP	@11
+	GetGaijiCP	@12
+	SwitchStreamCP	@13
+	GetBitmapDataCP	@14

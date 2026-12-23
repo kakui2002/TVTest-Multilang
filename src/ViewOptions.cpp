@@ -184,9 +184,9 @@ INT_PTR CViewOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 			DlgCheckBox_Check(hDlg, IDC_OPTIONS_ZOOMKEEPASPECTRATIO, m_fZoomKeepAspectRatio);
 			{
 				static const LPCTSTR AdjustWindowModeList[] = {
-					TR(TEXT("サイズを変えない")),
-					TR(TEXT("幅のみ変える")),
-					TR(TEXT("幅と高さを変える")),
+					TEXT("サイズを変えない"),
+					TEXT("幅のみ変える"),
+					TEXT("幅と高さを変える"),
 				};
 				for (const LPCTSTR e : AdjustWindowModeList) {
 					DlgComboBox_AddString(hDlg, IDC_OPTIONS_PANSCANADJUSTWINDOW, e);
@@ -301,7 +301,7 @@ INT_PTR CViewOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
 				ofn.lpstrInitialDir = InitDir.c_str();
-				ofn.lpstrTitle = TR(TEXT("ロゴ画像の選択"));
+				ofn.lpstrTitle = UiString(40545);
 				ofn.Flags = OFN_HIDEREADONLY | OFN_FILEMUSTEXIST | OFN_EXPLORER;
 				if (FileOpenDialog(&ofn)) {
 					::SetDlgItemText(hDlg, IDC_OPTIONS_LOGOFILENAME, szFileName);

@@ -787,9 +787,9 @@ INT_PTR CAccelerator::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 			m_ListView.SetExtendedStyle(
 				LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES | LVS_EX_LABELTIP | LVS_EX_DOUBLEBUFFER);
 
-			m_ListView.InsertColumn(COLUMN_COMMAND, TR(TEXT("機能")));
-			m_ListView.InsertColumn(COLUMN_KEY, TR(TEXT("キー")));
-			m_ListView.InsertColumn(COLUMN_APPCOMMAND, TR(TEXT("マルチメディアキー")));
+			m_ListView.InsertColumn(COLUMN_COMMAND, UiString(40729));
+			m_ListView.InsertColumn(COLUMN_KEY, UiString(40274));
+			m_ListView.InsertColumn(COLUMN_APPCOMMAND, UiString(40521));
 
 			CCommandManager::CCommandLister CommandLister(*m_pCommandManager);
 			int Command;
@@ -836,10 +836,10 @@ INT_PTR CAccelerator::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 
 			m_ListView.AdjustColumnWidth(true);
 
-			DlgComboBox_AddString(hDlg, IDC_ACCELERATOR_KEY, TR(TEXT("なし")));
+			DlgComboBox_AddString(hDlg, IDC_ACCELERATOR_KEY, UiString(40250));
 			for (auto &e : AccelKeyList)
 				DlgComboBox_AddString(hDlg, IDC_ACCELERATOR_KEY, e.pszText);
-			DlgComboBox_AddString(hDlg, IDC_ACCELERATOR_APPCOMMAND, TR(TEXT("なし")));
+			DlgComboBox_AddString(hDlg, IDC_ACCELERATOR_APPCOMMAND, UiString(40250));
 			for (const auto &e : m_MediaKeyList)
 				DlgComboBox_AddString(hDlg, IDC_ACCELERATOR_APPCOMMAND, e.pszText);
 
@@ -892,11 +892,11 @@ INT_PTR CAccelerator::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 						TCHAR szCommand[CCommandManager::MAX_COMMAND_TEXT], szText[CCommandManager::MAX_COMMAND_TEXT + 128];
 
 						m_ListView.GetItemText(i, 0, szCommand, lengthof(szCommand));
-						StringFormat(
+						UiStringFormat(
 							szText,
-							TR(TEXT("既に [{}] に割り当てられています。\n割り当て直しますか?")),
+							40680,
 							szCommand);
-						if (::MessageBox(hDlg, szText, TR(TEXT("確認")), MB_YESNO | MB_ICONEXCLAMATION) != IDYES)
+						if (::MessageBox(hDlg, szText, UiString(40816), MB_YESNO | MB_ICONEXCLAMATION) != IDYES)
 							return TRUE;
 						SetAccelItem(
 							i, 0, 0, false,
@@ -935,11 +935,11 @@ INT_PTR CAccelerator::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 						TCHAR szCommand[CCommandManager::MAX_COMMAND_TEXT], szText[CCommandManager::MAX_COMMAND_TEXT + 128];
 
 						m_ListView.GetItemText(i, 0, szCommand, lengthof(szCommand));
-						StringFormat(
+						UiStringFormat(
 							szText,
-							TR(TEXT("既に [{}] に割り当てられています。\n割り当て直しますか?")),
+							40680,
 							szCommand);
-						if (::MessageBox(hDlg, szText, TR(TEXT("確認")), MB_YESNO | MB_ICONEXCLAMATION) != IDYES)
+						if (::MessageBox(hDlg, szText, UiString(40816), MB_YESNO | MB_ICONEXCLAMATION) != IDYES)
 							return TRUE;
 						const LPARAM Param = m_ListView.GetItemParam(i);
 						SetAccelItem(i, GET_ACCEL_MOD(Param), GET_ACCEL_KEY(Param), GET_ACCEL_GLOBAL(Param), 0);

@@ -1,0 +1,34 @@
+name: Translation issue
+description: Report a wrong, missing, or clipped translation
+labels: [translation, i18n]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - zh-CN
+        - en
+        - ja
+        - other
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Screen
+      description: Dialog, menu, or plugin where the text appears
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Original text
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested text
+    validations:
+      required: true

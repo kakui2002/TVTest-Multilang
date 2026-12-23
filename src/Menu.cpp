@@ -65,6 +65,8 @@ bool CMainMenu::Create(HINSTANCE hinst)
 	if (m_hmenu)
 		return false;
 	m_hmenu = ::LoadMenu(hinst, MAKEINTRESOURCE(IDM_MENU));
+	if (m_hmenu == nullptr && hinst != GetFallbackResourceInstance())
+		m_hmenu = ::LoadMenu(GetFallbackResourceInstance(), MAKEINTRESOURCE(IDM_MENU));
 	if (m_hmenu == nullptr)
 		return false;
 	m_hmenuPopup = ::GetSubMenu(m_hmenu, 0);
@@ -1187,6 +1189,8 @@ bool CPopupMenu::Load(HINSTANCE hinst, LPCTSTR pszName)
 	Destroy();
 
 	m_hmenu = ::LoadMenu(hinst, pszName);
+	if (m_hmenu == nullptr && hinst != GetFallbackResourceInstance())
+		m_hmenu = ::LoadMenu(GetFallbackResourceInstance(), pszName);
 	if (m_hmenu == nullptr)
 		return false;
 	m_Type = PopupMenuType::Resource;

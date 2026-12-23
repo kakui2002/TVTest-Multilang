@@ -148,11 +148,11 @@ bool CRecordTask::UpdateRecordingSettings(const CRecordingSettings &Settings)
 bool CRecordTask::Start(LPCTSTR pszFileName, const CRecordingSettings &Settings)
 {
 	if (m_State != State::Stop) {
-		SetError(std::errc::operation_not_permitted, TR(TEXT("呼び出しが不正です。")));
+		SetError(std::errc::operation_not_permitted, UiString(40610));
 		return false;
 	}
 	if (m_pTSEngine == nullptr || m_pRecorderFilter == nullptr) {
-		SetError(std::errc::operation_not_permitted, TR(TEXT("呼び出しが不正です。")));
+		SetError(std::errc::operation_not_permitted, UiString(40610));
 		return false;
 	}
 
@@ -191,7 +191,7 @@ bool CRecordTask::Start(LPCTSTR pszFileName, const CRecordingSettings &Settings)
 				} else {
 					GetAppClass().AddLog(
 						CLogItem::LogType::Warning,
-						TR(TEXT("出力プラグイン \"{}\" がロードできないため、TS出力を行います。")),
+						UiString(40589),
 						WritePlugin);
 					delete pPluginWriter;
 				}
@@ -213,7 +213,7 @@ bool CRecordTask::Start(LPCTSTR pszFileName, const CRecordingSettings &Settings)
 		// さかのぼり用のバッファリングを開始
 
 		if (m_RecordingTask || !Settings.m_fEnableTimeShift) {
-			SetError(std::errc::operation_not_permitted, TR(TEXT("呼び出しが不正です。")));
+			SetError(std::errc::operation_not_permitted, UiString(40610));
 			return false;
 		}
 
@@ -530,12 +530,12 @@ bool CRecordManager::SetRecordingSettings(const CRecordingSettings &Settings)
 bool CRecordManager::StartRecord(LPCTSTR pszFileName, bool fTimeShift, bool fReserved)
 {
 	if (m_fRecording) {
-		SetError(std::errc::operation_in_progress, TR(TEXT("既に録画中です。")));
+		SetError(std::errc::operation_in_progress, UiString(40683));
 		return false;
 	}
 
 	if (m_pTSEngine == nullptr || m_pRecorderFilter == nullptr) {
-		SetError(std::errc::operation_not_permitted, TR(TEXT("呼び出しが不正です。")));
+		SetError(std::errc::operation_not_permitted, UiString(40610));
 		return false;
 	}
 
@@ -1018,7 +1018,7 @@ INT_PTR CRecordManager::CRecordSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPA
 			}
 
 			// 保存プラグイン
-			DlgComboBox_AddString(hDlg, IDC_RECORD_WRITEPLUGIN, TR(TEXT("使用しない (TS出力)")));
+			DlgComboBox_AddString(hDlg, IDC_RECORD_WRITEPLUGIN, UiString(40566));
 			if (!m_pRecManager->m_fRecording) {
 				GetWritePluginList(&m_pRecManager->m_WritePluginList);
 				int Sel = -1;
@@ -1075,7 +1075,7 @@ INT_PTR CRecordManager::CRecordSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPA
 					szFilter, lengthof(szFilter));
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = MAX_PATH;
-				ofn.lpstrTitle = TR(TEXT("保存ファイル名"));
+				ofn.lpstrTitle = UiString(40569);
 				ofn.Flags = OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT;
 				ofn.lpstrDefExt = TEXT("ts");
 
@@ -1192,7 +1192,7 @@ INT_PTR CRecordManager::CRecordSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPA
 						if (CompareSystemTime(&stStart, &stCur) <= 0) {
 							::MessageBox(
 								hDlg,
-								TR(TEXT("指定された開始時刻を既に過ぎています。")),
+								UiString(40654),
 								nullptr, MB_OK | MB_ICONEXCLAMATION);
 							SetDlgItemFocus(hDlg, IDC_RECORD_STARTTIME_TIME);
 							return TRUE;
@@ -1209,7 +1209,7 @@ INT_PTR CRecordManager::CRecordSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPA
 					if (CompareSystemTime(&stStop, &stCur) <= 0) {
 						::MessageBox(
 							hDlg,
-							TR(TEXT("指定された停止時刻を既に過ぎています。")),
+							UiString(40653),
 							nullptr, MB_OK | MB_ICONEXCLAMATION);
 						SetDlgItemFocus(hDlg, IDC_RECORD_STOPTIME_TIME);
 						return TRUE;
@@ -1226,7 +1226,7 @@ INT_PTR CRecordManager::CRecordSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPA
 					if (FilePath.empty() || FileName.empty()) {
 						::MessageBox(
 							hDlg,
-							TR(TEXT("ファイル名を入力してください。")),
+							UiString(40492),
 							nullptr, MB_OK | MB_ICONEXCLAMATION);
 						SetDlgItemFocus(hDlg, IDC_RECORD_FILENAME);
 						return TRUE;
@@ -1242,7 +1242,7 @@ INT_PTR CRecordManager::CRecordSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPA
 					if (Dir.empty()) {
 						::MessageBox(
 							hDlg,
-							TR(TEXT("保存先フォルダを入力してください。")),
+							UiString(40570),
 							nullptr, MB_OK | MB_ICONEXCLAMATION);
 						SetDlgItemFocus(hDlg, IDC_RECORD_FILENAME);
 						return TRUE;
@@ -1252,7 +1252,7 @@ INT_PTR CRecordManager::CRecordSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPA
 						const CAppMain::CreateDirectoryResult CreateDirResult =
 							GetAppClass().CreateDirectory(
 								hDlg, Dir.c_str(),
-								TR(TEXT("録画ファイルの保存先フォルダ \"{}\" がありません。\n作成しますか?")));
+								UiString(40875));
 						if (CreateDirResult == CAppMain::CreateDirectoryResult::Error) {
 							SetDlgItemFocus(hDlg, IDC_RECORD_FILENAME);
 							return TRUE;

@@ -39,7 +39,7 @@ namespace TVTest
 namespace
 {
 
-#define TITLE_TEXT TR(TEXT("EPG番組表"))
+#define TITLE_TEXT UiString(40089)
 
 // 現在時刻を更新するタイマのID
 constexpr UINT TIMER_ID_UPDATECURTIME = 1;
@@ -915,7 +915,7 @@ bool CProgramGuideBaseChannelProvider::GetGroupName(size_t Group, LPTSTR pszName
 
 	if (HasAllChannelGroup()) {
 		if (Group == 0) {
-			StringCopy(pszName, TR(TEXT("すべてのチャンネル")), MaxName);
+			StringCopy(pszName, UiString(40242), MaxName);
 			return true;
 		}
 		Group--;
@@ -925,7 +925,7 @@ bool CProgramGuideBaseChannelProvider::GetGroupName(size_t Group, LPTSTR pszName
 	if (!IsStringEmpty(pszTuningSpaceName))
 		StringCopy(pszName, pszTuningSpaceName, MaxName);
 	else
-		StringFormat(pszName, MaxName, TR(TEXT("チューニング空間 {}")), Group + 1);
+		UiStringFormat(pszName, MaxName, 40428, Group + 1);
 
 	return true;
 }
@@ -1088,8 +1088,8 @@ CProgramGuide::CProgramGuide(CEventSearchOptions &EventSearchOptions)
 	m_EventInfoPopup.SetEventHandler(&m_EventInfoPopupHandler);
 
 	static const LPCTSTR SearchTargetList[] = {
-		TR(TEXT("この番組表から")),
-		TR(TEXT("全ての番組から")),
+		TEXT("この番組表から"),
+		TEXT("全ての番組から"),
 	};
 	m_ProgramSearch.SetSearchTargetList(SearchTargetList, lengthof(SearchTargetList));
 }
@@ -1227,9 +1227,9 @@ bool CProgramGuide::UpdateProgramGuide()
 		ResetHitInfo(true);
 
 		if (m_pFrame != nullptr)
-			m_pFrame->SetCaption(Tr(TEXT("EPG番組表 - 番組表を作成しています...")));
+			m_pFrame->SetCaption(UiString(40093));
 
-		SetMessage(TR(TEXT("番組表を作成しています...")));
+		SetMessage(UiString(40779));
 
 		if (UpdateList()) {
 			CalcLayout();
@@ -2082,8 +2082,8 @@ void CProgramGuide::DrawTimeBar(HDC hdc, const RECT &Rect, Theme::CThemeDraw &Th
 
 		TCHAR szText[64];
 		if (m_ListMode == ListMode::Services && (i == 0 || DispTime.Hour % 3 == 0)) {
-			StringFormat(
-				szText, TR(TEXT("{}/{}({}) {}時")),
+			UiStringFormat(
+				szText, 40218,
 				DispTime.Month, DispTime.Day,
 				GetDayOfWeekText(DispTime.DayOfWeek),
 				DispTime.Hour);
@@ -2830,9 +2830,9 @@ void CProgramGuide::SetCaption()
 			if (m_fEpgUpdating) {
 				TCHAR szText[256];
 
-				StringFormat(
+				UiStringFormat(
 					szText,
-					Tr(TEXT("EPG番組表 - 番組表の取得中... [{}/{}] 残り約{}分")),
+					40092,
 					m_EpgUpdateProgress.Pos + 1, m_EpgUpdateProgress.End,
 					(m_EpgUpdateProgress.RemainingTime + 59999) / 60000);
 				m_pFrame->SetCaption(szText);
@@ -2843,9 +2843,9 @@ void CProgramGuide::SetCaption()
 				GetCurrentDateInfo(&Info);
 				if (m_ListMode == ListMode::Services) {
 					Info.EndTime.OffsetHours(-1);
-					StringFormat(
+					UiStringFormat(
 						szText,
-						Tr(TEXT("EPG番組表 - {}{}{}/{}({}) {}時 ～ {}/{}({}) {}時")),
+						40091,
 						Info.pszRelativeDayText != nullptr ? Info.pszRelativeDayText : TEXT(""),
 						Info.pszRelativeDayText != nullptr ? TEXT(" ") : TEXT(""),
 						Info.BeginningTime.Month,
@@ -2859,9 +2859,9 @@ void CProgramGuide::SetCaption()
 				} else {
 					LibISDB::DateTime Last = Info.BeginningTime;
 					Last.OffsetDays(6);
-					StringFormat(
+					UiStringFormat(
 						szText,
-						Tr(TEXT("EPG番組表 - {} {}/{}({}) ～ {}/{}({})")),
+						40090,
 						m_ServiceList.GetItem(m_WeekListService)->GetServiceName(),
 						Info.BeginningTime.Month,
 						Info.BeginningTime.Day,
@@ -2907,10 +2907,10 @@ void CProgramGuide::SetTooltip()
 
 				::IntersectRect(&rcTool, &rc, &rcHeader);
 				if (ToolCount < NumTools) {
-					m_Tooltip.SetText(ToolCount, TR(TEXT("1週間表示")));
+					m_Tooltip.SetText(ToolCount, UiString(40036));
 					m_Tooltip.SetToolRect(ToolCount, rcTool);
 				} else {
-					m_Tooltip.AddTool(ToolCount, rcTool, TR(TEXT("1週間表示")));
+					m_Tooltip.AddTool(ToolCount, rcTool, UiString(40036));
 				}
 				ToolCount++;
 			}
@@ -2926,10 +2926,10 @@ void CProgramGuide::SetTooltip()
 			rc.bottom = m_HeaderHeight;
 			rc.left = 0;
 			rc.right = m_TimeBarWidth;
-			m_Tooltip.AddTool(ToolCount++, rc, TR(TEXT("一日前へ")));
+			m_Tooltip.AddTool(ToolCount++, rc, UiString(40550));
 			rc.left = rcClient.right - m_TimeBarWidth;
 			rc.right = rcClient.right;
-			m_Tooltip.AddTool(ToolCount++, rc, TR(TEXT("一日前へ")));
+			m_Tooltip.AddTool(ToolCount++, rc, UiString(40550));
 		}
 		if (m_Day < DAY_LAST) {
 			const int y = m_HeaderHeight + (m_Hours * m_LinesPerHour - m_ScrollPos.y) * GetLineHeight();
@@ -2937,10 +2937,10 @@ void CProgramGuide::SetTooltip()
 			rc.bottom = y;
 			rc.left = 0;
 			rc.right = m_TimeBarWidth;
-			m_Tooltip.AddTool(ToolCount++, rc, TR(TEXT("一日後へ")));
+			m_Tooltip.AddTool(ToolCount++, rc, UiString(40551));
 			rc.left = rcClient.right - m_TimeBarWidth;
 			rc.right = rcClient.right;
-			m_Tooltip.AddTool(ToolCount, rc, TR(TEXT("一日後へ")));
+			m_Tooltip.AddTool(ToolCount, rc, UiString(40551));
 		}
 	} else if (m_ListMode == ListMode::Week) {
 		m_Tooltip.DeleteAllTools();
@@ -2952,7 +2952,7 @@ void CProgramGuide::SetTooltip()
 			rc.left = m_TimeBarWidth;
 		if (rc.left < rc.right) {
 			rc.bottom = m_HeaderHeight;
-			m_Tooltip.AddTool(0, rc, TR(TEXT("チャンネル一覧表示へ")));
+			m_Tooltip.AddTool(0, rc, UiString(40412));
 		}
 	}
 }
@@ -3991,14 +3991,14 @@ void CProgramGuide::OnShowFrame(bool fShow)
 LPCTSTR CProgramGuide::GetRelativeDayText(int Day)
 {
 	static const LPCTSTR DayText[] = {
-		TR(TEXT("今日")),
-		TR(TEXT("明日")),
-		TR(TEXT("2日後")),
-		TR(TEXT("3日後")),
-		TR(TEXT("4日後")),
-		TR(TEXT("5日後")),
-		TR(TEXT("6日後")),
-		TR(TEXT("7日後")),
+		TEXT("今日"),
+		TEXT("明日"),
+		TEXT("2日後"),
+		TEXT("3日後"),
+		TEXT("4日後"),
+		TEXT("5日後"),
+		TEXT("6日後"),
+		TEXT("7日後"),
 	};
 
 	if (Day < 0 || Day >= lengthof(DayText))
@@ -4894,8 +4894,8 @@ void CProgramGuide::ShowPopupMenu(int x, int y)
 		mii.cch = lengthof(szText);
 		::GetMenuItemInfo(hmenuPopup, i, FALSE, &mii);
 		const int Length = ::lstrlen(szText);
-		StringFormat(
-			szText + Length, lengthof(szText) - Length, TR(TEXT(" {}/{}({}) {}時～")),
+		UiStringFormat(
+			szText + Length, lengthof(szText) - Length, 40020,
 			Time.Month, Time.Day, GetDayOfWeekText(Time.DayOfWeek), Time.Hour);
 		::SetMenuItemInfo(hmenuPopup, i, FALSE, &mii);
 	}
@@ -5221,7 +5221,7 @@ bool CProgramGuide::CEventInfoPopupHandler::OnMenuPopup(HMENU hmenu)
 	::AppendMenu(hmenu, MF_SEPARATOR, 0, nullptr);
 	::AppendMenu(
 		hmenu, MF_STRING | (CEventInfoPopup::CEventHandler::m_pPopup->IsSelected() ? MF_ENABLED : MF_GRAYED),
-		COMMAND_FIRST, TR(TEXT("選択文字列を検索(&S)")));
+		COMMAND_FIRST, UiString(40866));
 	return true;
 }
 
@@ -5567,7 +5567,7 @@ public:
 	}
 
 	LPCTSTR GetIDText() const override { return TEXT("Tuner"); }
-	LPCTSTR GetName() const override { return TR(TEXT("チューナー")); }
+	LPCTSTR GetName() const override { return TEXT("チューナー"); }
 
 	void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override
 	{
@@ -5665,7 +5665,7 @@ public:
 	}
 
 	LPCTSTR GetIDText() const override { return TEXT("Date"); }
-	LPCTSTR GetName() const override { return TR(TEXT("日時")); }
+	LPCTSTR GetName() const override { return TEXT("日時"); }
 
 	void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override
 	{
@@ -5676,7 +5676,7 @@ public:
 			m_pProgramGuide->GetCurrentDateInfo(&Info);
 			EpgUtil::EpgTimeToDisplayTime(&Info.BeginningTime);
 			StringFormat(
-				szText, TR(TEXT("{}{}{}/{}({}) {}時～")),
+				szText, TEXT("{}{}{}/{}({}) {}時～"),
 				Info.pszRelativeDayText != nullptr ? Info.pszRelativeDayText : TEXT(""),
 				Info.pszRelativeDayText != nullptr ? TEXT(" ") : TEXT(""),
 				Info.BeginningTime.Month, Info.BeginningTime.Day,
@@ -5704,8 +5704,8 @@ public:
 
 					m_pProgramGuide->GetDateInfo(i, &Info);
 					EpgUtil::EpgTimeToDisplayTime(&Info.BeginningTime);
-					StringFormat(
-						szText, TR(TEXT("{}{}{}/{}({}) {}時～")),
+					UiStringFormat(
+						szText, 40220,
 						Info.pszRelativeDayText != nullptr ? Info.pszRelativeDayText : TEXT(""),
 						Info.pszRelativeDayText != nullptr ? TEXT(" ") : TEXT(""),
 						Info.BeginningTime.Month,
@@ -5761,7 +5761,7 @@ public:
 	}
 
 	LPCTSTR GetIDText() const override { return TEXT("Prev"); }
-	LPCTSTR GetName() const override { return TR(TEXT("前へ")); }
+	LPCTSTR GetName() const override { return TEXT("前へ"); }
 
 	void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override
 	{
@@ -5805,7 +5805,7 @@ public:
 	}
 
 	LPCTSTR GetIDText() const override { return TEXT("Next"); }
-	LPCTSTR GetName() const override { return TR(TEXT("次へ")); }
+	LPCTSTR GetName() const override { return TEXT("次へ"); }
 
 	void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) override
 	{
@@ -6629,7 +6629,7 @@ void CDateToolbar::OnCustomDraw(NMTBCUSTOMDRAW *pnmtb, HDC hdc)
 
 	TCHAR szText[32];
 	if ((pnmtb->nmcd.lItemlParam & ITEM_FLAG_NOW) != 0) {
-		StringCopy(szText, TR(TEXT("今日")));
+		StringCopy(szText, UiString(40562));
 	} else {
 		StringFormat(
 			szText, TEXT("{}/{}({})"),
@@ -6840,9 +6840,9 @@ bool CTimeToolbar::SetButtons(const TimeInfo *pTimeList, int TimeListLength)
 
 		tbb.idCommand = TimeInfo.Command;
 		if (TimeInfo.Command == CM_PROGRAMGUIDE_TIME_CURRENT) {
-			StringCopy(szText, TR(TEXT("現在")));
+			StringCopy(szText, UiString(40744));
 		} else {
-			StringFormat(szText, TR(TEXT("{}時～")), TimeInfo.Hour);
+			UiStringFormat(szText, 40223, TimeInfo.Hour);
 		}
 		tbb.iString = reinterpret_cast<INT_PTR>(szText);
 		tbb.dwData = MAKELONG(TimeInfo.Hour, TimeInfo.Offset);
@@ -6855,9 +6855,9 @@ bool CTimeToolbar::SetButtons(const TimeInfo *pTimeList, int TimeListLength)
 	for (int i = 0; i < TimeListLength; i++) {
 		const TimeInfo &TimeInfo = pTimeList[i];
 		TCHAR szText[32];
-		StringFormat(
+		UiStringFormat(
 			szText,
-			TR(TEXT("{:02}時～")), // {:02} にしているのは幅を揃えるため
+			40206, // {:02} にしているのは幅を揃えるため
 			TimeInfo.Hour);
 		RECT rc = {0, 0, 0, 0};
 		::DrawText(hdc, szText, -1, &rc, DT_SINGLELINE | DT_NOPREFIX | DT_CALCRECT);
@@ -6920,9 +6920,9 @@ void CTimeToolbar::OnCustomDraw(NMTBCUSTOMDRAW *pnmtb, HDC hdc)
 
 	TCHAR szText[32];
 	if (fCurrent) {
-		StringCopy(szText, TR(TEXT("現在")));
+		StringCopy(szText, UiString(40744));
 	} else {
-		StringFormat(szText, TR(TEXT("{}時～")), Hour);
+		UiStringFormat(szText, 40223, Hour);
 	}
 	RECT rc = pnmtb->nmcd.rc;
 	Style::Subtract(&rc, m_Padding);

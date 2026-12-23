@@ -528,16 +528,16 @@ INT_PTR CControllerManager::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 			lvc.mask = LVCF_FMT | LVCF_WIDTH | LVCF_TEXT;
 			lvc.fmt = LVCFMT_LEFT;
 			lvc.cx = 120;
-			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("ボタン")));
+			lvc.pszText = const_cast<LPTSTR>(UiString(40519));
 			ListView_InsertColumn(hwndList, 0, &lvc);
-			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("コマンド")));
+			lvc.pszText = const_cast<LPTSTR>(UiString(40281));
 			ListView_InsertColumn(hwndList, 1, &lvc);
 
 			const CCommandManager &CommandManager = GetAppClass().CommandManager;
 			CCommandManager::CCommandLister CommandLister(CommandManager);
 			TCHAR szText[CCommandManager::MAX_COMMAND_TEXT];
 			int Command;
-			DlgComboBox_AddString(hDlg, IDC_CONTROLLER_COMMAND, TR(TEXT("なし")));
+			DlgComboBox_AddString(hDlg, IDC_CONTROLLER_COMMAND, UiString(40250));
 			while ((Command = CommandLister.Next()) != 0) {
 				CommandManager.GetCommandText(Command, szText, lengthof(szText));
 				const LRESULT Index = DlgComboBox_AddString(hDlg, IDC_CONTROLLER_COMMAND, szText);

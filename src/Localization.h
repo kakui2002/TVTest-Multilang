@@ -31,6 +31,7 @@ namespace TVTest
 	enum class UILanguage {
 		Japanese,
 		ChineseSimplified,
+		English,
 		Auto,
 	};
 
@@ -41,22 +42,50 @@ namespace TVTest
 	UILanguage ResolveUILanguage(UILanguage Preference);
 	void ApplyUILanguage();
 	void ApplyResolvedUILanguage(UILanguage Language);
+	UILanguage GetResolvedUILanguage();
 	bool IsChineseUI();
+	bool IsEnglishUI();
 
-	// Translate a Japanese UI string. The input pointer is returned unchanged
-	// when the current UI language is Japanese or no translation exists.
+	HINSTANCE GetLanguageResourceInstance();
+	HINSTANCE GetFallbackResourceInstance();
+	void SetFallbackResourceInstance(HINSTANCE hinst);
+
+	// Load a UI string. Missing translations fall back to the Japanese resource in TVTest.exe.
+	LPCTSTR UiString(UINT id);
+	bool UiStringCopy(UINT id, LPTSTR pszText, size_t MaxText);
+
+	template<size_t MaxOutLength, typename... TArgs> size_t UiStringFormat(
+		wchar_t (&OutString)[MaxOutLength], UINT id, TArgs&&... Args)
+	{
+		return StringVFormat(OutString, MaxOutLength, UiString(id), std::forward<TArgs>(Args)...);
+	}
+
+	template<typename... TArgs> size_t UiStringFormat(
+		wchar_t *pOutString, size_t MaxOutLength, UINT id, TArgs&&... Args)
+	{
+		return StringVFormat(pOutString, MaxOutLength, UiString(id), std::forward<TArgs>(Args)...);
+	}
+
+	template<typename... TArgs> void UiStringFormat(
+		String *pOutString, UINT id, TArgs&&... Args)
+	{
+		StringVFormat(pOutString, UiString(id), std::forward<TArgs>(Args)...);
+	}
+
+	// Translate a Japanese UI string that still comes from a static table.
+	// The Japanese text is matched against the built-in string table.
 	LPCTSTR Tr(LPCTSTR pszJapanese);
 
-	// Translate a double-NUL-terminated multi-string (file filters, packed tables).
-	// Returns pszJapanese when no translation is applied; otherwise writes to
-	// pszBuffer and returns pszBuffer.
 	LPCTSTR TranslateMultiString(LPCTSTR pszJapanese, LPTSTR pszBuffer, size_t BufferLength);
-
 	void TranslateInPlace(LPTSTR pszText, size_t MaxText);
 
 	bool GetLanguageTextUI(
 		uint32_t LanguageCode, LPTSTR pszText, size_t MaxText,
 		LibISDB::LanguageTextType Type = LibISDB::LanguageTextType::Long);
+
+	// First launch: ask for a language when none is saved. Returns false if the user cancels.
+	bool ShowLanguageChooser(HWND hwndOwner, UILanguage DefaultLanguage, UILanguage *pSelected);
+	UILanguage GetSystemDefaultUILanguage();
 
 }	// namespace TVTest
 

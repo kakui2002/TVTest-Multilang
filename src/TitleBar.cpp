@@ -497,15 +497,15 @@ LRESULT CTitleBar::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				static const LPCTSTR pszToolTip[] = {
 					TEXT("最小化"),
 					TEXT("最大化"),
-					TR(TEXT("全画面表示")),
-					TR(TEXT("閉じる")),
+					TEXT("全画面表示"),
+					TEXT("閉じる"),
 				};
 				LPNMTTDISPINFO pnmttdi = reinterpret_cast<LPNMTTDISPINFO>(lParam);
 
 				if (m_fMaximized && pnmttdi->hdr.idFrom == ITEM_MAXIMIZE)
-					StringCopy(pnmttdi->szText, TR(TEXT("元のサイズに戻す")));
+					StringCopy(pnmttdi->szText, UiString(40576));
 				else if (m_fFullscreen && pnmttdi->hdr.idFrom == ITEM_FULLSCREEN)
-					StringCopy(pnmttdi->szText, TR(TEXT("全画面表示解除")));
+					StringCopy(pnmttdi->szText, UiString(40582));
 				else
 					StringCopy(pnmttdi->szText, pszToolTip[pnmttdi->hdr.idFrom - ITEM_BUTTON_FIRST]);
 				pnmttdi->lpszText = pnmttdi->szText;

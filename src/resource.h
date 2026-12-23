@@ -150,6 +150,13 @@
 #define IDD_SURROUNDOPTIONS         94
 #define IDD_CHANNELINPUTOPTIONS     95
 #define IDD_DIRECTWRITEOPTIONS      96
+#define IDD_LANGUAGESELECT          97
+
+#define IDC_LANGUAGESELECT_JA       1000
+#define IDC_LANGUAGESELECT_ZH       1001
+#define IDC_LANGUAGESELECT_EN       1002
+
+#include "UiStringIds.h"
 
 #define CM_COMMAND_FIRST                        100
 #define CM_ZOOM_FIRST                           100

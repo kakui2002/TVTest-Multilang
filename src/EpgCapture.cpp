@@ -41,16 +41,16 @@ bool CEpgCaptureManager::BeginCapture(
 	if (App.CmdLineOptions.m_fNoEpg) {
 		if (!fNoUI) {
 			App.UICore.GetSkin()->ShowMessage(
-				TR(TEXT("コマンドラインオプションでEPG情報を取得しないように指定されているため、\n番組表の取得ができません。")),
-				TR(TEXT("お知らせ")), MB_OK | MB_ICONINFORMATION);
+				UiString(40287),
+				UiString(40234), MB_OK | MB_ICONINFORMATION);
 		}
 		return false;
 	}
 	if (App.RecordManager.IsRecording()) {
 		if (!fNoUI) {
 			App.UICore.GetSkin()->ShowMessage(
-				TR(TEXT("録画中は番組表の取得を行えません。")),
-				TR(TEXT("お知らせ")), MB_OK | MB_ICONINFORMATION);
+				UiString(40884),
+				UiString(40234), MB_OK | MB_ICONINFORMATION);
 		}
 		return false;
 	}
@@ -62,8 +62,8 @@ bool CEpgCaptureManager::BeginCapture(
 					 CDriverManager::TunerSpec::Flag::File))) {
 			if (!fNoUI) {
 				App.UICore.GetSkin()->ShowMessage(
-					TR(TEXT("ネットワーク再生及びファイル再生では番組表の取得はできません。")),
-					TR(TEXT("お知らせ")), MB_OK | MB_ICONINFORMATION);
+					UiString(40452),
+					UiString(40234), MB_OK | MB_ICONINFORMATION);
 			}
 			return false;
 		}
@@ -138,7 +138,7 @@ bool CEpgCaptureManager::BeginCapture(
 	m_fCapturing = true;
 	m_CurChannel = -1;
 
-	App.AddLog(TR(TEXT("番組表の取得を開始します。")));
+	App.AddLog(UiString(40777));
 
 	if (m_pEventHandler != nullptr)
 		m_pEventHandler->OnBeginCapture(Flags, Status);
@@ -156,7 +156,7 @@ void CEpgCaptureManager::EndCapture(EndFlag Flags)
 
 	CAppMain &App = GetAppClass();
 
-	App.AddLog(TR(TEXT("番組表の取得を終了します。")));
+	App.AddLog(UiString(40776));
 
 	m_fCapturing = false;
 	m_CurChannel = -1;

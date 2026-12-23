@@ -553,7 +553,7 @@ LRESULT CCaptureWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lP
 			if (m_Image && m_pEventHandler != nullptr) {
 				if (!m_pEventHandler->OnSave(m_Image.get())) {
 					::MessageBox(
-						hwnd, TR(TEXT("画像の保存ができません。")), nullptr,
+						hwnd, UiString(40752), nullptr,
 						MB_OK | MB_ICONEXCLAMATION);
 				}
 			}
@@ -563,7 +563,7 @@ LRESULT CCaptureWindow::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lP
 			if (m_Image) {
 				if (!m_Image->SetClipboard(hwnd)) {
 					::MessageBox(
-						hwnd, TR(TEXT("クリップボードにデータを設定できません。")), nullptr,
+						hwnd, UiString(40278), nullptr,
 						MB_OK | MB_ICONEXCLAMATION);
 				}
 			}

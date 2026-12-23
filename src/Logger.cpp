@@ -430,9 +430,9 @@ INT_PTR CLogger::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			ListView_InsertColumn(hwndList, COLUMN_DUMMY + 1, &lvc);
 			lvc.fmt = LVCFMT_LEFT;
 			lvc.cx = 80;
-			lvc.pszText = const_cast<LPTSTR>(TR(TEXT("日時")));
+			lvc.pszText = const_cast<LPTSTR>(UiString(40691));
 			ListView_InsertColumn(hwndList, COLUMN_TIME + 1, &lvc);
-			lvc.pszText = const_cast<LPTSTR>(Tr(TEXT("内容")));
+			lvc.pszText = const_cast<LPTSTR>(UiString(40584));
 			ListView_InsertColumn(hwndList, COLUMN_TEXT + 1, &lvc);
 			ListView_DeleteColumn(hwndList, COLUMN_DUMMY); // ダミーのダミーを削除
 
@@ -494,14 +494,14 @@ INT_PTR CLogger::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case IDC_LOG_SAVE:
 			{
 				if (!SaveToFile(nullptr, false)) {
-					::MessageBox(hDlg, TR(TEXT("保存ができません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
+					::MessageBox(hDlg, UiString(40568), nullptr, MB_OK | MB_ICONEXCLAMATION);
 				} else {
 					TCHAR szMessage[MAX_PATH + 64];
 
-					StringFormat(
+					UiStringFormat(
 						szMessage,
-						TR(TEXT("ログを \"{}\" に保存しました。")), m_DefaultLogFileName);
-					::MessageBox(hDlg, szMessage, TR(TEXT("ログ保存")), MB_OK | MB_ICONINFORMATION);
+						40534, m_DefaultLogFileName);
+					::MessageBox(hDlg, szMessage, UiString(40535), MB_OK | MB_ICONINFORMATION);
 				}
 			}
 			return TRUE;

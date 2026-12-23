@@ -1,0 +1,91 @@
+# TVTest-Multilang
+
+TVTest-Multilang は [TVTest](https://github.com/DBCTRADO/TVTest) の独立したオープンソースフォークです。上流の機能を保ったまま、日本語・簡体字中国語・英語の言語パックを追加しています。
+
+このフォークは上流コミット `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`（2026-12-05）を基にしています。TVTest の作者は DBCTRADO です。このリポジトリは上流の公式リリースではありません。
+
+中文: [README.md](README.md)  
+English: [README.en.md](README.en.md)
+
+## 上流との違い
+
+- 日本語 UI は `TVTest.exe` に内蔵され、欠落時のフォールバックになります。
+- 簡体字中国語と英語は、実行ファイルと同じフォルダのリソース DLL `TVTest_zh-CN.dll` と `TVTest_en.dll` で提供します。リソース ID は日本語リソースと同じです。
+- 訳のない文字列は日本語に戻ります。
+- 言語がまだ保存されていない初回起動では、日本語 / 简体中文 / English の選択ダイアログを表示します。既定値は Windows の UI 言語です。
+- その後の言語変更は、設定ダイアログの「一般」ページだけで行えます。表示言語の変更は再起動後に反映され、すぐに再起動するか尋ねます。
+- `/uilang ja`、`/uilang zh-CN`、`/uilang en`、`/uilang auto` は引き続き使え、保存済み設定より優先されます。
+- クラッシュ修正、安全でない終了経路の修正、一部のホットパス改善を含みます。
+- 再配布できるプラグインのソースを含め、プラグインの説明は TVTest の表示言語に従います。
+
+右クリックメニューやメニューバーに言語メニューは追加していません。
+
+## ダウンロードとインストール
+
+Releases から `TVTest-Multilang-*.zip` を入手し、書き込み可能なフォルダへ展開します。次のファイルが必要です。
+
+- `TVTest.exe`
+- `TVTest_Image.dll`
+- `TVTest_zh-CN.dll`
+- `TVTest_en.dll`
+- `Plugins\` 内のプラグイン
+
+TVTest は実行ファイルと同じ場所に `TVTest.ini` を書き込みます。
+
+CAS 処理は含まれていないため、暗号化されたテレビ放送をそのまま視聴することはできません。
+
+## 言語の切り替え
+
+1. 設定を開きます。
+2. 「一般」ページを開きます。
+3. 日本語、简体中文、English、またはシステムに従う、を選びます。
+4. 表示言語が変わる場合は、再起動の確認に従います。
+
+起動時に指定することもできます。
+
+```text
+TVTest.exe /uilang ja
+TVTest.exe /uilang zh-CN
+TVTest.exe /uilang en
+```
+
+## 翻訳の追加
+
+新しい言語は、`TVTest_fr.dll` のようなリソース DLL を 1 つ追加するだけです。形式は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
+
+## ビルド
+
+Visual Studio 2019 16.11 以降と、「C++ によるデスクトップ開発」ワークロードが必要です。
+
+```bat
+git submodule update --init --recursive
+msbuild src\LibISDB\Projects\LibISDB.sln /m /p:Configuration=Release /p:Platform=x64
+msbuild src\TVTest.sln /m /p:Configuration=Release /p:Platform=x64
+msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
+```
+
+出力は `src\x64\Release\` です。言語パックのプロジェクトが `TVTest_zh-CN.dll` と `TVTest_en.dll` も生成します。
+
+## プラグイン
+
+ソースから取り込んだもの:
+
+- 上流 SDK サンプル: AutoSnapShot、DiskRelay、Equalizer、GamePad、HDUSRemocon、LogoList、MemoryCapture、MiniProgramGuide、PacketCounter、SignalGraph、SleepTimer、SpectrumAnalyzer、TSInfo、TunerPanel
+- xtne6f の TvtPlay と TVCaptionMod2（ソースは収録。ダイアログ全体の翻訳は継続中）
+- otya128 の TVTDataBroadcastingWV2（MIT。ソースを収録）
+
+含めていないもの:
+
+- CasProcessor: 原ライセンスが試験または研究目的に利用を限定し、再配布条件も制限しています。
+- NicoJK: リポジトリに明示的な再配布ライセンスがありません。
+- TVCaptionZh: ソースはまだありません。説明と設定例は `plugins/TVCaptionZh/` にあります。
+
+## クレジット
+
+- DBCTRADO および TVTest / LibISDB の貢献者
+- プラグイン作者: TVTest SDK サンプル、xtne6f、otya128
+- 上流 README と `doc/` に記載された第三者ライブラリの作者
+
+## ライセンス
+
+GNU General Public License v2.0 or later。 [LICENSE](LICENSE) と [doc/License.txt](doc/License.txt) を参照してください。上流の著作権表示は保持しています。

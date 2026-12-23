@@ -103,7 +103,7 @@ bool CInformationPanel::Create(HWND hwndParent, DWORD Style, DWORD ExStyle, int 
 {
 	return CreateBasicWindow(
 		hwndParent, Style, ExStyle, ID,
-		m_pszClassName, TR(TEXT("情報")), m_hinst);
+		m_pszClassName, UiString(40639), m_hinst);
 }
 
 
@@ -874,8 +874,8 @@ LRESULT CInformationPanel::CProgramInfoSubclass::OnMessage(
 			CPopupMenu Menu;
 
 			Menu.Create();
-			Menu.Append(1, TR(TEXT("コピー(&C)")));
-			Menu.Append(2, TR(TEXT("すべて選択(&A)")));
+			Menu.Append(1, TEXT("コピー(&C)"));
+			Menu.Append(2, TEXT("すべて選択(&A)"));
 
 			const int Command = Menu.Show(hwnd, nullptr, TPM_RETURNCMD);
 			if (Command == 1) {
@@ -1324,19 +1324,19 @@ void CInformationPanel::CMediaBitRateItem::Draw(HDC hdc, const RECT &Rect)
 	size_t Length;
 
 	if (m_VideoBitRate < 1000 * 1000) {
-		Length = StringFormat(
+		Length = UiStringFormat(
 			szText,
-			TR(TEXT("映像 {} kbps")),
+			40697,
 			(m_VideoBitRate + 500) / 1000);
 	} else {
-		Length = StringFormat(
+		Length = UiStringFormat(
 			szText,
-			TR(TEXT("映像 {:.2f} Mbps")),
+			40696,
 			static_cast<double>(m_VideoBitRate) / static_cast<double>(1000 * 1000));
 	}
-	StringFormat(
+	UiStringFormat(
 		szText + Length, lengthof(szText) - Length,
-		TR(TEXT(" / 音声 {} kbps")),
+		40017,
 		(m_AudioBitRate + 500) / 1000);
 
 	DrawItem(hdc, Rect, szText);
@@ -1467,14 +1467,14 @@ void CInformationPanel::CRecordItem::Draw(HDC hdc, const RECT &Rect)
 		if (m_DiskFreeSpace >= 0) {
 			const unsigned int FreeSpace =
 				static_cast<unsigned int>(m_DiskFreeSpace / static_cast<ULONGLONG>(1024 * 1024 * 1024 / 100));
-			StringFormat(
+			UiStringFormat(
 				szText + Length, lengthof(szText) - Length,
-				TR(TEXT(" / {}.{:02} GB空き")),
+				40015,
 				FreeSpace / 100, FreeSpace % 100);
 		}
 		DrawItem(hdc, Rect, szText);
 	} else {
-		DrawItem(hdc, Rect, TR(TEXT("■ <録画していません>")));
+		DrawItem(hdc, Rect, UiString(40226));
 	}
 }
 
@@ -1543,7 +1543,7 @@ bool CInformationPanel::CProgramInfoItem::Update()
 	CStaticStringFormatter Formatter(szText, lengthof(szText));
 
 	if (m_fNext)
-		Formatter.Append(TR(TEXT("次 : ")));
+		Formatter.Append(UiString(40730));
 
 	LibISDB::EventInfo EventInfo;
 
@@ -1575,12 +1575,12 @@ bool CInformationPanel::CProgramInfoItem::Update()
 	LibISDB::AnalyzerFilter::EventSeriesInfo SeriesInfo;
 	if (pAnalyzer->GetEventSeriesInfo(CoreEngine.GetServiceIndex(), &SeriesInfo, m_fNext)
 			&& SeriesInfo.EpisodeNumber != 0 && SeriesInfo.LastEpisodeNumber != 0) {
-		Formatter.Append(TR(TEXT("\r\n\r\n(シリーズ")));
+		Formatter.Append(UiString(40006));
 		if (SeriesInfo.RepeatLabel != 0)
-			Formatter.Append(Tr(TEXT(" [再]")));
+			Formatter.Append(UiString(40018));
 		if (SeriesInfo.EpisodeNumber != 0 && SeriesInfo.LastEpisodeNumber != 0)
 			Formatter.AppendFormat(
-				TR(TEXT(" 第{}回 / 全{}回")),
+				UiString(40021),
 				SeriesInfo.EpisodeNumber, SeriesInfo.LastEpisodeNumber);
 		// expire_date は実際の最終回の日時でないので、紛らわしいため表示しない
 		/*
@@ -1678,11 +1678,11 @@ bool CInformationPanel::CProgramInfoItem::GetButtonTipText(int Button, LPTSTR ps
 {
 	switch (Button) {
 	case BUTTON_PREV:
-		StringCopy(pszText, TR(TEXT("現在の番組")), MaxText);
+		StringCopy(pszText, UiString(40748), MaxText);
 		return true;
 
 	case BUTTON_NEXT:
-		StringCopy(pszText, TR(TEXT("次の番組")), MaxText);
+		StringCopy(pszText, UiString(40733), MaxText);
 		return true;
 	}
 

@@ -640,7 +640,7 @@ INT_PTR CSideBarOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 				lvi.mask = LVIF_TEXT | LVIF_IMAGE | LVIF_PARAM;
 				lvi.iItem = Sel >= 0 ? Sel : ListView_GetItemCount(hwndList);
 				lvi.iSubItem = 0;
-				lvi.pszText = const_cast<LPTSTR>(TR(TEXT("(区切り)")));
+				lvi.pszText = const_cast<LPTSTR>(UiString(40026));
 				lvi.iImage = -1;
 				lvi.lParam = ITEM_SEPARATOR;
 				ListView_InsertItem(hwndList, &lvi);
@@ -879,7 +879,7 @@ void CSideBarOptions::SetItemList(HWND hwndList, const int *pList, int NumItems)
 
 		lvi.iImage = -1;
 		if (ID == ITEM_SEPARATOR) {
-			StringCopy(szText, TR(TEXT("(区切り)")));
+			StringCopy(szText, UiString(40026));
 		} else {
 			pCommandManager->GetCommandText(ID, szText, lengthof(szText));
 			auto itr = m_IconIDMap.find(ID);

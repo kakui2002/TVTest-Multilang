@@ -77,7 +77,7 @@ bool CChannelPanel::Create(HWND hwndParent, DWORD Style, DWORD ExStyle, int ID)
 {
 	return CreateBasicWindow(
 		hwndParent, Style, ExStyle, ID,
-		m_pszClassName, TR(TEXT("チャンネル")), m_hinst);
+		m_pszClassName, UiString(40366), m_hinst);
 }
 
 

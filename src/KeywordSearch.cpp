@@ -160,8 +160,8 @@ int CKeywordSearch::InitializeMenu(HMENU hmenu, int Command, int MaxItems) const
 	for (i = 0; i < static_cast<int>(m_SearchEngineList.size()) && (MaxItems < 0 || i < MaxItems); i++) {
 		TCHAR szText[256], szMenu[256];
 
-		StringFormat(
-			szText, TR(TEXT("{} で検索")),
+		UiStringFormat(
+			szText, 40207,
 			m_SearchEngineList[i].Name);
 		CopyToMenuText(szText, szMenu, lengthof(szMenu));
 		::AppendMenu(hmenu, MF_STRING | MF_ENABLED, Command + i, szMenu);

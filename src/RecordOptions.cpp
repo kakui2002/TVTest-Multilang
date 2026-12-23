@@ -207,12 +207,12 @@ bool CRecordOptions::GenerateFilePath(CFilePath *pFilePath, LPCTSTR *ppszErrorMe
 {
 	if (m_SaveFolder.empty()) {
 		if (ppszErrorMessage)
-			*ppszErrorMessage = TR(TEXT("設定で保存先フォルダを指定してください。"));
+			*ppszErrorMessage = UiString(40842);
 		return false;
 	}
 	if (m_FileName.empty()) {
 		if (ppszErrorMessage)
-			*ppszErrorMessage = TR(TEXT("設定でファイル名を指定してください。"));
+			*ppszErrorMessage = UiString(40841);
 		return false;
 	}
 
@@ -227,8 +227,8 @@ bool CRecordOptions::ConfirmChannelChange(HWND hwndOwner) const
 {
 	if (m_fConfirmChannelChange) {
 		if (::MessageBox(
-					hwndOwner, TR(TEXT("録画中です。チャンネル変更しますか?")),
-					TR(TEXT("チャンネル変更の確認")),
+					hwndOwner, UiString(40883),
+					UiString(40414),
 					MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONEXCLAMATION) != IDOK)
 			return false;
 	}
@@ -241,8 +241,8 @@ bool CRecordOptions::ConfirmServiceChange(HWND hwndOwner, const CRecordManager *
 	if (pRecordManager->GetCurServiceOnly()) {
 		if (::MessageBox(
 					hwndOwner,
-					TR(TEXT("現在のサービスのみ録画中です。\r\nサービスの変更をすると正常に再生できなくなるかも知れません。\r\nサービスを変更しますか?")),
-					TR(TEXT("変更の確認")),
+					UiString(40745),
+					UiString(40617),
 					MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONEXCLAMATION) != IDOK)
 			return false;
 	}
@@ -255,7 +255,7 @@ bool CRecordOptions::ConfirmStop(HWND hwndOwner) const
 	if (m_fConfirmStop && !m_fConfirmStopStatusBarOnly) {
 		if (::MessageBox(
 					hwndOwner,
-					TR(TEXT("録画を停止しますか?")), TR(TEXT("停止の確認")),
+					UiString(40871), UiString(40573),
 					MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONINFORMATION) != IDOK)
 			return false;
 	}
@@ -268,7 +268,7 @@ bool CRecordOptions::ConfirmStatusBarStop(HWND hwndOwner) const
 	if (m_fConfirmStop && m_fConfirmStopStatusBarOnly) {
 		if (::MessageBox(
 					hwndOwner,
-					TR(TEXT("録画を停止しますか?")), TR(TEXT("停止の確認")),
+					UiString(40871), UiString(40573),
 					MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONINFORMATION) != IDOK)
 			return false;
 	}
@@ -281,16 +281,16 @@ bool CRecordOptions::ConfirmExit(HWND hwndOwner, const CRecordManager *pRecordMa
 	if (m_fConfirmExit && pRecordManager->IsRecording()) {
 		if (::MessageBox(
 					hwndOwner,
-					TR(TEXT("現在録画中です。\r\n終了してもいいですか?")),
-					TR(TEXT("終了の確認")),
+					UiString(40751),
+					UiString(40823),
 					MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONEXCLAMATION) != IDOK)
 			return false;
 	}
 	if (pRecordManager->IsReserved()) {
 		if (::MessageBox(
 					hwndOwner,
-					TR(TEXT("録画の設定がされています。\r\n終了すると録画は行われません。\r\n終了してもいいですか?")),
-					TR(TEXT("終了の確認")),
+					UiString(40870),
+					UiString(40823),
 					MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONEXCLAMATION) != IDOK)
 			return false;
 	}
@@ -352,7 +352,7 @@ INT_PTR CRecordOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPar
 				m_Settings.IsSaveDataCarrousel());
 
 			// 保存プラグイン
-			DlgComboBox_AddString(hDlg, IDC_RECORDOPTIONS_WRITEPLUGIN, TR(TEXT("使用しない (TS出力)")));
+			DlgComboBox_AddString(hDlg, IDC_RECORDOPTIONS_WRITEPLUGIN, UiString(40566));
 			CRecordManager::GetWritePluginList(&m_WritePluginList);
 			int Sel = -1;
 			for (size_t i = 0; i < m_WritePluginList.size(); i++) {
@@ -383,7 +383,7 @@ INT_PTR CRecordOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPar
 				if (Command != 0)
 					CommandManager.GetCommandText(Command, szText, lengthof(szText));
 				else
-					StringCopy(szText, TR(TEXT("何もしない")));
+					StringCopy(szText, UiString(40565));
 				DlgComboBox_AddString(hDlg, IDC_RECORDOPTIONS_STATUSBARCOMMAND, szText);
 				if (Command == m_StatusBarRecordCommand)
 					DlgComboBox_SetCurSel(hDlg, IDC_RECORDOPTIONS_STATUSBARCOMMAND, i);
@@ -427,7 +427,7 @@ INT_PTR CRecordOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPar
 				TCHAR szFolder[MAX_PATH];
 
 				::GetDlgItemText(hDlg, IDC_RECORDOPTIONS_SAVEFOLDER, szFolder, MAX_PATH);
-				if (BrowseFolderDialog(hDlg, szFolder, TR(TEXT("録画ファイルの保存先フォルダ:"))))
+				if (BrowseFolderDialog(hDlg, szFolder, UiString(40877)))
 					::SetDlgItemText(hDlg, IDC_RECORDOPTIONS_SAVEFOLDER, szFolder);
 			}
 			return TRUE;
@@ -499,7 +499,7 @@ INT_PTR CRecordOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPar
 				const CAppMain::CreateDirectoryResult CreateDirResult =
 					GetAppClass().CreateDirectory(
 						hDlg, SaveFolder.c_str(),
-						TR(TEXT("録画ファイルの保存先フォルダ \"{}\" がありません。\n作成しますか?")));
+						UiString(40875));
 				if (CreateDirResult == CAppMain::CreateDirectoryResult::Error) {
 					SettingError();
 					SetDlgItemFocus(hDlg, IDC_RECORDOPTIONS_SAVEFOLDER);

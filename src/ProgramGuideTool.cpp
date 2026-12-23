@@ -167,7 +167,7 @@ bool CProgramGuideTool::Execute(
 	TCHAR szFileName[MAX_PATH];
 	LPCTSTR p = m_Command.c_str();
 	if (!GetCommandFileName(&p, szFileName, lengthof(szFileName))) {
-		::MessageBox(hwnd, TR(TEXT("パスが長すぎます。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(hwnd, UiString(40456), nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return false;
 	}
 
@@ -187,7 +187,7 @@ bool CProgramGuideTool::Execute(
 	if (!iEpgFileName.empty()) {
 		if (!pServiceInfo->SaveiEpgFile(pEventInfo, iEpgFileName.c_str(), true)) {
 			::MessageBox(
-				hwnd, TR(TEXT("iEPGファイルの書き出しができません。")), nullptr,
+				hwnd, UiString(40202), nullptr,
 				MB_OK | MB_ICONEXCLAMATION);
 			return false;
 		}

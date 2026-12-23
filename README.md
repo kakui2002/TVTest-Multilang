@@ -1,23 +1,91 @@
-デジタル放送汎用視聴プログラム実装研究資料
-==========================================
-デジタル放送汎用視聴プログラム実装研究資料(略称 TVTest)は、パーソナルコンピュータ上において、デジタル放送の視聴を行うプログラムの実装を研究する目的で頒布される研究資料です。
+# TVTest-Multilang
 
-この資料は MPEG-2 TS を扱うための基本的な機能を実装しています。  
-CAS 処理は実装されていないため、一般のテレビ放送を視聴することはできません。
+TVTest-Multilang 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开源分支，在保留上游功能的基础上加入语言包系统。界面语言为日语、简体中文和英语。
 
+本分支基于上游 `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`（2026-12-05）。上游作者是 DBCTRADO。本仓库不是上游官方发行版。
 
-依存ライブラリ
---------------
-* [DirectShow BaseClasses](https://github.com/Microsoft/Windows-classic-samples/tree/master/Samples/Win7Samples/multimedia/directshow/baseclasses)
-* [Fraunhofer FDK AAC](https://github.com/mstorsjo/fdk-aac)
-* [FAAD2](https://github.com/knik0/faad2)
-* [libmad](http://www.underbit.com/products/mad/)
-* [liba52](http://liba52.sourceforge.net/)
-* [libjpeg](http://www.ijg.org/)
-* [libpng](http://libpng.org/)
-* [zlib](http://zlib.net/)
+English: [README.en.md](README.en.md)  
+日本語: [README.ja.md](README.ja.md)
 
+## 和上游的区别
 
-ライセンス
-----------
-GNU General Public License v2.0 or later (GPL-2.0-or-later)
+- 日语界面仍内置在 `TVTest.exe` 中，作为缺省和回退语言。
+- 简体中文和英语以资源 DLL 形式提供：`TVTest_zh-CN.dll`、`TVTest_en.dll`。两者与可执行文件放在同一目录，资源 ID 与日语资源相同。
+- 缺少的译文回退到日语。
+- 第一次启动且尚未保存语言时，会先显示语言选择框。默认选项跟随 Windows 界面语言。
+- 之后只能在设置对话框的「常规」页更改语言。语言更改在重新启动后生效，程序会询问是否立即重启。
+- 命令行 `/uilang ja`、`/uilang zh-CN`、`/uilang en`、`/uilang auto` 仍然可用，并优先于已保存的设置。
+- 保留了针对崩溃、不安全退出和部分热路径的修复。
+- 附带可再分发的插件源码，并让插件说明跟随 TVTest 的界面语言。
+
+语言菜单不会出现在右键菜单或菜单栏中。
+
+## 下载和安装
+
+从本仓库的 Releases 下载 `TVTest-Multilang-*.zip`，解压到可写目录。目录中应包含：
+
+- `TVTest.exe`
+- `TVTest_Image.dll`
+- `TVTest_zh-CN.dll`
+- `TVTest_en.dll`
+- `Plugins\` 下的插件
+
+TVTest 会在可执行文件旁边写入 `TVTest.ini`。
+
+本程序不包含 CAS 处理，因此不能直接收看加密的广播电视。
+
+## 切换语言
+
+1. 打开设置。
+2. 进入「常规」页。
+3. 在语言列表中选择日本語、简体中文、English 或跟随系统。
+4. 确定后，如果显示语言会变化，按提示重新启动。
+
+也可以在启动时指定：
+
+```text
+TVTest.exe /uilang zh-CN
+TVTest.exe /uilang en
+TVTest.exe /uilang ja
+```
+
+## 添加翻译
+
+新增一种语言时，增加一个资源 DLL 即可，例如 `TVTest_fr.dll`。格式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 构建
+
+需要 Visual Studio 2019 16.11 或更高版本，以及“使用 C++ 的桌面开发”工作负载。
+
+```bat
+git submodule update --init --recursive
+msbuild src\LibISDB\Projects\LibISDB.sln /m /p:Configuration=Release /p:Platform=x64
+msbuild src\TVTest.sln /m /p:Configuration=Release /p:Platform=x64
+msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
+```
+
+生成结果在 `src\x64\Release\`。语言包工程会同时生成 `TVTest_zh-CN.dll` 和 `TVTest_en.dll`。
+
+## 插件
+
+已从源码纳入并构建：
+
+- 上游 SDK 示例插件：AutoSnapShot、DiskRelay、Equalizer、GamePad、HDUSRemocon、LogoList、MemoryCapture、MiniProgramGuide、PacketCounter、SignalGraph、SleepTimer、SpectrumAnalyzer、TSInfo、TunerPanel
+- xtne6f 的 TvtPlay、TVCaptionMod2（源码已纳入；完整插件界面翻译仍在进行）
+- otya128 的 TVTDataBroadcastingWV2（MIT，源码已纳入）
+
+未纳入：
+
+- CasProcessor：原始许仅允许试验或研究使用，并限制再分发条件。
+- NicoJK：仓库没有明确的再分发许可。
+- TVCaptionZh：源码尚未提供。说明和示例配置在 `plugins/TVCaptionZh/`。
+
+## 致谢
+
+- DBCTRADO 及 TVTest、LibISDB 的贡献者
+- 插件作者：TVTest SDK 示例、xtne6f、otya128
+- 各第三方库的原作者，见上游说明与 `doc/`
+
+## 许可证
+
+GNU General Public License v2.0 or later。见 [LICENSE](LICENSE) 与 [doc/License.txt](doc/License.txt)。上游版权声明予以保留。

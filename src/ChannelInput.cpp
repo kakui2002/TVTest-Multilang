@@ -167,9 +167,9 @@ INT_PTR CChannelInputOptionsDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam,
 	case WM_INITDIALOG:
 		{
 			static const LPCTSTR KeyModeList[] = {
-				TR(TEXT("無効")),
-				TR(TEXT("単キー")),
-				TR(TEXT("連続入力")),
+				TEXT("無効"),
+				TEXT("単キー"),
+				TEXT("連続入力"),
 			};
 
 			for (int i = 0; i <= static_cast<int>(CChannelInputOptions::KeyType::Last_); i++) {
@@ -181,8 +181,8 @@ INT_PTR CChannelInputOptionsDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam,
 
 			DlgEdit_SetUInt(hDlg, IDC_CHANNELINPUT_TIMEOUT, m_Options.KeyTimeout);
 
-			DlgComboBox_AddString(hDlg, IDC_CHANNELINPUT_TIMEOUTMODE, TR(TEXT("確定")));
-			DlgComboBox_AddString(hDlg, IDC_CHANNELINPUT_TIMEOUTMODE, TR(TEXT("キャンセル")));
+			DlgComboBox_AddString(hDlg, IDC_CHANNELINPUT_TIMEOUTMODE, UiString(40815));
+			DlgComboBox_AddString(hDlg, IDC_CHANNELINPUT_TIMEOUTMODE, UiString(40273));
 			DlgComboBox_SetCurSel(hDlg, IDC_CHANNELINPUT_TIMEOUTMODE, m_Options.fKeyTimeoutCancel ? 1 : 0);
 		}
 		return TRUE;

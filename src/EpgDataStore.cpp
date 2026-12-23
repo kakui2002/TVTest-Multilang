@@ -69,10 +69,10 @@ void CEpgDataStore::Close()
 {
 	if (m_hThread != nullptr) {
 		if (::WaitForSingleObject(m_hThread, 0) == WAIT_TIMEOUT) {
-			GetAppClass().AddLog(TR(TEXT("EPGデータ読み込みスレッドの終了を待っています...")));
+			GetAppClass().AddLog(UiString(40083));
 			::CancelSynchronousIo(m_hThread);
 			if (::WaitForSingleObject(m_hThread, 30000) == WAIT_TIMEOUT) {
-				GetAppClass().AddLog(CLogItem::LogType::Warning, TR(TEXT("EPGデータ読み込みスレッドを強制終了します。")));
+				GetAppClass().AddLog(CLogItem::LogType::Warning, UiString(40084));
 				::TerminateThread(m_hThread, -1);
 			}
 		}
@@ -147,7 +147,7 @@ bool CEpgDataStore::Save()
 	bool fLocked = false;
 	if (CreateLock(&Lock)) {
 		if (!Lock.LockWrite(m_LockTimeout)) {
-			App.AddLog(CLogItem::LogType::Error, TR(TEXT("EPGファイルがロックされているため保存できません。")));
+			App.AddLog(CLogItem::LogType::Error, UiString(40085));
 			return false;
 		}
 		fLocked = true;
@@ -187,7 +187,7 @@ bool CEpgDataStore::LoadMain()
 	bool fLocked = false;
 	if (CreateLock(&Lock)) {
 		if (!Lock.LockRead(m_LockTimeout)) {
-			GetAppClass().AddLog(CLogItem::LogType::Error, TR(TEXT("EPGファイルがロックされているため読み込めません。")));
+			GetAppClass().AddLog(CLogItem::LogType::Error, UiString(40086));
 			return false;
 		}
 		fLocked = true;

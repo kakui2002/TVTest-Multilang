@@ -64,13 +64,13 @@ INT_PTR CDirectWriteOptionsDialog::DlgProc(
 			bool fEnable;
 
 			static const LPCTSTR RenderingModeList[] = {
-				TR(TEXT("自動")),
-				TR(TEXT("アンチエイリアシングなし")),
-				TR(TEXT("GDI互換(2値互換)")),
-				TR(TEXT("GDI互換")),
-				TR(TEXT("水平アンチエイリアシング")),
-				TR(TEXT("水平/垂直アンチエイリアシング")),
-				TR(TEXT("アウトライン")),
+				TEXT("自動"),
+				TEXT("アンチエイリアシングなし"),
+				TEXT("GDI互換(2値互換)"),
+				TEXT("GDI互換"),
+				TEXT("水平アンチエイリアシング"),
+				TEXT("水平/垂直アンチエイリアシング"),
+				TEXT("アウトライン"),
 			};
 			fEnable = !!(m_pParams->Mask & CDirectWriteRenderer::RenderingParams::ParamFlag::RenderingMode);
 			DlgCheckBox_Check(hDlg, IDC_DIRECTWRITEOPTIONS_RENDERINGMODE_ENABLE, fEnable);
@@ -110,7 +110,7 @@ INT_PTR CDirectWriteOptionsDialog::DlgProc(
 			SetItemFloatValue(IDC_DIRECTWRITEOPTIONS_CLEARTYPELEVEL, m_pParams->ClearTypeLevel);
 
 			static const LPCTSTR PixelGeometryList[] = {
-				TR(TEXT("フラット")),
+				TEXT("フラット"),
 				TEXT("RGB"),
 				TEXT("BGR"),
 			};

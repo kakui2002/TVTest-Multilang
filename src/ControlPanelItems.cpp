@@ -48,11 +48,11 @@ void CTunerControlItem::Draw(HDC hdc, const RECT &Rect)
 			ChannelManager.GetTuningSpaceName(
 				pChInfo != nullptr ? pChInfo->GetSpace() : ChannelManager.GetCurrentSpace());
 		if (pszText == nullptr)
-			pszText = TR(TEXT("<チューナー>"));
+			pszText = UiString(40049);
 	} else if (ChannelManager.GetCurrentSpace() == CChannelManager::SPACE_ALL) {
-		pszText = TR(TEXT("すべて"));
+		pszText = UiString(40241);
 	} else {
-		pszText = TR(TEXT("<チューナー>"));
+		pszText = UiString(40049);
 	}
 	RECT rc = Rect;
 	Style::Subtract(&rc, m_pControlPanel->GetItemPadding());
@@ -100,7 +100,7 @@ void CChannelControlItem::Draw(HDC hdc, const RECT &Rect)
 	} else if ((pInfo = ChannelManager.GetCurrentChannelInfo()) != nullptr) {
 		StringFormat(szText, TEXT("{}: {}"), pInfo->GetChannelNo(), pInfo->GetName());
 	} else {
-		StringCopy(szText, TR(TEXT("<チャンネル>")));
+		StringCopy(szText, UiString(40048));
 	}
 	RECT rc = Rect;
 	Style::Subtract(&rc, m_pControlPanel->GetItemPadding());
@@ -284,7 +284,7 @@ void CAudioControlItem::Draw(HDC hdc, const RECT &Rect)
 
 	TCHAR szText[64];
 	if (App.UICore.FormatCurrentAudioText(szText, lengthof(szText)) <= 0)
-		StringCopy(szText, Tr(TEXT("<音声>")));
+		StringCopy(szText, UiString(40051));
 	::DrawText(
 		hdc, szText, -1, &rc,
 		DT_LEFT | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);

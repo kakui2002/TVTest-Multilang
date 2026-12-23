@@ -393,7 +393,7 @@ static bool GetIniEntry(LPCWSTR pszText, CCommandLineOptions::IniEntry *pEntry)
 	/d              ドライバの指定 (e.g. /d BonDriver.dll)
 	/f /fullscreen  フルスクリーン
 	/ini            INIファイル名
-	/uilang         UI言語 (ja / zh-CN / auto)
+	/uilang         UI言語 (ja / zh-CN / en / auto)
 	/init           初期設定ダイアログを表示する
 	/inikey         INIファイルの値を設定
 	/log            終了時にログを保存する

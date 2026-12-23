@@ -463,9 +463,9 @@ LRESULT CPanel::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				CPopupMenu Menu;
 
 				Menu.Create();
-				Menu.Append(1, TR(TEXT("閉じる(&C)")));
+				Menu.Append(1, UiString(40891));
 				if (m_fEnableFloating)
-					Menu.Append(2, TR(TEXT("切り離す(&F)")));
+					Menu.Append(2, UiString(40594));
 				m_pEventHandler->OnMenuPopup(Menu.GetPopupHandle());
 				::ClientToScreen(hwnd, &pt);
 				const int Command = Menu.Show(hwnd, &pt, TPM_RIGHTBUTTON | TPM_RETURNCMD);
@@ -594,7 +594,7 @@ bool CPanelFrame::Create(HWND hwndParent, DWORD Style, DWORD ExStyle, int ID)
 {
 	if (!CreateBasicWindow(
 				hwndParent, Style, ExStyle, ID,
-				PANEL_FRAME_WINDOW_CLASS, TR(TEXT("パネル")), m_hinst))
+				PANEL_FRAME_WINDOW_CLASS, UiString(40458), m_hinst))
 		return false;
 	if (m_Opacity < 255)
 		SetOpacity(m_Opacity);
@@ -812,7 +812,7 @@ LRESULT CPanelFrame::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 		{
 			m_fDragMoving = false;
 			const HMENU hmenu = GetSystemMenu(hwnd, FALSE);
-			InsertMenu(hmenu, 0, MF_BYPOSITION | MF_STRING | MF_ENABLED, SC_DOCKING, TR(TEXT("ドッキング(&D)")));
+			InsertMenu(hmenu, 0, MF_BYPOSITION | MF_STRING | MF_ENABLED, SC_DOCKING, UiString(40446));
 			InsertMenu(hmenu, 1, MF_BYPOSITION | MF_SEPARATOR, 0, nullptr);
 		}
 		return 0;
@@ -1018,10 +1018,10 @@ enum {
 bool CPanelFrame::OnMenuPopup(HMENU hmenu)
 {
 	::AppendMenu(hmenu, MF_SEPARATOR, 0, nullptr);
-	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_LEFT, TR(TEXT("左へ(&L)")));
-	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_RIGHT, TR(TEXT("右へ(&R)")));
-	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_TOP, TR(TEXT("上へ(&T)")));
-	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_BOTTOM, TR(TEXT("下へ(&B)")));
+	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_LEFT, UiString(40626));
+	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_RIGHT, UiString(40605));
+	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_TOP, UiString(40554));
+	::AppendMenu(hmenu, MF_STRING | MF_ENABLED, PANEL_MENU_BOTTOM, UiString(40556));
 	const int Index = m_pSplitter->IDToIndex(m_PanelID);
 	::EnableMenuItem(
 		hmenu,

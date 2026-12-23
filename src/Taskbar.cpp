@@ -72,7 +72,7 @@ bool CTaskbarManager::Initialize(HWND hwnd)
 				m_fAppIDInvalid = true;
 				App.AddLog(
 					CLogItem::LogType::Error,
-					TR(TEXT("AppID \"{}\" を設定できません。({:08x})")),
+					UiString(40052),
 					m_AppID, hr);
 			}
 		}
@@ -159,7 +159,7 @@ bool CTaskbarManager::SetRecordingStatus(bool fRecording)
 
 			if (hico == nullptr)
 				return false;
-			m_pTaskbarList->SetOverlayIcon(m_hwnd, hico, TR(TEXT("録画中")));
+			m_pTaskbarList->SetOverlayIcon(m_hwnd, hico, UiString(40882));
 			::DestroyIcon(hico);
 		} else {
 			m_pTaskbarList->SetOverlayIcon(m_hwnd, nullptr, nullptr);
@@ -556,13 +556,13 @@ HRESULT CTaskbarManager::AddRecentChannelsCategory(ICustomDestinationList *pcdl)
 				if (Result != ERROR_SUCCESS && Result != ERROR_ALREADY_EXISTS) {
 					App.AddLog(
 						CLogItem::LogType::Error,
-						TR(TEXT("ジャンプリストアイコンフォルダ \"{}\" が作成できません。")),
+						UiString(40322),
 						szIconDir);
 					fShowIcon = false;
 				} else if (Result == ERROR_SUCCESS) {
 					App.AddLog(
 						CLogItem::LogType::Information,
-						TR(TEXT("ジャンプリストアイコンフォルダ \"{}\" を作成しました。")),
+						UiString(40323),
 						szIconDir);
 				}
 			}

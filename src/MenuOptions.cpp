@@ -515,7 +515,7 @@ void CMenuOptions::SetDlgItemState(HWND hDlg)
 void CMenuOptions::GetItemText(int ID, LPTSTR pszText, int MaxLength) const
 {
 	if (ID == MENU_ID_SEPARATOR) {
-		StringCopy(pszText, TR(TEXT("　<区切り>")), MaxLength);
+		StringCopy(pszText, UiString(40230), MaxLength);
 	} else {
 		for (const MenuInfo &Item : m_DefaultMenuItemList) {
 			if (Item.ID == ID) {

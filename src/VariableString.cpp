@@ -179,7 +179,7 @@ bool CBasicVariableStringMap::GetParameterList(ParameterGroupList *pList) const
 			ParameterInfo Info;
 
 			Info.pszParameter = Var.pszKeyword;
-			Info.pszText = Var.pszDescription;
+			Info.pszText = Tr(Var.pszDescription);
 			Group.ParameterList.push_back(Info);
 		}
 	}
@@ -476,109 +476,109 @@ bool CEventVariableStringMap::GetParameterList(ParameterGroupList *pList) const
 	{
 		{TEXT("date"),                  TEXT("年月日")},
 		{TEXT("year"),                  TEXT("年")},
-		{TEXT("year2"),                 TR(TEXT("年(下2桁)"))},
+		{TEXT("year2"),                 TEXT("年(下2桁)")},
 		{TEXT("month"),                 TEXT("月")},
-		{TEXT("month2"),                TR(TEXT("月(2桁)"))},
+		{TEXT("month2"),                TEXT("月(2桁)")},
 		{TEXT("day"),                   TEXT("日")},
-		{TEXT("day2"),                  TR(TEXT("日(2桁)"))},
-		{TEXT("time"),                  TR(TEXT("時刻(時+分+秒)"))},
-		{TEXT("hour"),                  TR(TEXT("時"))},
-		{TEXT("hour2"),                 TR(TEXT("時(2桁)"))},
+		{TEXT("day2"),                  TEXT("日(2桁)")},
+		{TEXT("time"),                  TEXT("時刻(時+分+秒)")},
+		{TEXT("hour"),                  TEXT("時")},
+		{TEXT("hour2"),                 TEXT("時(2桁)")},
 		{TEXT("minute"),                TEXT("分")},
-		{TEXT("minute2"),               TR(TEXT("分(2桁)"))},
+		{TEXT("minute2"),               TEXT("分(2桁)")},
 		{TEXT("second"),                TEXT("秒")},
-		{TEXT("second2"),               TR(TEXT("秒(2桁)"))},
-		{TEXT("day-of-week"),           TR(TEXT("曜日(漢字)"))},
+		{TEXT("second2"),               TEXT("秒(2桁)")},
+		{TEXT("day-of-week"),           TEXT("曜日(漢字)")},
 	};
 
 	static const ParameterInfo StartTimeParams[] =
 	{
 		{TEXT("start-date"),            TEXT("年月日")},
 		{TEXT("start-year"),            TEXT("年")},
-		{TEXT("start-year2"),           TR(TEXT("年(下2桁)"))},
+		{TEXT("start-year2"),           TEXT("年(下2桁)")},
 		{TEXT("start-month"),           TEXT("月")},
-		{TEXT("start-month2"),          TR(TEXT("月(2桁)"))},
+		{TEXT("start-month2"),          TEXT("月(2桁)")},
 		{TEXT("start-day"),             TEXT("日")},
-		{TEXT("start-day2"),            TR(TEXT("日(2桁)"))},
-		{TEXT("start-time"),            TR(TEXT("時刻(時+分+秒)"))},
-		{TEXT("start-hour"),            TR(TEXT("時"))},
-		{TEXT("start-hour2"),           TR(TEXT("時(2桁)"))},
+		{TEXT("start-day2"),            TEXT("日(2桁)")},
+		{TEXT("start-time"),            TEXT("時刻(時+分+秒)")},
+		{TEXT("start-hour"),            TEXT("時")},
+		{TEXT("start-hour2"),           TEXT("時(2桁)")},
 		{TEXT("start-minute"),          TEXT("分")},
-		{TEXT("start-minute2"),         TR(TEXT("分(2桁)"))},
+		{TEXT("start-minute2"),         TEXT("分(2桁)")},
 		{TEXT("start-second"),          TEXT("秒")},
-		{TEXT("start-second2"),         TR(TEXT("秒(2桁)"))},
-		{TEXT("start-day-of-week"),     TR(TEXT("曜日(漢字)"))},
+		{TEXT("start-second2"),         TEXT("秒(2桁)")},
+		{TEXT("start-day-of-week"),     TEXT("曜日(漢字)")},
 	};
 
 	static const ParameterInfo EndTimeParams[] =
 	{
 		{TEXT("end-date"),              TEXT("年月日")},
 		{TEXT("end-year"),              TEXT("年")},
-		{TEXT("end-year2"),             TR(TEXT("年(下2桁)"))},
+		{TEXT("end-year2"),             TEXT("年(下2桁)")},
 		{TEXT("end-month"),             TEXT("月")},
-		{TEXT("end-month2"),            TR(TEXT("月(2桁)"))},
+		{TEXT("end-month2"),            TEXT("月(2桁)")},
 		{TEXT("end-day"),               TEXT("日")},
-		{TEXT("end-day2"),              TR(TEXT("日(2桁)"))},
-		{TEXT("end-time"),              TR(TEXT("時刻(時+分+秒)"))},
-		{TEXT("end-hour"),              TR(TEXT("時"))},
-		{TEXT("end-hour2"),             TR(TEXT("時(2桁)"))},
+		{TEXT("end-day2"),              TEXT("日(2桁)")},
+		{TEXT("end-time"),              TEXT("時刻(時+分+秒)")},
+		{TEXT("end-hour"),              TEXT("時")},
+		{TEXT("end-hour2"),             TEXT("時(2桁)")},
 		{TEXT("end-minute"),            TEXT("分")},
-		{TEXT("end-minute2"),           TR(TEXT("分(2桁)"))},
+		{TEXT("end-minute2"),           TEXT("分(2桁)")},
 		{TEXT("end-second"),            TEXT("秒")},
-		{TEXT("end-second2"),           TR(TEXT("秒(2桁)"))},
-		{TEXT("end-day-of-week"),       TR(TEXT("曜日(漢字)"))},
+		{TEXT("end-second2"),           TEXT("秒(2桁)")},
+		{TEXT("end-day-of-week"),       TEXT("曜日(漢字)")},
 	};
 
 	static const ParameterInfo TotTimeParams[] =
 	{
 		{TEXT("tot-date"),              TEXT("年月日")},
 		{TEXT("tot-year"),              TEXT("年")},
-		{TEXT("tot-year2"),             TR(TEXT("年(下2桁)"))},
+		{TEXT("tot-year2"),             TEXT("年(下2桁)")},
 		{TEXT("tot-month"),             TEXT("月")},
-		{TEXT("tot-month2"),            TR(TEXT("月(2桁)"))},
+		{TEXT("tot-month2"),            TEXT("月(2桁)")},
 		{TEXT("tot-day"),               TEXT("日")},
-		{TEXT("tot-day2"),              TR(TEXT("日(2桁)"))},
-		{TEXT("tot-time"),              TR(TEXT("時刻(時+分+秒)"))},
-		{TEXT("tot-hour"),              TR(TEXT("時"))},
-		{TEXT("tot-hour2"),             TR(TEXT("時(2桁)"))},
+		{TEXT("tot-day2"),              TEXT("日(2桁)")},
+		{TEXT("tot-time"),              TEXT("時刻(時+分+秒)")},
+		{TEXT("tot-hour"),              TEXT("時")},
+		{TEXT("tot-hour2"),             TEXT("時(2桁)")},
 		{TEXT("tot-minute"),            TEXT("分")},
-		{TEXT("tot-minute2"),           TR(TEXT("分(2桁)"))},
+		{TEXT("tot-minute2"),           TEXT("分(2桁)")},
 		{TEXT("tot-second"),            TEXT("秒")},
-		{TEXT("tot-second2"),           TR(TEXT("秒(2桁)"))},
-		{TEXT("tot-day-of-week"),       TR(TEXT("曜日(漢字)"))},
+		{TEXT("tot-second2"),           TEXT("秒(2桁)")},
+		{TEXT("tot-day-of-week"),       TEXT("曜日(漢字)")},
 	};
 
 	static const ParameterInfo EventDurationParams[] =
 	{
-		{TEXT("event-duration-hour"),   TR(TEXT("時間"))},
-		{TEXT("event-duration-hour2"),  TR(TEXT("時間(2桁)"))},
+		{TEXT("event-duration-hour"),   TEXT("時間")},
+		{TEXT("event-duration-hour2"),  TEXT("時間(2桁)")},
 		{TEXT("event-duration-min"),    TEXT("分")},
-		{TEXT("event-duration-min2"),   TR(TEXT("分(2桁)"))},
+		{TEXT("event-duration-min2"),   TEXT("分(2桁)")},
 		{TEXT("event-duration-sec"),    TEXT("秒")},
-		{TEXT("event-duration-sec2"),   TR(TEXT("秒(2桁)"))},
+		{TEXT("event-duration-sec2"),   TEXT("秒(2桁)")},
 	};
 
 	static const ParameterInfo EventParams[] =
 	{
-		{TEXT("channel-name"),          TR(TEXT("チャンネル名"))},
-		{TEXT("channel-no"),            TR(TEXT("チャンネル番号"))},
-		{TEXT("channel-no2"),           TR(TEXT("チャンネル番号(2桁)"))},
-		{TEXT("channel-no3"),           TR(TEXT("チャンネル番号(3桁)"))},
-		{TEXT("event-name"),            TR(TEXT("番組名"))},
-		{TEXT("event-title"),           TR(TEXT("番組タイトル"))},
-		{TEXT("event-mark"),            TR(TEXT("番組情報マーク"))},
-		{TEXT("event-id"),              TR(TEXT("イベントID"))},
-		{TEXT("service-name"),          TR(TEXT("サービス名"))},
-		{TEXT("service-id"),            TR(TEXT("サービスID"))},
-		{TEXT("tuner-filename"),        TR(TEXT("チューナーファイル名"))},
-		{TEXT("tuner-name"),            TR(TEXT("チューナー名"))},
+		{TEXT("channel-name"),          TEXT("チャンネル名")},
+		{TEXT("channel-no"),            TEXT("チャンネル番号")},
+		{TEXT("channel-no2"),           TEXT("チャンネル番号(2桁)")},
+		{TEXT("channel-no3"),           TEXT("チャンネル番号(3桁)")},
+		{TEXT("event-name"),            TEXT("番組名")},
+		{TEXT("event-title"),           TEXT("番組タイトル")},
+		{TEXT("event-mark"),            TEXT("番組情報マーク")},
+		{TEXT("event-id"),              TEXT("イベントID")},
+		{TEXT("service-name"),          TEXT("サービス名")},
+		{TEXT("service-id"),            TEXT("サービスID")},
+		{TEXT("tuner-filename"),        TEXT("チューナーファイル名")},
+		{TEXT("tuner-name"),            TEXT("チューナー名")},
 	};
 
 	static const ParameterInfo SeparatorParams[] =
 	{
-		{TEXT("sep-hyphen"),            TR(TEXT("-(ハイフン)区切り"))},
-		{TEXT("sep-slash"),             TR(TEXT("/(スラッシュ)区切り"))},
-		{TEXT("sep-backslash"),         TR(TEXT("\\(バックスラッシュ)区切り"))},
+		{TEXT("sep-hyphen"),            TEXT("-(ハイフン)区切り")},
+		{TEXT("sep-slash"),             TEXT("/(スラッシュ)区切り")},
+		{TEXT("sep-backslash"),         TEXT("\\(バックスラッシュ)区切り")},
 	};
 
 	static const struct {
@@ -587,12 +587,12 @@ bool CEventVariableStringMap::GetParameterList(ParameterGroupList *pList) const
 		int ListLength;
 		Flag Flags;
 	} GroupList[] = {
-		{TR(TEXT("現在日時")),     DateTimeParams,      lengthof(DateTimeParams),      Flag::NoCurrentTime},
-		{TR(TEXT("番組開始日時")), StartTimeParams,     lengthof(StartTimeParams),     Flag::None},
-		{TR(TEXT("番組終了日時")), EndTimeParams,       lengthof(EndTimeParams),       Flag::None},
-		{TR(TEXT("TOT日時")),      TotTimeParams,       lengthof(TotTimeParams),       Flag::NoTOTTime},
-		{TR(TEXT("番組の長さ")),   EventDurationParams, lengthof(EventDurationParams), Flag::None},
-		{TR(TEXT("区切り")),       SeparatorParams,     lengthof(SeparatorParams),     Flag::NoSeparator},
+		{TEXT("現在日時"),     DateTimeParams,      lengthof(DateTimeParams),      Flag::NoCurrentTime},
+		{TEXT("番組開始日時"), StartTimeParams,     lengthof(StartTimeParams),     Flag::None},
+		{TEXT("番組終了日時"), EndTimeParams,       lengthof(EndTimeParams),       Flag::None},
+		{TEXT("TOT日時"),      TotTimeParams,       lengthof(TotTimeParams),       Flag::NoTOTTime},
+		{TEXT("番組の長さ"),   EventDurationParams, lengthof(EventDurationParams), Flag::None},
+		{TEXT("区切り"),       SeparatorParams,     lengthof(SeparatorParams),     Flag::NoSeparator},
 		{nullptr,              EventParams,         lengthof(EventParams),         Flag::None},
 	};
 
@@ -645,19 +645,19 @@ bool CEventVariableStringMap::GetSampleEventInfo(EventInfo *pInfo)
 	pInfo->Channel.SetSpace(0);
 	pInfo->Channel.SetChannelIndex(8);
 	pInfo->Channel.SetChannelNo(13);
-	pInfo->Channel.SetName(TR(TEXT("アフリカ中央テレビ")));
+	pInfo->Channel.SetName(UiString(40256));
 	pInfo->Channel.SetNetworkID(0x1234);
 	pInfo->Channel.SetTransportStreamID(0x1234);
 	pInfo->Channel.SetServiceID(123);
 	pInfo->Channel.SetTunerName(TEXT("BonDriver_TV.dll"));
-	pInfo->ServiceName = TR(TEXT("アフテレ1"));
+	pInfo->ServiceName = UiString(40255);
 	pInfo->TOTTime = Time;
 	pInfo->Event.NetworkID = 0x1234;
 	pInfo->Event.TransportStreamID = 0x1234;
 	pInfo->Event.ServiceID = 123;
 	pInfo->Event.EventID = 0xABCD;
-	pInfo->Event.EventName = TR(TEXT("[二][字]今日のニュース"));
-	pInfo->Event.EventText = TR(TEXT("本日のニュースをお伝えします。"));
+	pInfo->Event.EventName = UiString(40197);
+	pInfo->Event.EventText = UiString(40724);
 	Time.OffsetMinutes(5);
 	Time.Minute = Time.Minute / 5 * 5;
 	Time.Second = 0;

@@ -172,9 +172,9 @@ INT_PTR CPlaybackOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 			DlgUpDown_SetRange(hDlg, IDC_OPTIONS_BUFFERPOOLPERCENTAGE_UD, 0, 100);
 
 			static const LPCTSTR ThreadPriorityList[] = {
-				TR(TEXT("通常 (再生優先)")),
-				TR(TEXT("高め")),
-				TR(TEXT("最高 (録画優先)")),
+				TEXT("通常 (再生優先)"),
+				TEXT("高め"),
+				TEXT("最高 (録画優先)"),
 			};
 			for (const LPCTSTR pszText : ThreadPriorityList)
 				DlgComboBox_AddString(hDlg, IDC_OPTIONS_STREAMTHREADPRIORITY, pszText);

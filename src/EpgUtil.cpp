@@ -810,7 +810,7 @@ LPCTSTR CEpgGenre::GetText(int Level1, int Level2) const
 		if (Level1 >= 0 && Level1 < lengthof(GenreList))
 			return Tr(GenreList[Level1].pszText);
 		if (Level1 == GENRE_OTHER)
-			return Tr(TEXT("その他"));
+			return UiString(40248);
 		return nullptr;
 	}
 	if (Level1 >= 0 && Level1 < lengthof(GenreList)

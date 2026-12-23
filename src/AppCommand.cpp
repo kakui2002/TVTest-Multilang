@@ -361,7 +361,7 @@ void CAppCommand::RegisterDynamicCommands()
 		LPCTSTR pszFileName = ::PathFindFileName(pDriverInfo->GetFileName());
 		TCHAR szText[CCommandManager::MAX_COMMAND_TEXT];
 
-		StringFormat(szText, TR(TEXT("BonDriver切替 : {}")), pszFileName);
+		UiStringFormat(szText, 40061, pszFileName);
 		m_App.CommandManager.RegisterCommand(
 			CM_DRIVER_FIRST + i, pszFileName,
 			CCommandManager::BindHandler(&CAppCommand::SelectDriver, this),
@@ -373,9 +373,9 @@ void CAppCommand::RegisterDynamicCommands()
 		const CPlugin *pPlugin = m_App.PluginManager.GetPlugin(i);
 		TCHAR szText[CCommandManager::MAX_COMMAND_TEXT];
 
-		StringFormat(
+		UiStringFormat(
 			szText,
-			TR(TEXT("プラグイン有効/無効 : {}")), pPlugin->GetPluginName());
+			40512, pPlugin->GetPluginName());
 		/*
 		TCHAR szShortText[CCommandManager::MAX_COMMAND_TEXT];
 		StringFormat(
@@ -780,8 +780,8 @@ bool CAppCommand::CaptureCopySave(CCommandManager::InvokeParameters &Params)
 	if (!Image) {
 		::SetCursor(hcurOld);
 		m_App.UICore.GetSkin()->ShowMessage(
-			TR(TEXT("現在の画像を取得できません。\nレンダラやデコーダを変えてみてください。")),
-			TR(TEXT("画像キャプチャ")),
+			UiString(40747),
+			UiString(40757),
 			MB_OK | MB_ICONEXCLAMATION);
 		return true;
 	}
@@ -879,11 +879,11 @@ bool CAppCommand::CaptureCopySave(CCommandManager::InvokeParameters &Params)
 
 	if (Params.ID == CM_COPYIMAGE) {
 		if (!pImage->SetClipboard(m_App.UICore.GetMainWindow())) {
-			m_App.UICore.GetSkin()->ShowErrorMessage(TR(TEXT("クリップボードにデータを設定できません。")));
+			m_App.UICore.GetSkin()->ShowErrorMessage(UiString(40278));
 		}
 	} else {
 		if (!m_App.CaptureOptions.SaveImage(pImage)) {
-			m_App.UICore.GetSkin()->ShowErrorMessage(TR(TEXT("画像の保存でエラーが発生しました。")));
+			m_App.UICore.GetSkin()->ShowErrorMessage(UiString(40753));
 		}
 	}
 
@@ -989,8 +989,8 @@ bool CAppCommand::Record(CCommandManager::InvokeParameters &Params)
 	} else {
 		if (m_App.RecordManager.IsReserved()) {
 			if (m_App.UICore.GetSkin()->ShowMessage(
-						TR(TEXT("既に設定されている録画があります。\n録画を開始すると既存の設定が破棄されます。\n録画を開始してもいいですか?")),
-						TR(TEXT("録画開始の確認")),
+						UiString(40681),
+						UiString(40888),
 						MB_OKCANCEL | MB_ICONEXCLAMATION | MB_DEFBUTTON2) != IDOK) {
 				return true;
 			}
@@ -1084,8 +1084,8 @@ bool CAppCommand::StartTimeShiftRecording(CCommandManager::InvokeParameters &Par
 	if (!m_App.RecordManager.IsRecording()) {
 		if (m_App.RecordManager.IsReserved()) {
 			if (m_App.UICore.GetSkin()->ShowMessage(
-						TR(TEXT("既に設定されている録画があります。\n録画を開始すると既存の設定が破棄されます。\n録画を開始してもいいですか?")),
-						TR(TEXT("録画開始の確認")),
+						UiString(40681),
+						UiString(40888),
 						MB_OKCANCEL | MB_ICONEXCLAMATION | MB_DEFBUTTON2) != IDOK) {
 				return true;
 			}
@@ -1218,7 +1218,7 @@ bool CAppCommand::UpdateChannelList(CCommandManager::InvokeParameters &Params)
 
 		TRACE(TEXT("チャンネルリスト自動更新開始\n"));
 		if (m_App.ChannelScan.AutoUpdateChannelList(&TuningSpaceList, &MessageList)) {
-			m_App.AddLog(TR(TEXT("チャンネルリストの自動更新を行いました。")));
+			m_App.AddLog(UiString(40411));
 			for (const String &e : MessageList)
 				m_App.AddLog(TEXT("{}"), e);
 
@@ -1233,9 +1233,9 @@ bool CAppCommand::UpdateChannelList(CCommandManager::InvokeParameters &Params)
 				::PathRenameExtension(szFileName, CHANNEL_FILE_EXTENSION);
 			}
 			if (TuningSpaceList.SaveToFile(szFileName))
-				m_App.AddLog(TR(TEXT("チャンネルファイルを \"{}\" に保存しました。")), szFileName);
+				m_App.AddLog(UiString(40409), szFileName);
 			else
-				m_App.AddLog(CLogItem::LogType::Error, TR(TEXT("チャンネルファイル \"{}\" を保存できません。")), szFileName);
+				m_App.AddLog(CLogItem::LogType::Error, UiString(40407), szFileName);
 		}
 	}
 
@@ -1402,7 +1402,7 @@ bool CAppCommand::DriverBrowse(CCommandManager::InvokeParameters &Params)
 	ofn.lpstrFile = szFileName;
 	ofn.nMaxFile = lengthof(szFileName);
 	ofn.lpstrInitialDir = InitDir.c_str();
-	ofn.lpstrTitle = TR(TEXT("BonDriverの選択"));
+	ofn.lpstrTitle = UiString(40060);
 	ofn.Flags = OFN_HIDEREADONLY | OFN_FILEMUSTEXIST | OFN_EXPLORER;
 
 	if (FileOpenDialog(&ofn)) {

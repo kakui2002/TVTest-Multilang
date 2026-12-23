@@ -43,8 +43,8 @@ bool EventInfoContextMenu(HWND hwndParent, HWND hwndEdit)
 	CPopupMenu Menu;
 
 	Menu.Create();
-	Menu.Append(COMMAND_COPY, TR(TEXT("コピー(&C)")));
-	Menu.Append(COMMAND_SELECTALL, TR(TEXT("すべて選択(&A)")));
+	Menu.Append(COMMAND_COPY, UiString(40280));
+	Menu.Append(COMMAND_SELECTALL, UiString(40247));
 
 	if (CRichEditUtil::IsSelected(hwndEdit)) {
 		const CKeywordSearch &KeywordSearch = GetAppClass().KeywordSearch;

@@ -219,20 +219,24 @@ INT_PTR CGeneralOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 			DlgCheckBox_Check(hDlg, IDC_OPTIONS_NOMONITORLOWPOWERACTIVEONLY, m_fNoMonitorLowPowerActiveOnly);
 			EnableDlgItem(hDlg, IDC_OPTIONS_NOMONITORLOWPOWERACTIVEONLY, m_fNoMonitorLowPower);
 
-			DlgComboBox_AddString(hDlg, IDC_OPTIONS_UILANGUAGE, TEXT("简体中文"));
 			DlgComboBox_AddString(hDlg, IDC_OPTIONS_UILANGUAGE, TEXT("日本語"));
-			DlgComboBox_AddString(hDlg, IDC_OPTIONS_UILANGUAGE, TR(TEXT("自動 (システムに従う)")));
-			int LanguageIndex = 2;
+			DlgComboBox_AddString(hDlg, IDC_OPTIONS_UILANGUAGE, TEXT("简体中文"));
+			DlgComboBox_AddString(hDlg, IDC_OPTIONS_UILANGUAGE, TEXT("English"));
+			DlgComboBox_AddString(hDlg, IDC_OPTIONS_UILANGUAGE, UiString(40828));
+			int LanguageIndex = 3;
 			switch (GetUILanguagePreference()) {
-			case UILanguage::ChineseSimplified:
+			case UILanguage::Japanese:
 				LanguageIndex = 0;
 				break;
-			case UILanguage::Japanese:
+			case UILanguage::ChineseSimplified:
 				LanguageIndex = 1;
+				break;
+			case UILanguage::English:
+				LanguageIndex = 2;
 				break;
 			case UILanguage::Auto:
 			default:
-				LanguageIndex = 2;
+				LanguageIndex = 3;
 				break;
 			}
 			DlgComboBox_SetCurSel(hDlg, IDC_OPTIONS_UILANGUAGE, LanguageIndex);
@@ -241,7 +245,7 @@ INT_PTR CGeneralOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 			EnableDlgItem(hDlg, IDC_OPTIONS_UILANGUAGE, !fLanguageOverridden);
 			::SetDlgItemText(
 				hDlg, IDC_OPTIONS_UILANGUAGE_NOTE,
-				fLanguageOverridden ? TR(TEXT("※コマンドラインで指定")) : TEXT(""));
+				fLanguageOverridden ? UiString(40224) : TEXT(""));
 
 			AddControls({
 				{IDC_OPTIONS_DRIVERDIRECTORY,        AlignFlag::Horz},
@@ -267,7 +271,7 @@ INT_PTR CGeneralOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 				} else {
 					GetAppClass().GetAppDirectory(szDirectory);
 				}
-				if (BrowseFolderDialog(hDlg, szDirectory, TR(TEXT("BonDriver の検索フォルダを選択してください。"))))
+				if (BrowseFolderDialog(hDlg, szDirectory, UiString(40055)))
 					::SetDlgItemText(hDlg, IDC_OPTIONS_DRIVERDIRECTORY, szDirectory);
 			}
 			return TRUE;
@@ -303,7 +307,7 @@ INT_PTR CGeneralOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 				ofn.lpstrFile = szFileName;
 				ofn.nMaxFile = lengthof(szFileName);
 				ofn.lpstrInitialDir = InitDir.c_str();
-				ofn.lpstrTitle = TR(TEXT("BonDriverの選択"));
+				ofn.lpstrTitle = UiString(40060);
 				ofn.Flags = OFN_HIDEREADONLY | OFN_FILEMUSTEXIST | OFN_EXPLORER;
 				if (FileOpenDialog(&ofn))
 					::SetDlgItemText(hDlg, IDC_OPTIONS_DEFAULTDRIVER, szFileName);
@@ -390,10 +394,12 @@ INT_PTR CGeneralOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 					const LRESULT LanguageIndex = DlgComboBox_GetCurSel(hDlg, IDC_OPTIONS_UILANGUAGE);
 					UILanguage Language = UILanguage::Auto;
 					if (LanguageIndex == 0)
-						Language = UILanguage::ChineseSimplified;
-					else if (LanguageIndex == 1)
 						Language = UILanguage::Japanese;
+					else if (LanguageIndex == 1)
+						Language = UILanguage::ChineseSimplified;
 					else if (LanguageIndex == 2)
+						Language = UILanguage::English;
+					else if (LanguageIndex == 3)
 						Language = UILanguage::Auto;
 					if (LanguageIndex >= 0)
 						App.RequestUILanguageChange(Language);

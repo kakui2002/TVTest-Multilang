@@ -161,7 +161,7 @@ void CEventInfoPopup::UpdateEventInfo()
 			m_EventInfo.VideoList[0].StreamContent,
 			m_EventInfo.VideoList[0].ComponentType);
 		if (pszVideo != nullptr) {
-			Formatter.AppendFormat(TR(TEXT("\r\n■ 映像： {}")), pszVideo);
+			Formatter.AppendFormat(UiString(40009), pszVideo);
 		}
 	}
 
@@ -169,18 +169,18 @@ void CEventInfoPopup::UpdateEventInfo()
 		const LibISDB::EventInfo::AudioInfo *pMainAudioInfo = m_EventInfo.GetMainAudioInfo();
 		TCHAR szBuff[64];
 
-		Formatter.Append(TR(TEXT("\r\n■ 音声： ")));
+		Formatter.Append(UiString(40010));
 		if (m_EventInfo.AudioList.size() == 1) {
 			FormatAudioInfo(pMainAudioInfo, szBuff, lengthof(szBuff));
 			Formatter.Append(szBuff);
 		} else {
-			Formatter.Append(Tr(TEXT("主: ")));
+			Formatter.Append(UiString(40559));
 			FormatAudioInfo(pMainAudioInfo, szBuff, lengthof(szBuff));
 			Formatter.Append(szBuff);
 			for (size_t i = 0; i < m_EventInfo.AudioList.size(); i++) {
 				const LibISDB::EventInfo::AudioInfo *pAudioInfo = &m_EventInfo.AudioList[i];
 				if (pAudioInfo != pMainAudioInfo) {
-					Formatter.Append(Tr(TEXT(" / 副: ")));
+					Formatter.Append(UiString(40016));
 					FormatAudioInfo(pAudioInfo, szBuff, lengthof(szBuff));
 					Formatter.Append(szBuff);
 				}
@@ -193,7 +193,7 @@ void CEventInfoPopup::UpdateEventInfo()
 		CEpgGenre EpgGenre;
 		LPCTSTR pszGenre = EpgGenre.GetText(Genre1, -1);
 		if (pszGenre != nullptr) {
-			Formatter.AppendFormat(TR(TEXT("\r\n■ ジャンル： {}")), pszGenre);
+			Formatter.AppendFormat(UiString(40008), pszGenre);
 			pszGenre = EpgGenre.GetText(Genre1, Genre2);
 			if (pszGenre != nullptr)
 				Formatter.AppendFormat(TEXT(" - {}"), pszGenre);
@@ -201,10 +201,10 @@ void CEventInfoPopup::UpdateEventInfo()
 	}
 
 	if (m_fDetailInfo) {
-		Formatter.AppendFormat(TR(TEXT("\r\n■ イベントID： {:#04x}")), m_EventInfo.EventID);
+		Formatter.AppendFormat(UiString(40007), m_EventInfo.EventID);
 		if (m_EventInfo.IsCommonEvent)
 			Formatter.AppendFormat(
-				TR(TEXT(" (イベント共有 サービスID {:#04x} / イベントID {:#04x})")),
+				UiString(40013),
 				m_EventInfo.CommonEvent.ServiceID,
 				m_EventInfo.CommonEvent.EventID);
 	}
@@ -239,7 +239,7 @@ void CEventInfoPopup::FormatAudioInfo(
 	if (pAudioInfo->ComponentType == 0x02
 			&& pAudioInfo->ESMultiLingualFlag
 			&& pAudioInfo->LanguageCode != pAudioInfo->LanguageCode2) {
-		pszAudio = TR(TEXT("Mono 二カ国語"));
+		pszAudio = UiString(40164);
 		fBilingual = true;
 	} else {
 		pszAudio = LibISDB::GetComponentTypeText_ja(
@@ -661,7 +661,7 @@ LRESULT CEventInfoPopup::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM l
 			CPopupMenu Menu;
 
 			Menu.Create();
-			Menu.Append(1, TR(TEXT("番組名をコピー(&C)")));
+			Menu.Append(1, UiString(40767));
 			const int Command = Menu.Show(hwnd, &pt, TPM_RIGHTBUTTON | TPM_RETURNCMD);
 			switch (Command) {
 			case 1:
@@ -856,9 +856,9 @@ void CEventInfoPopup::ShowContextMenu()
 	CPopupMenu Menu;
 
 	Menu.Create();
-	Menu.Append(COMMAND_COPY, TR(TEXT("コピー(&C)")));
-	Menu.Append(COMMAND_SELECTALL, TR(TEXT("すべて選択(&A)")));
-	Menu.Append(COMMAND_COPYEVENTNAME, TR(TEXT("番組名をコピー(&E)")));
+	Menu.Append(COMMAND_COPY, UiString(40280));
+	Menu.Append(COMMAND_SELECTALL, UiString(40247));
+	Menu.Append(COMMAND_COPYEVENTNAME, UiString(40768));
 	if (m_pEventHandler != nullptr)
 		m_pEventHandler->OnMenuPopup(Menu.GetPopupHandle());
 	if (CRichEditUtil::IsSelected(m_hwndEdit)) {
