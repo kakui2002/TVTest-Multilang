@@ -71,8 +71,8 @@ msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 已从源码纳入并构建：
 
 - 上游 SDK 示例插件：AutoSnapShot、DiskRelay、Equalizer、GamePad、HDUSRemocon、LogoList、MemoryCapture、MiniProgramGuide、PacketCounter、SignalGraph、SleepTimer、SpectrumAnalyzer、TSInfo、TunerPanel
-- xtne6f 的 TvtPlay、TVCaptionMod2（源码已纳入；完整插件界面翻译仍在进行）
-- otya128 的 TVTDataBroadcastingWV2（MIT，源码已纳入）
+- xtne6f 的 TvtPlay、TVCaptionMod2（源码已纳入，界面跟随 TVTest 语言）
+- otya128 的 TVTDataBroadcastingWV2（MIT，源码已纳入，界面跟随 TVTest 语言）
 
 未纳入：
 

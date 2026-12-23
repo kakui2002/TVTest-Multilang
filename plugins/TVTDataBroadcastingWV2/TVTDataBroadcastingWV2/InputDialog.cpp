@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "InputDialog.h"
 #include "resource.h"
+#include "../../Common/PluginLang.h"
 
 static const auto inputCharactersDescription = std::map<std::wstring_view, std::wstring_view>
 {
@@ -35,6 +36,7 @@ INT_PTR CALLBACK InputDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARA
     switch (uMsg)
     {
     case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
     {
         pThis->hDlg = hDlg;
         auto input = GetDlgItem(hDlg, IDC_INPUT);
@@ -67,11 +69,11 @@ INT_PTR CALLBACK InputDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARA
                     auto desc = inputCharactersDescription.find(pThis->characterType);
                     if (desc != inputCharactersDescription.end())
                     {
-                        MessageBoxW(hDlg, (std::wstring(L"不正な文字「") + invalidChar.value() + L"」が含まれています。\n" + desc->second.data() + L"のみ入力できます。").c_str(), nullptr, MB_OK | MB_ICONERROR);
+                        MessageBoxW(hDlg, (std::wstring(PluginTranslate(L"不正な文字「")) + invalidChar.value() + PluginTranslate(L"」が含まれています。\n") + PluginTranslate(desc->second.data()) + PluginTranslate(L"のみ入力できます。")).c_str(), nullptr, MB_OK | MB_ICONERROR);
                     }
                     else
                     {
-                        MessageBoxW(hDlg, (std::wstring(L"不正な文字「") + invalidChar.value() + L"」が含まれています。").c_str(), nullptr, MB_OK | MB_ICONERROR);
+                        MessageBoxW(hDlg, (std::wstring(PluginTranslate(L"不正な文字「")) + invalidChar.value() + PluginTranslate(L"」が含まれています。")).c_str(), nullptr, MB_OK | MB_ICONERROR);
                     }
                     return 0;
                 }

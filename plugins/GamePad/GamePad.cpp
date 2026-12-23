@@ -275,8 +275,8 @@ LRESULT CALLBACK CGamePad::EventCallback(UINT Event, LPARAM lParam1, LPARAM lPar
 				if (!pThis->m_pApp->GetSilentMode()) {
 					::MessageBoxW(
 						pThis->m_pApp->GetAppWindow(),
-						L"初期化でエラーが発生しました。",
-						L"ゲームパッド",
+						PluginTranslate(L"初期化でエラーが発生しました。"),
+						PluginTranslate(L"ゲームパッド"),
 						MB_OK | MB_ICONEXCLAMATION);
 				}
 				return FALSE;

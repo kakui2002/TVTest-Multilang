@@ -208,6 +208,7 @@ INT_PTR CALLBACK CTSInfo::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 {
 	switch (uMsg) {
 	case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
 		{
 			CTSInfo *pThis = static_cast<CTSInfo *>(pClientData);
 

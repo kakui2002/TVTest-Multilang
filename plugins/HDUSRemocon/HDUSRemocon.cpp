@@ -257,7 +257,7 @@ void CHDUSRemocon::OnError(LPCWSTR pszMessage)
 	// エラー発生時のメッセージ表示
 	m_pApp->AddLog(pszMessage, TVTest::LOG_TYPE_ERROR);
 	if (!m_pApp->GetSilentMode()) {
-		::MessageBoxW(m_pApp->GetAppWindow(), pszMessage, L"HDUSリモコン", MB_OK | MB_ICONEXCLAMATION);
+		::MessageBoxW(m_pApp->GetAppWindow(), PluginTranslate(pszMessage), PluginTranslate(L"HDUSリモコン"), MB_OK | MB_ICONEXCLAMATION);
 	}
 }
 

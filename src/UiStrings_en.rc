@@ -907,4 +907,8 @@ BEGIN
     40900, "Volume+"
     40901, "Volume-"
     40902, "Above normal"
+    40903, "Added new service {} ""{}"" (NID {} TSID {:#04x})."
+    40904, "New service {} ""{}"" (NID {} TSID {:#04x}) was detected, but that TS was not found."
+    40905, "Service {} ""{}"" moved from TS {:#04x} to {:#04x}."
+    40906, "Detected that service {} ""{}"" moved from TS {:#04x} to {:#04x}, but the destination TS was not found."
 END

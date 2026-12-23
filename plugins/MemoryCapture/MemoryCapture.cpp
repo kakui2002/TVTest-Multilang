@@ -325,10 +325,10 @@ bool CMemoryCapture::Initialize()
 	m_pApp->RegisterPluginIconFromResource(g_hinstDLL, MAKEINTRESOURCE(IDB_ICON));
 
 	// コマンドを登録
-	RegisterCommand(COMMAND_CAPTURE, L"Capture", L"取り込み", L"画像の取り込みを行います。", IDB_CAPTURE);
-	RegisterCommand(COMMAND_CAPTURE_ADD, L"CaptureAdd", L"追加取り込み", L"画像を追加で取り込みます。", IDB_CAPTURE_ADD);
-	RegisterCommand(COMMAND_SAVE, L"Save", L"保存", L"現在の画像を保存します。");
-	RegisterCommand(COMMAND_COPY, L"Copy", L"コピー", L"現在の画像をコピーします。");
+	RegisterCommand(COMMAND_CAPTURE, L"Capture", PluginTranslate(L"取り込み"), PluginTranslate(L"画像の取り込みを行います。"), IDB_CAPTURE);
+	RegisterCommand(COMMAND_CAPTURE_ADD, L"CaptureAdd", PluginTranslate(L"追加取り込み"), PluginTranslate(L"画像を追加で取り込みます。"), IDB_CAPTURE_ADD);
+	RegisterCommand(COMMAND_SAVE, L"Save", PluginTranslate(L"保存"), PluginTranslate(L"現在の画像を保存します。"));
+	RegisterCommand(COMMAND_COPY, L"Copy", PluginTranslate(L"コピー"), PluginTranslate(L"現在の画像をコピーします。"));
 
 	// イベントコールバック関数を登録
 	m_pApp->SetEventCallback(EventCallback, this);
@@ -766,7 +766,7 @@ bool CMemoryCapture::StartCapture(bool fAdd)
 	if (!m_Decoder.Initialize()) {
 		::MessageBox(
 			GetOwnerWindow(),
-			TEXT("デコーダーを初期化できません。"),
+			PluginTranslate(TEXT("デコーダーを初期化できません。")),
 			nullptr,
 			MB_OK | MB_ICONEXCLAMATION);
 		return false;
@@ -791,7 +791,7 @@ bool CMemoryCapture::StartCapture(bool fAdd)
 		if (m_pDecodeBuffer == nullptr) {
 			::MessageBox(
 				GetOwnerWindow(),
-				TEXT("メモリーを確保できません。"),
+				PluginTranslate(TEXT("メモリーを確保できません。")),
 				nullptr,
 				MB_OK | MB_ICONEXCLAMATION);
 			return false;
@@ -1139,7 +1139,7 @@ bool CMemoryCapture::GetSaveFolder(LPWSTR pszFolder)
 {
 	// 設定を取得する
 	if (m_pApp->GetSetting(L"CaptureFolder", pszFolder, MAX_PATH) < 1) {
-		::MessageBox(GetOwnerWindow(), TEXT("保存先フォルダを取得できません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("保存先フォルダを取得できません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return false;
 	}
 
@@ -1151,7 +1151,7 @@ bool CMemoryCapture::GetSaveFolder(LPWSTR pszFolder)
 				|| !::PathRemoveFileSpecW(szBaseFolder)
 				|| !::PathAppendW(szBaseFolder, pszFolder)
 				|| !::PathCanonicalizeW(pszFolder, szBaseFolder)) {
-			::MessageBox(GetOwnerWindow(), TEXT("相対パスを変換できません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+			::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("相対パスを変換できません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 			return false;
 		}
 	}
@@ -1168,7 +1168,7 @@ bool CMemoryCapture::GetSaveFileName(
 	// 設定を取得する
 	WCHAR szFileName[1024];
 	if (m_pApp->GetSetting(L"CaptureFileName", szFileName, _countof(szFileName)) < 1) {
-		::MessageBox(GetOwnerWindow(), TEXT("保存ファイル名を取得できません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("保存ファイル名を取得できません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return false;
 	}
 
@@ -1215,12 +1215,12 @@ bool CMemoryCapture::GetSaveFileName(
 	Info.pszResult = nullptr;
 
 	if (!m_pApp->FormatVarString(&Info)) {
-		::MessageBox(GetOwnerWindow(), TEXT("保存ファイル名を生成できません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("保存ファイル名を生成できません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return false;
 	}
 
 	if (::lstrlenW(pszFolder) + 1 + ::lstrlenW(Info.pszResult) + 4 >= MAX_PATH) {
-		::MessageBox(GetOwnerWindow(), TEXT("パスが長すぎます。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("パスが長すぎます。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return false;
 	}
 	WCHAR szPath[MAX_PATH];
@@ -1235,7 +1235,7 @@ bool CMemoryCapture::GetSaveFileName(
 	if (!::PathIsDirectoryW(szFolder)) {
 		int Result = ::SHCreateDirectory(nullptr, szFolder);
 		if (Result != ERROR_SUCCESS && Result != ERROR_ALREADY_EXISTS) {
-			::MessageBox(GetOwnerWindow(), TEXT("フォルダを作成できません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+			::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("フォルダを作成できません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 			return false;
 		}
 	}
@@ -1249,7 +1249,7 @@ bool CMemoryCapture::GetSaveFileName(
 			::PathCombineW(szPath, pszFolder, Info.pszResult);
 			if (FAILED(::StringCchCatW(szPath, _countof(szPath), szNum))
 					|| FAILED(::StringCchCatW(szPath, _countof(szPath), m_Codec.GetFormatExtensions(m_SaveFormat)))) {
-				::MessageBox(GetOwnerWindow(), TEXT("パスが長すぎます。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+				::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("パスが長すぎます。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 				return false;
 			}
 			if (!::PathFileExistsW(szPath)) {
@@ -1260,7 +1260,7 @@ bool CMemoryCapture::GetSaveFileName(
 			}
 		}
 		if (!fOK) {
-			::MessageBox(GetOwnerWindow(), TEXT("ユニークなファイル名を生成できません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+			::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("ユニークなファイル名を生成できません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 			return false;
 		}
 	}
@@ -1288,7 +1288,7 @@ bool CMemoryCapture::SaveCurrent()
 		return false;
 
 	if (!SaveImageToFile(pImage, szFileName, m_SaveFormat)) {
-		::MessageBox(GetOwnerWindow(), TEXT("保存ができません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("保存ができません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 		return false;
 	}
 
@@ -1352,7 +1352,7 @@ bool CMemoryCapture::SaveAs()
 
 	bool fResult = SaveImageToFile(GetCurImage(), szFileName, Format);
 	if (!fResult)
-		::MessageBox(GetOwnerWindow(), TEXT("保存ができません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+		::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("保存ができません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 
 	::PathRemoveFileSpec(szFileName);
 	m_LastSaveFolder = szFileName;
@@ -1387,7 +1387,7 @@ bool CMemoryCapture::SaveAll()
 			return false;
 
 		if (!SaveImageToFile(pImage, szFileName, m_SaveFormat)) {
-			::MessageBox(GetOwnerWindow(), TEXT("保存ができません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+			::MessageBox(GetOwnerWindow(), PluginTranslate(TEXT("保存ができません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 			return false;
 		}
 
@@ -1637,6 +1637,7 @@ bool CMemoryCapture::OnPluginCommand(int Command)
 void CMemoryCapture::ShowContextMenu(int x, int y)
 {
 	HMENU hmenu = ::LoadMenu(g_hinstDLL, MAKEINTRESOURCE(IDM_CONTEXT_MENU));
+	PluginTranslateMenu(hmenu);
 	HMENU hmenuPopup = ::GetSubMenu(hmenu, 0);
 	bool fImage = GetCurImage() != nullptr;
 
@@ -2127,6 +2128,7 @@ INT_PTR CALLBACK CMemoryCapture::SettingsDlgProc(
 {
 	switch (uMsg) {
 	case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
 		{
 			CMemoryCapture *pThis = static_cast<CMemoryCapture*>(pClientData);
 

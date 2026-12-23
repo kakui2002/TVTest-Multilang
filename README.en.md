@@ -71,8 +71,8 @@ Outputs are written to `src\x64\Release\`, including `TVTest_zh-CN.dll` and `TVT
 Included from source:
 
 - Upstream SDK samples: AutoSnapShot, DiskRelay, Equalizer, GamePad, HDUSRemocon, LogoList, MemoryCapture, MiniProgramGuide, PacketCounter, SignalGraph, SleepTimer, SpectrumAnalyzer, TSInfo, TunerPanel
-- xtne6f TvtPlay and TVCaptionMod2 (source included; full dialog translation is still in progress)
-- otya128 TVTDataBroadcastingWV2 (MIT; source included)
+- xtne6f TvtPlay and TVCaptionMod2 (source included; UI follows the TVTest language)
+- otya128 TVTDataBroadcastingWV2 (MIT; source included; UI follows the TVTest language)
 
 Not included:
 

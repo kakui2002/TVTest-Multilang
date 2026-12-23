@@ -1,5 +1,6 @@
 ﻿#include <streams.h>
 #include <SoundTouch.h>
+#include "../../Common/PluginLang.h"
 
 // このソースのビルドにはSoundTouch(http://www.surina.net/soundtouch/) v1.9.2以降が必要。
 // SoundTouchのソースを入手し、同梱の"SoundTouch.patch"を適用してこのプロジェクトにリンクする。
@@ -273,7 +274,7 @@ void CTvtAudioStretchFilter::AddExtraFilter(IPin *pReceivePin)
                 FAILED(::CoCreateInstance(clsid, NULL, CLSCTX_INPROC, IID_IBaseFilter,
                                           reinterpret_cast<LPVOID*>(&pFilter))))
             {
-                ::MessageBox(NULL, TEXT("追加のフィルタを生成できません。"),
+                ::MessageBox(NULL, PluginTranslate(TEXT("追加のフィルタを生成できません。")),
                              TEXT(FILTER_NAME), MB_ICONWARNING);
                 pFilter = NULL;
             }

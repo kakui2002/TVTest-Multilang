@@ -387,6 +387,7 @@ INT_PTR CALLBACK CDiskRelay::SettingsDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam
 {
 	switch (uMsg) {
 	case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
 		{
 			CDiskRelay *pThis = static_cast<CDiskRelay *>(pClientData);
 
@@ -430,14 +431,14 @@ INT_PTR CALLBACK CDiskRelay::SettingsDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam
 					::GetDlgItemText(hDlg, IDC_SETTINGS_FOLDER1 + i * 3, szFolder, MAX_PATH);
 					if (szFolder[0] != '\0' && !::PathIsDirectory(szFolder)) {
 						TCHAR szMessage[MAX_PATH + 80];
-						::wsprintf(szMessage, TEXT("フォルダ \"%s\" がありません。\n作成しますか?"), szFolder);
-						switch (::MessageBox(hDlg, szMessage, TEXT("フォルダ作成の確認"), MB_YESNOCANCEL | MB_ICONQUESTION)) {
+						::wsprintf(szMessage, PluginTranslate(TEXT("フォルダ \"%s\" がありません。\n作成しますか?")), szFolder);
+						switch (::MessageBox(hDlg, szMessage, PluginTranslate(TEXT("フォルダ作成の確認")), MB_YESNOCANCEL | MB_ICONQUESTION)) {
 						case IDYES:
 							{
 								int Result = ::SHCreateDirectoryEx(hDlg, szFolder, nullptr);
 								if (Result != ERROR_SUCCESS
 										&& Result != ERROR_ALREADY_EXISTS) {
-									::wsprintf(szMessage, TEXT("フォルダ \"%s\" が作成できません。"), szFolder);
+									::wsprintf(szMessage, PluginTranslate(TEXT("フォルダ \"%s\" が作成できません。")), szFolder);
 									::MessageBox(hDlg, szMessage, nullptr, MB_OK | MB_ICONEXCLAMATION);
 									return TRUE;
 								}

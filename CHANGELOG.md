@@ -8,4 +8,6 @@
 - Move hard-coded UI strings into string resources. Missing translations fall back to Japanese.
 - Show a first-launch language chooser. Later changes are made only on the settings General page, and `/uilang` remains available.
 - Include redistributable plugin sources and make plugin descriptions follow the selected UI language.
+- Translate plugin dialogs, menus, messages, and command names for Simplified Chinese and English, with Japanese fallback.
+- Build TvtPlay, TVCaptionMod2, and TVTDataBroadcastingWV2 from the vendored sources.
 - Add Chinese, English, and Japanese documentation, issue forms, and a Windows CI build.

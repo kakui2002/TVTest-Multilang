@@ -26,6 +26,16 @@ jobs:
       - name: Build sample plugins
         run: msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 
+      - name: Restore data-broadcast packages
+        run: nuget restore plugins\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2\packages.config -PackagesDirectory plugins\TVTDataBroadcastingWV2\packages
+
+      - name: Build bundled plugins
+        run: |
+          msbuild plugins\TvtPlay\src\TvtPlay.vcxproj /m /p:Configuration=Release /p:Platform=x64
+          msbuild plugins\TVCaptionMod2\Caption_src\CaptionLib.vcxproj /m /p:Configuration=Release /p:Platform=x64
+          msbuild plugins\TVCaptionMod2\src\TVCaption2.vcxproj /m /p:Configuration=Release /p:Platform=x64
+          msbuild plugins\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2.vcxproj /m /p:Configuration=Release /p:Platform=x64
+
       - name: Package
         shell: pwsh
         run: |
@@ -33,7 +43,10 @@ jobs:
           New-Item -ItemType Directory -Force -Path $out, "$out\Plugins" | Out-Null
           Copy-Item src\x64\Release\TVTest.exe, src\x64\Release\TVTest_Image.dll, src\x64\Release\TVTest_zh-CN.dll, src\x64\Release\TVTest_en.dll $out
           Copy-Item data\* $out -Recurse
-          Copy-Item plugins\x64\Release\*.tvtp "$out\Plugins"
+          Copy-Item plugins\x64\Release\*.tvtp "$out\Plugins" -ErrorAction SilentlyContinue
+          Copy-Item plugins\TvtPlay\src\x64\Release\TvtPlay.tvtp "$out\Plugins"
+          Copy-Item plugins\TVCaptionMod2\src\x64\Release\TVCaptionMod2.tvtp "$out\Plugins"
+          Copy-Item plugins\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2\x64\Release\TVTDataBroadcastingWV2.tvtp "$out\Plugins"
           Copy-Item LICENSE, README.md, README.en.md, README.ja.md $out
           Compress-Archive -Path "$out\*" -DestinationPath dist\TVTest-Multilang-x64.zip -Force
 

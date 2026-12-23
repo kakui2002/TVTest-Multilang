@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "NVRAMSettingsDialog.h"
 #include "resource.h"
+#include "../../Common/PluginLang.h"
 std::string wstrToUTF8String(const wchar_t* ws);
 std::wstring utf8StrToWString(const char* s);
 
@@ -90,6 +91,7 @@ INT_PTR CALLBACK NVRAMSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
     NVRAMSettingsDialog* pThis = static_cast<NVRAMSettingsDialog*>(pClientData);
     switch (uMsg) {
     case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
     {
         pThis->hDlg = hDlg;
         if (pThis->webView)
@@ -193,12 +195,12 @@ INT_PTR CALLBACK NVRAMSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
                 }
                 if (invalidChar)
                 {
-                    MessageBoxW(hDlg, (std::wstring(L"郵便番号に不正な文字「") + invalidChar + L"」が含まれています。").c_str(), L"NVRAMの設定", MB_ICONERROR | MB_OK);
+                    MessageBoxW(hDlg, (std::wstring(PluginTranslate(L"郵便番号に不正な文字「")) + invalidChar + PluginTranslate(L"」が含まれています。")).c_str(), PluginTranslate(L"NVRAMの設定"), MB_ICONERROR | MB_OK);
                     return 1;
                 }
                 else if (buf.length() != 7 && buf.length() != 0)
                 {
-                    MessageBoxW(hDlg, L"郵便番号は7桁の数字または未入力である必要があります。", L"NVRAMの設定", MB_ICONERROR | MB_OK);
+                    MessageBoxW(hDlg, PluginTranslate(L"郵便番号は7桁の数字または未入力である必要があります。"), PluginTranslate(L"NVRAMの設定"), MB_ICONERROR | MB_OK);
                     return 1;
                 }
                 if (pThis->webView)
@@ -248,7 +250,7 @@ INT_PTR CALLBACK NVRAMSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
         }
         else if (LOWORD(wParam) == IDC_BUTTON_DELETE_NVRAM)
         {
-            if (MessageBoxW(hDlg, L"保存領域をすべて削除しますか?", L"TVTDataBroadcastingWV2", MB_YESNO | MB_ICONQUESTION) == IDYES)
+            if (MessageBoxW(hDlg, PluginTranslate(L"保存領域をすべて削除しますか?"), L"TVTDataBroadcastingWV2", MB_YESNO | MB_ICONQUESTION) == IDYES)
             {
                 nlohmann::json msg{
                     { "type", "nvramDelete" },

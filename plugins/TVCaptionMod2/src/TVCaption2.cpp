@@ -201,24 +201,24 @@ bool CTVCaption2::Initialize()
     ciList[0].ID = ID_COMMAND_SWITCH_LANG;
     ciList[0].State = TVTest::PLUGIN_COMMAND_STATE_DISABLED;
     ciList[0].pszText = L"SwitchLang";
-    ciList[0].pszName = L"字幕言語切り替え";
+    ciList[0].pszName = PluginTranslate(L"字幕言語切り替え");
     m_hbmSwitchLang = static_cast<HBITMAP>(::LoadImage(g_hinstDLL, MAKEINTRESOURCE(IDB_SWITCH_LANG), IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION));
     ciList[0].hbmIcon = m_hbmSwitchLang;
     ciList[1].ID = ID_COMMAND_SWITCH_SETTING;
     ciList[1].State = TVTest::PLUGIN_COMMAND_STATE_DISABLED;
     ciList[1].pszText = L"SwitchSetting";
-    ciList[1].pszName = L"表示設定切り替え";
+    ciList[1].pszName = PluginTranslate(L"表示設定切り替え");
     m_hbmSwitchSetting = static_cast<HBITMAP>(::LoadImage(g_hinstDLL, MAKEINTRESOURCE(IDB_SWITCH_SETTING), IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION));
     ciList[1].hbmIcon = m_hbmSwitchSetting;
     ciList[2].ID = ID_COMMAND_CAPTURE;
     ciList[2].State = 0;
     ciList[2].pszText = L"Capture";
-    ciList[2].pszName = L"字幕付き画像のコピー";
+    ciList[2].pszName = PluginTranslate(L"字幕付き画像のコピー");
     ciList[2].hbmIcon = nullptr;
     ciList[3].ID = ID_COMMAND_SAVE;
     ciList[3].State = 0;
     ciList[3].pszText = L"Save";
-    ciList[3].pszName = L"字幕付き画像の保存";
+    ciList[3].pszName = PluginTranslate(L"字幕付き画像の保存");
     ciList[3].hbmIcon = nullptr;
     for (int i = 0; i < _countof(ciList); ++i) {
         ciList[i].Size = sizeof(ciList[0]);
@@ -2159,7 +2159,7 @@ void CTVCaption2::ProcessPacket(BYTE *pPacket)
 bool CTVCaption2::PluginSettings(HWND hwndOwner)
 {
     if (!m_pApp->IsPluginEnabled()) {
-        ::MessageBox(hwndOwner, TEXT("プラグインを有効にしてください。"), INFO_PLUGIN_NAME, MB_ICONERROR | MB_OK);
+        ::MessageBox(hwndOwner, PluginTranslate(TEXT("プラグインを有効にしてください。")), INFO_PLUGIN_NAME, MB_ICONERROR | MB_OK);
         return false;
     }
     if (m_pApp->QueryMessage(TVTest::MESSAGE_SHOWDIALOG)) {
@@ -2184,6 +2184,7 @@ bool CTVCaption2::PluginSettings(HWND hwndOwner)
 INT_PTR CALLBACK CTVCaption2::SettingsDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
     if (uMsg == WM_INITDIALOG) {
+        PluginTranslateDialog(hDlg);
         ::SetWindowLongPtr(hDlg, GWLP_USERDATA, lParam);
     }
     CTVCaption2 *pThis = reinterpret_cast<CTVCaption2*>(::GetWindowLongPtr(hDlg, GWLP_USERDATA));
@@ -2318,6 +2319,7 @@ INT_PTR CTVCaption2::ProcessSettingsDlg(HWND hDlg, UINT uMsg, WPARAM wParam, LPA
     switch (uMsg) {
     case WM_INITDIALOG:
         InitializeSettingsDlg(hDlg);
+        PluginTranslateDialog(hDlg);
         return TRUE;
     case WM_COMMAND:
         // 初期化中の無駄な再帰を省く

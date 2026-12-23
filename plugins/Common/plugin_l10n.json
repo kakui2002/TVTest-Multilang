@@ -1778,5 +1778,313 @@
   "追加のフィルタを生成できません。": {
     "zh-CN": "无法生成附加过滤器。",
     "en": "Cannot create the additional filter."
+  },
+  "TVCaptionMod2 設定": {
+    "zh-CN": "TVCaptionMod2 设置",
+    "en": "TVCaptionMod2 Settings"
+  },
+  "現在の表示設定": {
+    "zh-CN": "当前显示设置",
+    "en": "Current display settings"
+  },
+  "映像への字幕合成機能を使う (要再起動 VMR9/EVR利用時のみ有効)": {
+    "zh-CN": "将字幕合成到视频（需重启，仅 VMR9/EVR 有效）",
+    "en": "Composite captions onto video (restart required; VMR9/EVR only)"
+  },
+  "表示遅延の精度を高める": {
+    "zh-CN": "提高显示延迟精度",
+    "en": "Improve display-delay accuracy"
+  },
+  "新規": {
+    "zh-CN": "新建",
+    "en": "New"
+  },
+  "削除": {
+    "zh-CN": "删除",
+    "en": "Delete"
+  },
+  "テスト": {
+    "zh-CN": "测试",
+    "en": "Test"
+  },
+  "字幕を表示する": {
+    "zh-CN": "显示字幕",
+    "en": "Show captions"
+  },
+  "文字スーパーを表示する": {
+    "zh-CN": "显示叠加文字",
+    "en": "Show superimposed text"
+  },
+  "PTSを無視": {
+    "zh-CN": "忽略 PTS",
+    "en": "Ignore PTS"
+  },
+  "文字の不透明度(%):": {
+    "zh-CN": "文字不透明度(%):",
+    "en": "Text opacity (%):"
+  },
+  "背景の不透明度(%):": {
+    "zh-CN": "背景不透明度(%):",
+    "en": "Background opacity (%):"
+  },
+  "画面サイズに適応": {
+    "zh-CN": "适应画面大小",
+    "en": "Fit to screen size"
+  },
+  "両端の余白をすこし増やす": {
+    "zh-CN": "稍微增加两端边距",
+    "en": "Add a little margin on both sides"
+  },
+  "振り仮名らしきものを除外する": {
+    "zh-CN": "排除看起来像注音的文字",
+    "en": "Exclude likely ruby text"
+  },
+  "行間を詰める": {
+    "zh-CN": "缩小行距",
+    "en": "Tighten line spacing"
+  },
+  "字幕を中央表示する": {
+    "zh-CN": "字幕居中显示",
+    "en": "Center captions"
+  },
+  "SD字幕の横幅をすこし縮める": {
+    "zh-CN": "稍微缩小 SD 字幕宽度",
+    "en": "Slightly narrow SD caption width"
+  },
+  "内蔵音再生する": {
+    "zh-CN": "播放内置音效",
+    "en": "Play built-in sounds"
+  },
+  "音声をカスタマイズ (プラグインフォルダに音声ファイルが必要)": {
+    "zh-CN": "自定义音效（需要插件文件夹中的音频文件）",
+    "en": "Customize sounds (audio files required in the plugin folder)"
+  },
+  "字幕付き画像の保存先:": {
+    "zh-CN": "带字幕图像的保存位置:",
+    "en": "Folder for captioned images:"
+  },
+  "ベースフォント:": {
+    "zh-CN": "基础字体:",
+    "en": "Base font:"
+  },
+  "外字用フォント:": {
+    "zh-CN": "外字字体:",
+    "en": "Gaiji font:"
+  },
+  "外字テーブル名:": {
+    "zh-CN": "外字表名称:",
+    "en": "Gaiji table name:"
+  },
+  "描画方式:": {
+    "zh-CN": "绘制方式:",
+    "en": "Drawing method:"
+  },
+  "表示遅延(ミリ秒):": {
+    "zh-CN": "显示延迟（毫秒）:",
+    "en": "Display delay (ms):"
+  },
+  "縁取り/ORNの幅(ドット):": {
+    "zh-CN": "描边/ORN 宽度（点）:",
+    "en": "Outline/ORN width (dots):"
+  },
+  "縁取りの平滑化レベル:": {
+    "zh-CN": "描边平滑级别:",
+    "en": "Outline smoothing level:"
+  },
+  "文字の高さが": {
+    "zh-CN": "当文字高度",
+    "en": "When text height is"
+  },
+  "ドット以下のとき、膨張アルゴリズムで縁取る": {
+    "zh-CN": "点及以下时，用膨胀算法描边",
+    "en": "dots or less, outline with the dilation algorithm"
+  },
+  "ドット以下のとき、垂直方向アンチエイリアスしない": {
+    "zh-CN": "点及以下时，不做垂直抗锯齿",
+    "en": "dots or less, skip vertical anti-aliasing"
+  },
+  "外字ファイルが見つかりません！": {
+    "zh-CN": "找不到外字文件！",
+    "en": "Gaiji file not found!"
+  },
+  "文字位置補正:": {
+    "zh-CN": "文字位置校正:",
+    "en": "Text position correction:"
+  },
+  "拡大率(%):": {
+    "zh-CN": "缩放比例(%):",
+    "en": "Scale (%):"
+  },
+  "縦横比(%):": {
+    "zh-CN": "纵横比(%):",
+    "en": "Aspect ratio (%):"
+  },
+  "表示位置補正:": {
+    "zh-CN": "显示位置校正:",
+    "en": "Display position correction:"
+  },
+  "半角置換回避:": {
+    "zh-CN": "避免半角替换:",
+    "en": "Avoid half-width replacement:"
+  },
+  "ＭＳ Ｐゴシック": {
+    "zh-CN": "ＭＳ Ｐゴシック",
+    "en": "ＭＳ Ｐゴシック"
+  },
+  "リモコン": {
+    "zh-CN": "遥控器",
+    "en": "Remote control"
+  },
+  "設定": {
+    "zh-CN": "设置",
+    "en": "Settings"
+  },
+  "プラグイン有効時にリモコンを表示しない": {
+    "zh-CN": "插件启用时不显示遥控器",
+    "en": "Hide the remote control while the plugin is enabled"
+  },
+  "TVTest起動時にプラグインを有効にする": {
+    "zh-CN": "TVTest 启动时启用插件",
+    "en": "Enable the plugin when TVTest starts"
+  },
+  "郵便番号・保存領域の設定": {
+    "zh-CN": "邮政编码和存储区设置",
+    "en": "Postal code and storage settings"
+  },
+  "音量をTVTestと連動する": {
+    "zh-CN": "音量与 TVTest 联动",
+    "en": "Link volume with TVTest"
+  },
+  "数字ボタンが使われていなければTVTestに渡す": {
+    "zh-CN": "数字键未被使用时交给 TVTest",
+    "en": "Pass unused digit buttons to TVTest"
+  },
+  "TVTDataBroadcastingWV2のNVRAM設定": {
+    "zh-CN": "TVTDataBroadcastingWV2 NVRAM 设置",
+    "en": "TVTDataBroadcastingWV2 NVRAM settings"
+  },
+  "郵便番号": {
+    "zh-CN": "邮政编码",
+    "en": "Postal code"
+  },
+  "地域": {
+    "zh-CN": "地区",
+    "en": "Region"
+  },
+  "保存領域を全消去": {
+    "zh-CN": "清除全部存储区",
+    "en": "Clear all storage"
+  },
+  "文字入力": {
+    "zh-CN": "文字输入",
+    "en": "Text input"
+  },
+  "0.2秒前へ": {
+    "zh-CN": "向前 0.2 秒",
+    "en": "Back 0.2 seconds"
+  },
+  "0.2秒後ろへ": {
+    "zh-CN": "向后 0.2 秒",
+    "en": "Forward 0.2 seconds"
+  },
+  "チャプターを削除": {
+    "zh-CN": "删除章节",
+    "en": "Delete chapter"
+  },
+  "開始チャプター": {
+    "zh-CN": "开始章节",
+    "en": "Start chapter"
+  },
+  "終了チャプター": {
+    "zh-CN": "结束章节",
+    "en": "End chapter"
+  },
+  "スキップ開始": {
+    "zh-CN": "跳过开始",
+    "en": "Skip start"
+  },
+  "スキップ終了": {
+    "zh-CN": "跳过结束",
+    "en": "Skip end"
+  },
+  "全チャプターを0.2秒前へ": {
+    "zh-CN": "全部章节向前 0.2 秒",
+    "en": "Move all chapters back 0.2 seconds"
+  },
+  "全チャプターを0.2秒後ろへ": {
+    "zh-CN": "全部章节向后 0.2 秒",
+    "en": "Move all chapters forward 0.2 seconds"
+  },
+  "現在のファイルを前へ移動(&B)": {
+    "zh-CN": "将当前文件前移(&B)",
+    "en": "Move current file backward(&B)"
+  },
+  "現在のファイルを次へ移動(&N)": {
+    "zh-CN": "将当前文件后移(&N)",
+    "en": "Move current file forward(&N)"
+  },
+  "現在のファイルをリストから削除(&X)": {
+    "zh-CN": "从列表中删除当前文件(&X)",
+    "en": "Remove current file from list(&X)"
+  },
+  "その他の操作(&O)": {
+    "zh-CN": "其他操作(&O)",
+    "en": "Other actions(&O)"
+  },
+  "リストをクリア": {
+    "zh-CN": "清空列表",
+    "en": "Clear list"
+  },
+  "昇順にソート": {
+    "zh-CN": "升序排序",
+    "en": "Sort ascending"
+  },
+  "降順にソート": {
+    "zh-CN": "降序排序",
+    "en": "Sort descending"
+  },
+  "シャッフル": {
+    "zh-CN": "随机排序",
+    "en": "Shuffle"
+  },
+  "コピー(ファイル名のみ)": {
+    "zh-CN": "复制（仅文件名）",
+    "en": "Copy (file name only)"
+  },
+  "常に表示する": {
+    "zh-CN": "始终显示",
+    "en": "Always show"
+  },
+  "放送時刻を表示する": {
+    "zh-CN": "显示播出时间",
+    "en": "Show broadcast time"
+  },
+  "ラップアラウンドを回避する": {
+    "zh-CN": "避免时间回绕",
+    "en": "Avoid wraparound"
+  },
+  "ラップアラウンドを回避する(視聴側)": {
+    "zh-CN": "避免时间回绕（观看端）",
+    "en": "Avoid wraparound (viewer side)"
+  },
+  "再生終了時にTVTestを閉じる": {
+    "zh-CN": "播放结束时关闭 TVTest",
+    "en": "Close TVTest when playback ends"
+  },
+  "チャプター編集": {
+    "zh-CN": "编辑章节",
+    "en": "Edit chapter"
+  },
+  "名前": {
+    "zh-CN": "名称",
+    "en": "Name"
+  },
+  "位置": {
+    "zh-CN": "位置",
+    "en": "Position"
+  },
+  "末尾": {
+    "zh-CN": "末尾",
+    "en": "End"
   }
 }

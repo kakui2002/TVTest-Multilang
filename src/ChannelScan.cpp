@@ -396,9 +396,9 @@ bool CChannelScan::AutoUpdateChannelList(CTuningSpaceList *pTuningSpaceList, std
 							pChannelList->InsertChannel(Index, ChannelInfo);
 
 							if (pMessageList != nullptr) {
-								StringFormat(
+								UiStringFormat(
 									&Message,
-									TEXT("新しいサービス {} \"{}\" (NID {} TSID {:#04x}) を追加しました。"),
+									40903,
 									ChannelInfo.GetServiceID(),
 									ChannelInfo.GetName(),
 									ChannelInfo.GetNetworkID(),
@@ -414,9 +414,9 @@ bool CChannelScan::AutoUpdateChannelList(CTuningSpaceList *pTuningSpaceList, std
 				}
 
 				if (!fInserted && pMessageList != nullptr) {
-					StringFormat(
+					UiStringFormat(
 						&Message,
-						TEXT("新しいサービス {} \"{}\" (NID {} TSID {:#04x}) が検出されましたが、当該 TS が見付かりません。"),
+						40904,
 						ServiceInfo.ServiceID,
 						ServiceInfo.ServiceName,
 						TsInfo.OriginalNetworkID,
@@ -469,9 +469,9 @@ bool CChannelScan::AutoUpdateChannelList(CTuningSpaceList *pTuningSpaceList, std
 										pChannelList->InsertChannel(Index, ChannelInfo);
 
 										if (pMessageList != nullptr) {
-											StringFormat(
+											UiStringFormat(
 												&Message,
-												TEXT("サービス {} \"{}\" が TS {:#04x} から {:#04x} に移動しました。"),
+												40905,
 												ChannelInfo.GetServiceID(),
 												ChannelInfo.GetName(),
 												pChannelInfo->GetTransportStreamID(),
@@ -483,9 +483,9 @@ bool CChannelScan::AutoUpdateChannelList(CTuningSpaceList *pTuningSpaceList, std
 										fUpdated = false;
 									} else {
 										if (pMessageList != nullptr) {
-											StringFormat(
+											UiStringFormat(
 												&Message,
-												TEXT("サービス {} \"{}\" の TS {:#04x} から {:#04x} への移動を検出しましたが、移動先 TS が見付かりません。"),
+												40906,
 												ServiceInfo.ServiceID,
 												pChannelInfo->GetName(),
 												pChannelInfo->GetTransportStreamID(),

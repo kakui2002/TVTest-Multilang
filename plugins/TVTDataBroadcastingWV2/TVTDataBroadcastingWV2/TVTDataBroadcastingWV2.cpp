@@ -585,8 +585,8 @@ bool CDataBroadcastingWV2::Initialize()
     path.replace_extension(L".ini");
     this->iniFile = path;
     m_pApp->SetEventCallback(EventCallback, this);
-    m_pApp->RegisterCommand(IDC_KEY_D, L"DataButton", L"dボタン");
-    m_pApp->RegisterCommand(IDC_KEY_D_OR_ENABLE_PLUGIN, L"DataButtonOrEnablePlugin", L"プラグイン有効/dボタン");
+    m_pApp->RegisterCommand(IDC_KEY_D, L"DataButton", PluginTranslate(L"dボタン"));
+    m_pApp->RegisterCommand(IDC_KEY_D_OR_ENABLE_PLUGIN, L"DataButtonOrEnablePlugin", PluginTranslate(L"プラグイン有効/dボタン"));
     m_pApp->RegisterCommand(IDC_KEY_UP, L"Up", L"↑");
     m_pApp->RegisterCommand(IDC_KEY_DOWN, L"Down", L"↓");
     m_pApp->RegisterCommand(IDC_KEY_LEFT, L"Left", L"←");
@@ -604,19 +604,19 @@ bool CDataBroadcastingWV2::Initialize()
     m_pApp->RegisterCommand(IDC_KEY_10, L"Digit10", L"10");
     m_pApp->RegisterCommand(IDC_KEY_11, L"Digit11", L"11");
     m_pApp->RegisterCommand(IDC_KEY_12, L"Digit12", L"12");
-    m_pApp->RegisterCommand(IDC_KEY_ENTER, L"Enter", L"決定");
-    m_pApp->RegisterCommand(IDC_KEY_BACK, L"Back", L"戻る");
-    m_pApp->RegisterCommand(IDC_KEY_BLUE, L"BlueButton", L"青");
-    m_pApp->RegisterCommand(IDC_KEY_RED, L"RedButton", L"赤");
-    m_pApp->RegisterCommand(IDC_KEY_GREEN, L"GreenButton", L"緑");
-    m_pApp->RegisterCommand(IDC_KEY_YELLOW, L"YellowButton", L"黄");
-    m_pApp->RegisterCommand(IDC_KEY_RELOAD, L"Reload", L"再読み込み");
-    m_pApp->RegisterCommand(IDC_KEY_DEVTOOL, L"OpenDevTools", L"開発者ツール");
-    m_pApp->RegisterCommand(IDC_ENABLE_CAPTION, L"EnableCaption", L"字幕表示");
-    m_pApp->RegisterCommand(IDC_DISABLE_CAPTION, L"DisableCaption", L"字幕非表示");
-    m_pApp->RegisterCommand(IDC_TOGGLE_CAPTION, L"ToggleCaption", L"字幕表示/非表示切替");
-    m_pApp->RegisterCommand(IDC_SHOW_REMOTE_CONTROL, L"ShowRemoteControl", L"リモコン表示");
-    m_pApp->RegisterCommand(IDC_TASKMANAGER, L"TaskManager", L"タスクマネージャー");
+    m_pApp->RegisterCommand(IDC_KEY_ENTER, L"Enter", PluginTranslate(L"決定"));
+    m_pApp->RegisterCommand(IDC_KEY_BACK, L"Back", PluginTranslate(L"戻る"));
+    m_pApp->RegisterCommand(IDC_KEY_BLUE, L"BlueButton", PluginTranslate(L"青"));
+    m_pApp->RegisterCommand(IDC_KEY_RED, L"RedButton", PluginTranslate(L"赤"));
+    m_pApp->RegisterCommand(IDC_KEY_GREEN, L"GreenButton", PluginTranslate(L"緑"));
+    m_pApp->RegisterCommand(IDC_KEY_YELLOW, L"YellowButton", PluginTranslate(L"黄"));
+    m_pApp->RegisterCommand(IDC_KEY_RELOAD, L"Reload", PluginTranslate(L"再読み込み"));
+    m_pApp->RegisterCommand(IDC_KEY_DEVTOOL, L"OpenDevTools", PluginTranslate(L"開発者ツール"));
+    m_pApp->RegisterCommand(IDC_ENABLE_CAPTION, L"EnableCaption", PluginTranslate(L"字幕表示"));
+    m_pApp->RegisterCommand(IDC_DISABLE_CAPTION, L"DisableCaption", PluginTranslate(L"字幕非表示"));
+    m_pApp->RegisterCommand(IDC_TOGGLE_CAPTION, L"ToggleCaption", PluginTranslate(L"字幕表示/非表示切替"));
+    m_pApp->RegisterCommand(IDC_SHOW_REMOTE_CONTROL, L"ShowRemoteControl", PluginTranslate(L"リモコン表示"));
+    m_pApp->RegisterCommand(IDC_TASKMANAGER, L"TaskManager", PluginTranslate(L"タスクマネージャー"));
     m_pApp->RegisterPluginIconFromResource(g_hinstDLL, MAKEINTRESOURCEW(IDB_PLUGIN));
     TVTest::PanelItemInfo panel = {};
     panel.Size = sizeof(panel);
@@ -1071,7 +1071,7 @@ void CDataBroadcastingWV2::InitWebView2()
     auto resourceDirectory = this->GetIniItem(L"ResourceDirectory", this->resourceDirectory.c_str());
     if (!std::filesystem::is_directory(resourceDirectory))
     {
-        MessageBoxW(this->m_pApp->GetAppWindow(), (L"リソースディレクトリが見つかりません。\n" + resourceDirectory).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
+        MessageBoxW(this->m_pApp->GetAppWindow(), (std::wstring(PluginTranslate(L"リソースディレクトリが見つかりません。\n")) + resourceDirectory).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
         this->m_pApp->EnablePlugin(false);
         return;
     }
@@ -1090,7 +1090,7 @@ void CDataBroadcastingWV2::InitWebView2()
         {
             wchar_t buf[9]{};
             _itow_s(result, buf, 16);
-            MessageBoxW(this->m_pApp->GetAppWindow(), (std::wstring(L"WebView2を初期化できませんでした。(ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler)\nHRESULT = 0x") + buf).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
+            MessageBoxW(this->m_pApp->GetAppWindow(), (std::wstring(PluginTranslate(L"WebView2を初期化できませんでした。(ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler)\nHRESULT = 0x")) + buf).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
             this->m_pApp->EnablePlugin(false);
             return S_OK;
         }
@@ -1105,7 +1105,7 @@ void CDataBroadcastingWV2::InitWebView2()
             {
                 wchar_t buf[9]{};
                 _itow_s(result, buf, 16);
-                MessageBoxW(this->m_pApp->GetAppWindow(), (std::wstring(L"WebView2を初期化できませんでした。(ICoreWebView2CreateCoreWebView2ControllerCompletedHandler)\nHRESULT = 0x") + buf).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
+                MessageBoxW(this->m_pApp->GetAppWindow(), (std::wstring(PluginTranslate(L"WebView2を初期化できませんでした。(ICoreWebView2CreateCoreWebView2ControllerCompletedHandler)\nHRESULT = 0x")) + buf).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
                 this->m_pApp->EnablePlugin(false);
                 return S_OK;
             }
@@ -1119,7 +1119,7 @@ void CDataBroadcastingWV2::InitWebView2()
             auto controller2 = this->webViewController.try_query<ICoreWebView2Controller2>();
             if (!controller2)
             {
-                MessageBoxW(this->m_pApp->GetAppWindow(), L"WebView2のバージョンが古すぎます。", L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
+                MessageBoxW(this->m_pApp->GetAppWindow(), PluginTranslate(L"WebView2のバージョンが古すぎます。"), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
             }
             else
             {
@@ -1447,11 +1447,11 @@ void CDataBroadcastingWV2::InitWebView2()
 
         if (result == HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND))
         {
-            MessageBoxW(this->m_pApp->GetAppWindow(), (std::wstring(L"WebView2を初期化できませんでした。(CreateCoreWebView2EnvironmentWithOptions)\nWebView2がインストールされていない可能性があります。\nHRESULT = 0x") + buf).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
+            MessageBoxW(this->m_pApp->GetAppWindow(), (std::wstring(PluginTranslate(L"WebView2を初期化できませんでした。(CreateCoreWebView2EnvironmentWithOptions)\nWebView2がインストールされていない可能性があります。\nHRESULT = 0x")) + buf).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
         }
         else
         {
-            MessageBoxW(this->m_pApp->GetAppWindow(), (std::wstring(L"WebView2を初期化できませんでした。(CreateCoreWebView2EnvironmentWithOptions)\nHRESULT = 0x") + buf).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
+            MessageBoxW(this->m_pApp->GetAppWindow(), (std::wstring(PluginTranslate(L"WebView2を初期化できませんでした。(CreateCoreWebView2EnvironmentWithOptions)\nHRESULT = 0x")) + buf).c_str(), L"TVTDataBroadcastingWV2", MB_ICONERROR | MB_OK);
         }
         this->m_pApp->EnablePlugin(false);
     }
@@ -2080,6 +2080,7 @@ INT_PTR CALLBACK CDataBroadcastingWV2::RemoteControlDlgProc(HWND hDlg, UINT uMsg
     CDataBroadcastingWV2* pThis = static_cast<CDataBroadcastingWV2*>(pClientData);
     switch (uMsg) {
     case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
     {
         pThis->hRemoteWnd = hDlg;
         if (pThis->caption)
@@ -2189,6 +2190,7 @@ INT_PTR CALLBACK CDataBroadcastingWV2::PanelRemoteControlDlgProc(HWND hDlg, UINT
     switch (uMsg)
     {
     case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
     {
         pThis->hPanelWnd = hDlg;
         if (pThis->caption)
@@ -2299,6 +2301,7 @@ INT_PTR CALLBACK CDataBroadcastingWV2::SettingsDlgProc(HWND hDlg, UINT uMsg, WPA
     CDataBroadcastingWV2* pThis = static_cast<CDataBroadcastingWV2*>(pClientData);
     switch (uMsg) {
     case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
     {
         if (pThis->GetIniItem(L"DisableRemoteControl", 0))
         {
@@ -2327,21 +2330,21 @@ INT_PTR CALLBACK CDataBroadcastingWV2::SettingsDlgProc(HWND hDlg, UINT uMsg, WPA
                 auto disableRemoteControl = SendDlgItemMessageW(hDlg, IDC_CHECK_DISABLE_REMOTECON, BM_GETCHECK, 0, 0);
                 if (!pThis->SetIniItem(L"DisableRemoteControl", disableRemoteControl ? L"1" : L"0"))
                 {
-                    MessageBoxW(hDlg, L"設定を保存できませんでした", L"TVTDataBroadcastingWV2の設定", MB_ICONERROR | MB_OK);
+                    MessageBoxW(hDlg, PluginTranslate(L"設定を保存できませんでした"), PluginTranslate(L"TVTDataBroadcastingWV2の設定"), MB_ICONERROR | MB_OK);
                     EndDialog(hDlg, IDCANCEL);
                     return 1;
                 }
                 auto autoEnable = SendDlgItemMessageW(hDlg, IDC_CHECK_AUTOENABLE, BM_GETCHECK, 0, 0);
                 if (!pThis->SetIniItem(L"AutoEnable", autoEnable ? L"1" : L"0"))
                 {
-                    MessageBoxW(hDlg, L"設定を保存できませんでした", L"TVTDataBroadcastingWV2の設定", MB_ICONERROR | MB_OK);
+                    MessageBoxW(hDlg, PluginTranslate(L"設定を保存できませんでした"), PluginTranslate(L"TVTDataBroadcastingWV2の設定"), MB_ICONERROR | MB_OK);
                     EndDialog(hDlg, IDCANCEL);
                     return 1;
                 }
                 pThis->useTVTestVolume = SendDlgItemMessageW(hDlg, IDC_CHECK_USE_TVTEST_VOLUME, BM_GETCHECK, 0, 0);
                 if (!pThis->SetIniItem(L"UseTVTestVolume", pThis->useTVTestVolume ? L"1" : L"0"))
                 {
-                    MessageBoxW(hDlg, L"設定を保存できませんでした", L"TVTDataBroadcastingWV2の設定", MB_ICONERROR | MB_OK);
+                    MessageBoxW(hDlg, PluginTranslate(L"設定を保存できませんでした"), PluginTranslate(L"TVTDataBroadcastingWV2の設定"), MB_ICONERROR | MB_OK);
                     EndDialog(hDlg, IDCANCEL);
                     return 1;
                 }
@@ -2349,7 +2352,7 @@ INT_PTR CALLBACK CDataBroadcastingWV2::SettingsDlgProc(HWND hDlg, UINT uMsg, WPA
                 pThis->useTVTestChannelCommand = SendDlgItemMessageW(hDlg, IDC_CHECK_USE_TVTEST_CHANNEL_COMMAND, BM_GETCHECK, 0, 0);
                 if (!pThis->SetIniItem(L"UseTVTestChannelCommand", pThis->useTVTestChannelCommand ? L"1" : L"0"))
                 {
-                    MessageBoxW(hDlg, L"設定を保存できませんでした", L"TVTDataBroadcastingWV2の設定", MB_ICONERROR | MB_OK);
+                    MessageBoxW(hDlg, PluginTranslate(L"設定を保存できませんでした"), PluginTranslate(L"TVTDataBroadcastingWV2の設定"), MB_ICONERROR | MB_OK);
                     EndDialog(hDlg, IDCANCEL);
                     return 1;
                 }
@@ -2361,7 +2364,7 @@ INT_PTR CALLBACK CDataBroadcastingWV2::SettingsDlgProc(HWND hDlg, UINT uMsg, WPA
         {
             if (!pThis->webView)
             {
-                MessageBoxW(hDlg, L"プラグインが有効の間のみ郵便番号・保存領域の設定を行えます。", L"TVTDataBroadcastingWV2の設定", MB_ICONERROR | MB_OK);
+                MessageBoxW(hDlg, PluginTranslate(L"プラグインが有効の間のみ郵便番号・保存領域の設定を行えます。"), PluginTranslate(L"TVTDataBroadcastingWV2の設定"), MB_ICONERROR | MB_OK);
             }
             else
             {
@@ -2439,6 +2442,7 @@ bool CDataBroadcastingWV2::OnPanelItemNotify(TVTest::PanelItemEventInfo* pInfo)
                                        [](HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) -> INT_PTR {
             if (uMsg == WM_INITDIALOG)
             {
+        PluginTranslateDialog(hDlg);
                 SetWindowLongPtrW(hDlg, GWLP_USERDATA, lParam);
             }
             auto pClientData = (void*)GetWindowLongPtrW(hDlg, GWLP_USERDATA);

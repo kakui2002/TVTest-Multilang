@@ -695,7 +695,7 @@ bool IsValidFileName(LPCTSTR pszFileName, FileNameValidateFlag Flags, String *pM
 		for (const LPCTSTR e : pszNGList) {
 			if (lstrcmpi(e, pszFileName) == 0) {
 				if (pMessage != nullptr)
-					*pMessage = TEXT("仮想デバイス名はファイル名に使用できません。");
+					*pMessage = UiString(40564);
 				return false;
 			}
 		}

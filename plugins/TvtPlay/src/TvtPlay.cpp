@@ -307,14 +307,16 @@ bool CTvtPlay::Initialize()
         !::PathRenameExtension(m_szIniFileName, TEXT(".ini"))) return false;
 
     // コマンドを登録
-    m_pApp->RegisterCommand(COMMAND_LIST, _countof(COMMAND_LIST));
+    for (int i = 0; i < _countof(COMMAND_LIST); ++i) {
+        m_pApp->RegisterCommand(COMMAND_LIST[i].ID, COMMAND_LIST[i].pszText, PluginTranslate(COMMAND_LIST[i].pszName));
+    }
 
     // 設定に応じてコマンド数をふやす
     std::vector<TCHAR> buf = GetPrivateProfileSectionBuffer(SETTINGS, m_szIniFileName);
     for (int i = 0; i < COMMAND_S_MAX; ++i) {
         TCHAR key[16], name[16];
         _stprintf_s(key, TEXT("Seek%c"), TEXT('A') + i);
-        _stprintf_s(name, TEXT("シーク:%c"), TEXT('A') + i);
+        _stprintf_s(name, PluginTranslate(TEXT("シーク:%c")), TEXT('A') + i);
         if (!DEFAULT_SEEK_LIST[i]) {
             if (!GetBufferedProfileInt(buf.data(), key, 0)) break;
         }
@@ -323,7 +325,7 @@ bool CTvtPlay::Initialize()
     for (int i = 0; i < COMMAND_S_MAX; ++i) {
         TCHAR key[16], name[16];
         _stprintf_s(key, TEXT("Stretch%c"), TEXT('A') + i);
-        _stprintf_s(name, TEXT("倍速:%c"), TEXT('A') + i);
+        _stprintf_s(name, PluginTranslate(TEXT("倍速:%c")), TEXT('A') + i);
         if (!DEFAULT_STRETCH_LIST[i]) {
             if (!GetBufferedProfileInt(buf.data(), key, 0)) break;
         }
@@ -961,6 +963,7 @@ void CTvtPlay::SetupWithPopup(const POINT &pt, UINT flags)
     // メニュー生成
     int selID = 0;
     HMENU hTopMenu = ::LoadMenu(g_hinstDLL, MAKEINTRESOURCE(IDR_MENU_SETUP));
+    PluginTranslateMenu(hTopMenu);
     if (hTopMenu) {
         HMENU hmenu = ::GetSubMenu(hTopMenu, 0);
         ::CheckMenuItem(hmenu, IDM_SHOW_ALWAYS, !m_fAutoHide ? MF_CHECKED : MF_UNCHECKED);
@@ -1112,8 +1115,8 @@ bool CTvtPlay::OpenWithDialog()
         }
     }
     else if (::CommDlgExtendedError() == FNERR_BUFFERTOOSMALL) {
-        ::MessageBox(hwndOwner, TEXT("選択されたファイルが多すぎます。"),
-                     TEXT("ファイルを開く"), MB_OK | MB_ICONERROR);
+        ::MessageBox(hwndOwner, PluginTranslate(TEXT("選択されたファイルが多すぎます。")),
+                     PluginTranslate(TEXT("ファイルを開く")), MB_OK | MB_ICONERROR);
     }
     m_fDialogOpen = false;
 
@@ -1210,6 +1213,7 @@ bool CTvtPlay::OpenWithPlayListPopup(const POINT &pt, UINT flags)
     // メニュー生成
     int selID = 0;
     HMENU hTopMenu = ::LoadMenu(g_hinstDLL, MAKEINTRESOURCE(IDR_MENU_PLAYLIST));
+    PluginTranslateMenu(hTopMenu);
     if (hTopMenu) {
         HMENU hmenu;
         if (m_playlist.Get().empty()) {
@@ -1374,6 +1378,7 @@ static INT_PTR CALLBACK EditChapterDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, 
     std::pair<int, CChapterMap::CHAPTER> *pch;
     switch (uMsg) {
     case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
         ::SetWindowLongPtr(hDlg, GWLP_USERDATA, lParam);
         pch = reinterpret_cast<std::pair<int, CChapterMap::CHAPTER>*>(lParam);
         ::SetDlgItemText(hDlg, IDC_EDIT_NAME, pch->second.name.data());
@@ -1428,6 +1433,7 @@ void CTvtPlay::EditChapterWithPopup(int pos, const POINT &pt, UINT flags)
     // メニュー生成
     int selID = 0;
     HMENU hTopMenu = ::LoadMenu(g_hinstDLL, MAKEINTRESOURCE(IDR_MENU_CHAPTER));
+    PluginTranslateMenu(hTopMenu);
     if (hTopMenu) {
         HMENU hmenu = ::GetSubMenu(hTopMenu, 0);
         TCHAR str[128];
@@ -1521,6 +1527,7 @@ void CTvtPlay::EditAllChaptersWithPopup(const POINT &pt, UINT flags)
     // メニュー生成
     int selID = 0;
     HMENU hTopMenu = ::LoadMenu(g_hinstDLL, MAKEINTRESOURCE(IDR_MENU_CHAPTER_ALL));
+    PluginTranslateMenu(hTopMenu);
     if (hTopMenu) {
         HMENU hmenu = ::GetSubMenu(hTopMenu, 0);
         selID = TrackPopup(hmenu, pt, flags);

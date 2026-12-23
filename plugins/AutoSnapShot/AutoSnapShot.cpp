@@ -182,6 +182,7 @@ INT_PTR CALLBACK CAutoSnapShot::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPA
 {
 	switch (uMsg) {
 	case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
 		{
 			CAutoSnapShot *pThis = static_cast<CAutoSnapShot *>(pClientData);
 

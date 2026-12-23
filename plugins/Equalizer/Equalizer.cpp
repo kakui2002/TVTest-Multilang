@@ -364,8 +364,8 @@ bool CEqualizer::Initialize()
 		CommandInfo.State          = 0;
 		CommandInfo.ID             = COMMAND_SHOW;
 		CommandInfo.pszText        = L"Show";
-		CommandInfo.pszName        = L"イコライザー 表示/非表示";
-		CommandInfo.pszDescription = L"イコライザーの表示/非表示を切り替えます。";
+		CommandInfo.pszName        = PluginTranslate(L"イコライザー 表示/非表示");
+		CommandInfo.pszDescription = PluginTranslate(L"イコライザーの表示/非表示を切り替えます。");
 		CommandInfo.hbmIcon        =
 			(HBITMAP)::LoadImage(
 				g_hinstDLL, MAKEINTRESOURCE(IDB_SHOW),
@@ -374,8 +374,8 @@ bool CEqualizer::Initialize()
 		::DeleteObject(CommandInfo.hbmIcon);
 		CommandInfo.ID             = COMMAND_ONOFF;
 		CommandInfo.pszText        = L"Enable";
-		CommandInfo.pszName        = L"イコライザー 入/切";
-		CommandInfo.pszDescription = L"イコライザーの有効/無効を切り替えます。";
+		CommandInfo.pszName        = PluginTranslate(L"イコライザー 入/切");
+		CommandInfo.pszDescription = PluginTranslate(L"イコライザーの有効/無効を切り替えます。");
 		CommandInfo.hbmIcon        =
 			(HBITMAP)::LoadImage(
 				g_hinstDLL, MAKEINTRESOURCE(IDB_ONOFF),
@@ -384,7 +384,7 @@ bool CEqualizer::Initialize()
 		::DeleteObject(CommandInfo.hbmIcon);
 	} else {
 		// 旧バージョン用コマンド登録
-		m_pApp->RegisterCommand(COMMAND_ONOFF, L"Enable", L"イコライザー 入/切");
+		m_pApp->RegisterCommand(COMMAND_ONOFF, L"Enable", PluginTranslate(L"イコライザー 入/切"));
 	}
 
 	// イベントコールバック関数を登録

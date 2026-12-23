@@ -665,6 +665,7 @@ LRESULT CTunerPanel::OnMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 	case WM_RBUTTONUP:
 		{
 			HMENU hmenu = ::LoadMenu(g_hinstDLL, MAKEINTRESOURCE(IDM_MENU));
+			PluginTranslateMenu(hmenu);
 
 			::CheckMenuRadioItem(
 				hmenu, CM_VIEW_LIST, CM_VIEW_LOGO,

@@ -572,6 +572,7 @@ INT_PTR CALLBACK CSleepTimer::SettingsDlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
 {
 	switch (uMsg) {
 	case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
 		{
 			CSleepTimer *pThis = static_cast<CSleepTimer *>(pClientData);
 
@@ -612,6 +613,7 @@ INT_PTR CALLBACK CSleepTimer::SettingsDlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
 				pThis->m_fConfirm);
 			::CheckDlgButton(hDlg, IDC_SETTINGS_SHOWSETTINGS, pThis->m_fShowSettings ? BST_CHECKED : BST_UNCHECKED);
 		}
+		PluginTranslateDialog(hDlg);
 		return TRUE;
 
 	case WM_COMMAND:
@@ -647,7 +649,7 @@ INT_PTR CALLBACK CSleepTimer::SettingsDlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
 				} else if (::IsDlgButtonChecked(hDlg, IDC_SETTINGS_CONDITION_EVENTEND)) {
 					Condition = SleepCondition::EventEnd;
 				} else {
-					::MessageBox(hDlg, TEXT("スリープする条件を選択してください。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+					::MessageBox(hDlg, PluginTranslate(TEXT("スリープする条件を選択してください。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 					return TRUE;
 				}
 
@@ -657,11 +659,11 @@ INT_PTR CALLBACK CSleepTimer::SettingsDlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
 					(ULONGLONG)::GetDlgItemInt(hDlg, IDC_SETTINGS_DURATION_SECONDS, nullptr, FALSE);
 				if (Condition == SleepCondition::Duration) {
 					if (Duration * 1000 > USER_TIMER_MAXIMUM) {
-						::MessageBox(hDlg, TEXT("スリープまでの時間が長すぎます。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+						::MessageBox(hDlg, PluginTranslate(TEXT("スリープまでの時間が長すぎます。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 						return TRUE;
 					}
 					if (Duration == 0) {
-						::MessageBox(hDlg, TEXT("時間の指定が正しくありません。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+						::MessageBox(hDlg, PluginTranslate(TEXT("時間の指定が正しくありません。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 						return TRUE;
 					}
 				}
@@ -670,7 +672,7 @@ INT_PTR CALLBACK CSleepTimer::SettingsDlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
 				DWORD Result = DateTime_GetSystemtime(::GetDlgItem(hDlg, IDC_SETTINGS_DATETIME), &DateTime);
 				if (Condition == SleepCondition::DateTime) {
 					if (Result != GDT_VALID) {
-						::MessageBox(hDlg, TEXT("時刻を指定してください。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+						::MessageBox(hDlg, PluginTranslate(TEXT("時刻を指定してください。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 						return TRUE;
 					}
 					SYSTEMTIME UTCTime;
@@ -679,7 +681,7 @@ INT_PTR CALLBACK CSleepTimer::SettingsDlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
 					SYSTEMTIME CurTime;
 					::GetSystemTime(&CurTime);
 					if (DiffSystemTime(DateTime, CurTime) <= 0) {
-						::MessageBox(hDlg, TEXT("指定された時刻を既に過ぎています。"), nullptr, MB_OK | MB_ICONEXCLAMATION);
+						::MessageBox(hDlg, PluginTranslate(TEXT("指定された時刻を既に過ぎています。")), nullptr, MB_OK | MB_ICONEXCLAMATION);
 						return TRUE;
 					}
 				}
@@ -732,6 +734,7 @@ INT_PTR CALLBACK CSleepTimer::ConfirmDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam
 {
 	switch (uMsg) {
 	case WM_INITDIALOG:
+        PluginTranslateDialog(hDlg);
 		{
 			CSleepTimer *pThis = static_cast<CSleepTimer *>(pClientData);
 

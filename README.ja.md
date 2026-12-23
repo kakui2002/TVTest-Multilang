@@ -71,8 +71,8 @@ msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 ソースから取り込んだもの:
 
 - 上流 SDK サンプル: AutoSnapShot、DiskRelay、Equalizer、GamePad、HDUSRemocon、LogoList、MemoryCapture、MiniProgramGuide、PacketCounter、SignalGraph、SleepTimer、SpectrumAnalyzer、TSInfo、TunerPanel
-- xtne6f の TvtPlay と TVCaptionMod2（ソースは収録。ダイアログ全体の翻訳は継続中）
-- otya128 の TVTDataBroadcastingWV2（MIT。ソースを収録）
+- xtne6f の TvtPlay と TVCaptionMod2（ソースを収録。画面は TVTest の言語に合わせる）
+- otya128 の TVTDataBroadcastingWV2（MIT。ソースを収録。画面は TVTest の言語に合わせる）
 
 含めていないもの:
 
