@@ -213,7 +213,6 @@ void TDStretchMMX::clearCrossCorrState()
 {
     // Clear MMS state
     _m_empty();
-    //_asm EMMS;
 }
 
 

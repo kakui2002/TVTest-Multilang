@@ -46,19 +46,11 @@ EnlargedUnsignedDivide (
     IN PULONG Remainder
     )
 {
-    ULONG ulResult;
-    _asm {
-        mov eax,Dividend.LowPart
-        mov edx,Dividend.HighPart
-        mov ecx,Remainder
-        div Divisor
-        or  ecx,ecx
-        jz  short label
-        mov [ecx],edx
-label:
-        mov ulResult,eax
-    }
-    return ulResult;
+    const unsigned __int64 Value =
+        (static_cast<unsigned __int64>(Dividend.HighPart) << 32) | Dividend.LowPart;
+    if (Remainder != NULL)
+        *Remainder = static_cast<ULONG>(Value % Divisor);
+    return static_cast<ULONG>(Value / Divisor);
 }
 #endif
 

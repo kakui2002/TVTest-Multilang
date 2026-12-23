@@ -39,20 +39,12 @@
 
 static inline int RoundToInt(double Value)
 {
-#if defined(_MSC_VER) && defined(_M_X64)
+#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
 	return _mm_cvtsd_si32(_mm_load_sd(&Value));
-#elif defined(_MSC_VER) && defined(_M_IX86)
-	int i;
-	__asm
-	{
-		fld Value;
-		fistp i;
-	}
-	return i;
 #elif !defined(_MSC_VER) || (_MSC_VER >= 1800)
-	return std::lround(Value);
+	return static_cast<int>(std::lround(Value));
 #else
-	return (int)(value + (value >= 0.0 ? 0.5 : -0.5));
+	return static_cast<int>(Value + (Value >= 0.0 ? 0.5 : -0.5));
 #endif
 }
 
