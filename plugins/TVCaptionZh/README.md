@@ -1,6 +1,6 @@
 # TVCaptionZh
 
-TVCaptionZh 是 TVTest 的 64 位插件。默认 `DisplayMode=chinese`：日文字幕仍由 TVCaptionMod2 显示，本插件在整句日文旁边画出对应的简体中文，避开全部行。中文是白字，背后是半透明深色框。很长的中文最多折成两行。若改用 `DisplayMode=both`，本插件自己画一行日文和一行中文，这时请关闭 TVCaptionMod2。
+TVCaptionZh 是 TVTest 的 64 位翻译插件。日文字幕仍由 TVCaptionMod2 等字幕插件显示，本插件只在整句日文旁边画出译文，避开全部行。译文可以是简体中文、繁体中文、英语或韩语。译文是白字，背后是半透明深色框。很长的译文最多折成两行。旧配置里的 `DisplayMode=both` 或 `japanese` 也按只显示译文处理。
 
 默认不用注册、不用填写密钥。插件按顺序尝试可用的翻译线路；某一条超时、报错、被限流，或返回空结果、乱码时，会自动换下一条，并让失败的线路冷却一段时间后再试。
 
@@ -18,17 +18,16 @@ TVCaptionZh 是 TVTest 的 64 位插件。默认 `DisplayMode=chinese`：日文�
 1. 启动 TVTest。可执行文件可以改名，例如 `TVTest_CN.exe` 或 `TVTest_CN2.exe`。
 2. 打开插件列表，确认 `TVCaptionMod2` 仍处于启用状态。
 3. 启用 `TVCaptionZh`。
-4. 收看带字幕的节目。白字中文出现在当前这句日文的旁边，顶部出现状态，例如 `译:edge`。
+4. 若 `TVCaptionZh.ini` 还没有保存翻译目标语言，会先出现语言选择框。可选简体中文、繁体中文、英语或韩语。取消则本次不翻译，下次启用时再问。
+5. 收看带字幕的节目。白字译文出现在当前这句日文的旁边，顶部出现状态，例如 `译:edge`。
 
-`DisplayMode=both` 时，日文和中文都由本插件绘制，各占一行，并随 TVTest 的视频区域移动、缩放、全屏和最小化。TVTest 不在最前面时，字幕不会盖住其他程序。
-
-若改用 `DisplayMode=chinese` 并重新启用 TVCaptionMod2，且 TVCaptionMod2 使用 `Method=3`、`EnOsdCompositor=1`，本插件会把中文画进同一个字幕合成器。合成器没有真正工作时，改用跟随视频区域的分层窗口。窗口、最大化和全屏都会重新查找当前的视频窗口。全屏时 TVTest 会另开一个全屏窗口，中文和状态行都画在这个窗口的视频区域上。同一时刻只使用合成器和分层窗口其中一条路径。切换窗口、全屏、大小或绘制路径时，会删掉上一条路径留下的字幕和状态，字幕超时也会清掉当前这条路径上的中文。
+TVCaptionMod2 使用 `Method=3`、`EnOsdCompositor=1` 时，本插件会把译文画进同一个字幕合成器。合成器没有真正工作时，改用跟随视频区域的分层窗口。窗口、最大化和全屏都会重新查找当前的视频窗口。全屏时 TVTest 会另开一个全屏窗口，译文和状态行都画在这个窗口的视频区域上。同一时刻只使用合成器和分层窗口其中一条路径。切换窗口、全屏、大小或绘制路径时，会删掉上一条路径留下的字幕和状态，字幕超时也会清掉当前这条路径上的译文。TVTest 不在最前面时，字幕不会盖住其他程序。
 
 本插件不会替换 TVCaptionMod2，也不会改它的文件。
 
-在 TVTest 的插件列表里选中 `TVCaptionZh`，点设置按钮，会打开简体中文设置窗口。插件命令「设置」也可以打开同一个窗口，可把它放到插件菜单或快捷键上。窗口里用复选框、下拉框、数字框、滑块、字体选择和颜色选择修改配置。密钥显示为密码框。确定或应用后写入 `Plugins\TVCaptionZh.ini`，并立即生效，不必重新启动 TVTest，也不必关闭再启用插件。取消则不保存。恢复默认只把窗口里的值改回默认，仍需再按确定或应用。
+在 TVTest 的插件列表里选中 `TVCaptionZh`，点设置按钮，会打开设置窗口。窗口语言跟随 TVTest 的界面语言，支持日语、简体中文和英语。插件命令「设置」也可以打开同一个窗口，可把它放到插件菜单或快捷键上。窗口里用复选框、下拉框、数字框、滑块、字体选择和颜色选择修改配置。翻译页可以选择目标语言，右侧预览会显示该语言的样例。密钥显示为密码框。确定或应用后写入 `Plugins\TVCaptionZh.ini`，并立即生效，不必重新启动 TVTest，也不必关闭再启用插件。取消则不保存。恢复默认只把窗口里的值改回默认，仍需再按确定或应用。
 
-设置窗口按常规、显示、翻译、密钥、高级分页。诊断日志 `DebugLog` 在高级页。配置文件仍是 UTF-8，第一行保持注释，不以 BOM 开头。窗口没有列出的键和原有注释会保留。密钥框留空时，插件仍可读取对应的环境变量；窗口显示的是配置文件里的值，避免把环境变量里的密钥写进文件。
+设置窗口按一般、翻译、显示、详细分页。诊断日志 `DebugLog` 在详细页。配置文件仍是 UTF-8，第一行保持注释，不以 BOM 开头。窗口没有列出的键和原有注释会保留。密钥框留空时，插件仍可读取对应的环境变量；窗口显示的是配置文件里的值，避免把环境变量里的密钥写进文件。交付的示例配置不预设 `TargetLanguage`，也不包含 API 密钥。
 
 可执行文件改名为 `TVTest_CN.exe` 或 `TVTest_CN2.exe`、进入全屏，以及和 TVCaptionMod2 一起使用时，设置窗口都可以打开。
 
@@ -40,7 +39,7 @@ TVCaptionZh 是 TVTest 的 64 位插件。默认 `DisplayMode=chinese`：日文�
 2. `googleweb`：Google 翻译网页接口；这一条失败时，会再试一次 Chrome 词典使用的 Google 接口
 3. `deeplweb`：DeepL 网页匿名接口，放在最后，因为更容易遇到 429
 
-只要其中一条返回了可用的简体中文，就显示这一条的结果。同一句字幕会写入缓存，重复出现时不再请求网络。
+只要其中一条返回了可用的译文，就显示这一条的结果。同一句字幕会按目标语言写入缓存，重复出现时不再请求网络。
 
 填写了密钥之后，已配置的官方接口排在免密钥线路前面。`auto` 的完整顺序是：
 
@@ -190,19 +189,17 @@ PersistCache=1
 ShowStatus=1
 ```
 
-`DisplayMode`：
+`DisplayMode` 固定为只显示译文。旧配置里的 `both` 或 `japanese` 也会按只显示译文处理。日文原文继续交给 TVCaptionMod2。
 
-- `chinese`：只画中文。日文继续交给 TVCaptionMod2。这是默认值。
-- `both`：本插件画一行日文和一行中文。请关闭 TVCaptionMod2。
-- `japanese`：本插件只画日文。
+`TargetLanguage` 为 `zh-CN`、`zh-TW`、`en` 或 `ko`。示例配置不预设这一项。启用插件时若尚未保存，会先显示语言选择框。
 
-`JapaneseFontSize` 默认 22，日文一行放不下时会缩小字号。`FontSize` 默认 28，用于中文。很长的中文会在画面宽度内最多折成两行。`LineGap` 是两行之间的间距，默认 6。`CaptionTimeoutMs` 默认 8000，超时后字幕清除。
+`JapaneseFontSize` 默认 22，用于避开日文字幕时估算日文区域。`FontSize` 默认 28，用于译文。很长的译文会在画面宽度内最多折成两行。`LineGap` 是两行之间的间距，默认 6。`CaptionTimeoutMs` 默认 8000，超时后字幕清除。
 
 `AutoScale=1` 时，`FontSize`、`JapaneseFontSize`、`BoxPadding`、`AvoidGap`、`MarginBottom`、`LineGap` 和描边宽度会按当前视频高度缩放。`ScaleBaseHeight=480` 表示这些配置值对应视频高度约 480 像素的窗口模式。全屏 1080 高时大约放大到 2.25 倍，和 TVCaptionMod2 的日文字幕一起变大。窗口大小、最大化或全屏变化后会重新计算。`AutoScale=0` 时保持配置里的像素值。缩放结果会限制在可读的范围内。
 
 `FollowCaption=1` 且 `AvoidJapanese=1`（默认）时，中文跟随当前这句日文的位置，并避开它。`FollowCaption=0` 时，中文改回靠近底边的 `MarginBottom`，不再跟着日文移动。
 
-`DisplayMode=chinese` 且 TVCaptionMod2 正在显示日文时，`AvoidJapanese=1`（默认）会按字幕平面坐标算出当前这句的外接矩形。矩形覆盖这一句的全部行，行高和字距使用解码得到的字号加间隔，再按 TVCaptionMod2 的方式映射到实际视频区域：高清默认 960x540，平面为 1920x1080、720x480 或 320x180 时按对应尺寸映射。同时读取 `TVCaptionMod2.ini` 里的 `ViewYAdjust`、`ViewXAdjust`、`FontSizeAdjust`。中文框默认放在这个矩形下方，间距 `AvoidGap=8`。下方不够时改放到上方。日文在画面上方时，中文放在日文下面。最后把中文框限制在视频区域内。合成器路径和分层窗口路径使用同一套位置。`PreferPosition=below` 或 `above`。`AvoidJapanese=0` 时回到靠近底边的 `MarginBottom`。
+TVCaptionMod2 正在显示日文时，`AvoidJapanese=1`（默认）会按字幕平面坐标算出当前这句的外接矩形。矩形覆盖这一句的全部行，行高和字距使用解码得到的字号加间隔，再按 TVCaptionMod2 的方式映射到实际视频区域：高清默认 960x540，平面为 1920x1080、720x480 或 320x180 时按对应尺寸映射。同时读取 `TVCaptionMod2.ini` 里的 `ViewYAdjust`、`ViewXAdjust`、`FontSizeAdjust`。译文框默认放在这个矩形下方，间距 `AvoidGap=8`。下方不够时改放到上方。日文在画面上方时，译文放在日文下面。最后把译文框限制在视频区域内。合成器路径和分层窗口路径使用同一套位置。`PreferPosition=below` 或 `above`。`AvoidJapanese=0` 时回到靠近底边的 `MarginBottom`。
 
 字幕颜色：`TextColor=FFFFFF`，`BackColor=000000`，`BackOpacity=60`（百分比），`BoxPadding=6`，`Outline=1`。状态行仍用原来的样式。
 
@@ -226,7 +223,7 @@ Visual Studio 2022 打开 `TVCaptionZh.sln`，选择 `Release|x64` 后生成。�
 scripts\build-msvc.bat
 ```
 
-生成的插件是 `build\x64\Release\TVCaptionZh.tvtp`。简体中文设置窗口在 `src\TVCaptionZh.rc` 和 `src\resource.h` 里。
+生成的插件是 `build\x64\Release\TVCaptionZh.tvtp`。设置窗口在 `src\TVCaptionZh.rc` 和 `src\resource.h` 里，界面跟随 TVTest 的日语、简体中文或英语。
 
 也可以用 CMake 和 Visual Studio 的 x64 工具链：
 
@@ -268,9 +265,9 @@ TVCaptionMod2 不包含在本目录中，也不被本插件修改。
 
 还没有在你的 Windows 电脑和 TVTest 里实机收看。请在实际节目里确认：
 
-- 默认 `DisplayMode=chinese` 且 TVCaptionMod2 保持启用时，日文字幕仍在，白字中文出现在半透明深色框里，并且不盖住这句日文的任何一行。
+- TVCaptionMod2 保持启用时，日文字幕仍在，白字译文出现在半透明深色框里，并且不盖住这句日文的任何一行。
 - 状态行显示完整的线路名，例如 `译:edge`，而不只是 `译`。
-- `DisplayMode=chinese` 且 TVCaptionMod2 保持启用时，日文字幕仍在，中文出现在附近。
+- TVCaptionMod2 保持启用时，日文字幕仍在，译文出现在附近。
 - 换台后字幕会换成新节目的内容。
 - 插件列表的设置按钮能打开中文设置窗口，改字号或显示模式并点应用后，不必重启 TVTest 就能看到变化。
 - `Plugins\TVCaptionZh.log` 里能看到 `pes caption`、`extract`、`translate` 和 `draw`。

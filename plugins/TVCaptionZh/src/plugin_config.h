@@ -13,7 +13,8 @@ namespace tvc {
 struct PluginConfig {
     bool enabled = true;
     bool translate = true;
-    std::string displayMode = "chinese";  // chinese / japanese / both
+    std::string displayMode = "chinese";  // translation only; old both/japanese values are treated as chinese
+    std::string targetLanguage;  // empty until chosen: zh-CN / zh-TW / en / ko
     // "auto" builds the order at runtime: configured keyed backends first, then no-key routes.
     std::string backendSpec = "auto";
     BackendKind backend = BackendKind::Edge;

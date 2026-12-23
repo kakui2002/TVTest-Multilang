@@ -41,7 +41,7 @@ TVTest は実行ファイルと同じ場所に `TVTest.ini` を書き込みま�
 
 このパッケージに madVR は含めていません。そのライセンスはこのパッケージでの再配布を認めておらず、madVR をダウンロードしたり PC へ配置したりするツールも禁じています。`Codecs\download_madvr.cmd` は同意を確認してから公式サイトを開きます。madVR を自分でインストールして登録したあと、TVTest のレンダラ一覧に madVR が出ます。`Codecs\presets\TVTest.madvr.ini` は madVR を選びます。
 
-CAS 処理は含まれていないため、暗号化されたテレビ放送をそのまま視聴することはできません。
+このパッケージに CAS 処理プラグインは含まれていないため、暗号化されたテレビ放送をそのまま視聴することはできません。詳しくは下の「CAS 処理」を参照してください。
 
 ## 言語の切り替え
 
@@ -71,9 +71,10 @@ git submodule update --init --recursive
 msbuild src\LibISDB\Projects\LibISDB.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild src\TVTest.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
+msbuild plugins\TVCaptionZh\TVCaptionZh.vcxproj /m /p:Configuration=Release /p:Platform=x64
 ```
 
-出力は `src\x64\Release\` です。言語パックのプロジェクトが `TVTest_zh-CN.dll` と `TVTest_en.dll` も生成します。
+出力は `src\x64\Release\` です。言語パックのプロジェクトが `TVTest_zh-CN.dll` と `TVTest_en.dll` も生成します。`TVCaptionZh.tvtp` は `plugins\TVCaptionZh\build\x64\Release\` に出力されます。
 
 ## プラグイン
 
@@ -82,12 +83,22 @@ msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 - 上流 SDK サンプル: AutoSnapShot、DiskRelay、Equalizer、GamePad、HDUSRemocon、LogoList、MemoryCapture、MiniProgramGuide、PacketCounter、SignalGraph、SleepTimer、SpectrumAnalyzer、TSInfo、TunerPanel
 - xtne6f の TvtPlay と TVCaptionMod2（ソースを収録。画面は TVTest の言語に合わせる）
 - otya128 の TVTDataBroadcastingWV2（MIT。ソースを収録。画面は TVTest の言語に合わせる）
+- TVCaptionZh（GPL-2.0-or-later。ソースを収録。画面は TVTest の言語に合わせる）。このプラグインは訳文だけを表示し、日本語原文は字幕プラグインが表示します。初回の有効化で翻訳先を尋ねます。選択肢は簡体字中国語、繁体字中国語、英語、韓国語です。同梱の `TVCaptionZh.ini` はその言語をあらかじめ書かず、API キーも含みません。
 
 含めていないもの:
 
-- CasProcessor: 原ライセンスが試験または研究目的に利用を限定し、再配布条件も制限しています。
+- CasProcessor、TvCas、および B25/B1 などの CAS モジュール。下の「CAS 処理」を参照してください。
 - NicoJK: リポジトリに明示的な再配布ライセンスがありません。
-- TVCaptionZh: ソースはまだありません。説明と設定例は `plugins/TVCaptionZh/` にあります。
+
+## CAS 処理
+
+このリポジトリとリリースの zip に、CAS 処理プラグインは含まれていません。必要な場合は、利用者が別途入手してください。
+
+- [CasProcessor](https://github.com/tsukumijima/CasProcessor)
+- [TvCas](https://github.com/tsukumijima/TvCas)
+- [DTV-Builds](https://github.com/tsukumijima/DTV-Builds)
+
+そのプラグインを使う場所で適用される法令の遵守は、利用者の責任です。
 
 ## クレジット
 
@@ -95,7 +106,7 @@ msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 - TVTest の作者およびメンテナ: デジタル放送総合技術研究開発機構（[DBCTRADO](https://github.com/DBCTRADO)）
 - オリジナル BonTest の作者: 拡張ツール中の人 氏
 - BonTest 改造版の作者: Meru-co 氏
-- プラグイン作者: TVTest SDK サンプル、xtne6f、otya128
+- プラグイン作者: TVTest SDK サンプル、xtne6f、otya128、TVCaptionZh の作者
 - 上流 README と `doc/` に記載された第三者ライブラリの作者
 
 ## デコーダ、レンダラ、ライセンス

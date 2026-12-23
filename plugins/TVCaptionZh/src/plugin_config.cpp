@@ -19,6 +19,7 @@ namespace tvc {
 BackendConfig PluginConfig::MakeBackend(BackendKind kind) const {
     BackendConfig b;
     b.kind = kind;
+    b.targetLanguage = targetLanguage;
     switch (kind) {
     case BackendKind::GoogleWeb:
     case BackendKind::Edge:
@@ -166,8 +167,10 @@ static std::string SanitizeIniValue(std::string value) {
 }
 
 void ClampPluginConfig(PluginConfig& cfg) {
-    cfg.displayMode = LowerAscii(TrimCopy(cfg.displayMode));
-    if (cfg.displayMode != "both" && cfg.displayMode != "japanese") cfg.displayMode = "chinese";
+    // Japanese originals stay with the caption plugin. Old bilingual or
+    // original-only values are shown as translation only.
+    cfg.displayMode = "chinese";
+    cfg.targetLanguage = NormalizeTargetLanguage(cfg.targetLanguage);
     cfg.backendSpec = LowerAscii(TrimCopy(cfg.backendSpec));
     if (cfg.backendSpec.empty()) cfg.backendSpec = "auto";
     if (cfg.backendSpec != "auto") {
@@ -229,6 +232,7 @@ std::vector<std::pair<std::string, std::string>> ConfigIniPairs(const PluginConf
     add("Enable", Bool01(clean.enabled));
     add("Translate", Bool01(clean.translate));
     add("DisplayMode", clean.displayMode);
+    if (!clean.targetLanguage.empty()) add("TargetLanguage", clean.targetLanguage);
     add("Backend", clean.backendSpec);
     add("Fallback", JoinBackends(clean.fallback));
     add("CooldownSec", std::to_string(clean.cooldownSec));
@@ -523,10 +527,10 @@ bool EnsureDefaultIni(const std::wstring& iniPath) {
         "; 零密钥时的顺序：edge -> googleweb -> deeplweb。这些免密钥线路都是非官方的。\r\n"
         "Enable=1\r\n"
         "Translate=1\r\n"
-        "; both = 本插件自己画一行日文和一行中文。请关闭 TVCaptionMod2，否则日文会重叠\r\n"
-        "; chinese = 只画中文，日文继续由 TVCaptionMod2 显示\r\n"
-        "; japanese = 只画日文\r\n"
+        "; 本插件只显示译文。日文原文由 TVTest 的字幕插件显示。\r\n"
+        "; 旧配置里的 DisplayMode=both 或 japanese 也按只显示译文处理。\r\n"
         "DisplayMode=chinese\r\n"
+        "; TargetLanguage=zh-CN / zh-TW / en / ko。未写入时，启用插件会先询问翻译语言。\r\n"
         "Backend=auto\r\n"
         "; 手动指定时例如：Backend=deepl  Fallback=azure,edge,googleweb\r\n"
         "Fallback=\r\n"
@@ -610,6 +614,8 @@ bool LoadPluginConfig(const std::wstring& iniPath, PluginConfig& cfg, bool apply
     cfg.translate = IniInt(iniPath, L"Translate", 1) != 0;
     cfg.displayMode = IniStr(iniPath, L"DisplayMode", L"chinese");
     for (char& c : cfg.displayMode) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    // A missing or empty TargetLanguage means the chooser has not been answered.
+    cfg.targetLanguage = NormalizeTargetLanguage(IniStr(iniPath, L"TargetLanguage", L""));
     cfg.backendSpec = IniStr(iniPath, L"Backend", L"auto");
     for (char& c : cfg.backendSpec) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     BackendKind backend = BackendKind::Edge;

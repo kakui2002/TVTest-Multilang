@@ -7,6 +7,8 @@
 - Offer madVR in the renderer list only when it is installed. madVR itself is not bundled.
 - Add elevated register and unregister scripts that leave an existing system-wide filter registration unchanged.
 - Translate the remaining channel-scan wait labels and the initial-settings warning title.
+- Include TVCaptionZh from source. The plugin shows only the translation, asks for a target language on first enable, and follows the TVTest UI language.
+- Document that a CAS processor plugin must be obtained separately. This package does not include CasProcessor, TvCas, or B25/B1 modules.
 
 ## 0.10.0-ml.1 - 2026-12-22
 

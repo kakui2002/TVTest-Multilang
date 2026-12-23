@@ -3,3 +3,5 @@ EXPORTS
     TVTGetPluginInfo
     TVTInitialize
     TVTFinalize
+    TVCaptionZhShowSettings
+    TVCaptionZhShowLanguageChooser

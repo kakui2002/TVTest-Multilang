@@ -35,6 +35,7 @@ struct BackendConfig {
     std::string projectId;    // Google Cloud v3
     std::string endpointMode; // deepl: auto/free/pro ; googlecloud: v2/v3
     std::string accessToken;  // optional Google Cloud v3 bearer token
+    std::string targetLanguage = "zh-CN";  // zh-CN / zh-TW / en / ko
 };
 
 struct HttpRequest {
@@ -72,12 +73,14 @@ FailKind ClassifyFailure(BackendKind kind, int httpStatus, std::string_view body
 // Split an LLM reply into one line per source caption. Returns false on count mismatch.
 bool SplitLlmLines(std::string_view reply, size_t expectCount, std::vector<std::string>& out);
 
-std::string BuildSubtitlePrompt(const std::vector<std::string>& sources, std::string_view context);
+std::string NormalizeTargetLanguage(std::string_view language);
+std::string BuildSubtitlePrompt(const std::vector<std::string>& sources, std::string_view context,
+                                std::string_view targetLanguage = "zh-CN");
 
 bool ParseGoogleWebBody(std::string_view body, std::string& out);
 bool ParseGoogleDictBody(std::string_view body, std::string& out);
 bool LooksLikeGarbageTranslation(std::string_view source, std::string_view translated);
 bool BackendIsNoKey(BackendKind kind);
-HttpRequest BuildGoogleDictRequest(std::string_view source);
+HttpRequest BuildGoogleDictRequest(std::string_view source, std::string_view targetLanguage = "zh-CN");
 
 }  // namespace tvc

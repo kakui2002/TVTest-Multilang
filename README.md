@@ -40,7 +40,7 @@ Default playback uses LAV Video Decoder for MPEG-2, H.264, and HEVC, with D3D11 
 
 madVR is not included. Its license does not allow this package to bundle it, and it forbids a tool that downloads or places madVR on a PC. `Codecs\download_madvr.cmd` asks for consent and opens the official site. After you install madVR yourself, TVTest offers madVR in the renderer list. `Codecs\presets\TVTest.madvr.ini` selects madVR.
 
-CAS processing is not included, so encrypted broadcast television cannot be viewed directly.
+This package does not include a CAS processor, so encrypted broadcast television cannot be viewed directly. See [CAS processing](#cas-processing).
 
 ## Switching language
 
@@ -70,9 +70,10 @@ git submodule update --init --recursive
 msbuild src\LibISDB\Projects\LibISDB.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild src\TVTest.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
+msbuild plugins\TVCaptionZh\TVCaptionZh.vcxproj /m /p:Configuration=Release /p:Platform=x64
 ```
 
-Building the whole `src\TVTest.sln` also builds `TVTest_Image.dll` and the language-pack projects. Outputs are written to `src\x64\Release\`, including `TVTest_zh-CN.dll` and `TVTest_en.dll`.
+Building the whole `src\TVTest.sln` also builds `TVTest_Image.dll` and the language-pack projects. Outputs are written to `src\x64\Release\`, including `TVTest_zh-CN.dll` and `TVTest_en.dll`. `TVCaptionZh.tvtp` is written to `plugins\TVCaptionZh\build\x64\Release\`.
 
 GitHub Actions builds the same x64 Release configuration on `windows-latest` and uploads the zip artifact. Tags named `v*` publish that zip on the matching GitHub Release.
 
@@ -83,12 +84,22 @@ Included from source:
 - Upstream SDK samples: AutoSnapShot, DiskRelay, Equalizer, GamePad, HDUSRemocon, LogoList, MemoryCapture, MiniProgramGuide, PacketCounter, SignalGraph, SleepTimer, SpectrumAnalyzer, TSInfo, TunerPanel
 - xtne6f TvtPlay and TVCaptionMod2 (source included; UI follows the TVTest language)
 - otya128 TVTDataBroadcastingWV2 (MIT; source included; UI follows the TVTest language)
+- TVCaptionZh (GPL-2.0-or-later; source included; UI follows the TVTest language). It shows only the translation. Japanese originals stay with the caption plugin. The first enable asks for a target language: Simplified Chinese, Traditional Chinese, English, or Korean. The sample `TVCaptionZh.ini` does not preset that language and does not contain API keys.
 
 Not included:
 
-- CasProcessor: the original terms limit use to testing or research and restrict redistribution.
+- CasProcessor, TvCas, and B25/B1 CAS modules. See [CAS processing](#cas-processing).
 - NicoJK: the repository has no explicit redistribution license.
-- TVCaptionZh: source is not available yet. Notes and a sample configuration are in `plugins/TVCaptionZh/`.
+
+## CAS processing
+
+A CAS processor plugin is not part of this repository or the release zip. Obtain one separately if you need it:
+
+- [CasProcessor](https://github.com/tsukumijima/CasProcessor)
+- [TvCas](https://github.com/tsukumijima/TvCas)
+- [DTV-Builds](https://github.com/tsukumijima/DTV-Builds)
+
+You are responsible for complying with the laws that apply where you use that plugin.
 
 ## Adding a translation
 
@@ -100,7 +111,7 @@ A new language is one more resource DLL, for example `TVTest_fr.dll`. See [CONTR
 - TVTest author and maintainer: デジタル放送総合技術研究開発機構 ([DBCTRADO](https://github.com/DBCTRADO))
 - Original BonTest author: 拡張ツール中の人
 - Modified BonTest author: Meru-co
-- Plugin authors: the TVTest SDK samples, xtne6f, and otya128
+- Plugin authors: the TVTest SDK samples, xtne6f, otya128, and the TVCaptionZh authors
 - Third-party library authors listed in the upstream README and `doc/`
 
 Please report fork-specific issues here, and report upstream TVTest issues to [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest).
