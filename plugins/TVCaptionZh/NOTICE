@@ -1,0 +1,38 @@
+TVCaptionZh
+
+This project displays Simplified Chinese translations beside the Japanese
+captions rendered by TVCaptionMod2. It does not replace TVCaptionMod2.
+
+Third-party components
+----------------------
+
+libaribcaption 1.1.2
+  https://github.com/xqq/libaribcaption
+  MIT License
+  Copyright (c) 2022 magicxqq
+  Used only as an ARIB STD-B24 caption decoder. The renderer is not built.
+  License text: third_party/libaribcaption/LICENSE
+
+TVTestPlugin.h
+  From TVTest / TVCaptionMod2 plugin SDK header.
+  The header states that redistribution and modification are free.
+  Copied from the TVCaptionMod2 tree for plugin ABI compatibility.
+  TVCaptionMod2 itself is not vendored and is not modified:
+  https://github.com/xtne6f/TVCaptionMod2
+
+TVCaptionMod2 license notice, quoted from its readme:
+  Caption.dll original terms allow free modification. Modified sources
+  should be published together when redistributing a modified build.
+  Commercial or shareware bundling of the original DLL is not allowed.
+  TVCaptionZh does not ship TVCaptionMod2. Users keep their existing
+  TVCaptionMod2.tvtp.
+
+Translation services
+--------------------
+Official APIs (DeepL, Azure Translator, Google Cloud Translation, Gemini,
+DeepSeek, and other OpenAI-compatible endpoints) are used only when the
+user supplies a key.
+
+The no-key routes (Microsoft Edge translate endpoint, Google Translate web
+endpoint, DeepL anonymous oneshot endpoint) are unofficial. They can change
+or stop working without notice.

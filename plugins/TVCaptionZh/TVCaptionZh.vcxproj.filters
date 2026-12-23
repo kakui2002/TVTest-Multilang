@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="libaribcaption">
+      <UniqueIdentifier>{8E2C1B70-4A55-4D2E-9C31-6F0A7B8D2E14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Documentation">
+      <UniqueIdentifier>{1B2C3D4E-5F60-4718-9A2B-3C4D5E6F7081}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\json_util.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\caption_cleanup.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\translate_api.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\translate_cache.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\caption_gate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ts_demux.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\plugin_config.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\http_client_win.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\translator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\caption_extract.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\overlay.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\osd_client.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\debug_log.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\settings_dialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\plugin.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\base\aligned_alloc.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\base\logger.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\base\md5.c">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\common\caption_capi.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\common\context.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\common\context_capi.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\decoder\b24_codesets.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\decoder\b24_colors.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\decoder\b24_drcs_conv.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\decoder\decoder.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\decoder\decoder_capi.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libaribcaption\src\decoder\decoder_impl.cpp">
+      <Filter>libaribcaption</Filter>
+    </ClCompile>
+    <ClInclude Include="src\caption_cleanup.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\caption_extract.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\caption_gate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\caption_place.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\debug_log.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\display_text.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\http_client.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\json_util.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\osd_client.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\overlay.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\plugin_config.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\settings_dialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\translate_api.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\translate_cache.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\translator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ts_demux.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utf8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\TVTestPlugin.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcc_config.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\aribcaption.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\aribcc_export.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\caption.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\color.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\context.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\decoder.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\image.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\renderer.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcc_config.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\aligned_alloc.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\aribcaption.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\caption.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\color.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\context.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\decoder.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\image.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\include\aribcaption\renderer.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\md5.h">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\always_inline.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\cfstr_helper.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\floating_helper.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\language_code.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\logger.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\md5_helper.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\result.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\scoped_cfref.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\scoped_com_initializer.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\scoped_holder.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\unicode_helper.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\utf_helper.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\base\wchar_helper.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\decoder\b24_codesets.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\decoder\b24_colors.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\decoder\b24_controlsets.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\decoder\b24_conv_tables.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\decoder\b24_drcs_conv.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\decoder\b24_gaiji_table.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\decoder\b24_macros.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\libaribcaption\src\decoder\decoder_impl.hpp">
+      <Filter>libaribcaption</Filter>
+    </ClInclude>
+    <None Include="src\plugin.def">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="TVCaptionZh.ini">
+      <Filter>Documentation</Filter>
+    </None>
+    <None Include="README.md">
+      <Filter>Documentation</Filter>
+    </None>
+    <None Include="LICENSE">
+      <Filter>Documentation</Filter>
+    </None>
+    <None Include="NOTICE">
+      <Filter>Documentation</Filter>
+    </None>
+    <ResourceCompile Include="src\TVCaptionZh.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

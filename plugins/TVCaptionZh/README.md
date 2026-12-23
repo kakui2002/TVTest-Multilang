@@ -1,8 +1,5 @@
 # TVCaptionZh
 
-源码尚未提供。下面保留交付时的说明。源码到位后，会把插件加入构建，并让设置界面跟随 TVTest 选择的语言。在那之前，发行包不包含 TVCaptionZh.tvtp。
-# TVCaptionZh
-
 TVCaptionZh 是 TVTest 的 64 位插件。默认 `DisplayMode=chinese`：日文字幕仍由 TVCaptionMod2 显示，本插件在整句日文旁边画出对应的简体中文，避开全部行。中文是白字，背后是半透明深色框。很长的中文最多折成两行。若改用 `DisplayMode=both`，本插件自己画一行日文和一行中文，这时请关闭 TVCaptionMod2。
 
 默认不用注册、不用填写密钥。插件按顺序尝试可用的翻译线路；某一条超时、报错、被限流，或返回空结果、乱码时，会自动换下一条，并让失败的线路冷却一段时间后再试。
@@ -221,16 +218,24 @@ ShowStatus=1
 
 ## 构建
 
-源码用 CMake。Windows 上可用 Visual Studio 2022 的 x64 工具链：
+在本目录 `plugins/TVCaptionZh/` 中构建。路径都是相对路径，不依赖仓库里的其他目录。
+
+Visual Studio 2022 打开 `TVCaptionZh.sln`，选择 `Release|x64` 后生成。也可以运行：
+
+```bat
+scripts\build-msvc.bat
+```
+
+生成的插件是 `build\x64\Release\TVCaptionZh.tvtp`。简体中文设置窗口在 `src\TVCaptionZh.rc` 和 `src\resource.h` 里。
+
+也可以用 CMake 和 Visual Studio 的 x64 工具链：
 
 ```bat
 cmake -S . -B build -A x64
 cmake --build build --config Release
 ```
 
-生成的插件是 `TVCaptionZh.tvtp`。
-
-当前交付的 `dist\TVCaptionZh.tvtp` 是在没有 MSVC 的环境里，用 MinGW-w64 交叉编译的 x64 插件。运行库已静态链接，只依赖 Windows 自带的 `WINHTTP`、`GDI32`、`USER32`、`SHELL32`、`COMCTL32`、`COMDLG32`、`KERNEL32` 和 `msvcrt`。
+插件依赖 Windows 自带的 `WINHTTP`、`GDI32`、`USER32`、`SHELL32`、`COMCTL32`、`COMDLG32`、`KERNEL32`。`TVTestPlugin.h` 已放在 `third_party\TVTestPlugin.h`，该头文件允许自由再分发。字幕解码使用同目录下的 libaribcaption，不必另外下载 TVTest SDK。
 
 Linux 上可先做不联网的单元测试：
 
@@ -239,6 +244,19 @@ cmake -S . -B build-native -DCMAKE_CXX_COMPILER=g++
 cmake --build build-native
 ./build-native/tvcaptionzh_tests
 ```
+
+## 许可
+
+TVCaptionZh 按 GNU 通用公共许可证第 2 版或（由你选择）任何更新版本发布。完整条款见 `LICENSE`。
+
+本目录同时包含这些第三方代码：
+
+- libaribcaption 1.1.2，MIT 许可证，版权所有 (c) 2022 magicxqq。只使用字幕解码，不构建渲染器。许可证全文在 `third_party/libaribcaption/LICENSE`。
+- libaribcaption 内的 MD5 实现由 Alexander Peslyak 置于公有领域；若公有领域声明不被承认，则按该文件中的宽松许可再分发。
+- `third_party/TVTestPlugin.h` 来自 TVTest 插件接口。头文件写明可以自由再分发和修改。
+- 若启用 libaribcaption 的渲染器，其中的 tinyxml2 使用 zlib 许可证。当前插件构建关闭了渲染器，因此不会编译 tinyxml2。
+
+TVCaptionMod2 不包含在本目录中，也不被本插件修改。
 
 ## 已经核对和仍需你在电视上确认的部分
 
@@ -258,4 +276,4 @@ cmake --build build-native
 - `Plugins\TVCaptionZh.log` 里能看到 `pes caption`、`extract`、`translate` 和 `draw`。
 - 中文和日文的出现时间是否需要微调 `DelayMs`。
 
-第三方许可见 `NOTICE`。字幕解码使用 libaribcaption，许可证为 MIT。
+第三方许可见 `NOTICE` 和上面的许可一节。字幕解码使用 libaribcaption，许可证为 MIT。TVCaptionZh 自身的许可证是 GPL-2.0-or-later。

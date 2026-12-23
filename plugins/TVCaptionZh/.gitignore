@@ -1,0 +1,14 @@
+/build/
+/build-*/
+/dist/
+/x64/
+/Win32/
+*.user
+*.tvtp
+*.dll
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+.vs/
