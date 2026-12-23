@@ -74,6 +74,7 @@ namespace LibISDB
 			DirectShow::VideoRenderer::RendererType VideoRenderer = DirectShow::VideoRenderer::RendererType::Default;
 			uint8_t VideoStreamType = STREAM_TYPE_INVALID;
 			LPCWSTR pszVideoDecoder = nullptr;
+			LPCWSTR pszAudioDecoder = nullptr;
 			DirectShow::FilterInfo AudioDevice;
 			std::vector<String> AudioFilterList;
 		};
@@ -263,6 +264,7 @@ namespace LibISDB
 		COMPointer<IBaseFilter> m_VideoDecoderFilter;
 		// 音声デコーダ
 		COMPointer<DirectShow::AudioDecoderFilter> m_AudioDecoder;
+		COMPointer<IBaseFilter> m_ExternalAudioDecoder;
 		// 音声フィルタ
 		std::vector<COMPointer<IBaseFilter>> m_AudioFilterList;
 		// 映像レンダラ

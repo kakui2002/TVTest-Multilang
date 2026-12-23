@@ -252,10 +252,16 @@ INT_PTR CVideoOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 			int Sel = -1;
 			RendererInfo Info;
 			for (int i = 0; GetRendererInfo(i, &Info); i++) {
-				DlgComboBox_AddString(hDlg, IDC_OPTIONS_RENDERER, Info.pszName);
-				DlgComboBox_SetItemData(hDlg, IDC_OPTIONS_RENDERER, i, static_cast<LPARAM>(Info.Renderer));
+				if ((Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::madVR
+						|| Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer)
+						&& !LibISDB::DirectShow::VideoRenderer::IsAvailable(Info.Renderer)
+						&& Info.Renderer != m_VideoRendererType) {
+					continue;
+				}
+				const int Index = static_cast<int>(DlgComboBox_AddString(hDlg, IDC_OPTIONS_RENDERER, Info.pszName));
+				DlgComboBox_SetItemData(hDlg, IDC_OPTIONS_RENDERER, Index, static_cast<LPARAM>(Info.Renderer));
 				if (Info.Renderer == m_VideoRendererType)
-					Sel = i;
+					Sel = Index;
 			}
 			DlgComboBox_SetCurSel(hDlg, IDC_OPTIONS_RENDERER, Sel);
 

@@ -100,6 +100,7 @@ bool CAudioOptions::ReadSettings(CSettings &Settings)
 	Settings.Read(TEXT("AudioDevice"), &m_AudioDevice.FriendlyName);
 	Settings.Read(TEXT("AudioDeviceMoniker"), &m_AudioDevice.MonikerName);
 	Settings.Read(TEXT("AudioFilter"), &m_AudioFilterName);
+	Settings.Read(TEXT("AudioDecoder"), &m_AudioDecoderName);
 	int AACDecoder;
 	if (Settings.Read(TEXT("AACDecoder"), &AACDecoder))
 		m_AACDecoder = static_cast<AACDecoderType>(AACDecoder);
@@ -166,6 +167,7 @@ bool CAudioOptions::WriteSettings(CSettings &Settings)
 	Settings.Write(TEXT("AudioDevice"), m_AudioDevice.FriendlyName);
 	Settings.Write(TEXT("AudioDeviceMoniker"), m_AudioDevice.MonikerName);
 	Settings.Write(TEXT("AudioFilter"), m_AudioFilterName);
+	Settings.Write(TEXT("AudioDecoder"), m_AudioDecoderName);
 	Settings.Write(TEXT("AACDecoder"), static_cast<int>(m_AACDecoder));
 	Settings.Write(TEXT("SpdifMode"), static_cast<int>(m_SPDIFOptions.Mode));
 	Settings.Write(TEXT("SpdifChannels"), m_SPDIFOptions.PassthroughChannels);

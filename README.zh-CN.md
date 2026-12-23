@@ -28,8 +28,18 @@ TVTest-Multilang 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开�
 - `TVTest_zh-CN.dll`
 - `TVTest_en.dll`
 - `Plugins\` 下的插件
+- `Codecs\` 中的 LAV Filters 与 MPC Video Renderer
+- `install_codecs.cmd` 与 `uninstall_codecs.cmd`
 
 TVTest 会在可执行文件旁边写入 `TVTest.ini`。
+
+第一次播放前请运行 `install_codecs.cmd`，并同意管理员提示。脚本用 `regsvr32` 注册 x64 的 LAV Video Decoder、LAV Audio Decoder、LAV Splitter 和 MPC Video Renderer。若系统已经把该过滤器指向本目录以外的副本，脚本会保留原注册。`uninstall_codecs.cmd` 只卸载指向本软件包的注册。这些脚本不会改动安全启动或驱动签名。
+
+过滤器尚未注册时，TVTest 会改用其他可用解码器，渲染器回退到 EVR。
+
+默认播放使用 LAV Video Decoder 解码 MPEG-2、H.264 和 HEVC，并在该次 TVTest 会话中启用 D3D11 硬件解码，同时使用 LAV Audio Decoder 和 MPC Video Renderer。同样的选择写在 `Codecs\presets\TVTest.mpcvr.ini`。使用 LAV Audio Decoder 时，TVTest 内置的双单声道和 S/PDIF 选项只在内置音频解码器工作时生效。
+
+本软件包不包含 madVR。其许可见证不允许在此再分发，并且禁止制作会下载或把 madVR 放到电脑上的工具。`Codecs\download_madvr.cmd` 会先征求同意，再打开官方网站。你自行安装并注册 madVR 之后，TVTest 的渲染器列表才会提供 madVR。`Codecs\presets\TVTest.madvr.ini` 用于选择 madVR。
 
 本程序不包含 CAS 处理，因此不能直接收看加密的广播电视。
 
@@ -88,6 +98,14 @@ msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 - 插件作者：TVTest SDK 示例、xtne6f、otya128
 - 各第三方库的原作者，见上游说明与 `doc/`
 
-## 许可证
+## 解码器、渲染器与许可证
 
-GNU General Public License v2.0 or later。见 [LICENSE](LICENSE) 与 [doc/License.txt](doc/License.txt)。上游版权声明予以保留。
+TVTest-Multilang 本身采用 GNU General Public License v2.0 or later。见 [LICENSE](LICENSE) 与 [doc/License.txt](doc/License.txt)。上游版权声明予以保留。
+
+发行压缩包还聚合了相互独立的程序：
+
+- LAV Filters 0.83，GPL-2.0-or-later。许可证见 `Codecs\LAVFilters\COPYING`。源码：https://github.com/Nevcairiel/LAVFilters/tree/0.83
+- MPC Video Renderer 0.11.1.2636，GPL-3.0。许可证见 `Codecs\MPCVideoRenderer\LICENSE.txt`。源码：https://github.com/Aleksoid1978/VideoRenderer/tree/0.11.1
+- madVR 不在此再分发。请从官方网站获取，并遵守其自身许可证。
+
+版本与 SHA-256 见 `Codecs\VERSIONS.txt`。

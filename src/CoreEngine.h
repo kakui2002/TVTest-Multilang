@@ -267,6 +267,7 @@ namespace TVTest
 			LibISDB::DirectShow::VideoRenderer::RendererType::Default;
 		uint8_t m_MediaViewerStreamType = 0;
 		String m_MediaViewerVideoDecoder;
+		String m_MediaViewerAudioDecoder;
 		String m_MediaViewerAudioFriendlyName;
 		String m_MediaViewerAudioMonikerName;
 		std::vector<String> m_MediaViewerAudioFilters;

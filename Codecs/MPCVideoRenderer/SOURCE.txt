@@ -1,0 +1,6 @@
+MPC Video Renderer 0.11.1.2636
+License: GNU General Public License version 3. See LICENSE.txt.
+Corresponding source: https://github.com/Aleksoid1978/VideoRenderer/tree/0.11.1
+Official binaries: https://github.com/Aleksoid1978/VideoRenderer/releases/tag/0.11.1
+MpcVideoRenderer64.ax is the unmodified x64 filter from MpcVideoRenderer-0.11.1.2636.zip.
+This filter is a separate program aggregated with TVTest.

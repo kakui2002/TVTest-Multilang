@@ -116,8 +116,16 @@ bool CMainDisplay::BuildViewer(BYTE VideoStreamType, bool fForceRebuild)
 	OpenSettings.hwndRender = m_VideoContainer.GetHandle();
 	OpenSettings.hwndMessageDrain = m_VideoContainer.GetHandle();
 	OpenSettings.VideoRenderer = m_App.VideoOptions.GetVideoRendererType();
+	if (OpenSettings.VideoRenderer != LibISDB::DirectShow::VideoRenderer::RendererType::Default
+			&& !LibISDB::DirectShow::VideoRenderer::IsAvailable(OpenSettings.VideoRenderer)) {
+		OpenSettings.VideoRenderer =
+			LibISDB::DirectShow::VideoRenderer::IsAvailable(LibISDB::DirectShow::VideoRenderer::RendererType::EVR) ?
+				LibISDB::DirectShow::VideoRenderer::RendererType::EVR :
+				LibISDB::DirectShow::VideoRenderer::RendererType::Default;
+	}
 	OpenSettings.VideoStreamType = VideoStreamType;
 	OpenSettings.pszVideoDecoder = pszVideoDecoder;
+	OpenSettings.pszAudioDecoder = m_App.AudioOptions.GetAudioDecoderName();
 	OpenSettings.AudioDevice.FriendlyName = m_App.AudioOptions.GetAudioDeviceName();
 	OpenSettings.AudioDevice.MonikerName = m_App.AudioOptions.GetAudioDeviceMoniker();
 	if (m_App.AudioOptions.GetAudioFilterName() != nullptr)

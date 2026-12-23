@@ -40,8 +40,15 @@ namespace TVTest
 CInitialSettings::CInitialSettings(const CDriverManager *pDriverManager)
 	: m_pDriverManager(pDriverManager)
 {
-	// ビデオレンダラのデフォルトをEVRにする
-	m_VideoRenderer = LibISDB::DirectShow::VideoRenderer::RendererType::EVR;
+	m_Mpeg2DecoderName = TEXT("LAV Video Decoder");
+	m_H264DecoderName = TEXT("LAV Video Decoder");
+	m_H265DecoderName = TEXT("LAV Video Decoder");
+	if (LibISDB::DirectShow::VideoRenderer::IsAvailable(
+			LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer)) {
+		m_VideoRenderer = LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer;
+	} else {
+		m_VideoRenderer = LibISDB::DirectShow::VideoRenderer::RendererType::EVR;
+	}
 
 	PWSTR pszRecFolder;
 	if (::SHGetKnownFolderPath(FOLDERID_Videos, 0, nullptr, &pszRecFolder) == S_OK
@@ -148,10 +155,16 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 				CVideoOptions::RendererInfo Info;
 
 				for (int i = 0; CVideoOptions::GetRendererInfo(i, &Info); i++) {
-					DlgComboBox_AddString(hDlg, IDC_INITIALSETTINGS_VIDEORENDERER, Info.pszName);
-					DlgComboBox_SetItemData(hDlg, IDC_INITIALSETTINGS_VIDEORENDERER, i, static_cast<LPARAM>(Info.Renderer));
+					if ((Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::madVR
+							|| Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer)
+							&& !LibISDB::DirectShow::VideoRenderer::IsAvailable(Info.Renderer)
+							&& Info.Renderer != m_VideoRenderer) {
+						continue;
+					}
+					const int Index = static_cast<int>(DlgComboBox_AddString(hDlg, IDC_INITIALSETTINGS_VIDEORENDERER, Info.pszName));
+					DlgComboBox_SetItemData(hDlg, IDC_INITIALSETTINGS_VIDEORENDERER, Index, static_cast<LPARAM>(Info.Renderer));
 					if (Info.Renderer == m_VideoRenderer)
-						Sel = i;
+						Sel = Index;
 				}
 				DlgComboBox_SetCurSel(hDlg, IDC_INITIALSETTINGS_VIDEORENDERER, Sel);
 			}
@@ -273,7 +286,7 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 								|| ::StrCmpNI(H264DecoderName.c_str(), e.pszDecoder, Length) == 0)
 							|| ::StrCmpNI(H265DecoderName.c_str(), e.pszDecoder, Length) == 0) {
 						if (::MessageBox(
-									hDlg, e.pszMessage, TEXT("注意"),
+									hDlg, Tr(e.pszMessage), Tr(TEXT("注意")),
 									MB_YESNO | MB_ICONINFORMATION) == IDYES)
 							return TRUE;
 						break;
