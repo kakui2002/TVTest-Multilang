@@ -21,14 +21,15 @@ body:
     attributes:
       label: Component
       options:
-        - core
+        - TVTest core
+        - Language pack / translation
+        - Plugins
+        - Installer / build
+        - Other
         - EPG
         - recording
         - playback
         - captions
-        - plugins
-        - language pack
-        - other
     validations:
       required: true
   - type: textarea

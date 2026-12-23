@@ -1,91 +1,100 @@
 # TVTest-Multilang
 
-TVTest-Multilang 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开源分支，在保留上游功能的基础上加入语言包系统。界面语言为日语、简体中文和英语。
+[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-本分支基于上游 `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`（2026-12-05）。上游作者是 DBCTRADO。本仓库不是上游官方发行版。
+TVTest-Multilang is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps the upstream application and adds a language-pack system for Japanese, Simplified Chinese, and English.
 
-English: [README.en.md](README.en.md)  
-日本語: [README.ja.md](README.ja.md)
+This fork is based on upstream commit `53a17ddecc545a26cf26cf63afe4e0a65d968c6a` (2026-12-05). TVTest was written by DBCTRADO. This repository is not an official upstream release.
 
-## 和上游的区别
+## Features
 
-- 日语界面仍内置在 `TVTest.exe` 中，作为缺省和回退语言。
-- 简体中文和英语以资源 DLL 形式提供：`TVTest_zh-CN.dll`、`TVTest_en.dll`。两者与可执行文件放在同一目录，资源 ID 与日语资源相同。
-- 缺少的译文回退到日语。
-- 第一次启动且尚未保存语言时，会先显示语言选择框。默认选项跟随 Windows 界面语言。
-- 之后只能在设置对话框的「常规」页更改语言。语言更改在重新启动后生效，程序会询问是否立即重启。
-- 命令行 `/uilang ja`、`/uilang zh-CN`、`/uilang en`、`/uilang auto` 仍然可用，并优先于已保存的设置。
-- 保留了针对崩溃、不安全退出和部分热路径的修复。
-- 附带可再分发的插件源码，并让插件说明跟随 TVTest 的界面语言。
+- Japanese, Simplified Chinese, and English UI
+- Japanese UI resources stay inside `TVTest.exe` and are the fallback language
+- Simplified Chinese and English ship as resource-only DLLs, `TVTest_zh-CN.dll` and `TVTest_en.dll`, next to the executable
+- First-run language chooser when no language has been saved
+- Later language changes only on the Settings **General** page
+- Bundled plugins whose descriptions follow the selected UI language
+- Upstream TVTest playback, EPG, recording, capture, and plugin support
 
-语言菜单不会出现在右键菜单或菜单栏中。
+A missing language-pack DLL or untranslated string falls back to Japanese. There is no language menu on the context menu or the menu bar.
 
-## 下载和安装
+## Download and install
 
-从本仓库的 Releases 下载 `TVTest-Multilang-*.zip`，解压到可写目录。目录中应包含：
+Download `TVTest-Multilang-*.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases) and extract it to a writable folder. Avoid `Program Files`. The folder should contain:
 
 - `TVTest.exe`
 - `TVTest_Image.dll`
 - `TVTest_zh-CN.dll`
 - `TVTest_en.dll`
-- `Plugins\` 下的插件
+- plugins under `Plugins\`
 
-TVTest 会在可执行文件旁边写入 `TVTest.ini`。
+Copy a matching BonDriver into the same folder as `TVTest.exe`. TVTest writes `TVTest.ini` next to the executable.
 
-本程序不包含 CAS 处理，因此不能直接收看加密的广播电视。
+CAS processing is not included, so encrypted broadcast television cannot be viewed directly.
 
-## 切换语言
+## Switching language
 
-1. 打开设置。
-2. 进入「常规」页。
-3. 在语言列表中选择日本語、简体中文、English 或跟随系统。
-4. 确定后，如果显示语言会变化，按提示重新启动。
+1. On first launch, choose 日本語, 简体中文, or English. The default follows the Windows UI language.
+2. Later, open Settings and use the **General** page.
+3. If the displayed language will change, accept the restart prompt.
 
-也可以在启动时指定：
+You can also start with:
 
 ```text
-TVTest.exe /uilang zh-CN
 TVTest.exe /uilang en
+TVTest.exe /uilang zh-CN
 TVTest.exe /uilang ja
+TVTest.exe /uilang auto
 ```
 
-## 添加翻译
+`/uilang` overrides the saved setting.
 
-新增一种语言时，增加一个资源 DLL 即可，例如 `TVTest_fr.dll`。格式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+## Build
 
-## 构建
-
-需要 Visual Studio 2019 16.11 或更高版本，以及“使用 C++ 的桌面开发”工作负载。
+Visual Studio 2019 16.11 or later, with the Desktop development with C++ workload.
 
 ```bat
+git clone --recursive https://github.com/kakui2002/TVTest-Multilang.git
+cd TVTest-Multilang
 git submodule update --init --recursive
 msbuild src\LibISDB\Projects\LibISDB.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild src\TVTest.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 ```
 
-生成结果在 `src\x64\Release\`。语言包工程会同时生成 `TVTest_zh-CN.dll` 和 `TVTest_en.dll`。
+Building the whole `src\TVTest.sln` also builds `TVTest_Image.dll` and the language-pack projects. Outputs are written to `src\x64\Release\`, including `TVTest_zh-CN.dll` and `TVTest_en.dll`.
 
-## 插件
+GitHub Actions builds the same x64 Release configuration on `windows-latest` and uploads the zip artifact. Tags named `v*` publish that zip on the matching GitHub Release.
 
-已从源码纳入并构建：
+## Plugins
 
-- 上游 SDK 示例插件：AutoSnapShot、DiskRelay、Equalizer、GamePad、HDUSRemocon、LogoList、MemoryCapture、MiniProgramGuide、PacketCounter、SignalGraph、SleepTimer、SpectrumAnalyzer、TSInfo、TunerPanel
-- xtne6f 的 TvtPlay、TVCaptionMod2（源码已纳入，界面跟随 TVTest 语言）
-- otya128 的 TVTDataBroadcastingWV2（MIT，源码已纳入，界面跟随 TVTest 语言）
+Included from source:
 
-未纳入：
+- Upstream SDK samples: AutoSnapShot, DiskRelay, Equalizer, GamePad, HDUSRemocon, LogoList, MemoryCapture, MiniProgramGuide, PacketCounter, SignalGraph, SleepTimer, SpectrumAnalyzer, TSInfo, TunerPanel
+- xtne6f TvtPlay and TVCaptionMod2 (source included; UI follows the TVTest language)
+- otya128 TVTDataBroadcastingWV2 (MIT; source included; UI follows the TVTest language)
 
-- CasProcessor：原始许仅允许试验或研究使用，并限制再分发条件。
-- NicoJK：仓库没有明确的再分发许可。
-- TVCaptionZh：源码尚未提供。说明和示例配置在 `plugins/TVCaptionZh/`。
+Not included:
 
-## 致谢
+- CasProcessor: the original terms limit use to testing or research and restrict redistribution.
+- NicoJK: the repository has no explicit redistribution license.
+- TVCaptionZh: source is not available yet. Notes and a sample configuration are in `plugins/TVCaptionZh/`.
 
-- DBCTRADO 及 TVTest、LibISDB 的贡献者
-- 插件作者：TVTest SDK 示例、xtne6f、otya128
-- 各第三方库的原作者，见上游说明与 `doc/`
+## Adding a translation
 
-## 许可证
+A new language is one more resource DLL, for example `TVTest_fr.dll`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the format.
 
-GNU General Public License v2.0 or later。见 [LICENSE](LICENSE) 与 [doc/License.txt](doc/License.txt)。上游版权声明予以保留。
+## Credits
+
+- Upstream project: [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest)
+- TVTest author and maintainer: デジタル放送総合技術研究開発機構 ([DBCTRADO](https://github.com/DBCTRADO))
+- Original BonTest author: 拡張ツール中の人
+- Modified BonTest author: Meru-co
+- Plugin authors: the TVTest SDK samples, xtne6f, and otya128
+- Third-party library authors listed in the upstream README and `doc/`
+
+Please report fork-specific issues here, and report upstream TVTest issues to [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest).
+
+## License
+
+GNU General Public License v2.0 or later (GPL-2.0-or-later). See [LICENSE](LICENSE) and [doc/License.txt](doc/License.txt). Upstream copyright notices are kept.

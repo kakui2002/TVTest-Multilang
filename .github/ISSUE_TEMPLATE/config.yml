@@ -1,2 +1,8 @@
-blank_issues_enabled: false
-contact_links: []
+blank_issues_enabled: true
+contact_links:
+  - name: Upstream TVTest
+    url: https://github.com/DBCTRADO/TVTest/issues
+    about: Report issues that also occur in unmodified DBCTRADO/TVTest.
+  - name: Translation guide
+    url: https://github.com/kakui2002/TVTest-Multilang/blob/main/CONTRIBUTING.md
+    about: How to add or fix Japanese, Simplified Chinese, and English UI text.

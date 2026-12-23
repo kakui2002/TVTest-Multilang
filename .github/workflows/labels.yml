@@ -2,16 +2,20 @@ name: Sync labels
 
 on:
   push:
+    branches:
+      - main
     paths:
       - .github/labels.yml
       - .github/workflows/labels.yml
   workflow_dispatch:
 
+permissions:
+  issues: write
+  contents: read
+
 jobs:
   labels:
     runs-on: ubuntu-latest
-    permissions:
-      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/github-script@v7
@@ -21,12 +25,19 @@ jobs:
               ['bug', 'd73a4a', 'Something is broken'],
               ['enhancement', 'a2eeef', 'New feature or improvement'],
               ['translation', '0e8a16', 'Translation wording or completeness'],
-              ['core', '1d76db', 'Core playback and application behavior'],
+              ['core', '1d76db', 'TVTest core application'],
+              ['language-pack', '006b75', 'Language pack or translation resources'],
+              ['plugins', 'c5def5', 'Plugins'],
+              ['installer', 'd4c5f9', 'Installer, packaging, or build'],
+              ['other', 'cfd3d7', 'Does not fit the other component labels'],
               ['epg', '5319e7', 'Program guide and EPG data'],
               ['recording', 'b60205', 'Recording'],
               ['captions', 'fbca04', 'Captions'],
               ['plugin', 'c5def5', 'Plugins'],
               ['i18n', '006b75', 'Language packs and UI language'],
+              ['lang:zh-CN', 'b60205', 'Simplified Chinese UI'],
+              ['lang:en', '0052cc', 'English UI'],
+              ['lang:ja', 'e99695', 'Japanese UI'],
             ];
             for (const [name, color, description] of labels) {
               try {

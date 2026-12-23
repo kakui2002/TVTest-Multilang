@@ -1,0 +1,59 @@
+name: Apply issue form labels
+
+on:
+  issues:
+    types:
+      - opened
+      - edited
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            if (!issue || issue.pull_request) return;
+
+            const body = issue.body || "";
+            const labels = new Set();
+            const componentMatch = body.match(/### Component\s+([^\n]+)/i);
+            const component = componentMatch ? componentMatch[1].trim() : "";
+            const componentLabels = {
+              "TVTest core": "core",
+              "core": "core",
+              "playback": "core",
+              "Language pack / translation": "language-pack",
+              "language pack": "language-pack",
+              "Plugins": "plugins",
+              "plugins": "plugins",
+              "Installer / build": "installer",
+              "Other": "other",
+              "other": "other",
+              "EPG": "epg",
+              "recording": "recording",
+              "captions": "captions"
+            };
+            if (componentLabels[component]) labels.add(componentLabels[component]);
+            if (componentLabels[component] === "plugins") labels.add("plugin");
+            if (componentLabels[component] === "language-pack") labels.add("i18n");
+
+            const languageMatch = body.match(/### Language\s+([^\n]+)/i);
+            const language = languageMatch ? languageMatch[1].trim() : "";
+            if (["zh-CN", "en", "ja"].includes(language)) {
+              labels.add(`lang:${language}`);
+              labels.add("translation");
+            }
+
+            if (labels.size === 0) return;
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              labels: Array.from(labels)
+            });

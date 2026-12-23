@@ -4,8 +4,7 @@ TVTest-Multilang は [TVTest](https://github.com/DBCTRADO/TVTest) の独立し�
 
 このフォークは上流コミット `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`（2026-12-05）を基にしています。TVTest の作者は DBCTRADO です。このリポジトリは上流の公式リリースではありません。
 
-中文: [README.md](README.md)  
-English: [README.en.md](README.en.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
 ## 上流との違い
 
@@ -51,7 +50,7 @@ TVTest.exe /uilang en
 
 ## 翻訳の追加
 
-新しい言語は、`TVTest_fr.dll` のようなリソース DLL を 1 つ追加するだけです。形式は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
+新しい言語は、`TVTest_fr.dll` のようなリソース DLL を 1 つ追加するだけです。形式は [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) を参照してください。
 
 ## ビルド
 
@@ -82,7 +81,10 @@ msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 
 ## クレジット
 
-- DBCTRADO および TVTest / LibISDB の貢献者
+- 上流プロジェクト: [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest)
+- TVTest の作者およびメンテナ: デジタル放送総合技術研究開発機構（[DBCTRADO](https://github.com/DBCTRADO)）
+- オリジナル BonTest の作者: 拡張ツール中の人 氏
+- BonTest 改造版の作者: Meru-co 氏
 - プラグイン作者: TVTest SDK サンプル、xtne6f、otya128
 - 上流 README と `doc/` に記載された第三者ライブラリの作者
 

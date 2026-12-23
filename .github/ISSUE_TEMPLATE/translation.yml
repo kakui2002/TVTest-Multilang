@@ -1,4 +1,4 @@
-name: Translation issue
+name: Translation problem
 description: Report a wrong, missing, or clipped translation
 labels: [translation, i18n]
 body:
@@ -10,7 +10,18 @@ body:
         - zh-CN
         - en
         - ja
-        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - TVTest core
+        - Language pack / translation
+        - Plugins
+        - Installer / build
+        - Other
     validations:
       required: true
   - type: input
