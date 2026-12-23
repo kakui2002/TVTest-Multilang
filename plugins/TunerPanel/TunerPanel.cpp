@@ -215,7 +215,7 @@ bool CTunerPanel::GetPluginInfo(TVTest::PluginInfo *pInfo)
 {
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = 0;
-	pInfo->pszPluginName  = L"チューナーパネル";
+	pInfo->pszPluginName  = PluginTranslate(L"チューナーパネル");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"チューナー/チャンネルを選択するパネルを表示します。", L"显示用于选择调谐器/频道的面板。", L"Shows a panel for selecting the tuner and channel.");
 	return true;
@@ -233,7 +233,7 @@ bool CTunerPanel::Initialize()
 	PanelInfo.Style = TVTest::PANEL_ITEM_STYLE_NEEDFOCUS;
 	PanelInfo.ID = PANEL_ID;
 	PanelInfo.pszIDText = L"Tuner";
-	PanelInfo.pszTitle = L"チューナー";
+	PanelInfo.pszTitle = PluginTranslate(L"チューナー");
 	PanelInfo.hbmIcon = (HBITMAP)::LoadImage(
 		g_hinstDLL, MAKEINTRESOURCE(IDB_ICON), IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION);
 

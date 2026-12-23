@@ -108,7 +108,7 @@ bool CLogoList::GetPluginInfo(TVTest::PluginInfo *pInfo)
 {
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = TVTest::PLUGIN_FLAG_DISABLEONSTART;
-	pInfo->pszPluginName  = L"局ロゴの一覧";
+	pInfo->pszPluginName  = PluginTranslate(L"局ロゴの一覧");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"局ロゴを一覧表示します。", L"列出电视台台标。", L"Lists station logos.");
 	return true;

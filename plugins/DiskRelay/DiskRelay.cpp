@@ -82,7 +82,7 @@ bool CDiskRelay::GetPluginInfo(TVTest::PluginInfo *pInfo)
 	// プラグインの情報を返す
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = TVTest::PLUGIN_FLAG_HASSETTINGS;
-	pInfo->pszPluginName  = L"予備の録画先";
+	pInfo->pszPluginName  = PluginTranslate(L"予備の録画先");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"空き容量が少なくなった時、予備の録画先に録画します。", L"可用空间不足时改录到备用位置。", L"Records to a spare folder when free space runs low.");
 	return true;
@@ -97,7 +97,7 @@ bool CDiskRelay::Initialize()
 	if (!m_pApp->GetHostInfo(&HostInfo)
 			|| HostInfo.SupportedPluginVersion < TVTEST_PLUGIN_VERSION_(0, 0, 10)
 			|| !m_pApp->QueryMessage(TVTest::MESSAGE_RELAYRECORD)) {
-		m_pApp->AddLog(L"このバージョンでは利用できません。", TVTest::LOG_TYPE_ERROR);
+		m_pApp->AddLog(PluginTranslate(L"このバージョンでは利用できません。"), TVTest::LOG_TYPE_ERROR);
 		return false;
 	}
 

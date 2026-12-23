@@ -49,7 +49,7 @@ bool CPacketCounter::GetPluginInfo(TVTest::PluginInfo *pInfo)
 	// プラグインの情報を返す
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = 0;
-	pInfo->pszPluginName  = L"パケットカウンター";
+	pInfo->pszPluginName  = PluginTranslate(L"パケットカウンター");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"ステータスバーにパケットを数える項目を追加します。", L"在状态栏添加数据包计数项。", L"Adds a packet counter to the status bar.");
 	return true;
@@ -67,7 +67,7 @@ bool CPacketCounter::Initialize()
 	Item.Style        = 0;
 	Item.ID           = STATUS_ITEM_ID;
 	Item.pszIDText    = L"PacketCounter";
-	Item.pszName      = L"パケットカウンター";
+	Item.pszName      = PluginTranslate(L"パケットカウンター");
 	Item.MinWidth     = 0;
 	Item.MaxWidth     = -1;
 	Item.DefaultWidth = TVTest::StatusItemWidthByFontSize(6);

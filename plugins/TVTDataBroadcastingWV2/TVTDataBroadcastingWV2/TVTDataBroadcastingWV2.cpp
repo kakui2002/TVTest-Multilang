@@ -622,7 +622,7 @@ bool CDataBroadcastingWV2::Initialize()
     panel.Size = sizeof(panel);
     panel.Style = TVTest::PANEL_ITEM_STYLE_NEEDFOCUS;
     panel.pszIDText = L"TVTDataBroadcastingWV2Panel";
-    panel.pszTitle = L"データ放送";
+    panel.pszTitle = PluginTranslate(L"データ放送");
     panel.ID = 1;
     panel.hbmIcon = (HBITMAP)LoadImageW(g_hinstDLL, MAKEINTRESOURCEW(IDB_PLUGIN), IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION);
     m_pApp->RegisterPanelItem(&panel);
@@ -632,7 +632,7 @@ bool CDataBroadcastingWV2::Initialize()
     statusItemInfo.Flags = 0;
     statusItemInfo.Style = TVTest::STATUS_ITEM_STYLE_VARIABLEWIDTH;
     statusItemInfo.pszIDText = L"DataBroadcastingStatus";
-    statusItemInfo.pszName = L"データ放送ステータス";
+    statusItemInfo.pszName = PluginTranslate(L"データ放送ステータス");
     statusItemInfo.MinWidth = 0;
     statusItemInfo.MaxWidth = -1;
     statusItemInfo.DefaultWidth = TVTest::StatusItemWidthByFontSize(10);
@@ -1748,17 +1748,17 @@ bool CDataBroadcastingWV2::OnStatusItemDraw(TVTest::StatusItemDrawInfo* pInfo)
     {
         if (this->status.receiving)
         {
-            statusItem += L"データ取得中...";
+            statusItem += PluginTranslate(L"データ取得中...");
         }
         statusItem += this->status.url;
         if (this->status.loading)
         {
-            statusItem += L"を読み込み中...";
+            statusItem += PluginTranslate(L"を読み込み中...");
         }
     }
     else
     {
-        statusItem = L"データ取得中...";
+        statusItem = PluginTranslate(L"データ取得中...");
     }
     this->m_pApp->ThemeDrawText(pInfo->pszStyle, pInfo->hdc, statusItem.c_str(),
         pInfo->DrawRect,
@@ -1828,7 +1828,7 @@ void CDataBroadcastingWV2::SetCaptionState(bool enable)
 
 void CDataBroadcastingWV2::UpdateNetworkToggleButton(HWND hWnd)
 {
-    auto label = this->enableNetwork ? L"通信機能を無効化" : L"通信機能を有効化";
+    auto label = PluginTranslate(this->enableNetwork ? L"通信機能を無効化" : L"通信機能を有効化");
     SetDlgItemTextW(hWnd, IDC_TOGGLE_NETWORK, label);
 }
 

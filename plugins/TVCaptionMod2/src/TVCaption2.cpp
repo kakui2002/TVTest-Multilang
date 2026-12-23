@@ -482,7 +482,7 @@ bool CTVCaption2::EnablePlugin(bool fEnable)
 
         if (m_captionDll.Initialize()) {
             if (!ConfigureGaijiTable(m_szGaijiTableName, &m_drcsStrMap, m_szGaijiFaceName[0] ? m_customGaijiTable : nullptr)) {
-                m_pApp->AddLog(L"外字テーブルの設定に失敗しました。");
+                m_pApp->AddLog(PluginTranslate(L"外字テーブルの設定に失敗しました。"));
             }
             m_fProfileC = false;
             m_caption1Manager.SetProfileC(m_fProfileC);
@@ -841,7 +841,7 @@ LRESULT CALLBACK CTVCaption2::EventCallback(UINT Event, LPARAM lParam1, LPARAM l
                 if (!pThis->ConfigureGaijiTable(pThis->m_szGaijiTableName, &pThis->m_drcsStrMap,
                                                 pThis->m_szGaijiFaceName[0] ? pThis->m_customGaijiTable : nullptr))
                 {
-                    pThis->m_pApp->AddLog(L"外字テーブルの設定に失敗しました。");
+                    pThis->m_pApp->AddLog(PluginTranslate(L"外字テーブルの設定に失敗しました。"));
                 }
                 pThis->PlayRomSound(16);
                 break;
@@ -913,7 +913,7 @@ bool CTVCaption2::LoadTVTestImageLibrary()
     if (!m_fDoneLoadTVTestImage) {
         m_hTVTestImage = ::LoadLibrary(TEXT("TVTest_Image.dll"));
         if (!m_hTVTestImage) {
-            m_pApp->AddLog(L"TVTest_Image.dllの読み込みに失敗しました。");
+            m_pApp->AddLog(PluginTranslate(L"TVTest_Image.dllの読み込みに失敗しました。"));
         }
         m_fDoneLoadTVTestImage = true;
     }
@@ -1035,7 +1035,7 @@ void CTVCaption2::OnCapture(bool fSaveToFile)
                         _stprintf_s(suffix, TEXT("-%d"), i);
                     }
                     if (!fSaved) {
-                        m_pApp->AddLog(L"字幕付き画像の保存に失敗しました。");
+                        m_pApp->AddLog(PluginTranslate(L"字幕付き画像の保存に失敗しました。"));
                     }
                 }
             }
@@ -2582,7 +2582,7 @@ INT_PTR CTVCaption2::ProcessSettingsDlg(HWND hDlg, UINT uMsg, WPARAM wParam, LPA
         }
         if (fConfigureGaiji) {
             if (!ConfigureGaijiTable(m_szGaijiTableName, &m_drcsStrMap, m_szGaijiFaceName[0] ? m_customGaijiTable : nullptr)) {
-                m_pApp->AddLog(L"外字テーブルの設定に失敗しました。");
+                m_pApp->AddLog(PluginTranslate(L"外字テーブルの設定に失敗しました。"));
             }
         }
         if (fReDisp && ::IsDlgButtonChecked(hDlg, IDC_CHECK_SETTINGS_TEST) != BST_UNCHECKED) {

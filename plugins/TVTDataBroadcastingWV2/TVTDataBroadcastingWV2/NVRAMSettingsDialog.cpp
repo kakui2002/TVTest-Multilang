@@ -118,7 +118,7 @@ INT_PTR CALLBACK NVRAMSettingsDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wPara
             }, "nvram://receiverinfo/zipcode", "S:7B");
             for (auto i = 0; i < _countof(regionList); i++)
             {
-                SendDlgItemMessageW(hDlg, IDC_COMBO_REGION, CB_INSERTSTRING, i, (LPARAM)regionList[i].name);
+                SendDlgItemMessageW(hDlg, IDC_COMBO_REGION, CB_INSERTSTRING, i, (LPARAM)PluginTranslate(regionList[i].name));
             }
             pThis->ReadNVRAM([pThis](HRESULT result, nlohmann::json& json) -> HRESULT {
                 auto&& data = json["data"];

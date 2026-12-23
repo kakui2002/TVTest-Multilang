@@ -311,7 +311,7 @@ bool CMemoryCapture::GetPluginInfo(TVTest::PluginInfo *pInfo)
 {
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = TVTest::PLUGIN_FLAG_HASSETTINGS; // 設定ダイアログあり
-	pInfo->pszPluginName  = L"メモリーキャプチャー";
+	pInfo->pszPluginName  = PluginTranslate(L"メモリーキャプチャー");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"画像をキャプチャします。", L"捕获图像。", L"Captures images.");
 	return true;
@@ -444,7 +444,7 @@ bool CMemoryCapture::EnablePlugin(bool fEnable)
 
 			// ウィンドウの作成
 			if (::CreateWindowEx(
-					ExStyle, m_WindowClassName, TITLE_TEXT, Style,
+					ExStyle, m_WindowClassName, PluginTranslate(TITLE_TEXT), Style,
 					0, 0, m_WindowPosition.Width, m_WindowPosition.Height,
 					/*m_pApp->GetAppWindow()*/nullptr, nullptr, g_hinstDLL, this) == nullptr)
 				return false;
@@ -1020,7 +1020,8 @@ void CMemoryCapture::SetCaption()
 
 			::StringCchPrintf(
 				szText, _countof(szText),
-				TITLE_TEXT TEXT(" - %d/%d [%dx%d (%d:%d)] %s"),
+				TEXT("%s - %d/%d [%dx%d (%d:%d)] %s"),
+				PluginTranslate(TITLE_TEXT),
 				m_CurFrame + 1, (int)m_ImageList.size(),
 				pImage->GetWidth(), pImage->GetHeight(),
 				pImage->GetAspectRatioX(), pImage->GetAspectRatioY(),
@@ -1029,7 +1030,7 @@ void CMemoryCapture::SetCaption()
 				(FrameFlags & CVideoDecoder::FrameFlag_BFrame) ? TEXT("B") : TEXT(""));
 			::SetWindowText(m_hwnd, szText);
 		} else {
-			::SetWindowText(m_hwnd, TITLE_TEXT);
+			::SetWindowText(m_hwnd, PluginTranslate(TITLE_TEXT));
 		}
 	}
 }
@@ -2067,7 +2068,11 @@ LRESULT CALLBACK CMemoryCapture::WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LP
 
 	case WM_APP_DECODE_START:
 		// デコード開始の通知
-		::SetWindowText(hwnd, TITLE_TEXT TEXT(" - デコード中..."));
+		{
+			TCHAR Title[128];
+			::StringCchPrintf(Title, _countof(Title), TEXT("%s - %s"), PluginTranslate(TITLE_TEXT), PluginTranslate(TEXT("デコード中...")));
+			::SetWindowText(hwnd, Title);
+		}
 		return 0;
 
 	case WM_APP_DECODE_END:

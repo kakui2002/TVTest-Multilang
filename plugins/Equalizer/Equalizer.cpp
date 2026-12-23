@@ -328,7 +328,7 @@ bool CEqualizer::GetPluginInfo(TVTest::PluginInfo *pInfo)
 {
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = 0;
-	pInfo->pszPluginName  = L"イコライザー";
+	pInfo->pszPluginName  = PluginTranslate(L"イコライザー");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"簡易イコライザー", L"简易均衡器", L"Simple equalizer");
 	return true;

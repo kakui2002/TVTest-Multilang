@@ -53,7 +53,7 @@ bool CTSInfo::GetPluginInfo(TVTest::PluginInfo *pInfo)
 {
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = 0;
-	pInfo->pszPluginName  = L"チャンネルの情報";
+	pInfo->pszPluginName  = PluginTranslate(L"チャンネルの情報");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"チャンネルの情報を表示します。", L"显示频道信息。", L"Shows channel information.");
 	return true;
