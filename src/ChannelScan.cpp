@@ -1844,7 +1844,7 @@ INT_PTR CChannelScan::CScanSettingsDialog::DlgProc(
 			::SetDlgItemText(hDlg, IDC_CHANNELSCANSETTINGS_SIGNALLEVELTHRESHOLD, szText);
 
 			for (int i = 1; i <= 10; i++) {
-				StringFormat(szText, TEXT("{} 秒"), i);
+				UiStringFormat(szText, 40217, i);
 				DlgComboBox_AddString(hDlg, IDC_CHANNELSCANSETTINGS_SCANWAIT, szText);
 			}
 			{
@@ -1856,7 +1856,7 @@ INT_PTR CChannelScan::CScanSettingsDialog::DlgProc(
 				DlgComboBox_SetCurSel(hDlg, IDC_CHANNELSCANSETTINGS_SCANWAIT, WaitIndex);
 			}
 			for (int i = 0; i <= 10; i++) {
-				StringFormat(szText, TEXT("{} 秒"), i);
+				UiStringFormat(szText, 40217, i);
 				DlgComboBox_AddString(hDlg, IDC_CHANNELSCANSETTINGS_RETRYCOUNT, szText);
 			}
 			DlgComboBox_SetCurSel(

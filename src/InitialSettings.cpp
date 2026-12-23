@@ -273,7 +273,7 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 								|| ::StrCmpNI(H264DecoderName.c_str(), e.pszDecoder, Length) == 0)
 							|| ::StrCmpNI(H265DecoderName.c_str(), e.pszDecoder, Length) == 0) {
 						if (::MessageBox(
-									hDlg, e.pszMessage, TEXT("注意"),
+									hDlg, Tr(e.pszMessage), Tr(TEXT("注意")),
 									MB_YESNO | MB_ICONINFORMATION) == IDYES)
 							return TRUE;
 						break;
