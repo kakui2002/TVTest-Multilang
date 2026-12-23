@@ -497,6 +497,15 @@ const z_crc_t FAR * ZEXPORT get_crc_table(void) {
  */
 #ifdef ARMCRC32
 
+#if defined(_MSC_VER)
+#  include <intrin.h>
+#  define ZLIB_CRC32B(crc, val) __crc32b((crc), (val))
+#  define ZLIB_CRC32X(crc, val) __crc32d((crc), (val))
+#else
+#  define ZLIB_CRC32B(crc, val) __crc32cb((crc), (val))
+#  define ZLIB_CRC32X(crc, val) __crc32cd((crc), (val))
+#endif
+
 /*
    Constants empirically determined to maximize speed. These values are from
    measurements on a Cortex-A57. Your mileage may vary.
@@ -527,7 +536,7 @@ uLong ZEXPORT crc32_z(uLong crc, const unsigned char FAR *buf, z_size_t len) {
     while (len && ((z_size_t)buf & 7) != 0) {
         len--;
         val = *buf++;
-        __asm__ volatile("crc32b %w0, %w0, %w1" : "+r"(crc) : "r"(val));
+        crc = ZLIB_CRC32B(crc, val);
     }
 
     /* Prepare to compute the CRC on full 64-bit words word[0..num-1]. */
@@ -545,9 +554,9 @@ uLong ZEXPORT crc32_z(uLong crc, const unsigned char FAR *buf, z_size_t len) {
             val0 = word[i];
             val1 = word[i + Z_BATCH];
             val2 = word[i + 2 * Z_BATCH];
-            __asm__ volatile("crc32x %w0, %w0, %x1" : "+r"(crc) : "r"(val0));
-            __asm__ volatile("crc32x %w0, %w0, %x1" : "+r"(crc1) : "r"(val1));
-            __asm__ volatile("crc32x %w0, %w0, %x1" : "+r"(crc2) : "r"(val2));
+            crc = ZLIB_CRC32X(crc, val0);
+            crc1 = ZLIB_CRC32X(crc1, val1);
+            crc2 = ZLIB_CRC32X(crc2, val2);
         }
         word += 3 * Z_BATCH;
         num -= 3 * Z_BATCH;
@@ -566,9 +575,9 @@ uLong ZEXPORT crc32_z(uLong crc, const unsigned char FAR *buf, z_size_t len) {
             val0 = word[i];
             val1 = word[i + last];
             val2 = word[i + last2];
-            __asm__ volatile("crc32x %w0, %w0, %x1" : "+r"(crc) : "r"(val0));
-            __asm__ volatile("crc32x %w0, %w0, %x1" : "+r"(crc1) : "r"(val1));
-            __asm__ volatile("crc32x %w0, %w0, %x1" : "+r"(crc2) : "r"(val2));
+            crc = ZLIB_CRC32X(crc, val0);
+            crc1 = ZLIB_CRC32X(crc1, val1);
+            crc2 = ZLIB_CRC32X(crc2, val2);
         }
         word += 3 * last;
         num -= 3 * last;
@@ -580,7 +589,7 @@ uLong ZEXPORT crc32_z(uLong crc, const unsigned char FAR *buf, z_size_t len) {
     /* Compute the CRC on any remaining words. */
     for (i = 0; i < num; i++) {
         val0 = word[i];
-        __asm__ volatile("crc32x %w0, %w0, %x1" : "+r"(crc) : "r"(val0));
+        crc = ZLIB_CRC32X(crc, val0);
     }
     word += num;
 
@@ -589,7 +598,7 @@ uLong ZEXPORT crc32_z(uLong crc, const unsigned char FAR *buf, z_size_t len) {
     while (len) {
         len--;
         val = *buf++;
-        __asm__ volatile("crc32b %w0, %w0, %w1" : "+r"(crc) : "r"(val));
+        crc = ZLIB_CRC32B(crc, val);
     }
 
     /* Return the CRC, post-conditioned. */

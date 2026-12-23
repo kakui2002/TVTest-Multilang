@@ -38,15 +38,8 @@ LARGE_INTEGER GetResRdtsc(LARGE_INTEGER beginTime64,BOOL fComputeTimeQueryPerf)
 #ifdef _M_IX86
 void myGetRDTSC32(LARGE_INTEGER * pbeginTime64)
 {
-    DWORD dwEdx,dwEax;
-    _asm
-    {
-        rdtsc
-        mov dwEax,eax
-        mov dwEdx,edx
-    }
-    pbeginTime64->LowPart=dwEax;
-    pbeginTime64->HighPart=dwEdx;
+    unsigned __int64 ticks = __rdtsc();
+    pbeginTime64->QuadPart = (LONGLONG)ticks;
 }
 
 void BeginCountRdtsc(LARGE_INTEGER * pbeginTime64)
