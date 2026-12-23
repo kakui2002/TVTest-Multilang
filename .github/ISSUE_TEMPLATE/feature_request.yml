@@ -1,0 +1,45 @@
+name: Feature suggestion
+description: Suggest an improvement / 提出功能建议 / 機能の提案
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem and the change you want.
+        请说明问题和希望的改动。課題と希望する変更を書いてください。
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of the project would this change?
+      options:
+        - TVTest core
+        - Language pack / translation
+        - Plugins
+        - Installer / build
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is difficult or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should TVTest-Multilang behave?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other approaches you considered.
+    validations:
+      required: false

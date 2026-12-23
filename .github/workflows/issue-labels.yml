@@ -1,0 +1,65 @@
+name: Apply issue form labels
+
+on:
+  issues:
+    types:
+      - opened
+      - edited
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  label:
+    name: Apply component and language labels
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apply labels from issue form fields
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            if (!issue || issue.pull_request) {
+              return;
+            }
+
+            const body = issue.body || "";
+            const labels = new Set();
+
+            const componentMatch = body.match(/### Component\s+([^\n]+)/i);
+            const component = componentMatch ? componentMatch[1].trim() : "";
+            const componentLabels = {
+              "TVTest core": "core",
+              "Language pack / translation": "language-pack",
+              "Plugins": "plugins",
+              "Installer / build": "installer",
+              "Other": "other"
+            };
+            if (componentLabels[component]) {
+              labels.add(componentLabels[component]);
+            }
+
+            const languageMatch = body.match(/### Language\s+([^\n]+)/i);
+            const language = languageMatch ? languageMatch[1].trim() : "";
+            if (["zh-CN", "en", "ja"].includes(language)) {
+              labels.add(`lang:${language}`);
+              labels.add("translation");
+            }
+
+            const uiLanguageMatch = body.match(/### UI language\s+([^\n]+)/i);
+            const uiLanguage = uiLanguageMatch ? uiLanguageMatch[1].trim() : "";
+            if (uiLanguage.includes("zh-CN")) labels.add("lang:zh-CN");
+            if (uiLanguage.includes("English") || uiLanguage === "en") labels.add("lang:en");
+            if (uiLanguage.includes("Japanese") || uiLanguage === "ja") labels.add("lang:ja");
+
+            if (labels.size === 0) {
+              return;
+            }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              labels: Array.from(labels)
+            });

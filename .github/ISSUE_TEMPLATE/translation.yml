@@ -1,0 +1,63 @@
+name: Translation problem
+description: Report a wrong, missing, or unclear translation / 报告翻译问题 / 翻訳の問題を報告
+title: "[Translation]: "
+labels:
+  - translation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for UI wording issues in Japanese, Simplified Chinese, or English.
+        用于报告日语、简体中文或英语界面用词问题。日本語・簡体字中国語・英語 UI の文言問題に使います。
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      description: Which UI language has the problem?
+      options:
+        - zh-CN
+        - en
+        - ja
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - TVTest core
+        - Language pack / translation
+        - Plugins
+        - Installer / build
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where did you see it?
+      description: Menu, dialog, plugin name, or screenshot location.
+      placeholder: Settings > General, or EPG program guide
+    validations:
+      required: true
+  - type: textarea
+    id: current-text
+    attributes:
+      label: Current text
+      description: Paste the text currently shown.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-text
+    attributes:
+      label: Suggested text
+      description: Optional corrected wording.
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Japanese source text, screenshots, or extra context.
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Upstream TVTest / 上游 TVTest / 上流 TVTest
+    url: https://github.com/DBCTRADO/TVTest/issues
+    about: Report issues that also occur in unmodified DBCTRADO/TVTest. 未修改的上游 TVTest 问题请提交到上游。未改変の上流 TVTest の問題は上流へ報告してください。
+  - name: Translation guide / 翻译说明 / 翻訳ガイド
+    url: https://github.com/kakui2002/TVTest-Multilang/blob/main/CONTRIBUTING.md
+    about: How to add or fix Japanese, Simplified Chinese, and English UI text.

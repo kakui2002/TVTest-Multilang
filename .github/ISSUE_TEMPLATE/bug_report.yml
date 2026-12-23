@@ -1,0 +1,75 @@
+name: Bug report
+description: Report a problem in TVTest-Multilang / 报告缺陷 / 不具合を報告
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please include the UI language and the component that failed.
+        请填写界面语言和出问题的组件。対象の UI 言語とコンポーネントを記入してください。
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of the project is affected?
+      options:
+        - TVTest core
+        - Language pack / translation
+        - Plugins
+        - Installer / build
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: ui-language
+    attributes:
+      label: UI language
+      options:
+        - Japanese (ja)
+        - Simplified Chinese (zh-CN)
+        - English (en)
+        - Not language-related
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag, commit, or About dialog version.
+      placeholder: v0.10.0 or 0.10.0-dev
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start TVTest
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Windows version, architecture, BonDriver, decoder, and whether language-pack DLLs are present.
+      placeholder: Windows 11 x64, TVTest_zh-CN.dll present, ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Optional logs, screenshots, or a short clip.
+    validations:
+      required: false

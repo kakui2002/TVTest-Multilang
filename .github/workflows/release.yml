@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: windows-latest
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build and package
+        shell: pwsh
+        run: .\.github\scripts\build-windows.ps1 -Configuration Release -Platform x64 -OutputDir artifacts
+
+      - name: Fail if the build was skipped
+        shell: pwsh
+        run: |
+          if (Test-Path artifacts\BUILD_SKIPPED.txt) {
+            throw "Release builds require the TVTest sources and src\TVTest.sln."
+          }
+          if (-not (Test-Path artifacts\TVTest-Multilang-x64-Release.zip)) {
+            throw "Release zip was not produced."
+          }
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/TVTest-Multilang-x64-Release.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true

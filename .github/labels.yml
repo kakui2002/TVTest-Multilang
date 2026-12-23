@@ -1,0 +1,36 @@
+- name: bug
+  color: d73a4a
+  description: Something isn't working
+- name: enhancement
+  color: a2eeef
+  description: New feature or request
+- name: translation
+  color: 5319e7
+  description: Translation or language-pack wording issue
+- name: core
+  color: 1d76db
+  description: TVTest core application
+- name: language-pack
+  color: 0e8a16
+  description: Language pack or translation resources
+- name: plugins
+  color: fbca04
+  description: Bundled or third-party plugins
+- name: installer
+  color: d4c5f9
+  description: Installer, packaging, or build
+- name: other
+  color: c5def5
+  description: Does not fit the other component labels
+- name: "lang:zh-CN"
+  color: b60205
+  description: Simplified Chinese UI
+- name: "lang:en"
+  color: 0052cc
+  description: English UI
+- name: "lang:ja"
+  color: e99695
+  description: Japanese UI
+- name: documentation
+  color: 0075ca
+  description: Improvements or additions to documentation
