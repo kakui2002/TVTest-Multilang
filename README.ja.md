@@ -28,8 +28,18 @@ Releases から `TVTest-Multilang-*.zip` を入手し、書き込み可能なフ
 - `TVTest_zh-CN.dll`
 - `TVTest_en.dll`
 - `Plugins\` 内のプラグイン
+- `Codecs\` 内の LAV Filters と MPC Video Renderer
+- `install_codecs.cmd` と `uninstall_codecs.cmd`
 
 TVTest は実行ファイルと同じ場所に `TVTest.ini` を書き込みます。
+
+最初の再生の前に `install_codecs.cmd` を実行し、管理者の確認を許可してください。スクリプトは `regsvr32` で x64 の LAV Video Decoder、LAV Audio Decoder、LAV Splitter、MPC Video Renderer を登録します。Windows がすでにそのフィルタをこのフォルダ以外のコピーへ向けている場合、既存の登録はそのまま残します。`uninstall_codecs.cmd` は、このパッケージを指している登録だけを解除します。これらのスクリプトはセキュアブートやドライバ署名を変更しません。
+
+フィルタが未登録のあいだ、TVTest は利用できる別のデコーダを使い、レンダラは EVR に戻します。
+
+既定の再生は、MPEG-2、H.264、HEVC に LAV Video Decoder を使い、その TVTest のセッションで D3D11 ハードウェアデコードを有効にし、LAV Audio Decoder と MPC Video Renderer を使います。同じ選択は `Codecs\presets\TVTest.mpcvr.ini` にあります。LAV Audio Decoder を使う場合、TVTest 内蔵のデュアルモノラルと S/PDIF の設定は、内蔵音声デコーダを使っているときだけ働きます。
+
+このパッケージに madVR は含めていません。そのライセンスはこのパッケージでの再配布を認めておらず、madVR をダウンロードしたり PC へ配置したりするツールも禁じています。`Codecs\download_madvr.cmd` は同意を確認してから公式サイトを開きます。madVR を自分でインストールして登録したあと、TVTest のレンダラ一覧に madVR が出ます。`Codecs\presets\TVTest.madvr.ini` は madVR を選びます。
 
 CAS 処理は含まれていないため、暗号化されたテレビ放送をそのまま視聴することはできません。
 
@@ -88,6 +98,14 @@ msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 - プラグイン作者: TVTest SDK サンプル、xtne6f、otya128
 - 上流 README と `doc/` に記載された第三者ライブラリの作者
 
-## ライセンス
+## デコーダ、レンダラ、ライセンス
 
-GNU General Public License v2.0 or later。 [LICENSE](LICENSE) と [doc/License.txt](doc/License.txt) を参照してください。上流の著作権表示は保持しています。
+TVTest-Multilang 自体は GNU General Public License v2.0 or later です。[LICENSE](LICENSE) と [doc/License.txt](doc/License.txt) を参照してください。上流の著作権表示は保持しています。
+
+リリースの zip には、別個のプログラムも同梱しています。
+
+- LAV Filters 0.83、GPL-2.0-or-later。ライセンスは `Codecs\LAVFilters\COPYING`。ソース: https://github.com/Nevcairiel/LAVFilters/tree/0.83
+- MPC Video Renderer 0.11.1.2636、GPL-3.0。ライセンスは `Codecs\MPCVideoRenderer\LICENSE.txt`。ソース: https://github.com/Aleksoid1978/VideoRenderer/tree/0.11.1
+- madVR はここでは再配布しません。公式サイトから入手し、そのライセンスに従ってください。
+
+バージョンと SHA-256 は `Codecs\VERSIONS.txt` にあります。

@@ -1,0 +1,5 @@
+LAV Filters 0.83
+License: GNU General Public License version 2 or later. See COPYING.
+Corresponding source: https://github.com/Nevcairiel/LAVFilters/tree/0.83
+Official x64 binaries: https://github.com/Nevcairiel/LAVFilters/releases/tag/0.83
+These binaries are unmodified files from LAVFilters-0.83-x64.zip.

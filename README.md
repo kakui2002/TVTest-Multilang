@@ -27,8 +27,18 @@ Download `TVTest-Multilang-*.zip` from [Releases](https://github.com/kakui2002/T
 - `TVTest_zh-CN.dll`
 - `TVTest_en.dll`
 - plugins under `Plugins\`
+- `Codecs\` with LAV Filters and MPC Video Renderer
+- `install_codecs.cmd` and `uninstall_codecs.cmd`
 
 Copy a matching BonDriver into the same folder as `TVTest.exe`. TVTest writes `TVTest.ini` next to the executable.
+
+Register the bundled filters before the first playback: run `install_codecs.cmd` and accept the administrator prompt. The script registers the x64 LAV Video Decoder, LAV Audio Decoder, LAV Splitter, and MPC Video Renderer with `regsvr32`. If Windows already points that filter at a copy outside this folder, the script leaves the existing registration alone. `uninstall_codecs.cmd` removes only registrations that point back into this package. These scripts do not change Secure Boot or driver signing.
+
+Until the filters are registered, TVTest falls back to another available decoder and to EVR.
+
+Default playback uses LAV Video Decoder for MPEG-2, H.264, and HEVC, with D3D11 hardware decoding for that TVTest session, LAV Audio Decoder, and MPC Video Renderer. The same choices are in `Codecs\presets\TVTest.mpcvr.ini`. Using LAV Audio Decoder means TVTest's built-in dual-mono and S/PDIF controls apply only when the built-in audio decoder is used.
+
+madVR is not included. Its license does not allow this package to bundle it, and it forbids a tool that downloads or places madVR on a PC. `Codecs\download_madvr.cmd` asks for consent and opens the official site. After you install madVR yourself, TVTest offers madVR in the renderer list. `Codecs\presets\TVTest.madvr.ini` selects madVR.
 
 CAS processing is not included, so encrypted broadcast television cannot be viewed directly.
 
@@ -95,6 +105,14 @@ A new language is one more resource DLL, for example `TVTest_fr.dll`. See [CONTR
 
 Please report fork-specific issues here, and report upstream TVTest issues to [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest).
 
-## License
+## Codecs and licenses
 
-GNU General Public License v2.0 or later (GPL-2.0-or-later). See [LICENSE](LICENSE) and [doc/License.txt](doc/License.txt). Upstream copyright notices are kept.
+TVTest-Multilang itself is GNU General Public License v2.0 or later. See [LICENSE](LICENSE) and [doc/License.txt](doc/License.txt). Upstream copyright notices are kept.
+
+The release zip also aggregates separate programs:
+
+- LAV Filters 0.83, GPL-2.0-or-later. License: `Codecs\LAVFilters\COPYING`. Source: https://github.com/Nevcairiel/LAVFilters/tree/0.83
+- MPC Video Renderer 0.11.1.2636, GPL-3.0. License: `Codecs\MPCVideoRenderer\LICENSE.txt`. Source: https://github.com/Aleksoid1978/VideoRenderer/tree/0.11.1
+- madVR is not redistributed here. Obtain it from the official site and follow its own license.
+
+Versions and SHA-256 hashes are in `Codecs\VERSIONS.txt`.

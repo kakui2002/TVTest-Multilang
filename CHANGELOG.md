@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0-ml.2 - 2026-12-23
+
+- Bundle unmodified x64 LAV Filters 0.83 and MPC Video Renderer 0.11.1.2636, with licenses and source links.
+- Default playback to LAV Video Decoder with D3D11 hardware decoding, LAV Audio Decoder, and MPC Video Renderer.
+- Offer madVR in the renderer list only when it is installed. madVR itself is not bundled.
+- Add elevated register and unregister scripts that leave an existing system-wide filter registration unchanged.
+- Translate the remaining channel-scan wait labels and the initial-settings warning title.
+
 ## 0.10.0-ml.1 - 2026-12-22
 
 - Import TVTest at `53a17ddecc545a26cf26cf63afe4e0a65d968c6a` with upstream history.

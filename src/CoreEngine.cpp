@@ -223,6 +223,7 @@ bool CCoreEngine::IsSameMediaViewerSettings(const LibISDB::ViewerFilter::OpenSet
 			|| Settings.VideoRenderer != m_MediaViewerRenderer
 			|| Settings.VideoStreamType != m_MediaViewerStreamType
 			|| !EqualText(Settings.pszVideoDecoder, m_MediaViewerVideoDecoder)
+			|| !EqualText(Settings.pszAudioDecoder, m_MediaViewerAudioDecoder)
 			|| Settings.AudioDevice.FriendlyName != m_MediaViewerAudioFriendlyName
 			|| Settings.AudioDevice.MonikerName != m_MediaViewerAudioMonikerName
 			|| Settings.AudioFilterList.size() != m_MediaViewerAudioFilters.size()
@@ -255,6 +256,7 @@ bool CCoreEngine::BuildMediaViewer(const LibISDB::ViewerFilter::OpenSettings &Se
 	m_MediaViewerRenderer = Settings.VideoRenderer;
 	m_MediaViewerStreamType = Settings.VideoStreamType;
 	m_MediaViewerVideoDecoder = Settings.pszVideoDecoder != nullptr ? Settings.pszVideoDecoder : TEXT("");
+	m_MediaViewerAudioDecoder = Settings.pszAudioDecoder != nullptr ? Settings.pszAudioDecoder : TEXT("");
 	m_MediaViewerAudioFriendlyName = Settings.AudioDevice.FriendlyName;
 	m_MediaViewerAudioMonikerName = Settings.AudioDevice.MonikerName;
 	m_MediaViewerAudioFilters = Settings.AudioFilterList;

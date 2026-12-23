@@ -92,10 +92,10 @@ namespace TVTest
 
 		static const RendererInfo m_RendererList[];
 
-		String m_Mpeg2DecoderName;
-		String m_H264DecoderName;
-		String m_H265DecoderName;
-		LibISDB::DirectShow::VideoRenderer::RendererType m_VideoRendererType = LibISDB::DirectShow::VideoRenderer::RendererType::Default;
+		String m_Mpeg2DecoderName{TEXT("LAV Video Decoder")};
+		String m_H264DecoderName{TEXT("LAV Video Decoder")};
+		String m_H265DecoderName{TEXT("LAV Video Decoder")};
+		LibISDB::DirectShow::VideoRenderer::RendererType m_VideoRendererType = LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer;
 		bool m_fResetPanScanEventChange = true;
 		bool m_fNoMaskSideCut = true;
 		LibISDB::ViewerFilter::ViewStretchMode m_StretchMode = LibISDB::ViewerFilter::ViewStretchMode::KeepAspectRatio;

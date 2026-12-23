@@ -31,6 +31,7 @@
 #include "DirectShow/VideoParsers/MPEG2ParserFilter.hpp"
 #include "DirectShow/VideoParsers/H264ParserFilter.hpp"
 #include "DirectShow/VideoParsers/H265ParserFilter.hpp"
+#include "DirectShow/LAVVideoSettings.h"
 #include "../../Utilities/StringFormat.hpp"
 #include "../../Utilities/StringUtilities.hpp"
 #include <numeric> // for std::gcd()
@@ -551,8 +552,47 @@ bool ViewerFilter::OpenViewer(const OpenSettings &Settings)
 
 		Log(Logger::LogType::Information, LIBISDB_STR("音声デコーダの接続中..."));
 
+		bool ExternalAudioConnected = false;
+		if (!StringIsEmpty(Settings.pszAudioDecoder)) {
+			static const CLSID CLSID_LAVAudioDecoder = {
+				0xE8E73B6B, 0x4CB3, 0x44A4, {0xBE, 0x99, 0x4F, 0x7B, 0xCB, 0x96, 0xE4, 0x91}};
+			COMPointer<IBaseFilter> ExternalDecoder;
+			if (StringEqualsI(Settings.pszAudioDecoder, LIBISDB_STR("LAV Audio Decoder"))) {
+				hr = ::CoCreateInstance(
+					CLSID_LAVAudioDecoder, nullptr, CLSCTX_INPROC_SERVER,
+					IID_PPV_ARGS(ExternalDecoder.GetPP()));
+			} else {
+				DirectShow::FilterFinder AudioFinder;
+				if (AudioFinder.FindFilters(&MEDIATYPE_Audio, nullptr)) {
+					for (int i = 0; i < AudioFinder.GetFilterCount(); i++) {
+						CLSID clsidFilter;
+						String FilterName;
+						if (AudioFinder.GetFilterInfo(i, &clsidFilter, &FilterName)
+								&& StringEqualsI(FilterName, Settings.pszAudioDecoder)) {
+							hr = ::CoCreateInstance(
+								clsidFilter, nullptr, CLSCTX_INPROC_SERVER,
+								IID_PPV_ARGS(ExternalDecoder.GetPP()));
+							break;
+						}
+					}
+				}
+			}
+			if (ExternalDecoder) {
+				hr = DirectShow::AppendFilterAndConnect(
+					m_GraphBuilder.Get(), ExternalDecoder.Get(), Settings.pszAudioDecoder, &OutputAudioPin);
+				if (SUCCEEDED(hr)) {
+					m_ExternalAudioDecoder = std::move(ExternalDecoder);
+					ExternalAudioConnected = true;
+				}
+			}
+			if (!ExternalAudioConnected) {
+				Log(Logger::LogType::Warning,
+					LIBISDB_STR("外部音声デコーダを接続できないため、内蔵デコーダを使います。"));
+			}
+		}
+
 		// AudioDecoderFilter
-		{
+		if (!ExternalAudioConnected) {
 			// AudioDecoderFilterインスタンス作成
 			m_AudioDecoder.Attach(static_cast<DirectShow::AudioDecoderFilter *>(DirectShow::AudioDecoderFilter::CreateInstance(nullptr, &hr)));
 			if (!m_AudioDecoder || FAILED(hr))
@@ -848,6 +888,7 @@ void ViewerFilter::CloseViewer()
 
 	m_VideoDecoderFilter.Release();
 	m_AudioDecoder.Release();
+	m_ExternalAudioDecoder.Release();
 	m_AudioFilterList.clear();
 	m_AudioRenderer.Release();
 
@@ -2019,6 +2060,10 @@ void ViewerFilter::ConnectVideoDecoder(
 
 		// 検索
 		if (!FilterFinder.FindFilters(&MEDIATYPE_Video, &MediaSubType)) {
+			if (!Default) {
+				ConnectVideoDecoder(pszCodecName, MediaSubType, nullptr, pOutputPin);
+				return;
+			}
 			StringFormat(
 				szText1,
 				LIBISDB_STR("{} デコーダが見付かりません。"),
@@ -2058,6 +2103,21 @@ void ViewerFilter::ConnectVideoDecoder(
 	// どれかのフィルタで接続できたか
 	if (ConnectSuccess) {
 		m_VideoDecoderName = FilterName;
+		if (m_VideoDecoderFilter && IsLAVVideoDecoderName(m_VideoDecoderName)) {
+			ILAVVideoSettings *pLAVSettings = nullptr;
+			if (SUCCEEDED(m_VideoDecoderFilter->QueryInterface(IID_PPV_ARGS(&pLAVSettings)))) {
+				// Runtime config keeps this choice inside TVTest and does not rewrite the user's LAV registry.
+				pLAVSettings->SetRuntimeConfig(TRUE);
+				pLAVSettings->SetHWAccel(HWAccel_D3D11);
+				pLAVSettings->SetHWAccelCodec(HWCodec_MPEG2, TRUE);
+				pLAVSettings->SetHWAccelCodec(HWCodec_H264, TRUE);
+				pLAVSettings->SetHWAccelCodec(HWCodec_HEVC, TRUE);
+				pLAVSettings->SetHWAccelResolutionFlags(LAVHWResFlag_SD | LAVHWResFlag_HD | LAVHWResFlag_UHD);
+				pLAVSettings->Release();
+			}
+		}
+	} else if (!Default) {
+		ConnectVideoDecoder(pszCodecName, MediaSubType, nullptr, pOutputPin);
 	} else {
 		StringFormat(
 			szText1,

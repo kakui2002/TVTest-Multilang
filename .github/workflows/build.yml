@@ -66,6 +66,8 @@ jobs:
           Copy-Item plugins\TVCaptionMod2\src\x64\Release\TVCaptionMod2.tvtp "$out\Plugins"
           Copy-Item plugins\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2\x64\Release\TVTDataBroadcastingWV2.tvtp "$out\Plugins"
           Copy-Item LICENSE, README.md, README.zh-CN.md, README.ja.md, README.en.md $out
+          Copy-Item Codecs "$out\Codecs" -Recurse
+          Copy-Item install_codecs.cmd, uninstall_codecs.cmd, install_codecs.ps1, uninstall_codecs.ps1 $out
           Compress-Archive -Path "$out\*" -DestinationPath dist\TVTest-Multilang-x64.zip -Force
 
       - uses: actions/upload-artifact@v4
