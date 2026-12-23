@@ -513,5 +513,6 @@ static const PluginLangEntry g_PluginLangTable[] = {
 	{L"名前", L"名称", L"Name"},
 	{L"位置", L"位置", L"Position"},
 	{L"末尾", L"末尾", L"End"},
+	{L"デコード中...", L"正在解码...", L"Decoding..."},
 };
-static const int g_PluginLangCount = 511;
+static const int g_PluginLangCount = 512;

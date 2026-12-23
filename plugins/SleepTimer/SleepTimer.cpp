@@ -146,7 +146,7 @@ bool CSleepTimer::GetPluginInfo(TVTest::PluginInfo *pInfo)
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = TVTest::PLUGIN_FLAG_HASSETTINGS     // 設定あり
 	                      | TVTest::PLUGIN_FLAG_DISABLEONSTART; // 起動時は常に無効
-	pInfo->pszPluginName  = L"スリープタイマー";
+	pInfo->pszPluginName  = PluginTranslate(L"スリープタイマー");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"指定条件で終了させます。", L"按指定条件退出。", L"Exits when the specified condition is met.");
 	return true;
@@ -286,7 +286,7 @@ bool CSleepTimer::OnEnablePlugin(bool fEnable)
 // スリープ開始
 bool CSleepTimer::BeginSleep()
 {
-	m_pApp->AddLog(L"スリープを開始します。");
+	m_pApp->AddLog(PluginTranslate(L"スリープを開始します。"));
 
 	m_pApp->EnablePlugin(false); // タイマーは一回限り有効
 	EndTimer(); // EventCallbackで呼ばれるはずだが、念のため
@@ -303,7 +303,7 @@ bool CSleepTimer::BeginSleep()
 		Info.hwndOwner = m_pApp->GetAppWindow();
 
 		if (m_pApp->ShowDialog(&Info) != IDOK) {
-			m_pApp->AddLog(L"ユーザーによってスリープがキャンセルされました。");
+			m_pApp->AddLog(PluginTranslate(L"ユーザーによってスリープがキャンセルされました。"));
 			return false;
 		}
 	}
@@ -312,11 +312,11 @@ bool CSleepTimer::BeginSleep()
 		// 録画中はスリープ実行しない
 		TVTest::RecordStatusInfo RecStat;
 		if (!m_pApp->GetRecordStatus(&RecStat)) {
-			m_pApp->AddLog(L"録画状態を取得できないのでスリープがキャンセルされました。", TVTest::LOG_TYPE_WARNING);
+			m_pApp->AddLog(PluginTranslate(L"録画状態を取得できないのでスリープがキャンセルされました。"), TVTest::LOG_TYPE_WARNING);
 			return false;
 		}
 		if (RecStat.Status != TVTest::RECORD_STATUS_NOTRECORDING) {
-			m_pApp->AddLog(L"録画中なのでスリープがキャンセルされました。");
+			m_pApp->AddLog(PluginTranslate(L"録画中なのでスリープがキャンセルされました。"));
 			return false;
 		}
 	}
@@ -397,13 +397,13 @@ bool CSleepTimer::BeginTimer()
 	WCHAR szLog[256];
 
 	if (m_Condition == SleepCondition::Duration) {
-		::wsprintfW(szLog, L"%lu 秒後にスリープします。", (unsigned long)m_SleepDuration);
+		::wsprintfW(szLog, PluginTranslate(L"%lu 秒後にスリープします。"), (unsigned long)m_SleepDuration);
 		m_pApp->AddLog(szLog);
 		Result = ::SetTimer(m_hwnd, TIMER_ID_SLEEP, m_SleepDuration * 1000, nullptr);
 	} else if (m_Condition == SleepCondition::DateTime || m_Condition == SleepCondition::EventEnd) {
 		if (m_Condition == SleepCondition::DateTime) {
 			::wsprintfW(
-				szLog, L"%d/%d/%d %02d:%02d:%02d (UTC) にスリープします。",
+				szLog, PluginTranslate(L"%d/%d/%d %02d:%02d:%02d (UTC) にスリープします。"),
 				m_SleepDateTime.wYear, m_SleepDateTime.wMonth, m_SleepDateTime.wDay,
 				m_SleepDateTime.wHour, m_SleepDateTime.wMinute, m_SleepDateTime.wSecond);
 			m_pApp->AddLog(szLog);
@@ -538,7 +538,7 @@ LRESULT CALLBACK CSleepTimer::WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARA
 
 							if (fSet) {
 								pThis->m_EventID = Info.EventID;
-								pThis->m_pApp->AddLog(L"この番組が終了したらスリープします。");
+								pThis->m_pApp->AddLog(PluginTranslate(L"この番組が終了したらスリープします。"));
 								pThis->m_pApp->AddLog(szEventName);
 							}
 						} else if (pThis->m_EventID != Info.EventID) {

@@ -88,7 +88,7 @@ bool CMiniProgramGuide::GetPluginInfo(TVTest::PluginInfo *pInfo)
 {
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = 0;
-	pInfo->pszPluginName  = L"ミニ番組表";
+	pInfo->pszPluginName  = PluginTranslate(L"ミニ番組表");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"小さい番組表を表示します。", L"显示小型节目表。", L"Shows a compact program guide.");
 	return true;

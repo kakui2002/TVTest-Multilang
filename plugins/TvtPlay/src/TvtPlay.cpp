@@ -336,12 +336,12 @@ bool CTvtPlay::Initialize()
     TVTest::RegisterVariableInfo rvi;
     rvi.Flags = 0;
     rvi.pszKeyword = L"playback-filename";
-    rvi.pszDescription = L"再生ファイル名";
+    rvi.pszDescription = PluginTranslate(L"再生ファイル名");
     rvi.pszValue = L"";
     m_pApp->RegisterVariable(&rvi);
     rvi.Flags = 0;
     rvi.pszKeyword = L"playback-nts-filename";
-    rvi.pszDescription = L"再生ファイル名(非TS時のみ)";
+    rvi.pszDescription = PluginTranslate(L"再生ファイル名(非TS時のみ)");
     rvi.pszValue = L"";
     m_pApp->RegisterVariable(&rvi);
 
@@ -1715,13 +1715,13 @@ bool CTvtPlay::Open(LPCTSTR fileName, int offset, int stretchID)
     TVTest::RegisterVariableInfo rvi;
     rvi.Flags = 0;
     rvi.pszKeyword = L"playback-filename";
-    rvi.pszDescription = L"再生ファイル名";
+    rvi.pszDescription = PluginTranslate(L"再生ファイル名");
     rvi.pszValue = ::PathFindFileName(fileName);
     m_pApp->RegisterVariable(&rvi);
     if (!_tcsicmp(::PathFindExtension(fileName), TEXT(".mp4"))) {
         rvi.Flags = 0;
         rvi.pszKeyword = L"playback-nts-filename";
-        rvi.pszDescription = L"再生ファイル名(非TS時のみ)";
+        rvi.pszDescription = PluginTranslate(L"再生ファイル名(非TS時のみ)");
         rvi.pszValue = ::PathFindFileName(fileName);
         m_pApp->RegisterVariable(&rvi);
     }
@@ -1772,12 +1772,12 @@ void CTvtPlay::Close()
         TVTest::RegisterVariableInfo rvi;
         rvi.Flags = 0;
         rvi.pszKeyword = L"playback-filename";
-        rvi.pszDescription = L"再生ファイル名";
+        rvi.pszDescription = PluginTranslate(L"再生ファイル名");
         rvi.pszValue = L"";
         m_pApp->RegisterVariable(&rvi);
         rvi.Flags = 0;
         rvi.pszKeyword = L"playback-nts-filename";
-        rvi.pszDescription = L"再生ファイル名(非TS時のみ)";
+        rvi.pszDescription = PluginTranslate(L"再生ファイル名(非TS時のみ)");
         rvi.pszValue = L"";
         m_pApp->RegisterVariable(&rvi);
 

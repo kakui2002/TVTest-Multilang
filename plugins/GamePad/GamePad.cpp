@@ -160,7 +160,7 @@ bool CGamePad::GetPluginInfo(TVTest::PluginInfo *pInfo)
 	// プラグインの情報を返す
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = 0;
-	pInfo->pszPluginName  = L"ゲームパッド";
+	pInfo->pszPluginName  = PluginTranslate(L"ゲームパッド");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"ゲームパッドで操作できるようにします。", L"允许使用游戏手柄操作。", L"Enables gamepad control.");
 	return true;
@@ -176,11 +176,14 @@ bool CGamePad::Initialize()
 	::GetModuleFileName(g_hinstDLL, szIniFileName, MAX_PATH);
 	::PathRenameExtension(szIniFileName, TEXT(".ini"));
 
+	for (auto &Button : g_ButtonList)
+		Button.pszName = PluginTranslate(Button.pszName);
+
 	// コントローラの登録
 	TVTest::ControllerInfo Info;
 	Info.Flags             = 0;
 	Info.pszName           = CONTROLLER_NAME;
-	Info.pszText           = L"ゲームパッド";
+	Info.pszText           = PluginTranslate(L"ゲームパッド");
 	Info.NumButtons        = NUM_BUTTONS;
 	Info.pButtonList       = g_ButtonList;
 	Info.pszIniFileName    = szIniFileName;

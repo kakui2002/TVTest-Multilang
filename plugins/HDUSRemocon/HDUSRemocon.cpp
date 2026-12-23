@@ -119,7 +119,7 @@ bool CHDUSRemocon::GetPluginInfo(TVTest::PluginInfo *pInfo)
 	// プラグインの情報を返す
 	pInfo->Type           = TVTest::PLUGIN_TYPE_NORMAL;
 	pInfo->Flags          = 0;
-	pInfo->pszPluginName  = L"HDUSリモコン";
+	pInfo->pszPluginName  = PluginTranslate(L"HDUSリモコン");
 	pInfo->pszCopyright   = L"Public Domain";
 	pInfo->pszDescription = PluginTr(L"HDUSのリモコンに対応します。", L"支持 HDUS 遥控器。", L"Supports the HDUS remote control.");
 	return true;
@@ -132,14 +132,16 @@ bool CHDUSRemocon::Initialize()
 
 	// ボタンのリストを作成
 	TVTest::ControllerButtonInfo ButtonList[NUM_BUTTONS];
-	for (int i = 0; i < NUM_BUTTONS; i++)
+	for (int i = 0; i < NUM_BUTTONS; i++) {
 		ButtonList[i] = g_ButtonList[i].Info;
+		ButtonList[i].pszName = PluginTranslate(ButtonList[i].pszName);
+	}
 
 	// コントローラの登録
 	TVTest::ControllerInfo Info;
 	Info.Flags             = 0;
 	Info.pszName           = HDUS_REMOCON_NAME;
-	Info.pszText           = L"HDUSリモコン";
+	Info.pszText           = PluginTranslate(L"HDUSリモコン");
 	Info.NumButtons        = NUM_BUTTONS;
 	Info.pButtonList       = ButtonList;
 	Info.pszIniFileName    = nullptr;
