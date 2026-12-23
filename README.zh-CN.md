@@ -41,7 +41,7 @@ TVTest 会在可执行文件旁边写入 `TVTest.ini`。
 
 本软件包不包含 madVR。其许可见证不允许在此再分发，并且禁止制作会下载或把 madVR 放到电脑上的工具。`Codecs\download_madvr.cmd` 会先征求同意，再打开官方网站。你自行安装并注册 madVR 之后，TVTest 的渲染器列表才会提供 madVR。`Codecs\presets\TVTest.madvr.ini` 用于选择 madVR。
 
-本程序不包含 CAS 处理，因此不能直接收看加密的广播电视。
+本软件包不包含 CAS 处理插件，因此不能直接收看加密的广播电视。见下方「CAS 处理」。
 
 ## 切换语言
 
@@ -71,9 +71,10 @@ git submodule update --init --recursive
 msbuild src\LibISDB\Projects\LibISDB.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild src\TVTest.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
+msbuild plugins\TVCaptionZh\TVCaptionZh.vcxproj /m /p:Configuration=Release /p:Platform=x64
 ```
 
-生成结果在 `src\x64\Release\`。语言包工程会同时生成 `TVTest_zh-CN.dll` 和 `TVTest_en.dll`。
+生成结果在 `src\x64\Release\`。语言包工程会同时生成 `TVTest_zh-CN.dll` 和 `TVTest_en.dll`。`TVCaptionZh.tvtp` 生成在 `plugins\TVCaptionZh\build\x64\Release\`。
 
 ## 插件
 
@@ -82,12 +83,22 @@ msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 - 上游 SDK 示例插件：AutoSnapShot、DiskRelay、Equalizer、GamePad、HDUSRemocon、LogoList、MemoryCapture、MiniProgramGuide、PacketCounter、SignalGraph、SleepTimer、SpectrumAnalyzer、TSInfo、TunerPanel
 - xtne6f 的 TvtPlay、TVCaptionMod2（源码已纳入，界面跟随 TVTest 语言）
 - otya128 的 TVTDataBroadcastingWV2（MIT，源码已纳入，界面跟随 TVTest 语言）
+- TVCaptionZh（GPL-2.0-or-later，源码已纳入，界面跟随 TVTest 语言）。本插件只显示译文，日文原文仍由字幕插件显示。第一次启用时会询问翻译目标语言：简体中文、繁体中文、英语或韩语。示例 `TVCaptionZh.ini` 不预设该语言，也不包含 API 密钥。
 
 未纳入：
 
-- CasProcessor：原始许仅允许试验或研究使用，并限制再分发条件。
+- CasProcessor、TvCas，以及 B25/B1 等 CAS 模块。见下方「CAS 处理」。
 - NicoJK：仓库没有明确的再分发许可。
-- TVCaptionZh：源码尚未提供。说明和示例配置在 `plugins/TVCaptionZh/`。
+
+## CAS 处理
+
+本仓库和发行压缩包都不包含 CAS 处理插件。如需使用，请自行获取：
+
+- [CasProcessor](https://github.com/tsukumijima/CasProcessor)
+- [TvCas](https://github.com/tsukumijima/TvCas)
+- [DTV-Builds](https://github.com/tsukumijima/DTV-Builds)
+
+使用者须自行遵守所在地适用的法律。
 
 ## 致谢
 
@@ -95,7 +106,7 @@ msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
 - TVTest 作者与维护者：デジタル放送総合技術研究開発機構（[DBCTRADO](https://github.com/DBCTRADO)）
 - 原始 BonTest 作者：拡張ツール中の人
 - BonTest 改造版作者：Meru-co
-- 插件作者：TVTest SDK 示例、xtne6f、otya128
+- 插件作者：TVTest SDK 示例、xtne6f、otya128、TVCaptionZh 作者
 - 各第三方库的原作者，见上游说明与 `doc/`
 
 ## 解码器、渲染器与许可证

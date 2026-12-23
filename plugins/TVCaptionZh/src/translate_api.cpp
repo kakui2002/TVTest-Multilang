@@ -157,15 +157,69 @@ std::string JoinChatCompletionsUrl(std::string_view baseUrl) {
     return b + "/chat/completions";
 }
 
-std::string BuildSubtitlePrompt(const std::vector<std::string>& sources, std::string_view context) {
+std::string NormalizeTargetLanguage(std::string_view language) {
+    std::string value(language);
+    for (char& c : value) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    if (value.empty()) return {};
+    if (value == "zh-tw" || value == "zh-hant" || value == "zh_tw") return "zh-TW";
+    if (value == "en" || value == "en-us" || value == "english") return "en";
+    if (value == "ko" || value == "ko-kr" || value == "korean") return "ko";
+    return "zh-CN";
+}
+
+static const char* GoogleTarget(std::string_view language) {
+    std::string lang = NormalizeTargetLanguage(language);
+    if (lang == "zh-TW") return "zh-TW";
+    if (lang == "en") return "en";
+    if (lang == "ko") return "ko";
+    return "zh-CN";
+}
+
+static const char* HansTarget(std::string_view language) {
+    std::string lang = NormalizeTargetLanguage(language);
+    if (lang == "zh-TW") return "zh-Hant";
+    if (lang == "en") return "en";
+    if (lang == "ko") return "ko";
+    return "zh-Hans";
+}
+
+static const char* DeepLTarget(std::string_view language) {
+    std::string lang = NormalizeTargetLanguage(language);
+    if (lang == "zh-TW") return "ZH-HANT";
+    if (lang == "en") return "EN";
+    if (lang == "ko") return "KO";
+    return "ZH-HANS";
+}
+
+static const char* TargetLanguageName(std::string_view language) {
+    std::string lang = NormalizeTargetLanguage(language);
+    if (lang == "zh-TW") return "Traditional Chinese";
+    if (lang == "en") return "English";
+    if (lang == "ko") return "Korean";
+    return "Simplified Chinese";
+}
+
+std::string BuildSubtitlePrompt(const std::vector<std::string>& sources, std::string_view context,
+                                std::string_view targetLanguage) {
     std::ostringstream os;
-    os << "把下面的日本电视字幕翻译成简体中文。\n"
-          "要求：\n"
-          "1. 只输出译文，不要解释、不要引号、不要标注“译文”。\n"
-          "2. 一行原文对应一行译文，行数必须一致。\n"
-          "3. 口语自然，符合新闻、综艺、剧集字幕习惯。\n"
-          "4. 人名、地名、节目名使用通行的简体中文写法。\n"
-          "5. 不要翻译上下文，上下文只帮助理解指代。\n";
+    const std::string lang = NormalizeTargetLanguage(targetLanguage);
+    if (lang == "zh-CN") {
+        os << "把下面的日本电视字幕翻译成简体中文。\n"
+              "要求：\n"
+              "1. 只输出译文，不要解释、不要引号、不要标注“译文”。\n"
+              "2. 一行原文对应一行译文，行数必须一致。\n"
+              "3. 口语自然，符合新闻、综艺、剧集字幕习惯。\n"
+              "4. 人名、地名、节目名使用通行的简体中文写法。\n"
+              "5. 不要翻译上下文，上下文只帮助理解指代。\n";
+    } else {
+        os << "Translate the following Japanese TV captions into " << TargetLanguageName(lang) << ".\n"
+              "Requirements:\n"
+              "1. Output only the translation. No notes, quotes, or labels.\n"
+              "2. One source line must produce one translated line.\n"
+              "3. Use natural spoken subtitle style.\n"
+              "4. Use the usual written forms of names and titles in the target language.\n"
+              "5. Do not translate the context. Context is only for resolving references.\n";
+    }
     if (!context.empty()) {
         os << "上下文（不要输出）：\n" << context << "\n";
     }
@@ -182,7 +236,8 @@ HttpRequest BuildTranslateRequest(const BackendConfig& cfg,
     HttpRequest req;
 
     if (cfg.kind == BackendKind::Edge) {
-        req.url = "https://edge.microsoft.com/translate/translatetext?from=ja&to=zh-Hans&isEnterpriseClient=false";
+        req.url = std::string("https://edge.microsoft.com/translate/translatetext?from=ja&to=") +
+                  HansTarget(cfg.targetLanguage) + "&isEnterpriseClient=false";
         req.headers.push_back({"Content-Type", "application/json; charset=UTF-8"});
         req.headers.push_back({"User-Agent",
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0"});
@@ -197,7 +252,7 @@ HttpRequest BuildTranslateRequest(const BackendConfig& cfg,
         req.headers.push_back({"Content-Type", "application/json; charset=UTF-8"});
         req.headers.push_back({"Authorization", "None"});
         req.body = std::string("{\"text\":") + JsonStringArray(sources) +
-                   ",\"source_lang\":\"ja\",\"target_lang\":\"zh-Hans\"}";
+                   ",\"source_lang\":\"ja\",\"target_lang\":\"" + std::string(HansTarget(cfg.targetLanguage)) + "\"}";
         return req;
     }
 
@@ -205,7 +260,8 @@ HttpRequest BuildTranslateRequest(const BackendConfig& cfg,
         // Unofficial endpoint used by the Google Translate web client. One caption per request.
         std::string q = sources.empty() ? "" : sources.front();
         req.method = "POST";
-        req.url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=zh-CN&dt=t";
+        req.url = std::string("https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=") +
+                  GoogleTarget(cfg.targetLanguage) + "&dt=t";
         req.headers.push_back({"Content-Type", "application/x-www-form-urlencoded; charset=UTF-8"});
         req.body = "q=" + UrlEncode(q);
         return req;
@@ -223,7 +279,8 @@ HttpRequest BuildTranslateRequest(const BackendConfig& cfg,
                 req.headers.push_back({"x-goog-api-key", cfg.apiKey});
             }
             req.body = std::string("{\"contents\":") + JsonStringArray(sources) +
-                       ",\"sourceLanguageCode\":\"ja\",\"targetLanguageCode\":\"zh-CN\",\"mimeType\":\"text/plain\"}";
+                       ",\"sourceLanguageCode\":\"ja\",\"targetLanguageCode\":\"" +
+                       std::string(GoogleTarget(cfg.targetLanguage)) + "\",\"mimeType\":\"text/plain\"}";
             return req;
         }
         req.url = "https://translation.googleapis.com/language/translate/v2";
@@ -231,7 +288,8 @@ HttpRequest BuildTranslateRequest(const BackendConfig& cfg,
         req.headers.push_back({"Content-Type", "application/json; charset=UTF-8"});
         if (!cfg.accessToken.empty()) req.headers.push_back({"Authorization", "Bearer " + cfg.accessToken});
         req.body = std::string("{\"q\":") + JsonStringArray(sources) +
-                   ",\"source\":\"ja\",\"target\":\"zh-CN\",\"format\":\"text\"}";
+                   ",\"source\":\"ja\",\"target\":\"" + std::string(GoogleTarget(cfg.targetLanguage)) +
+                   "\",\"format\":\"text\"}";
         return req;
     }
 
@@ -240,7 +298,7 @@ HttpRequest BuildTranslateRequest(const BackendConfig& cfg,
         req.headers.push_back({"Content-Type", "application/json; charset=UTF-8"});
         req.headers.push_back({"Authorization", "DeepL-Auth-Key " + cfg.apiKey});
         req.body = std::string("{\"text\":") + JsonStringArray(sources) +
-                   ",\"source_lang\":\"JA\",\"target_lang\":\"ZH-HANS\"";
+                   ",\"source_lang\":\"JA\",\"target_lang\":\"" + std::string(DeepLTarget(cfg.targetLanguage)) + "\"";
         if (!context.empty()) {
             req.body += ",\"context\":\"";
             req.body += JsonEscape(context);
@@ -252,7 +310,7 @@ HttpRequest BuildTranslateRequest(const BackendConfig& cfg,
 
     if (cfg.kind == BackendKind::Azure) {
         std::string base = cfg.baseUrl.empty() ? "https://api.cognitive.microsofttranslator.com" : TrimSlash(cfg.baseUrl);
-        req.url = base + "/translate?api-version=3.0&from=ja&to=zh-Hans";
+        req.url = base + "/translate?api-version=3.0&from=ja&to=" + HansTarget(cfg.targetLanguage);
         req.headers.push_back({"Content-Type", "application/json; charset=UTF-8"});
         req.headers.push_back({"Ocp-Apim-Subscription-Key", cfg.apiKey});
         if (!cfg.region.empty()) req.headers.push_back({"Ocp-Apim-Subscription-Region", cfg.region});
@@ -281,9 +339,11 @@ HttpRequest BuildTranslateRequest(const BackendConfig& cfg,
     req.headers.push_back({"Content-Type", "application/json; charset=UTF-8"});
     if (!cfg.apiKey.empty()) req.headers.push_back({"Authorization", "Bearer " + cfg.apiKey});
 
-    std::string prompt = BuildSubtitlePrompt(sources, context);
+    std::string prompt = BuildSubtitlePrompt(sources, context, cfg.targetLanguage);
     req.body = "{\"model\":\"" + JsonEscape(model) + "\",\"temperature\":0.2,\"max_tokens\":512,\"messages\":[";
-    req.body += "{\"role\":\"system\",\"content\":\"你是电视字幕翻译器，只输出简体中文译文。\"},";
+    req.body += "{\"role\":\"system\",\"content\":\"You are a TV caption translator. Output only the ";
+    req.body += TargetLanguageName(cfg.targetLanguage);
+    req.body += " translation.\"},";
     req.body += "{\"role\":\"user\",\"content\":\"" + JsonEscape(prompt) + "\"}]";
     if (cfg.kind == BackendKind::DeepSeek || ContainsI(base, "deepseek.com")) {
         req.body += ",\"thinking\":{\"type\":\"disabled\"}";
@@ -295,10 +355,11 @@ HttpRequest BuildTranslateRequest(const BackendConfig& cfg,
     return req;
 }
 
-HttpRequest BuildGoogleDictRequest(std::string_view source) {
+HttpRequest BuildGoogleDictRequest(std::string_view source, std::string_view targetLanguage) {
     HttpRequest req;
     req.method = "GET";
-    req.url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=ja&tl=zh-CN&q=" + UrlEncode(source);
+    req.url = std::string("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=ja&tl=") +
+              GoogleTarget(targetLanguage) + "&q=" + UrlEncode(source);
     req.headers.push_back({"User-Agent", "TVCaptionZh/1.0"});
     return req;
 }

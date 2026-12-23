@@ -50,6 +50,7 @@ jobs:
           msbuild plugins\TVCaptionMod2\Caption_src\CaptionLib.vcxproj /m /p:Configuration=Release /p:Platform=x64
           msbuild plugins\TVCaptionMod2\src\TVCaption2.vcxproj /m /p:Configuration=Release /p:Platform=x64
           msbuild plugins\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2.vcxproj /m /p:Configuration=Release /p:Platform=x64
+          msbuild plugins\TVCaptionZh\TVCaptionZh.vcxproj /m /p:Configuration=Release /p:Platform=x64
 
       - name: Package
         shell: pwsh
@@ -62,14 +63,28 @@ jobs:
           Copy-Item plugins\TvtPlay\src\x64\Release\TvtPlay.tvtp "$out\Plugins"
           Copy-Item plugins\TVCaptionMod2\src\x64\Release\TVCaptionMod2.tvtp "$out\Plugins"
           Copy-Item plugins\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2\x64\Release\TVTDataBroadcastingWV2.tvtp "$out\Plugins"
+          Copy-Item plugins\TVCaptionZh\build\x64\Release\TVCaptionZh.tvtp "$out\Plugins"
+          Copy-Item plugins\TVCaptionZh\TVCaptionZh.ini "$out\Plugins"
           Copy-Item LICENSE, README.md, README.zh-CN.md, README.ja.md, README.en.md $out
           Copy-Item Codecs "$out\Codecs" -Recurse
           Copy-Item install_codecs.cmd, uninstall_codecs.cmd, install_codecs.ps1, uninstall_codecs.ps1 $out
           Compress-Archive -Path "$out\*" -DestinationPath dist\TVTest-Multilang-x64.zip -Force
+          $hash = (Get-FileHash dist\TVTest-Multilang-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $notes = @(
+            "TVTest-Multilang 0.10.0-ml.2",
+            "",
+            "- Bundle LAV Filters 0.83 and MPC Video Renderer 0.11.1.2636.",
+            "- Include TVCaptionZh. The plugin shows only the translation and asks for a target language on first enable.",
+            "- A CAS processor plugin is not included. Obtain CasProcessor, TvCas, or a DTV-Builds package separately, and follow local law.",
+            "",
+            "SHA-256 of TVTest-Multilang-x64.zip: $hash"
+          )
+          Set-Content -Encoding utf8 dist\release-notes.md -Value $notes
+          Write-Host "SHA256 $hash"
 
       - name: Attach zip to release
         uses: softprops/action-gh-release@v2
         with:
           files: dist\TVTest-Multilang-x64.zip
-          generate_release_notes: true
+          body_path: dist\release-notes.md
           fail_on_unmatched_files: true

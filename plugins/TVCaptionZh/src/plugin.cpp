@@ -1,3 +1,4 @@
+#include "PluginLang.h"
 #include "caption_cleanup.h"
 #include "caption_extract.h"
 #include "caption_gate.h"
@@ -99,6 +100,14 @@ public:
         iniPath_ = ModuleBase() + L".ini";
         cachePath_ = ModuleBase() + L".cache";
         tvc::LoadPluginConfig(iniPath_, cfg_);
+        if (cfg_.targetLanguage.empty()) {
+            HWND owner = g_app ? g_app->GetAppWindow() : nullptr;
+            if (!tvc::ShowLanguageChooser(owner, g_inst, iniPath_)) {
+                Log(PluginTranslate(L"TVCaptionZh: 翻訳言語が選ばれていないため、翻訳は待機します。"));
+                return true;
+            }
+            tvc::LoadPluginConfig(iniPath_, cfg_);
+        }
         if (!cfg_.enabled) {
             Log(L"TVCaptionZh: 配置中 Enable=0，未开始显示字幕。可在插件设置里重新打开。");
             return true;
@@ -355,7 +364,7 @@ private:
                 ready = gate_.TakeFinal(tvc::NowMs(), finalText);
             }
             if (ready) Debug("translate queue dequeue text=" + finalText);
-            if (ready && cfg_.translate && !tvc::CaptionTextIsSkippable(finalText)) {
+            if (ready && cfg_.translate && !cfg_.targetLanguage.empty() && !tvc::CaptionTextIsSkippable(finalText)) {
                 uint64_t gen = 0;
                 std::string ctx;
                 {
@@ -458,8 +467,7 @@ private:
                 generation_++;
                 Debug("caption timeout");
             }
-            bool immediate = cfg_.displayMode != "chinese";
-            bool due = immediate || pendingJa_.empty() ||
+            bool due = pendingJa_.empty() ||
                        (now - pendingTick_ >= static_cast<ULONGLONG>(cfg_.delayMs));
             if (!pendingJa_.empty() && due) {
                 if (japanese_ != pendingJa_) {
@@ -468,12 +476,11 @@ private:
                     generation_++;
                 }
             }
-            ja = tvc::JoinOneLine(japanese_);
+            ja.clear();
             zh = tvc::JoinOneLine(chinese_);
             layout = layout_;
-            if (cfg_.displayMode == "chinese") ja.clear();
-            if (cfg_.displayMode == "japanese" || !cfg_.translate) zh.clear();
-            if (cfg_.displayMode == "chinese" && !due) zh.clear();
+            if (!cfg_.translate) zh.clear();
+            if (!due) zh.clear();
         }
         auto st = translator_.Status();
         if (cfg_.showStatus) {
@@ -563,7 +570,7 @@ private:
             place.marginBottom = metrics.marginBottom;
             place.offsetX = cfg_.offsetX;
             place.offsetY = cfg_.offsetY;
-            bool avoid = cfg_.followCaption && cfg_.avoidJapanese && cfg_.displayMode == "chinese" && Mod2Drawing();
+            bool avoid = cfg_.followCaption && cfg_.avoidJapanese && Mod2Drawing();
             place.avoidJapanese = avoid;
             if (avoid) {
                 jaVideo = tvc::MapStatementToVideo(layout, areaW, areaH, ReadMod2View());
@@ -621,7 +628,7 @@ private:
                     place.marginBottom = overlayMetrics.marginBottom;
                     place.offsetX = cfg_.offsetX;
                     place.offsetY = cfg_.offsetY;
-                    bool avoid = cfg_.followCaption && cfg_.avoidJapanese && cfg_.displayMode == "chinese" && Mod2Drawing();
+                    bool avoid = cfg_.followCaption && cfg_.avoidJapanese && Mod2Drawing();
                     place.avoidJapanese = avoid;
                     if (avoid) place.japanese = tvc::MapStatementToVideo(layout, videoW, videoH, ReadMod2View());
                     tvc::PlaceResult placed = tvc::PlaceCaption(place);
@@ -983,9 +990,9 @@ extern "C" TVTEST_EXPORT(DWORD) TVTGetVersion() {
 extern "C" TVTEST_EXPORT(BOOL) TVTGetPluginInfo(TVTest::PluginInfo* info) {
     info->Type = TVTest::PLUGIN_TYPE_NORMAL;
     info->Flags = TVTest::PLUGIN_FLAG_HASSETTINGS;
-    info->pszPluginName = L"TVCaptionZh";
+    info->pszPluginName = PluginTranslate(L"TVCaptionZh（字幕翻訳）");
     info->pszCopyright = L"TVCaptionZh; caption decoding uses libaribcaption (MIT)";
-    info->pszDescription = L"在 TVCaptionMod2 日文字幕旁显示简体中文翻译";
+    info->pszDescription = PluginTranslate(L"日本語字幕を選んだ言語に翻訳して表示します");
     return TRUE;
 }
 
@@ -995,8 +1002,8 @@ extern "C" TVTEST_EXPORT(BOOL) TVTInitialize(TVTest::PluginParam* param) {
     command.Size = sizeof(command);
     command.ID = kCmdSettings;
     command.pszText = L"Settings";
-    command.pszName = L"设置";
-    command.pszDescription = L"打开 TVCaptionZh 设置";
+    command.pszName = PluginTranslate(L"設定");
+    command.pszDescription = PluginTranslate(L"TVCaptionZh の設定を開く");
     g_app->RegisterPluginCommand(&command);
     g_app->SetEventCallback([](UINT event, LPARAM l1, LPARAM, void*) -> LRESULT {
         switch (event) {
@@ -1028,6 +1035,18 @@ extern "C" TVTEST_EXPORT(BOOL) TVTInitialize(TVTest::PluginParam* param) {
         return 0;
     }, nullptr);
     return TRUE;
+}
+
+extern "C" TVTEST_EXPORT(BOOL) TVCaptionZhShowSettings(HWND owner) {
+    if (!g_inst) return FALSE;
+    std::wstring ini = ModuleBase() + L".ini";
+    return tvc::ShowSettingsDialog(owner, g_inst, ini, nullptr, nullptr) ? TRUE : FALSE;
+}
+
+extern "C" TVTEST_EXPORT(BOOL) TVCaptionZhShowLanguageChooser(HWND owner) {
+    if (!g_inst) return FALSE;
+    std::wstring ini = ModuleBase() + L".ini";
+    return tvc::ShowLanguageChooser(owner, g_inst, ini) ? TRUE : FALSE;
 }
 
 extern "C" TVTEST_EXPORT(BOOL) TVTFinalize() {

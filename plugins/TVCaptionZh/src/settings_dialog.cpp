@@ -4,6 +4,7 @@
 #include "resource.h"
 #include "translate_api.h"
 #include "utf8.h"
+#include "PluginLang.h"
 
 #include <commctrl.h>
 #include <commdlg.h>
@@ -15,23 +16,22 @@
 namespace tvc {
 namespace {
 
-constexpr int kTabCount = 5;
+constexpr int kTabCount = 4;
 
 int TabForControl(int id) {
-    if (id == IDC_TAB || id == IDC_APPLY || id == IDC_DEFAULTS || id == IDC_STATUS || id == IDOK || id == IDCANCEL) return -1;
-    if (id >= IDC_ENABLE && id <= IDC_SCALEBASE) return 0;
-    if (id >= IDC_LBL_GENERAL && id < IDC_LBL_DISPLAY) return 0;
-    if (id == IDC_SPIN_SCALEBASE) return 0;
-    if (id >= IDC_FONTNAME && id <= IDC_CAPTIONTIMEOUT) return 1;
-    if (id >= IDC_LBL_DISPLAY && id < IDC_LBL_TRANSLATE) return 1;
-    if (id >= IDC_SPIN_FONTSIZE && id <= IDC_SPIN_CAPTIONTIMEOUT) return 1;
-    if (id >= IDC_ORDERMODE && id <= IDC_STRIPRUBY) return 2;
-    if (id >= IDC_LBL_TRANSLATE && id < IDC_LBL_KEYS) return 2;
-    if (id >= IDC_SPIN_COOLDOWN && id <= IDC_SPIN_CACHESIZE) return 2;
-    if (id >= IDC_DEEPLKEY && id <= IDC_OABASE) return 3;
-    if (id >= IDC_LBL_KEYS && id < IDC_LBL_ADVANCED) return 3;
-    if (id >= IDC_DEBUGLOG && id <= IDC_OPENINI) return 4;
-    if (id >= IDC_LBL_ADVANCED && id < IDC_LBL_ADVANCED + 8) return 4;
+    if (id == IDC_TAB || id == IDC_APPLY || id == IDC_DEFAULTS || id == IDC_STATUS || id == IDOK || id == IDCANCEL
+        || id == IDC_PREVIEW || id == IDC_LBL_PREVIEW) return -1;
+    if (id == IDC_ENABLE || id == IDC_TRANSLATE || id == IDC_SHOWSTATUS || id == IDC_TARGETLANG
+        || id == IDC_FOLLOW || id == IDC_AVOID || id == IDC_PREFER || id == IDC_AUTOSCALE
+        || id == IDC_SCALEBASE || id == IDC_SPIN_SCALEBASE
+        || (id >= IDC_LBL_GENERAL && id < IDC_LBL_DISPLAY)) return 0;
+    if ((id >= IDC_ORDERMODE && id <= IDC_STRIPRUBY) || (id >= IDC_LBL_TRANSLATE && id < IDC_LBL_KEYS)
+        || (id >= IDC_SPIN_COOLDOWN && id <= IDC_SPIN_CACHESIZE)) return 1;
+    if ((id >= IDC_FONTNAME && id <= IDC_CAPTIONTIMEOUT) || (id >= IDC_LBL_DISPLAY && id < IDC_LBL_TRANSLATE)
+        || (id >= IDC_SPIN_FONTSIZE && id <= IDC_SPIN_CAPTIONTIMEOUT)) return 2;
+    if ((id >= IDC_DEEPLKEY && id <= IDC_OABASE) || (id >= IDC_LBL_KEYS && id < IDC_LBL_ADVANCED)
+        || id == IDC_DEBUGLOG || id == IDC_OPENLOG || id == IDC_OPENINI
+        || (id >= IDC_LBL_ADVANCED && id < IDC_LBL_ADVANCED + 8)) return 3;
     return -1;
 }
 
@@ -48,6 +48,8 @@ struct Dlg {
     void (*onApplied)(void*) = nullptr;
     void* ctx = nullptr;
     HFONT font = nullptr;
+    HWND tooltip = nullptr;
+    std::vector<RECT> baseRects;
     HBRUSH textBrush = nullptr;
     HBRUSH backBrush = nullptr;
     UINT dpi = 96;
@@ -82,14 +84,20 @@ UINT QueryDpi(HWND hwnd) {
 
 HFONT MakeUiFont(UINT dpi) {
     int height = -MulDiv(9, static_cast<int>(dpi), 72);
+    const wchar_t* face = L"Yu Gothic UI";
+    switch (GetPluginUILanguage()) {
+    case PluginUILanguage::ChineseSimplified:
+        face = L"Microsoft YaHei UI";
+        break;
+    case PluginUILanguage::English:
+        face = L"Segoe UI";
+        break;
+    default:
+        break;
+    }
     HFONT font = CreateFontW(height, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
                              OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
-                             DEFAULT_PITCH | FF_DONTCARE, L"Microsoft YaHei UI");
-    if (!font) {
-        font = CreateFontW(height, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
-                           OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
-                           DEFAULT_PITCH | FF_DONTCARE, L"Microsoft YaHei");
-    }
+                             DEFAULT_PITCH | FF_DONTCARE, face);
     if (!font) {
         font = CreateFontW(height, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
                            OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
@@ -151,17 +159,17 @@ int ComboIndex(HWND combo) { return static_cast<int>(SendMessageW(combo, CB_GETC
 
 const wchar_t* BackendLabel(BackendKind kind) {
     switch (kind) {
-    case BackendKind::DeepL: return L"DeepL 官方接口";
+    case BackendKind::DeepL: return PluginTranslate(L"DeepL 公式 API");
     case BackendKind::Azure: return L"Azure Translator";
     case BackendKind::GoogleCloud: return L"Google Cloud Translation";
     case BackendKind::Gemini: return L"Google Gemini";
     case BackendKind::DeepSeek: return L"DeepSeek";
-    case BackendKind::OpenAI: return L"OpenAI 兼容接口";
-    case BackendKind::Edge: return L"Edge 翻译（免密钥）";
-    case BackendKind::GoogleWeb: return L"Google 网页翻译（免密钥）";
-    case BackendKind::DeepLWeb: return L"DeepL 网页翻译（免密钥）";
+    case BackendKind::OpenAI: return PluginTranslate(L"OpenAI 互換 API");
+    case BackendKind::Edge: return PluginTranslate(L"Edge 翻訳（キー不要）");
+    case BackendKind::GoogleWeb: return PluginTranslate(L"Google ウェブ翻訳（キー不要）");
+    case BackendKind::DeepLWeb: return PluginTranslate(L"DeepL ウェブ翻訳（キー不要）");
     }
-    return L"Edge 翻译（免密钥）";
+    return PluginTranslate(L"Edge 翻訳（キー不要）");
 }
 
 std::vector<BackendKind> AutoOrder() {
@@ -240,10 +248,12 @@ void FillControls(Dlg* d, const PluginConfig& cfg) {
     SetCheck(d, IDC_ENABLE, cfg.enabled);
     SetCheck(d, IDC_TRANSLATE, cfg.translate);
     SetCheck(d, IDC_SHOWSTATUS, cfg.showStatus);
-    int mode = 0;
-    if (cfg.displayMode == "both") mode = 1;
-    else if (cfg.displayMode == "japanese") mode = 2;
-    ComboSel(GetDlgItem(d->hwnd, IDC_DISPLAYMODE), mode);
+    int target = -1;
+    if (cfg.targetLanguage == "zh-CN") target = 0;
+    else if (cfg.targetLanguage == "zh-TW") target = 1;
+    else if (cfg.targetLanguage == "en") target = 2;
+    else if (cfg.targetLanguage == "ko") target = 3;
+    ComboSel(GetDlgItem(d->hwnd, IDC_TARGETLANG), target);
     SetCheck(d, IDC_FOLLOW, cfg.followCaption);
     SetCheck(d, IDC_AVOID, cfg.avoidJapanese);
     ComboSel(GetDlgItem(d->hwnd, IDC_PREFER), cfg.preferPosition == "above" ? 1 : 0);
@@ -311,8 +321,13 @@ bool ReadControls(Dlg* d, PluginConfig& cfg) {
     cfg.enabled = GetCheck(d, IDC_ENABLE);
     cfg.translate = GetCheck(d, IDC_TRANSLATE);
     cfg.showStatus = GetCheck(d, IDC_SHOWSTATUS);
-    int mode = ComboIndex(GetDlgItem(d->hwnd, IDC_DISPLAYMODE));
-    cfg.displayMode = mode == 1 ? "both" : mode == 2 ? "japanese" : "chinese";
+    cfg.displayMode = "chinese";
+    const int target = ComboIndex(GetDlgItem(d->hwnd, IDC_TARGETLANG));
+    if (target == 0) cfg.targetLanguage = "zh-CN";
+    else if (target == 1) cfg.targetLanguage = "zh-TW";
+    else if (target == 2) cfg.targetLanguage = "en";
+    else if (target == 3) cfg.targetLanguage = "ko";
+    else cfg.targetLanguage.clear();
     cfg.followCaption = GetCheck(d, IDC_FOLLOW);
     cfg.avoidJapanese = GetCheck(d, IDC_AVOID);
     cfg.preferPosition = ComboIndex(GetDlgItem(d->hwnd, IDC_PREFER)) == 1 ? "above" : "below";
@@ -383,12 +398,12 @@ bool SaveFromDialog(Dlg* d) {
     PluginConfig cfg;
     ReadControls(d, cfg);
     if (!SavePluginConfig(d->iniPath, cfg)) {
-        MessageBoxW(d->hwnd, L"无法写入 TVCaptionZh.ini。", L"TVCaptionZh", MB_OK | MB_ICONERROR);
+        MessageBoxW(d->hwnd, PluginTranslate(L"TVCaptionZh.ini に書き込めません。"), L"TVCaptionZh", MB_OK | MB_ICONERROR);
         return false;
     }
     d->cfg = cfg;
     d->saved = true;
-    SetText(GetDlgItem(d->hwnd, IDC_STATUS), L"已保存，设置已生效。");
+    SetText(GetDlgItem(d->hwnd, IDC_STATUS), PluginTranslate(L"保存しました。設定は反映済みです。"));
     if (d->onApplied) d->onApplied(d->ctx);
     return true;
 }
@@ -396,7 +411,7 @@ bool SaveFromDialog(Dlg* d) {
 void PickFont(Dlg* d) {
     LOGFONTW lf{};
     lf.lfHeight = -MulDiv(12, static_cast<int>(d->dpi), 72);
-    wcsncpy(lf.lfFaceName, d->fontName.c_str(), LF_FACESIZE - 1);
+    wcsncpy_s(lf.lfFaceName, d->fontName.c_str(), _TRUNCATE);
     CHOOSEFONTW cf{};
     cf.lStructSize = sizeof(cf);
     cf.hwndOwner = d->hwnd;
@@ -453,7 +468,7 @@ void SetSpinRange(Dlg* d, int spinId, int minv, int maxv) {
 
 void InitResourceDialog(Dlg* d) {
     HWND tab = GetDlgItem(d->hwnd, IDC_TAB);
-    const wchar_t* titles[kTabCount] = {L"常规", L"显示", L"翻译", L"密钥", L"高级"};
+    const wchar_t* titles[kTabCount] = {L"一般", L"翻訳", L"表示", L"詳細"};
     for (int i = 0; i < kTabCount; ++i) {
         TCITEMW item{};
         item.mask = TCIF_TEXT;
@@ -462,20 +477,21 @@ void InitResourceDialog(Dlg* d) {
     }
     EnumChildWindows(d->hwnd, BindChild, reinterpret_cast<LPARAM>(d));
 
-    HWND mode = GetDlgItem(d->hwnd, IDC_DISPLAYMODE);
-    ComboAdd(mode, L"只显示中文，日文由 TVCaptionMod2 显示");
-    ComboAdd(mode, L"同时显示日文和中文（请关闭 TVCaptionMod2）");
-    ComboAdd(mode, L"只显示日文");
+    HWND target = GetDlgItem(d->hwnd, IDC_TARGETLANG);
+    ComboAdd(target, L"簡体字中国語");
+    ComboAdd(target, L"繁体字中国語");
+    ComboAdd(target, L"英語");
+    ComboAdd(target, L"韓国語");
     HWND prefer = GetDlgItem(d->hwnd, IDC_PREFER);
-    ComboAdd(prefer, L"优先放在日文下方");
-    ComboAdd(prefer, L"优先放在日文上方");
+    ComboAdd(prefer, L"日本語の下を優先する");
+    ComboAdd(prefer, L"日本語の上を優先する");
     HWND orderMode = GetDlgItem(d->hwnd, IDC_ORDERMODE);
-    ComboAdd(orderMode, L"自动：有密钥的官方接口优先");
-    ComboAdd(orderMode, L"手动指定顺序");
+    ComboAdd(orderMode, L"自動: キーがある公式 API を優先する");
+    ComboAdd(orderMode, L"順序を手動で指定する");
     HWND deepl = GetDlgItem(d->hwnd, IDC_DEEPLENDPOINT);
-    ComboAdd(deepl, L"自动");
-    ComboAdd(deepl, L"免费");
-    ComboAdd(deepl, L"专业");
+    ComboAdd(deepl, L"自動");
+    ComboAdd(deepl, L"無料");
+    ComboAdd(deepl, L"プロ");
     HWND gc = GetDlgItem(d->hwnd, IDC_GCMODE);
     ComboAdd(gc, L"v2");
     ComboAdd(gc, L"v3");
@@ -527,6 +543,19 @@ INT_PTR CALLBACK DlgProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         LoadPluginConfig(d->iniPath, loaded, false);
         FillControls(d, loaded);
         ShowTab(d, 0);
+        PluginTranslateDialog(hwnd);
+        HWND tab = GetDlgItem(hwnd, IDC_TAB);
+        for (int i = 0; i < kTabCount; ++i) {
+            wchar_t title[64] = {};
+            TCITEMW item{};
+            item.mask = TCIF_TEXT;
+            item.pszText = title;
+            item.cchTextMax = 64;
+            if (SendMessageW(tab, TCM_GETITEMW, i, reinterpret_cast<LPARAM>(&item))) {
+                item.pszText = const_cast<wchar_t*>(PluginTranslate(title));
+                SendMessageW(tab, TCM_SETITEMW, i, reinterpret_cast<LPARAM>(&item));
+            }
+        }
         bool topmost = false;
         if (d->owner && (GetWindowLongPtrW(d->owner, GWL_EXSTYLE) & WS_EX_TOPMOST)) topmost = true;
         HWND fg = GetForegroundWindow();
@@ -540,6 +569,42 @@ INT_PTR CALLBACK DlgProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             int sel = static_cast<int>(SendMessageW(hdr->hwndFrom, TCM_GETCURSEL, 0, 0));
             ShowTab(d, sel < 0 ? 0 : sel);
         }
+        return TRUE;
+    }
+    case WM_DRAWITEM: {
+        auto* draw = reinterpret_cast<DRAWITEMSTRUCT*>(lParam);
+        if (!draw || draw->CtlID != IDC_PREVIEW) return FALSE;
+        PluginConfig preview;
+        ReadControls(d, preview);
+        FillRect(draw->hDC, &draw->rcItem, reinterpret_cast<HBRUSH>(GetStockObject(DKGRAY_BRUSH)));
+        const wchar_t* sample = L"今天天气很好。";
+        if (preview.targetLanguage == "zh-TW") sample = L"今天天氣很好。";
+        else if (preview.targetLanguage == "en") sample = L"The weather is fine today.";
+        else if (preview.targetLanguage == "ko") sample = L"오늘 날씨가 좋습니다.";
+        else if (preview.targetLanguage.empty()) sample = L"翻訳先の言語を選んでください。";
+        HFONT font = CreateFontW(-MulDiv(preview.fontSize > 0 ? preview.fontSize : 22, static_cast<int>(d->dpi), 72),
+                                 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
+                                 OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
+                                 DEFAULT_PITCH | FF_DONTCARE,
+                                 preview.fontName.empty() ? L"Yu Gothic UI" : preview.fontName.c_str());
+        HGDIOBJ old = SelectObject(draw->hDC, font);
+        SetBkMode(draw->hDC, TRANSPARENT);
+        RECT text = draw->rcItem;
+        InflateRect(&text, -preview.boxPadding - 8, -preview.boxPadding - 8);
+        const int outline = preview.outline;
+        SetTextColor(draw->hDC, RGB(0, 0, 0));
+        for (int dx = -outline; dx <= outline; ++dx) {
+            for (int dy = -outline; dy <= outline; ++dy) {
+                if (dx == 0 && dy == 0) continue;
+                RECT shifted = text;
+                OffsetRect(&shifted, dx, dy);
+                DrawTextW(draw->hDC, sample, -1, &shifted, DT_CENTER | DT_VCENTER | DT_WORDBREAK | DT_NOPREFIX);
+            }
+        }
+        SetTextColor(draw->hDC, RGB((preview.textColor >> 16) & 255, (preview.textColor >> 8) & 255, preview.textColor & 255));
+        DrawTextW(draw->hDC, sample, -1, &text, DT_CENTER | DT_VCENTER | DT_WORDBREAK | DT_NOPREFIX);
+        SelectObject(draw->hDC, old);
+        DeleteObject(font);
         return TRUE;
     }
     case WM_HSCROLL: {
@@ -583,7 +648,7 @@ INT_PTR CALLBACK DlgProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             PluginConfig defaults;
             ClampPluginConfig(defaults);
             FillControls(d, defaults);
-            SetText(GetDlgItem(hwnd, IDC_STATUS), L"已填入默认值，尚未保存。");
+            SetText(GetDlgItem(hwnd, IDC_STATUS), PluginTranslate(L"既定値を入れました。まだ保存していません。"));
             return TRUE;
         }
         if (id == IDC_APPLY) {
@@ -620,6 +685,70 @@ INT_PTR CALLBACK DlgProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
 }  // namespace
 
+struct Chooser {
+    HWND hwnd = nullptr;
+    HINSTANCE inst = nullptr;
+    std::wstring iniPath;
+    HFONT font = nullptr;
+    std::string choice;
+};
+
+INT_PTR CALLBACK ChooserProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+    Chooser* c = reinterpret_cast<Chooser*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
+    if (msg == WM_INITDIALOG) {
+        c = reinterpret_cast<Chooser*>(lParam);
+        c->hwnd = hwnd;
+        SetWindowLongPtrW(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(c));
+        UINT dpi = QueryDpi(hwnd);
+        c->font = MakeUiFont(dpi);
+        EnumChildWindows(hwnd, [](HWND child, LPARAM font) -> BOOL {
+            SendMessageW(child, WM_SETFONT, font, TRUE);
+            return TRUE;
+        }, reinterpret_cast<LPARAM>(c->font));
+        SendMessageW(hwnd, WM_SETFONT, reinterpret_cast<WPARAM>(c->font), TRUE);
+        PluginTranslateDialog(hwnd);
+        CheckRadioButton(hwnd, IDC_LANG_ZHCN, IDC_LANG_KO, IDC_LANG_ZHCN);
+        return TRUE;
+    }
+    if (!c) return FALSE;
+    if (msg == WM_COMMAND) {
+        const int id = LOWORD(wParam);
+        if (id == IDOK) {
+            if (IsDlgButtonChecked(hwnd, IDC_LANG_ZHTW) == BST_CHECKED) c->choice = "zh-TW";
+            else if (IsDlgButtonChecked(hwnd, IDC_LANG_EN) == BST_CHECKED) c->choice = "en";
+            else if (IsDlgButtonChecked(hwnd, IDC_LANG_KO) == BST_CHECKED) c->choice = "ko";
+            else c->choice = "zh-CN";
+            EndDialog(hwnd, IDOK);
+            return TRUE;
+        }
+        if (id == IDCANCEL) {
+            EndDialog(hwnd, IDCANCEL);
+            return TRUE;
+        }
+    }
+    if (msg == WM_DESTROY && c->font) {
+        DeleteObject(c->font);
+        c->font = nullptr;
+    }
+    return FALSE;
+}
+
+bool ShowLanguageChooser(HWND owner, HINSTANCE inst, const std::wstring& iniPath) {
+    DPI_AWARENESS_CONTEXT previous = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    Chooser chooser;
+    chooser.inst = inst;
+    chooser.iniPath = iniPath;
+    const INT_PTR result = DialogBoxParamW(inst, MAKEINTRESOURCEW(IDD_LANGCHOOSER), owner, ChooserProc,
+                                           reinterpret_cast<LPARAM>(&chooser));
+    if (previous) SetThreadDpiAwarenessContext(previous);
+    if (result != IDOK || chooser.choice.empty()) return false;
+
+    PluginConfig cfg;
+    LoadPluginConfig(iniPath, cfg, false);
+    cfg.targetLanguage = chooser.choice;
+    return SavePluginConfig(iniPath, cfg);
+}
+
 bool ShowSettingsDialog(HWND owner, HINSTANCE inst, const std::wstring& iniPath,
                         void (*onApplied)(void*), void* ctx) {
     INITCOMMONCONTROLSEX icc{};
@@ -635,8 +764,10 @@ bool ShowSettingsDialog(HWND owner, HINSTANCE inst, const std::wstring& iniPath,
     dlg.ctx = ctx;
     EnsureDefaultIni(iniPath);
 
+    DPI_AWARENESS_CONTEXT previous = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     INT_PTR result = DialogBoxParamW(inst, MAKEINTRESOURCEW(IDD_SETTINGS), owner, DlgProc,
                                      reinterpret_cast<LPARAM>(&dlg));
+    if (previous) SetThreadDpiAwarenessContext(previous);
     if (result == -1) return false;
     if (g_dlg == &dlg) g_dlg = nullptr;
     return dlg.saved;

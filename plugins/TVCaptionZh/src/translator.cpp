@@ -88,7 +88,7 @@ bool Translator::TryBackend(BackendKind kind, const std::string& source, const s
 
     TranslateResult parsed = ParseTranslateResponse(kind, resp.status, resp.body, 1);
     if (!parsed.ok && kind == BackendKind::GoogleWeb) {
-        HttpResponse alt = HttpExecute(BuildGoogleDictRequest(source), cfg_.timeoutMs);
+        HttpResponse alt = HttpExecute(BuildGoogleDictRequest(source, cfg_.targetLanguage), cfg_.timeoutMs);
         Log(std::string("http googleweb-dict status=") + std::to_string(alt.status) +
             " error=" + (alt.error.empty() ? "-" : alt.error));
         std::string text;
@@ -113,7 +113,7 @@ bool Translator::TryBackend(BackendKind kind, const std::string& source, const s
 bool Translator::Translate(const std::string& source, const std::string& context, std::string& out) {
     out.clear();
     if (cache_) {
-        std::string key = TranslateCache::MakeKey("any", source);
+        std::string key = TranslateCache::MakeKey("any", cfg_.targetLanguage + "\n" + source);
         if (cache_->Get(key, out)) {
             {
                 std::lock_guard<std::mutex> lock(mu_);
@@ -144,7 +144,7 @@ bool Translator::Translate(const std::string& source, const std::string& context
             int retryAfter = 0;
             Log(std::string("backend attempt ") + BackendName(kind));
             if (TryBackend(kind, source, context, text, error, fail, retryAfter)) {
-                if (cache_) cache_->Put(TranslateCache::MakeKey("any", source), text);
+                if (cache_) cache_->Put(TranslateCache::MakeKey("any", cfg_.targetLanguage + "\n" + source), text);
                 std::lock_guard<std::mutex> lock(mu_);
                 status_.backend = BackendName(kind);
                 status_.failovers = failovers;
