@@ -405,3 +405,11 @@ TVTestVersionHash.h
 TVTest.chm
 !/src/TVTest_Image/libpng/arm/
 !/src/TVTest_Image/zlib/win32/
+!/src/LibISDB/Thirdparty/fdk-aac/cpp/libFDK/include/x86/
+!/src/LibISDB/Thirdparty/fdk-aac/cpp/libFDK/include/x86/**
+!/src/LibISDB/Thirdparty/fdk-aac/cpp/libFDK/include/arm/
+!/src/LibISDB/Thirdparty/fdk-aac/cpp/libFDK/include/arm/**
+!/src/LibISDB/Thirdparty/fdk-aac/cpp/libFDK/src/arm/
+!/src/LibISDB/Thirdparty/fdk-aac/cpp/libFDK/src/arm/**
+!/src/LibISDB/Thirdparty/fdk-aac/cpp/libAACdec/src/arm/
+!/src/LibISDB/Thirdparty/fdk-aac/cpp/libAACdec/src/arm/**
