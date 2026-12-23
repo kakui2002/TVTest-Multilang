@@ -10,7 +10,19 @@
   description: Translation wording or completeness
 - name: core
   color: 1d76db
-  description: Core playback and application behavior
+  description: TVTest core application
+- name: language-pack
+  color: 006b75
+  description: Language pack or translation resources
+- name: plugins
+  color: c5def5
+  description: Plugins
+- name: installer
+  color: d4c5f9
+  description: Installer, packaging, or build
+- name: other
+  color: cfd3d7
+  description: Does not fit the other component labels
 - name: epg
   color: 5319e7
   description: Program guide and EPG data
@@ -26,3 +38,12 @@
 - name: i18n
   color: 006b75
   description: Language packs and UI language
+- name: "lang:zh-CN"
+  color: b60205
+  description: Simplified Chinese UI
+- name: "lang:en"
+  color: 0052cc
+  description: English UI
+- name: "lang:ja"
+  color: e99695
+  description: Japanese UI

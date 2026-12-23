@@ -1,4 +1,4 @@
-name: Feature request
+name: Feature suggestion
 description: Suggest an improvement
 labels: [enhancement]
 body:
@@ -20,11 +20,12 @@ body:
     attributes:
       label: Component
       options:
-        - core
+        - TVTest core
+        - Language pack / translation
+        - Plugins
+        - Installer / build
+        - Other
         - EPG
         - recording
         - playback
         - captions
-        - plugins
-        - language pack
-        - other
