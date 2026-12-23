@@ -6,6 +6,8 @@ TVTest-Multilang 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开�
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
+安装与使用：[简体中文指南](docs/guide/zh-CN.md) | [English guide](docs/guide/en.md) | [日本語ガイド](docs/guide/ja.md)
+
 ## 和上游的区别
 
 - 日语界面仍内置在 `TVTest.exe` 中，作为缺省和回退语言。

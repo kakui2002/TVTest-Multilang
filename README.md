@@ -6,6 +6,8 @@ TVTest-Multilang is an independent open-source fork of [DBCTRADO/TVTest](https:/
 
 This fork is based on upstream commit `53a17ddecc545a26cf26cf63afe4e0a65d968c6a` (2026-12-05). TVTest was written by DBCTRADO. This repository is not an official upstream release.
 
+Installation and usage: [English guide](docs/guide/en.md) | [简体中文指南](docs/guide/zh-CN.md) | [日本語ガイド](docs/guide/ja.md)
+
 ## Features
 
 - Japanese, Simplified Chinese, and English UI
