@@ -143,9 +143,9 @@ namespace TVTest
 	protected:
 		struct SideBarStyle
 		{
-			Style::Size IconSize{ICON_WIDTH, ICON_HEIGHT};
-			Style::Margins ItemPadding{5};
-			Style::IntValue SeparatorWidth{8};
+			Style::Size IconSize{21, 21};
+			Style::Margins ItemPadding{8};
+			Style::IntValue SeparatorWidth{13};
 
 			void SetStyle(const Style::CStyleManager *pStyleManager);
 			void NormalizeStyle(

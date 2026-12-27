@@ -549,6 +549,7 @@
     <ClCompile Include="ChannelScan.cpp" />
     <ClCompile Include="ColorPalette.cpp" />
     <ClCompile Include="ColorScheme.cpp" />
+    <ClCompile Include="LucideIcons.cpp" />
     <ClCompile Include="Command.cpp" />
     <ClCompile Include="CommandLine.cpp" />
     <ClCompile Include="Controller.cpp" />
@@ -699,6 +700,7 @@
     <ClInclude Include="ChannelScan.h" />
     <ClInclude Include="ColorPalette.h" />
     <ClInclude Include="ColorScheme.h" />
+    <ClInclude Include="LucideIcons.h" />
     <ClInclude Include="Command.h" />
     <ClInclude Include="CommandLine.h" />
     <ClInclude Include="Controller.h" />

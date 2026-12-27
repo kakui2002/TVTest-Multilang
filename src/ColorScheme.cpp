@@ -648,6 +648,7 @@ bool CColorScheme::Load(CSettings &Settings)
 		if (Settings.ReadColor(m_ColorInfoList[i].pszText, &m_ColorList[i]))
 			SetLoadedFlag(i);
 	}
+	const bool fCustomColors = m_LoadedFlags.any();
 
 	for (int i = 0; i < NUM_GRADIENTS; i++) {
 		if (m_GradientInfoList[i].Color1 >= 0
@@ -901,6 +902,9 @@ bool CColorScheme::Load(CSettings &Settings)
 		}
 	}
 
+	if (!fCustomColors)
+		ApplyModernChrome();
+
 	return true;
 }
 
@@ -1034,6 +1038,95 @@ void CColorScheme::SetDefault()
 
 	for (int i = 0; i < NUM_BORDERS; i++)
 		m_BorderList[i] = m_CustomDefaultBorderList[i];
+
+	ApplyModernChrome();
+}
+
+
+void CColorScheme::ApplyModernChrome()
+{
+	const bool fDark = m_BaseScheme != BaseSchemeType::Light;
+	const COLORREF Back = fDark ? HEXRGB(0x1C1C1E) : HEXRGB(0xF5F5F7);
+	const COLORREF Chrome = fDark ? HEXRGB(0x2C2C2E) : HEXRGB(0xFFFFFF);
+	const COLORREF Text = fDark ? HEXRGB(0xF2F2F7) : HEXRGB(0x1D1D1F);
+	const COLORREF Muted = fDark ? HEXRGB(0x8E8E93) : HEXRGB(0x6E6E73);
+	const COLORREF Accent = fDark ? HEXRGB(0x0A84FF) : HEXRGB(0x007AFF);
+	const COLORREF AccentText = HEXRGB(0xFFFFFF);
+	const COLORREF Line = fDark ? HEXRGB(0x3A3A3C) : HEXRGB(0xD2D2D7);
+	const COLORREF Hot = fDark ? HEXRGB(0x3A3A3C) : HEXRGB(0xE8E8ED);
+
+	auto Solid = [this](int Gradient) {
+		m_FillList[Gradient].Type = Theme::FillType::Solid;
+	};
+	auto Pair = [this](int First, COLORREF Color) {
+		m_ColorList[First] = Color;
+		m_ColorList[First + 1] = Color;
+	};
+
+	Pair(COLOR_STATUSBACK1, Chrome);
+	m_ColorList[COLOR_STATUSTEXT] = Text;
+	m_ColorList[COLOR_STATUSITEMBORDER] = Line;
+	Pair(COLOR_STATUSBOTTOMITEMBACK1, Back);
+	m_ColorList[COLOR_STATUSBOTTOMITEMTEXT] = Muted;
+	Pair(COLOR_STATUSHIGHLIGHTBACK1, Accent);
+	m_ColorList[COLOR_STATUSHIGHLIGHTTEXT] = AccentText;
+	m_ColorList[COLOR_STATUSBORDER] = Line;
+	m_ColorList[COLOR_SPLITTER] = Line;
+	m_ColorList[COLOR_WINDOWFRAMEBACK] = Back;
+	m_ColorList[COLOR_PANELBACK] = Back;
+	m_ColorList[COLOR_PANELTEXT] = Text;
+	Pair(COLOR_PANELTABBACK1, Chrome);
+	m_ColorList[COLOR_PANELTABTEXT] = Muted;
+	Pair(COLOR_PANELCURTABBACK1, Accent);
+	m_ColorList[COLOR_PANELCURTABTEXT] = AccentText;
+	Pair(COLOR_PANELTITLEBACK1, Chrome);
+	m_ColorList[COLOR_PANELTITLETEXT] = Text;
+	Pair(COLOR_CONTROLPANELBACK1, Chrome);
+	m_ColorList[COLOR_CONTROLPANELTEXT] = Text;
+	Pair(COLOR_CONTROLPANELHIGHLIGHTBACK1, Hot);
+	m_ColorList[COLOR_CONTROLPANELHIGHLIGHTTEXT] = Text;
+	Pair(COLOR_CONTROLPANELCHECKEDBACK1, Accent);
+	m_ColorList[COLOR_CONTROLPANELCHECKEDTEXT] = AccentText;
+	m_ColorList[COLOR_CONTROLPANELMARGIN] = Chrome;
+	Pair(COLOR_TITLEBARBACK1, Chrome);
+	m_ColorList[COLOR_TITLEBARTEXT] = Text;
+	Pair(COLOR_TITLEBARICONBACK1, Chrome);
+	m_ColorList[COLOR_TITLEBARICON] = Text;
+	Pair(COLOR_TITLEBARHIGHLIGHTBACK1, Hot);
+	m_ColorList[COLOR_TITLEBARHIGHLIGHTICON] = Text;
+	m_ColorList[COLOR_TITLEBARBORDER] = Line;
+	Pair(COLOR_SIDEBARBACK1, Chrome);
+	m_ColorList[COLOR_SIDEBARICON] = Muted;
+	Pair(COLOR_SIDEBARHIGHLIGHTBACK1, Hot);
+	m_ColorList[COLOR_SIDEBARHIGHLIGHTICON] = Text;
+	Pair(COLOR_SIDEBARCHECKBACK1, Accent);
+	m_ColorList[COLOR_SIDEBARCHECKICON] = AccentText;
+	m_ColorList[COLOR_SIDEBARBORDER] = Line;
+	Pair(COLOR_NOTIFICATIONBARBACK1, Chrome);
+	m_ColorList[COLOR_NOTIFICATIONBARTEXT] = Text;
+	m_ColorList[COLOR_CAPTIONPANELBACK] = Back;
+	m_ColorList[COLOR_CAPTIONPANELTEXT] = Text;
+
+	Solid(GRADIENT_STATUSBACK);
+	Solid(GRADIENT_STATUSBOTTOMITEMBACK);
+	Solid(GRADIENT_STATUSHIGHLIGHTBACK);
+	Solid(GRADIENT_PANELTABBACK);
+	Solid(GRADIENT_PANELCURTABBACK);
+	Solid(GRADIENT_PANELTITLEBACK);
+	Solid(GRADIENT_CONTROLPANELBACK);
+	Solid(GRADIENT_CONTROLPANELHIGHLIGHTBACK);
+	Solid(GRADIENT_CONTROLPANELCHECKEDBACK);
+	Solid(GRADIENT_TITLEBARBACK);
+	Solid(GRADIENT_TITLEBARICON);
+	Solid(GRADIENT_TITLEBARHIGHLIGHTBACK);
+	Solid(GRADIENT_SIDEBARBACK);
+	Solid(GRADIENT_SIDEBARHIGHLIGHTBACK);
+	Solid(GRADIENT_SIDEBARCHECKBACK);
+	Solid(GRADIENT_NOTIFICATIONBARBACK);
+
+	m_BorderList[BORDER_STATUS] = Theme::BorderType::None;
+	m_BorderList[BORDER_TITLEBAR] = Theme::BorderType::None;
+	m_BorderList[BORDER_SIDEBAR] = Theme::BorderType::None;
 }
 
 

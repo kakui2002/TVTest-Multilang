@@ -7,8 +7,9 @@ TVTest-Multilang v1.5
 <details>
 <summary>简体中文</summary>
 
+- 主窗口控件使用同一套间距、Segoe UI、平整的深色和浅色主题，以及圆角悬停。
+- 侧栏内置命令改用 Lucide 风格线框图标。
 - 未保存面板宽度时，默认按约 38.2% / 61.8% 分割。视频保持 16:9。
-- 深色模式继续跟随 Windows。附带修改过的 Lucide 图标和 NOTICE。
 - 插件读到的宿主版本为 1.5。插件接口版本仍为 0.0.15。
 
 </details>
@@ -16,8 +17,9 @@ TVTest-Multilang v1.5
 <details>
 <summary>日本語</summary>
 
+- メインウィンドウの操作部で、同じ余白、Segoe UI、平坦なダークとライト、角丸のホバーを使います。
+- サイドバーの組み込みコマンドは Lucide 風の線アイコンです。
 - パネル幅が未保存の場合、既定分割はおよそ 38.2% / 61.8% です。映像は 16:9 のままです。
-- ダークモードは Windows に従います。修正した Lucide アイコンと NOTICE を同梱します。
 - プラグインが読むホストのバージョンは 1.5 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
 
 </details>
@@ -25,8 +27,9 @@ TVTest-Multilang v1.5
 <details>
 <summary>English</summary>
 
+- Main-window chrome shares one spacing scale, Segoe UI, flat dark and light themes, and rounded hover states.
+- Built-in side-bar commands use Lucide-style stroke icons.
 - When no panel width is saved, the default split is about 38.2% / 61.8%. The video stays 16:9.
-- Dark mode still follows Windows. Modified Lucide icons and NOTICE are included.
 - Plugins read host version 1.5. The plugin interface version stays 0.0.15.
 
 </details>

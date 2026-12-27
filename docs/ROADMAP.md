@@ -5,7 +5,7 @@
 
 本路线图说明 TVTest-Multilang 在 v1.2 到 v1.9 以及 v2.0 的计划范围。每个版本仍基于 TVTest 0.10.0（build 261205），并继续修 bug、优化和精简。插件接口版本保持 0.0.15。语言只在首次启动选择和设置的常规页更改。不捆绑 CAS 处理插件，也不捆绑 madVR。
 
-v1.2 已公开发布。v1.3、v1.4、v1.5 先做成 GitHub 草稿，由每周一 10:00 JST 的工作流按版本号从低到高公开发布：v1.3 为 2027-01-04，v1.4 为 2027-01-11，v1.5 为 2027-01-18。开发可以提前进行。v1.6 起改为每月发布。
+v1.2 已公开发布。之后每个周一 10:00 JST 由工作流按版本号从低到高公开发布一个草稿，开发继续提前进行，并始终至少保留两个未发布草稿。计划日期：v1.3 为 2027-01-04，v1.4 为 2027-01-11，v1.5 为 2027-01-18，v1.6 为 2027-01-25，v1.7 为 2027-02-01，v1.8 为 2027-02-08，v1.9 为 2027-02-15，v2.0（libplacebo）为 2027-02-22。
 
 ## v1.2
 
@@ -61,7 +61,7 @@ v1.2 已公开发布。v1.3、v1.4、v1.5 先做成 GitHub 草稿，由每周一
 
 このロードマップは、TVTest-Multilang の v1.2 から v1.9、および v2.0 の予定範囲です。各バージョンは TVTest 0.10.0（build 261205）を基にし、不具合修正、最適化、整理を続けます。プラグインインターフェースのバージョンは 0.0.15 のままです。言語は初回起動時の選択と設定の一般ページだけで変更します。CAS 処理プラグインと madVR は同梱しません。
 
-v1.2 は公開済みです。v1.3、v1.4、v1.5 は先に GitHub の下書きにし、毎週月曜 10:00 JST のワークフローがバージョンの低い順に公開します。v1.3 は 2027-01-04、v1.4 は 2027-01-11、v1.5 は 2027-01-18 です。開発は先行できます。v1.6 からは毎月の公開にします。
+v1.2 は公開済みです。以降は毎週月曜 10:00 JST に、ワークフローがバージョンの低い下書きを一つ公開します。開発は先行し、未公開の下書きを常に二つ以上残します。予定日は、v1.3 が 2027-01-04、v1.4 が 2027-01-11、v1.5 が 2027-01-18、v1.6 が 2027-01-25、v1.7 が 2027-02-01、v1.8 が 2027-02-08、v1.9 が 2027-02-15、v2.0（libplacebo）が 2027-02-22 です。
 
 ## v1.2
 
@@ -117,7 +117,7 @@ v1.2 は公開済みです。v1.3、v1.4、v1.5 は先に GitHub の下書きに
 
 This roadmap is the planned scope for TVTest-Multilang v1.2 through v1.9, and for v2.0. Each release stays based on TVTest 0.10.0 (build 261205) and continues bug fixes, optimization, and slimming. The plugin interface version stays 0.0.15. Language changes stay on the first-run chooser and the Settings General page. A CAS processor and madVR are not bundled.
 
-v1.2 is published. v1.3, v1.4, and v1.5 are prepared as GitHub drafts. A workflow each Monday at 10:00 JST publishes the lowest unpublished draft: v1.3 on 2027-01-04, v1.4 on 2027-01-11, and v1.5 on 2027-01-18. Development can continue ahead of those dates. From v1.6, releases are monthly.
+v1.2 is published. After that, a workflow each Monday at 10:00 JST publishes the lowest unpublished draft. Development continues ahead, and at least two drafts stay queued. Planned dates: v1.3 on 2027-01-04, v1.4 on 2027-01-11, v1.5 on 2027-01-18, v1.6 on 2027-01-25, v1.7 on 2027-02-01, v1.8 on 2027-02-08, v1.9 on 2027-02-15, and v2.0 (libplacebo) on 2027-02-22.
 
 ## v1.2
 

@@ -31,6 +31,7 @@
 #include "EventInfoPopup.h"
 #include "ToolTip.h"
 #include "DarkMode.h"
+#include "LucideIcons.h"
 #include "resource.h"
 #include "Common/DebugDef.h"
 
@@ -6807,6 +6808,11 @@ bool CMainWindow::CSideBarManager::DrawIcon(const CSideBar::DrawIconInfo *pInfo)
 		}
 
 		return true;
+	}
+
+	if (pInfo->Command > 0 && pInfo->Command < CM_PLUGIN_FIRST) {
+		return DrawLucideCommandIcon(
+			pInfo->hdc, pInfo->IconRect, pInfo->Command, pInfo->Color, pInfo->Opacity);
 	}
 
 	return false;

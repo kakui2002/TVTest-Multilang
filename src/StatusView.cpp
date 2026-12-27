@@ -1159,7 +1159,22 @@ void CStatusView::Draw(HDC hdc, const RECT *pPaintRect)
 					RECT rcItem = rc;
 					if (hdcDst != hdc)
 						::OffsetRect(&rcItem, -rcItem.left, -rcItem.top);
-					ItemThemeDraw.Draw(Style.Back, rcItem);
+					if (fHighlight) {
+						RECT rcHot = rcItem;
+						::InflateRect(&rcHot, -2, -2);
+						const COLORREF HotColor = Style.Back.Fill.GetSolidColor();
+						const HBRUSH hBrush = ::CreateSolidBrush(HotColor);
+						const HPEN hPen = ::CreatePen(PS_SOLID, 1, HotColor);
+						const HGDIOBJ hOldBrush = ::SelectObject(hdcDst, hBrush);
+						const HGDIOBJ hOldPen = ::SelectObject(hdcDst, hPen);
+						::RoundRect(hdcDst, rcHot.left, rcHot.top, rcHot.right, rcHot.bottom, 8, 8);
+						::SelectObject(hdcDst, hOldPen);
+						::SelectObject(hdcDst, hOldBrush);
+						::DeleteObject(hPen);
+						::DeleteObject(hBrush);
+					} else {
+						ItemThemeDraw.Draw(Style.Back, rcItem);
+					}
 					::SetTextColor(hdcDst, Style.Fore.Fill.GetSolidColor());
 					::SetBkColor(hdcDst, Style.Back.Fill.GetSolidColor());
 					RECT rcDraw = rcItem;

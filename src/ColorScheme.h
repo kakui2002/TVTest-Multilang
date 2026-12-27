@@ -451,6 +451,7 @@ namespace TVTest
 		void SetBaseScheme(BaseSchemeType BaseScheme);
 		BaseSchemeType GetBaseScheme() const { return m_BaseScheme; }
 		void SetDefault();
+		void ApplyModernChrome();
 		bool IsLoaded(int Type) const;
 		void SetLoaded();
 		bool CompareScheme(const CColorScheme &Scheme) const;

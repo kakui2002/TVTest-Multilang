@@ -97,8 +97,8 @@ namespace TVTest
 	private:
 		struct PanelStyle
 		{
-			Style::Margins TitlePadding{0, 0, 4, 0};
-			Style::Margins TitleLabelMargin{4, 2, 4, 2};
+			Style::Margins TitlePadding{5, 3, 8, 3};
+			Style::Margins TitleLabelMargin{8, 5, 8, 5};
 			Style::IntValue TitleLabelExtraHeight{4};
 			Style::Size TitleButtonIconSize{12, 12};
 			Style::Margins TitleButtonPadding{2};

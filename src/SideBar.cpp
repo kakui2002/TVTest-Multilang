@@ -703,19 +703,33 @@ void CSideBar::Draw(HDC hdc, const RECT &PaintRect)
 			BYTE Opacity = 255;
 
 			if (fHot) {
-				Theme::Style Style = m_Theme.HighlightItemStyle;
-				if (!m_fVertical && Style.Back.Fill.Type == Theme::FillType::Gradient)
-					Style.Back.Fill.Gradient.Rotate(Theme::GradientStyle::RotateType::Right);
-				if (m_ItemList[i].IsChecked())
-					Style.Back.Border = m_Theme.CheckItemStyle.Back.Border;
-				ThemeDraw.Draw(Style.Back, rc);
+				RECT rcHot = rc;
+				::InflateRect(&rcHot, -2, -2);
+				const COLORREF HotColor = m_Theme.HighlightItemStyle.Back.Fill.GetSolidColor();
+				const HBRUSH hBrush = ::CreateSolidBrush(HotColor);
+				const HPEN hPen = ::CreatePen(PS_SOLID, 1, HotColor);
+				const HGDIOBJ hOldBrush = ::SelectObject(hdc, hBrush);
+				const HGDIOBJ hOldPen = ::SelectObject(hdc, hPen);
+				::RoundRect(hdc, rcHot.left, rcHot.top, rcHot.right, rcHot.bottom, 8, 8);
+				::SelectObject(hdc, hOldPen);
+				::SelectObject(hdc, hOldBrush);
+				::DeleteObject(hPen);
+				::DeleteObject(hBrush);
 				ForeColor = m_Theme.HighlightItemStyle.Fore.Fill.GetSolidColor();
 			} else {
 				if (m_ItemList[i].IsChecked()) {
-					Theme::Style Style = m_Theme.CheckItemStyle;
-					if (!m_fVertical && Style.Back.Fill.Type == Theme::FillType::Gradient)
-						Style.Back.Fill.Gradient.Rotate(Theme::GradientStyle::RotateType::Right);
-					ThemeDraw.Draw(Style.Back, rc);
+					RECT rcCheck = rc;
+					::InflateRect(&rcCheck, -2, -2);
+					const COLORREF CheckColor = m_Theme.CheckItemStyle.Back.Fill.GetSolidColor();
+					const HBRUSH hBrush = ::CreateSolidBrush(CheckColor);
+					const HPEN hPen = ::CreatePen(PS_SOLID, 1, CheckColor);
+					const HGDIOBJ hOldBrush = ::SelectObject(hdc, hBrush);
+					const HGDIOBJ hOldPen = ::SelectObject(hdc, hPen);
+					::RoundRect(hdc, rcCheck.left, rcCheck.top, rcCheck.right, rcCheck.bottom, 8, 8);
+					::SelectObject(hdc, hOldPen);
+					::SelectObject(hdc, hOldBrush);
+					::DeleteObject(hPen);
+					::DeleteObject(hBrush);
 					ForeColor = m_Theme.CheckItemStyle.Fore.Fill.GetSolidColor();
 				} else {
 					ForeColor = m_Theme.ItemStyle.Fore.Fill.GetSolidColor();

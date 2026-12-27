@@ -251,8 +251,8 @@ namespace TVTest
 	private:
 		struct StatusViewStyle
 		{
-			Style::Margins ItemPadding{5, 3, 5, 3};
-			Style::IntValue TextExtraHeight{4};
+			Style::Margins ItemPadding{8, 5, 8, 5};
+			Style::IntValue TextExtraHeight{5};
 			Style::Size IconSize{16, 16};
 
 			void SetStyle(const Style::CStyleManager *pStyleManager);

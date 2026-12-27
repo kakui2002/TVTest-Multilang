@@ -113,13 +113,13 @@ namespace TVTest
 
 		struct TitleBarStyle
 		{
-			Style::Margins Padding{0, 0, 0, 0};
-			Style::Margins LabelMargin{4, 2, 4, 2};
-			Style::IntValue LabelExtraHeight{4};
+			Style::Margins Padding{8, 5, 8, 5};
+			Style::Margins LabelMargin{8, 5, 8, 5};
+			Style::IntValue LabelExtraHeight{5};
 			Style::Size IconSize{16, 16};
-			Style::Margins IconMargin{4, 0, 0, 0};
+			Style::Margins IconMargin{8, 0, 0, 0};
 			Style::Size ButtonIconSize{12, 12};
-			Style::Margins ButtonPadding{4};
+			Style::Margins ButtonPadding{8};
 
 			void SetStyle(const Style::CStyleManager *pStyleManager);
 			void NormalizeStyle(

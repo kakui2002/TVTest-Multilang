@@ -389,8 +389,8 @@ void COptionDialog::ApplyStyle()
 	if (m_hDlg != nullptr) {
 		m_IconWidth = m_pStyleScaling->GetScaledSystemMetrics(SM_CXSMICON);
 		m_IconHeight = m_pStyleScaling->GetScaledSystemMetrics(SM_CYSMICON);
-		m_ListMargin = m_pStyleScaling->LogicalPixelsToPhysicalPixels(1);
-		m_IconTextMargin = m_pStyleScaling->LogicalPixelsToPhysicalPixels(4);
+		m_ListMargin = m_pStyleScaling->LogicalPixelsToPhysicalPixels(5);
+		m_IconTextMargin = m_pStyleScaling->LogicalPixelsToPhysicalPixels(8);
 
 		LOGFONT lf;
 		m_Font.GetLogFont(&lf);

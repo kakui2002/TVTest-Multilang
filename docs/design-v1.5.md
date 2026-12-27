@@ -40,4 +40,26 @@ When v1.5 redesigns the UI, the golden ratio φ ≈ 1.618 is used only where it 
 - The default split between the control panel and the video area may use φ, but the video picture stays 16:9. Extra window width goes to the panel or to empty space. Do not stretch the picture to another ratio.
 - Do not use φ if it would make a hit target too small, clip text, or break 16:9.
 
+The rebuilt UI uses one chrome palette, Segoe UI, φ spacing, rounded hover and checked states, and Lucide-style stroke icons on the side bar. Dark is the default. Light uses the same spacing with a light chrome.
+
+Before, main window:
+
+![Before, main window](images/v15-before-main.png)
+
+Before, settings:
+
+![Before, settings](images/v15-before-settings.png)
+
+After, dark main window:
+
+![After, dark main window](images/v15-after-main-dark.png)
+
+After, light main window:
+
+![After, light main window](images/v15-after-main-light.png)
+
+After, settings:
+
+![After, settings](images/v15-after-settings.png)
+
 </details>

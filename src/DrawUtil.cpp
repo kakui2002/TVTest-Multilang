@@ -721,6 +721,7 @@ bool GetSystemFont(FontType Type, LOGFONT *pLogFont)
 		return false;
 
 	*pLogFont = *plf;
+	::lstrcpyn(pLogFont->lfFaceName, TEXT("Segoe UI"), LF_FACESIZE);
 
 	return true;
 }
@@ -747,6 +748,7 @@ bool GetSystemFontWithDPI(FontType Type, LOGFONT *pLogFont, int DPI)
 		return false;
 
 	*pLogFont = *plf;
+	::lstrcpyn(pLogFont->lfFaceName, TEXT("Segoe UI"), LF_FACESIZE);
 
 	if (fNeedScaling) {
 		const int SystemDPI = GetSystemDPI();
