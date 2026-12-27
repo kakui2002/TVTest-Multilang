@@ -176,8 +176,8 @@ BEGIN
 END
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,6,0,0
- PRODUCTVERSION 1,6,0,0
+ FILEVERSION 1,5,0,0
+ PRODUCTVERSION 1,5,0,0
  FILEFLAGSMASK 0x3fL
  FILEFLAGS 0x0L
  FILEOS 0x40004L
@@ -190,12 +190,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "郭知秋, Grok Bot"
             VALUE "FileDescription", "TVCaptionZh TVTest plugin"
-            VALUE "FileVersion", "1.6.0.0"
+            VALUE "FileVersion", "1.5.0.0"
             VALUE "InternalName", "TVCaptionZh"
             VALUE "LegalCopyright", "TVCaptionZh authors: 郭知秋, Grok Bot; caption decoding uses libaribcaption (MIT)"
             VALUE "OriginalFilename", "TVCaptionZh.tvtp"
             VALUE "ProductName", "TVCaptionZh"
-            VALUE "ProductVersion", "1.6.0.0"
+            VALUE "ProductVersion", "1.5.0.0"
         END
     END
     BLOCK "VarFileInfo"
