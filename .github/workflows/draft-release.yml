@@ -75,7 +75,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = "Stop"
-          $requested = ((Get-Content .github\draft-version)[0]).Trim()
+          $requested = (@(Get-Content .github\draft-version)[0]).Trim()
           $version = ([regex]::Match((Get-Content -Raw src\TVTestVersion.h), 'FORK_VERSION_TEXT_A\s+"([^"]+)"')).Groups[1].Value
           if ($requested -ne $version) { throw "draft-version $requested does not match project version $version" }
           $out = "dist\TVTest-Multilang"
