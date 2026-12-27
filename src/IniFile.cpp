@@ -106,9 +106,24 @@ bool CIniFile::Open(LPCWSTR pszFileName, OpenFlag Flags)
 						FileSize.LowPart - 3, Data.data(), Length);
 					Parse(Data.c_str());
 				} else {
-					const int Length = ::MultiByteToWideChar(CP_ACP, 0, reinterpret_cast<char*>(Buffer.get()), FileSize.LowPart, nullptr, 0);
+					// UTF-8 without a BOM is valid for hand-edited files.
+					// Invalid UTF-8 falls back to the system ANSI code page.
+					UINT CodePage = CP_ACP;
+					DWORD ConvertFlags = 0;
+					if (::MultiByteToWideChar(
+							CP_UTF8, MB_ERR_INVALID_CHARS,
+							reinterpret_cast<char *>(Buffer.get()), FileSize.LowPart,
+							nullptr, 0) > 0) {
+						CodePage = CP_UTF8;
+						ConvertFlags = MB_ERR_INVALID_CHARS;
+					}
+					const int Length = ::MultiByteToWideChar(
+						CodePage, ConvertFlags, reinterpret_cast<char *>(Buffer.get()),
+						FileSize.LowPart, nullptr, 0);
 					std::wstring Data(Length, L'\0');
-					::MultiByteToWideChar(CP_ACP, 0, reinterpret_cast<char*>(Buffer.get()), FileSize.LowPart, Data.data(), Length);
+					::MultiByteToWideChar(
+						CodePage, ConvertFlags, reinterpret_cast<char *>(Buffer.get()),
+						FileSize.LowPart, Data.data(), Length);
 					Parse(Data.c_str());
 				}
 			}

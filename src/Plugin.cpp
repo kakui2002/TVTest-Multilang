@@ -1253,6 +1253,7 @@ LRESULT CPlugin::OnCallback(PluginParam *pParam, MessageCode Message, LPARAM lPa
 {
 	switch (Message) {
 	case MESSAGE_GETVERSION:
+		// Project version, not the upstream TVTest 0.10.0 host number.
 		return MakeVersion(VERSION_MAJOR, VERSION_MINOR, VERSION_BUILD);
 
 	case MESSAGE_QUERYMESSAGE:
@@ -1782,6 +1783,7 @@ LRESULT CPlugin::OnCallback(PluginParam *pParam, MessageCode Message, LPARAM lPa
 			pHostInfo->Version.Minor = VERSION_MINOR;
 			pHostInfo->Version.Build = VERSION_BUILD;
 			pHostInfo->pszVersionText = VERSION_TEXT_W;
+			// Plugin ABI level. This is not the product version.
 			pHostInfo->SupportedPluginVersion = TVTEST_PLUGIN_VERSION;
 		}
 		return TRUE;

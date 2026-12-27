@@ -95,8 +95,24 @@ void BuildJapaneseIndex()
 	TCHAR szText[4096];
 	for (UINT id = IDS_UI_FIRST; id < IDS_UI_FIRST + IDS_UI_COUNT; id++) {
 		const int Length = LoadStringFrom(hinst, id, szText, lengthof(szText));
-		if (Length > 0)
+		if (Length <= 0)
+			continue;
+		const auto Existing = g_JapaneseIndex.find(szText);
+		if (Existing == g_JapaneseIndex.end()) {
 			g_JapaneseIndex.emplace(szText, id);
+			continue;
+		}
+		if (Existing->second == 0)
+			continue;
+		// The same Japanese text can belong to different messages.
+		// Keep the mapping only when every translation matches.
+		TCHAR szFirst[4096];
+		TCHAR szNext[4096];
+		const HINSTANCE hPack = g_hLangPack != nullptr ? g_hLangPack : hinst;
+		const int FirstLength = LoadStringFrom(hPack, Existing->second, szFirst, lengthof(szFirst));
+		const int NextLength = LoadStringFrom(hPack, id, szNext, lengthof(szNext));
+		if (FirstLength <= 0 || NextLength <= 0 || ::lstrcmp(szFirst, szNext) != 0)
+			Existing->second = 0;
 	}
 }
 
@@ -112,7 +128,6 @@ INT_PTR CALLBACK LanguageChooserProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM
 	switch (uMsg) {
 	case WM_INITDIALOG:
 		{
-			::SetWindowLongPtr(hDlg, GWLP_USERDATA, lParam);
 			const UILanguage DefaultLanguage = static_cast<UILanguage>(lParam);
 			int Sel = IDC_LANGUAGESELECT_JA;
 			if (DefaultLanguage == UILanguage::ChineseSimplified)
@@ -337,6 +352,9 @@ LPCTSTR Tr(LPCTSTR pszJapanese)
 	BuildJapaneseIndex();
 	const auto it = g_JapaneseIndex.find(pszJapanese);
 	if (it == g_JapaneseIndex.end())
+		return pszJapanese;
+
+	if (it->second == 0)
 		return pszJapanese;
 
 	const LPCTSTR pszTranslated = UiString(it->second);

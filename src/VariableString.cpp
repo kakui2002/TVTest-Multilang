@@ -180,6 +180,10 @@ bool CBasicVariableStringMap::GetParameterList(ParameterGroupList *pList) const
 
 			Info.pszParameter = Var.pszKeyword;
 			Info.pszText = Tr(Var.pszDescription);
+			// "日" is both the date unit and the Sunday label. The parameter
+			// description means the date unit.
+			if (::lstrcmp(Var.pszDescription, TEXT("日")) == 0)
+				Info.pszText = UiString(40685);
 			Group.ParameterList.push_back(Info);
 		}
 	}

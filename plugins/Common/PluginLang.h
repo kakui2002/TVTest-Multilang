@@ -128,7 +128,19 @@ inline PluginUILanguage GetPluginUILanguage()
 		else
 			::lstrcpynW(Path, CmdIni, MAX_PATH);
 	} else {
-		::PathAppendW(Path, L"TVTest.ini");
+		// TVTest stores settings beside the executable, using the executable name.
+		wchar_t IniName[MAX_PATH];
+		const DWORD ExeLength = ::GetModuleFileNameW(nullptr, IniName, MAX_PATH);
+		if (ExeLength == 0 || ExeLength >= MAX_PATH) {
+			Cached = GetPluginSystemUILanguage();
+			return Cached;
+		}
+		::PathStripPathW(IniName);
+		if (!::PathRenameExtensionW(IniName, L".ini")) {
+			Cached = GetPluginSystemUILanguage();
+			return Cached;
+		}
+		::PathAppendW(Path, IniName);
 	}
 
 	wchar_t Value[32] = {};

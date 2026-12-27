@@ -122,7 +122,12 @@ bool RenderTextBitmapEx(const std::wstring& text, int fontSize, const std::wstri
     if (fontSize < 12) fontSize = 12;
 
     HDC screen = GetDC(nullptr);
+    if (!screen) return false;
     HDC mem = CreateCompatibleDC(screen);
+    if (!mem) {
+        ReleaseDC(nullptr, screen);
+        return false;
+    }
     HFONT font = nullptr;
     HGDIOBJ oldFont = nullptr;
     RECT measure{};
@@ -134,10 +139,16 @@ bool RenderTextBitmapEx(const std::wstring& text, int fontSize, const std::wstri
         if (font) {
             SelectObject(mem, oldFont);
             DeleteObject(font);
+            font = nullptr;
         }
         font = CreateFontW(-fontSize, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
                            OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY,
                            DEFAULT_PITCH | FF_DONTCARE, fontName.c_str());
+        if (!font) {
+            DeleteDC(mem);
+            ReleaseDC(nullptr, screen);
+            return false;
+        }
         oldFont = SelectObject(mem, font);
         measure = {0, 0, singleLine ? 0 : maxWidth - 24, 0};
         DrawTextW(mem, text.c_str(), -1, &measure, format | DT_CALCRECT);
@@ -164,6 +175,14 @@ bool RenderTextBitmapEx(const std::wstring& text, int fontSize, const std::wstri
     bi.bmiHeader.biCompression = BI_RGB;
     void* bits = nullptr;
     HBITMAP bmp = CreateDIBSection(mem, &bi, DIB_RGB_COLORS, &bits, nullptr, 0);
+    if (!bmp || !bits) {
+        if (bmp) DeleteObject(bmp);
+        if (oldFont) SelectObject(mem, oldFont);
+        DeleteObject(font);
+        DeleteDC(mem);
+        ReleaseDC(nullptr, screen);
+        return false;
+    }
     HGDIOBJ oldBmp = SelectObject(mem, bmp);
     memset(bits, 0, static_cast<size_t>(width) * height * 4);
 
@@ -340,7 +359,12 @@ bool RenderCaptionBlock(const std::wstring& text, int fontSize, const std::wstri
     int lineGap = 2;
 
     HDC screen = GetDC(nullptr);
+    if (!screen) return false;
     HDC mem = CreateCompatibleDC(screen);
+    if (!mem) {
+        ReleaseDC(nullptr, screen);
+        return false;
+    }
     HFONT font = nullptr;
     HGDIOBJ oldFont = nullptr;
     std::wstring line1, line2;
@@ -355,6 +379,11 @@ bool RenderCaptionBlock(const std::wstring& text, int fontSize, const std::wstri
         font = CreateFontW(-fontSize, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
                            OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY,
                            DEFAULT_PITCH | FF_DONTCARE, fontName.c_str());
+        if (!font) {
+            DeleteDC(mem);
+            ReleaseDC(nullptr, screen);
+            return false;
+        }
         oldFont = SelectObject(mem, font);
         RECT measure{0, 0, 0, 0};
         DrawTextW(mem, L"字", -1, &measure, DT_SINGLELINE | DT_NOPREFIX | DT_CALCRECT);
@@ -392,6 +421,14 @@ bool RenderCaptionBlock(const std::wstring& text, int fontSize, const std::wstri
     bi.bmiHeader.biCompression = BI_RGB;
     void* bits = nullptr;
     HBITMAP bmp = CreateDIBSection(mem, &bi, DIB_RGB_COLORS, &bits, nullptr, 0);
+    if (!bmp || !bits) {
+        if (bmp) DeleteObject(bmp);
+        if (oldFont) SelectObject(mem, oldFont);
+        DeleteObject(font);
+        DeleteDC(mem);
+        ReleaseDC(nullptr, screen);
+        return false;
+    }
     HGDIOBJ oldBmp = SelectObject(mem, bmp);
     memset(bits, 0, static_cast<size_t>(width) * height * 4);
     SetBkMode(mem, TRANSPARENT);
