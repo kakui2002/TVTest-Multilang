@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.7 - 2026-12-27
+
+TVTest-Multilang v1.7
+
+<details>
+<summary>简体中文</summary>
+
+- 修正浅色主题状态栏文字对比度。
+- 设置页的复选框、单选按钮和分组框改为平面卡片样式，并支持深色模式。
+- 插件读到的宿主版本为 1.7。插件接口版本仍为 0.0.15。
+
+</details>
+
+<details>
+<summary>日本語</summary>
+
+- ライトテーマのステータスバー文字のコントラストを直しました。
+- 設定ページのチェックボックス、ラジオボタン、グループボックスを平面のカードにし、ダークモードに対応しました。
+- プラグインが読むホストのバージョンは 1.7 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+- Fixed light-theme status-bar text contrast.
+- Settings check boxes, radio buttons, and group boxes use flat cards, including dark mode.
+- Plugins read host version 1.7. The plugin interface version stays 0.0.15.
+
+</details>
+
 ## 1.6 - 2026-12-27
 
 TVTest-Multilang v1.6

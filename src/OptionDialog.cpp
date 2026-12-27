@@ -64,6 +64,12 @@ COptionDialog::PageInfo COptionDialog::m_PageList[NUM_PAGES] = {
 };
 
 
+COptionDialog::COptionDialog()
+{
+	m_fSettingsChrome = true;
+}
+
+
 COptionDialog::~COptionDialog()
 {
 	Destroy();

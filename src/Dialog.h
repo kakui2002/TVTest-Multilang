@@ -105,6 +105,7 @@ namespace TVTest
 		bool m_fDisableDarkMode = false;
 		bool m_fAllowDarkMode = false;
 		bool m_fDarkMode = false;
+		bool m_fSettingsChrome = false;
 		DrawUtil::CBrush m_BackBrush;
 		DrawUtil::CBrush m_FaceBrush;
 
@@ -151,6 +152,10 @@ namespace TVTest
 		bool UpdateControlColors(HWND hwnd, bool fDark);
 		void DrawDarkModeStatic(HWND hwnd, HDC hdc, const RECT &PaintRect, DWORD Style);
 		void DrawDarkModeGroupBox(HWND hwnd, HDC hdc);
+		void DrawSettingsGroupBox(HWND hwnd, HDC hdc);
+		void DrawSettingsCheck(HWND hwnd, HDC hdc);
+		bool IsSettingsCheckButton(HWND hwnd) const;
+		COLORREF SettingsControlBack(HWND hwnd) const;
 		void DrawDarkModeTab(HWND hwnd, HDC hdc, const RECT &PaintRect);
 		void DrawDarkModeUpDown(HWND hwnd, HDC hdc, const RECT &PaintRect);
 		LRESULT DarkModeHeaderCustomDraw(NMCUSTOMDRAW *pnmcd);

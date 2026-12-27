@@ -584,6 +584,8 @@ bool CColorScheme::GetFillStyle(int Gradient, Theme::FillStyle *pStyle) const
 		return false;
 	pStyle->Type = m_FillList[Gradient].Type;
 	GetGradientStyle(Gradient, &pStyle->Gradient);
+	if (pStyle->Type == Theme::FillType::Solid)
+		pStyle->Solid.Color = pStyle->Gradient.Color1;
 	return true;
 }
 
