@@ -29,7 +29,7 @@
 
 ## これは何か
 
-TVTest-Multilang v1.8 は [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0 の独立したオープンソースフォークです。上流の視聴、番組表、録画、キャプチャ、プラグイン機能を保ったまま、日本語、簡体字中国語、英語の UI を追加しています。このリリースは TVTest 0.10.0（build 261205）を基にしています。
+TVTest-Multilang v1.9 は [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0 の独立したオープンソースフォークです。上流の視聴、番組表、録画、キャプチャ、プラグイン機能を保ったまま、日本語、簡体字中国語、英語の UI を追加しています。このリリースは TVTest 0.10.0（build 261205）を基にしています。
 
 このフォークは上流コミット `53a17ddecc545a26cf26cf63afe4e0a65d968c6a` を基にしています。TVTest の作者は DBCTRADO です。このリポジトリは上流の公式リリースではなく、DTV-Builds の再配布でもありません。
 
@@ -57,17 +57,17 @@ TVTest-Multilang v1.8 は [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 
 
 ## ダウンロードと SHA-256 の確認
 
-[Releases](https://github.com/kakui2002/TVTest-Multilang/releases) から `TVTest-Multilang-v1.8-x64.zip` を入手します。`v1.8` のリリースノートに、その zip の SHA-256 があります。展開する前にハッシュを確認してください。
+[Releases](https://github.com/kakui2002/TVTest-Multilang/releases) から `TVTest-Multilang-v1.9-x64.zip` を入手します。`v1.9` のリリースノートに、その zip の SHA-256 があります。展開する前にハッシュを確認してください。
 
 PowerShell では次のようにします。
 
 ```powershell
-Get-FileHash .\TVTest-Multilang-v1.8-x64.zip -Algorithm SHA256
+Get-FileHash .\TVTest-Multilang-v1.9-x64.zip -Algorithm SHA256
 ```
 
 表示されたハッシュとリリースノートの値を一字ずつ比べます。一致しない場合はそのファイルを使わず、もう一度ダウンロードしてください。配布物を差し替えるたびにハッシュは変わるので、入手した版のノートを見てください。
 
-ハッシュは `v1.8` のリリースノートを見てください。
+ハッシュは `v1.9` のリリースノートを見てください。
 
 リリースページの値が更新されていれば、リリースページを優先します。
 
@@ -116,7 +116,7 @@ LAV Audio Decoder を使っているあいだ、TVTest 内蔵のデュアルモ�
 
 madVR はこのパッケージに含まれていません。そのライセンスはこの場所での再配布を認めておらず、madVR をダウンロードしたり PC へ配置したりするツールも禁じています。
 
-`Codecs\download_madvr.cmd` は同意を確認してから公式サイトを開きます。madVR は自分でダウンロードし、インストールし、登録してください。そのあと、TVTest のレンダラ一覧に madVR が出ます。`Codecs\presets\TVTest.madvr.ini` は madVR を選びます。madVR を入れていない場合は、MPC Video Renderer を使い続けてください。
+madVR は自分でダウンロードし、インストールし、登録してください。そのあと、TVTest のレンダラ一覧に madVR が出ます。madVR を入れていない場合は、MPC Video Renderer を使い続けてください。
 
 ## BonDriver
 

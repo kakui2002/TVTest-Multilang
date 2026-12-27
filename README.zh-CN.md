@@ -1,6 +1,6 @@
 # TVTest-Multilang
 
-TVTest-Multilang v1.8 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开源分支，在保留上游功能的基础上加入语言包系统。界面语言为日语、简体中文和英语。
+TVTest-Multilang v1.9 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开源分支，在保留上游功能的基础上加入语言包系统。界面语言为日语、简体中文和英语。
 
 本版本基于 TVTest 0.10.0（build 261205），上游提交 `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`（2026-12-05）。上游作者是 DBCTRADO。本仓库不是上游官方发行版。
 
@@ -25,7 +25,7 @@ TVTest-Multilang v1.8 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立
 
 ## 下载和安装
 
-从本仓库的 Releases 下载 `TVTest-Multilang-v1.8-x64.zip`，解压到可写目录。目录中应包含：
+从本仓库的 Releases 下载 `TVTest-Multilang-v1.9-x64.zip`，解压到可写目录。目录中应包含：
 
 - `TVTest.exe`
 - `TVTest_Image.dll`
@@ -43,7 +43,7 @@ TVTest 会在可执行文件旁边写入 `TVTest.ini`。
 
 默认播放使用 LAV Video Decoder 解码 MPEG-2、H.264 和 HEVC，并在该次 TVTest 会话中启用 D3D11 硬件解码，同时使用 LAV Audio Decoder 和 MPC Video Renderer。同样的选择写在 `Codecs\presets\TVTest.mpcvr.ini`。使用 LAV Audio Decoder 时，TVTest 内置的双单声道和 S/PDIF 选项只在内置音频解码器工作时生效。
 
-本软件包不包含 madVR。其许可见证不允许在此再分发，并且禁止制作会下载或把 madVR 放到电脑上的工具。`Codecs\download_madvr.cmd` 会先征求同意，再打开官方网站。你自行安装并注册 madVR 之后，TVTest 的渲染器列表才会提供 madVR。`Codecs\presets\TVTest.madvr.ini` 用于选择 madVR。
+本软件包不包含 madVR。其许可见证不允许在此再分发，并且禁止制作会下载或把 madVR 放到电脑上的工具。你自行安装并注册 madVR 之后，TVTest 的渲染器列表才会提供 madVR。
 
 本软件包不包含 CAS 处理插件，因此不能直接收看加密的广播电视。见下方「CAS 处理」。
 
