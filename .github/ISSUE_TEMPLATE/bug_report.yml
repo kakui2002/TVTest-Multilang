@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: TVTest-Multilang version, for example v1.3
+      description: TVTest-Multilang version, for example v1.4
     validations:
       required: true
   - type: input

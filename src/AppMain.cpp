@@ -25,6 +25,7 @@
 #include "DarkMode.h"
 #include "InitialSettings.h"
 #include "TVTestVersion.h"
+#include "UpdateCheck.h"
 #include "resource.h"
 #include "Common/DebugDef.h"
 
@@ -1259,6 +1260,7 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 	}
 
 	AppEventManager.OnStartupDone();
+	MaybeCheckForUpdates(MainWindow.GetHandle());
 
 	// メッセージループ
 	MSG msg;

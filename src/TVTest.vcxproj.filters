@@ -105,6 +105,9 @@
     <ClCompile Include="GeneralOptions.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="UpdateCheck.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Help.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

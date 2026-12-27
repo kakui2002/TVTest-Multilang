@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-TVTest-Multilang v1.3 is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps the upstream application and adds a language-pack system for Japanese, Simplified Chinese, and English.
+TVTest-Multilang v1.4 is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps the upstream application and adds a language-pack system for Japanese, Simplified Chinese, and English.
 
 This release is based on TVTest 0.10.0 (build 261205), upstream commit `53a17ddecc545a26cf26cf63afe4e0a65d968c6a` (2026-12-05). TVTest was written by DBCTRADO. This repository is not an official upstream release.
 
@@ -24,7 +24,7 @@ A missing language-pack DLL or untranslated string falls back to Japanese. There
 
 ## Download and install
 
-Download `TVTest-Multilang-v1.3-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases) and extract it to a writable folder. Avoid `Program Files`. The folder should contain:
+Download `TVTest-Multilang-v1.4-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases) and extract it to a writable folder. Avoid `Program Files`. The folder should contain:
 
 - `TVTest.exe`
 - `TVTest_Image.dll`

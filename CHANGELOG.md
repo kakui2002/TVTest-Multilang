@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.4 - 2026-12-27
+
+TVTest-Multilang v1.4
+
+<details>
+<summary>简体中文</summary>
+
+- 第一次启动时询问是否检查 GitHub 发布页。默认不检查。
+- 插件读到的宿主版本为 1.4。插件接口版本仍为 0.0.15。
+
+</details>
+
+<details>
+<summary>日本語</summary>
+
+- 初回に、起動時へ GitHub のリリースを確認するか尋ねます。既定では確認しません。
+- プラグインが読むホストのバージョンは 1.4 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+- On the first start, ask whether to check GitHub releases. The default is not to check.
+- Plugins read host version 1.4. The plugin interface version stays 0.0.15.
+
+</details>
+
 ## 1.3 - 2026-12-27
 
 TVTest-Multilang v1.3

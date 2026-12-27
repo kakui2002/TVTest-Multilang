@@ -571,6 +571,7 @@
     <ClCompile Include="Favorites.cpp" />
     <ClCompile Include="FeaturedEvents.cpp" />
     <ClCompile Include="GeneralOptions.cpp" />
+    <ClCompile Include="UpdateCheck.cpp" />
     <ClCompile Include="Graphics.cpp" />
     <ClCompile Include="Help.cpp" />
     <ClCompile Include="HomeDisplay.cpp" />
@@ -791,6 +792,7 @@
     <ClInclude Include="UIBase.h" />
     <ClInclude Include="UICore.h" />
     <ClInclude Include="UISkin.h" />
+    <ClInclude Include="UpdateCheck.h" />
     <ClInclude Include="Util.h" />
     <ClInclude Include="VariableManager.h" />
     <ClInclude Include="VariableString.h" />

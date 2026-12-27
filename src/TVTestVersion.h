@@ -24,15 +24,15 @@
 
 // Project version shown in About, VERSIONINFO, TVTest.ini, and to plugins
 // through MESSAGE_GETVERSION and MESSAGE_GETHOSTINFO.
-// MakeVersion packs this as 1.3.0, which is newer than TVTest 0.10.0, so
+// MakeVersion packs this as 1.4.0, which is newer than TVTest 0.10.0, so
 // plugins that require TVTest 0.8 or 0.9 keep taking the current-host path.
 // The plugin ABI is separate: TVTEST_PLUGIN_VERSION stays 0.0.15. TVTest
 // refuses a plugin whose TVTGetVersion() major/minor does not match that ABI.
 #define FORK_VERSION_MAJOR    1
-#define FORK_VERSION_MINOR    3
+#define FORK_VERSION_MINOR    4
 #define FORK_VERSION_BUILD    0
 #define FORK_VERSION_REVISION 0
-#define FORK_VERSION_TEXT_A   "1.3"
+#define FORK_VERSION_TEXT_A   "1.4"
 
 #define VERSION_MAJOR    FORK_VERSION_MAJOR
 #define VERSION_MINOR    FORK_VERSION_MINOR
