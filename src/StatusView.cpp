@@ -21,6 +21,8 @@
 #include "stdafx.h"
 #include "TVTest.h"
 #include "StatusView.h"
+#include "StatusItems.h"
+#include "LayoutMetrics.h"
 #include "Common/DebugDef.h"
 
 
@@ -682,22 +684,22 @@ bool CStatusView::GetItemRectByIndex(int Index, RECT *pRect) const
 	Theme::SubtractBorderRect(Border, &rc);
 	if (m_Rows > 1)
 		rc.bottom = rc.top + m_ItemHeight;
-	const int HorzMargin = m_Style.ItemPadding.Horz();
-	const int Left = rc.left;
+	const int HorzMargin = GetItemGap();
+	const int Left = rc.left + m_CenterOffset;
+	rc.left = Left;
 	for (int i = 0; i < Index; i++) {
 		const CStatusItem *pItem = m_ItemList[i].get();
 		if (pItem->m_fBreak) {
 			rc.left = Left;
 			rc.top = rc.bottom;
 			rc.bottom += m_ItemHeight;
-		} else if (pItem->GetVisible()) {
+		} else if (IsItemLaidOut(i)) {
 			rc.left += pItem->GetActualWidth() + HorzMargin;
 		}
 	}
 	rc.right = rc.left;
-	const CStatusItem *pItem = m_ItemList[Index].get();
-	if (pItem->GetVisible())
-		rc.right += pItem->GetActualWidth() + HorzMargin;
+	if (IsItemLaidOut(Index))
+		rc.right += m_ItemList[Index]->GetActualWidth() + HorzMargin;
 	*pRect = rc;
 	return true;
 }
@@ -1087,6 +1089,7 @@ void CStatusView::SetHotItem(int Item)
 
 void CStatusView::Draw(HDC hdc, const RECT *pPaintRect)
 {
+	UpdateCenteredLayout();
 	const int HorzMargin = m_Style.ItemPadding.Horz();
 	RECT rcClient, rc;
 	HDC hdcDst;
@@ -1144,13 +1147,13 @@ void CStatusView::Draw(HDC hdc, const RECT *pPaintRect)
 		const int Left = rc.left;
 		int Row = 0;
 
-		rc.right = Left;
+		rc.right = Left + m_CenterOffset;
 		for (int i = 0; i < static_cast<int>(m_ItemList.size()); i++) {
 			CStatusItem *pItem = m_ItemList[i].get();
 
-			if (pItem->GetVisible()) {
+			if (IsItemLaidOut(i)) {
 				rc.left = rc.right;
-				rc.right = rc.left + pItem->GetActualWidth() + HorzMargin;
+				rc.right = rc.left + pItem->GetActualWidth() + GetItemGap();
 				if (rc.right > pPaintRect->left && rc.left < pPaintRect->right) {
 					const bool fHighlight = i == m_HotItem;
 					const Theme::Style &Style =
@@ -1238,24 +1241,89 @@ void CStatusView::CalcLayout()
 
 	m_Rows = CalcRows(ItemList, MaxRowWidth);
 
-	CStatusItem *pVariableItem = nullptr;
-	int RowWidth = 0;
-	for (size_t i = 0; i < ItemList.size(); i++) {
-		CStatusItem *pItem = ItemList[i];
+	UpdateCenteredLayout();
+}
 
-		if (pItem->IsVariableWidth())
-			pVariableItem = pItem;
-		RowWidth += pItem->GetActualWidth() + m_Style.ItemPadding.Horz();
-		if (pItem->m_fBreak || i + 1 == ItemList.size()) {
-			if (pVariableItem != nullptr) {
-				const int Add = MaxRowWidth - RowWidth;
-				if (Add > 0)
-					pVariableItem->SetActualWidth(pVariableItem->GetActualWidth() + Add);
-			}
-			pVariableItem = nullptr;
-			RowWidth = 0;
-		}
+
+int CStatusView::GetItemGap() const
+{
+	const UINT Dpi = m_hwnd != nullptr ? ::GetDpiForWindow(m_hwnd) : 96;
+	return std::max(8, GoldenSpace(1, static_cast<int>(Dpi)));
+}
+
+
+bool CStatusView::IsItemLaidOut(int Index) const
+{
+	if (Index < 0 || static_cast<size_t>(Index) >= m_ItemList.size())
+		return false;
+	if (!m_ItemList[Index]->GetVisible())
+		return false;
+	if (static_cast<size_t>(Index) < m_LayoutVisible.size())
+		return m_LayoutVisible[Index] != 0;
+	return true;
+}
+
+
+void CStatusView::UpdateCenteredLayout()
+{
+	m_LayoutVisible.assign(m_ItemList.size(), 0);
+	m_CenterOffset = 0;
+	m_ItemGap = GetItemGap();
+
+	static const int HideOrder[] = {
+		STATUS_ITEM_FAVORITES,
+		STATUS_ITEM_PROGRAMINFO,
+		STATUS_ITEM_BUFFERING,
+		STATUS_ITEM_CLOCK,
+		STATUS_ITEM_MEDIABITRATE,
+		STATUS_ITEM_ERROR,
+		STATUS_ITEM_CAPTURE,
+		STATUS_ITEM_SIGNALLEVEL,
+		STATUS_ITEM_TUNER,
+		STATUS_ITEM_AUDIOCHANNEL,
+		STATUS_ITEM_RECORD,
+		STATUS_ITEM_VOLUME,
+		STATUS_ITEM_VIDEOSIZE,
+		STATUS_ITEM_CHANNEL,
+	};
+
+	for (size_t i = 0; i < m_ItemList.size(); i++) {
+		if (m_ItemList[i]->GetVisible())
+			m_LayoutVisible[i] = 1;
 	}
+
+	RECT rc;
+	GetClientRect(&rc);
+	Theme::BorderStyle Border = m_Theme.Border;
+	ConvertBorderWidthsInPixels(&Border);
+	Theme::SubtractBorderRect(Border, &rc);
+	const int MaxWidth = rc.right - rc.left;
+
+	auto GroupWidth = [&]() {
+		int Width = 0;
+		int Count = 0;
+		for (size_t i = 0; i < m_ItemList.size(); i++) {
+			if (!m_LayoutVisible[i])
+				continue;
+			if (Count > 0)
+				Width += m_ItemGap;
+			Width += m_ItemList[i]->GetActualWidth();
+			Count++;
+		}
+		return Width;
+	};
+
+	for (int Id : HideOrder) {
+		if (GroupWidth() <= MaxWidth)
+			break;
+		const int Index = IDToIndex(Id);
+		if (Index >= 0)
+			m_LayoutVisible[Index] = 0;
+	}
+
+	const int Width = GroupWidth();
+	if (Width < MaxWidth)
+		m_CenterOffset = (MaxWidth - Width) / 2;
 }
 
 

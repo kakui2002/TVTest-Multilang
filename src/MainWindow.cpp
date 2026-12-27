@@ -32,6 +32,7 @@
 #include "ToolTip.h"
 #include "DarkMode.h"
 #include "LucideIcons.h"
+#include "LayoutMetrics.h"
 #include "resource.h"
 #include "Common/DebugDef.h"
 
@@ -109,7 +110,7 @@ CMainWindow::CMainWindow(CAppMain &App)
 
 	// 適当にデフォルトサイズを設定
 #ifndef TVTEST_FOR_1SEG
-	static constexpr int DefaultWidth = 1553, DefaultHeight = 540;
+	static constexpr int DefaultWidth = 960, DefaultHeight = 540;
 #else
 	static constexpr int DefaultWidth = 640, DefaultHeight = 360;
 #endif
@@ -2034,7 +2035,7 @@ bool CMainWindow::OnSizeChanging(UINT Edge, RECT *pRect)
 		const LibISDB::ViewerFilter *pViewer = m_App.CoreEngine.GetFilter<LibISDB::ViewerFilter>();
 		int XAspect, YAspect;
 
-		if (pViewer != nullptr && pViewer->GetEffectiveAspectRatio(&XAspect, &YAspect)) {
+		if (GetDisplayAspectRatio(&XAspect, &YAspect)) {
 			RECT rcWindow, rcClient;
 
 			GetPosition(&rcWindow);
@@ -2991,6 +2992,10 @@ void CMainWindow::OnTimer(HWND hwnd, UINT id)
 		m_Display.GetVideoContainer().SendSizeMessage();
 		m_App.StatusView.UpdateItem(STATUS_ITEM_VIDEOSIZE);
 		m_App.Panel.ControlPanel.UpdateItem(CONTROLPANEL_ITEM_VIDEO);
+		if (m_App.ViewOptions.GetAdjustAspectResizing()
+				&& !m_pCore->GetFullscreen()
+				&& !::IsZoomed(m_hwnd))
+			FitWindowToDisplayAspect();
 		if (m_VideoSizeChangedTimerCount == 3)
 			m_Timer.EndTimer(TIMER_ID_VIDEOSIZECHANGED);
 		else
@@ -4540,6 +4545,65 @@ bool CMainWindow::GetZoomRate(int *pRate, int *pFactor)
 }
 
 
+bool CMainWindow::GetDisplayAspectRatio(int *pAspectX, int *pAspectY) const
+{
+	int AspectX = 16, AspectY = 9;
+	const LibISDB::ViewerFilter *pViewer = m_App.CoreEngine.GetFilter<LibISDB::ViewerFilter>();
+	if (pViewer != nullptr)
+		pViewer->GetEffectiveAspectRatio(&AspectX, &AspectY);
+	if (AspectX <= 0 || AspectY <= 0) {
+		AspectX = 16;
+		AspectY = 9;
+	}
+	if (pAspectX != nullptr)
+		*pAspectX = AspectX;
+	if (pAspectY != nullptr)
+		*pAspectY = AspectY;
+	return true;
+}
+
+
+void CMainWindow::CorrectStartupWindowAspect()
+{
+	if (m_hwnd == nullptr || m_pCore->GetFullscreen() || ::IsZoomed(m_hwnd))
+		return;
+
+	int Left, Top, Width, Height;
+	GetPosition(&Left, &Top, &Width, &Height);
+	SIZE sz;
+	m_Display.GetVideoContainer().GetClientSize(&sz);
+	int AspectX = 16, AspectY = 9;
+	GetDisplayAspectRatio(&AspectX, &AspectY);
+	const bool fWindowTooWide = Height > 0 && Width > Height * 2;
+	bool fVideoOff = false;
+	if (sz.cx > 0 && sz.cy > 0 && AspectY > 0) {
+		const double Have = static_cast<double>(sz.cx) / static_cast<double>(sz.cy);
+		const double Want = static_cast<double>(AspectX) / static_cast<double>(AspectY);
+		fVideoOff = Have > Want * 1.08 || Have < Want * 0.92;
+	}
+	if (fWindowTooWide || fVideoOff)
+		FitWindowToDisplayAspect();
+}
+
+
+void CMainWindow::FitWindowToDisplayAspect()
+{
+	if (m_hwnd == nullptr || m_pCore->GetFullscreen() || ::IsZoomed(m_hwnd) || ::IsIconic(m_hwnd))
+		return;
+
+	int AspectX = 16, AspectY = 9;
+	GetDisplayAspectRatio(&AspectX, &AspectY);
+
+	SIZE sz;
+	m_Display.GetVideoContainer().GetClientSize(&sz);
+	int Height = sz.cy;
+	if (Height < 180)
+		Height = ::MulDiv(540, m_pStyleScaling->GetDPI(), 96);
+	const int Width = std::max(1, Height * AspectX / AspectY);
+	AdjustWindowSize(Width, Height);
+}
+
+
 bool CMainWindow::AutoFitWindowToVideo()
 {
 	int Width, Height;
@@ -4550,7 +4614,7 @@ bool CMainWindow::AutoFitWindowToVideo()
 		return false;
 	m_Display.GetVideoContainer().GetClientSize(&sz);
 	Width = CalcZoomSize(Width, sz.cy, Height);
-	if (sz.cx < Width)
+	if (sz.cx != Width)
 		AdjustWindowSize(Width, sz.cy);
 
 	return true;

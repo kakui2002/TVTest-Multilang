@@ -286,10 +286,16 @@ namespace TVTest
 		bool m_fBufferedPaint = false;
 		CBufferedPaint m_BufferedPaint;
 		bool m_fAdjustSize = true;
+		int m_CenterOffset = 0;
+		int m_ItemGap = 8;
+		std::vector<char> m_LayoutVisible;
 
 		void SetHotItem(int Item);
 		void Draw(HDC hdc, const RECT *pPaintRect);
 		void CalcLayout();
+		void UpdateCenteredLayout();
+		bool IsItemLaidOut(int Index) const;
+		int GetItemGap() const;
 		int CalcRows(const std::vector<const CStatusItem*> &ItemList, int MaxRowWidth) const;
 		int CalcRows(const std::vector<CStatusItem*> &ItemList, int MaxRowWidth);
 		int CalcTextHeight(const DrawUtil::CFont &Font, int *pFontHeight = nullptr) const;
