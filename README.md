@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-TVTest-Multilang v1.8 is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps the upstream application and adds a language-pack system for Japanese, Simplified Chinese, and English.
+TVTest-Multilang v1.9 is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps the upstream application and adds a language-pack system for Japanese, Simplified Chinese, and English.
 
 This release is based on TVTest 0.10.0 (build 261205), upstream commit `53a17ddecc545a26cf26cf63afe4e0a65d968c6a` (2026-12-05). TVTest was written by DBCTRADO. This repository is not an official upstream release.
 
@@ -24,7 +24,7 @@ A missing language-pack DLL or untranslated string falls back to Japanese. There
 
 ## Download and install
 
-Download `TVTest-Multilang-v1.8-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases) and extract it to a writable folder. Avoid `Program Files`. The folder should contain:
+Download `TVTest-Multilang-v1.9-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases) and extract it to a writable folder. Avoid `Program Files`. The folder should contain:
 
 - `TVTest.exe`
 - `TVTest_Image.dll`
@@ -42,7 +42,7 @@ Until the filters are registered, TVTest falls back to another available decoder
 
 Default playback uses LAV Video Decoder for MPEG-2, H.264, and HEVC, with D3D11 hardware decoding for that TVTest session, LAV Audio Decoder, and MPC Video Renderer. The same choices are in `Codecs\presets\TVTest.mpcvr.ini`. Using LAV Audio Decoder means TVTest's built-in dual-mono and S/PDIF controls apply only when the built-in audio decoder is used.
 
-madVR is not included. Its license does not allow this package to bundle it, and it forbids a tool that downloads or places madVR on a PC. `Codecs\download_madvr.cmd` asks for consent and opens the official site. After you install madVR yourself, TVTest offers madVR in the renderer list. `Codecs\presets\TVTest.madvr.ini` selects madVR.
+madVR is not included. Its license does not allow this package to bundle it, and it forbids a tool that downloads or places madVR on a PC. After you install and register madVR yourself, TVTest offers madVR in the renderer list.
 
 This package does not include a CAS processor, so encrypted broadcast television cannot be viewed directly. See [CAS processing](#cas-processing).
 

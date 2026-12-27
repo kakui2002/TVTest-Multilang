@@ -1,6 +1,6 @@
 # TVTest-Multilang
 
-TVTest-Multilang v1.8 は [TVTest](https://github.com/DBCTRADO/TVTest) の独立したオープンソースフォークです。上流の機能を保ったまま、日本語・簡体字中国語・英語の言語パックを追加しています。
+TVTest-Multilang v1.9 は [TVTest](https://github.com/DBCTRADO/TVTest) の独立したオープンソースフォークです。上流の機能を保ったまま、日本語・簡体字中国語・英語の言語パックを追加しています。
 
 このリリースは TVTest 0.10.0（build 261205）、上流コミット `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`（2026-12-05）を基にしています。TVTest の作者は DBCTRADO です。このリポジトリは上流の公式リリースではありません。
 
@@ -25,7 +25,7 @@ TVTest-Multilang v1.8 は [TVTest](https://github.com/DBCTRADO/TVTest) の独立
 
 ## ダウンロードとインストール
 
-Releases から `TVTest-Multilang-v1.8-x64.zip` を入手し、書き込み可能なフォルダへ展開します。次のファイルが必要です。
+Releases から `TVTest-Multilang-v1.9-x64.zip` を入手し、書き込み可能なフォルダへ展開します。次のファイルが必要です。
 
 - `TVTest.exe`
 - `TVTest_Image.dll`
@@ -43,7 +43,7 @@ TVTest は実行ファイルと同じ場所に `TVTest.ini` を書き込みま�
 
 既定の再生は、MPEG-2、H.264、HEVC に LAV Video Decoder を使い、その TVTest のセッションで D3D11 ハードウェアデコードを有効にし、LAV Audio Decoder と MPC Video Renderer を使います。同じ選択は `Codecs\presets\TVTest.mpcvr.ini` にあります。LAV Audio Decoder を使う場合、TVTest 内蔵のデュアルモノラルと S/PDIF の設定は、内蔵音声デコーダを使っているときだけ働きます。
 
-このパッケージに madVR は含めていません。そのライセンスはこのパッケージでの再配布を認めておらず、madVR をダウンロードしたり PC へ配置したりするツールも禁じています。`Codecs\download_madvr.cmd` は同意を確認してから公式サイトを開きます。madVR を自分でインストールして登録したあと、TVTest のレンダラ一覧に madVR が出ます。`Codecs\presets\TVTest.madvr.ini` は madVR を選びます。
+このパッケージに madVR は含めていません。そのライセンスはこのパッケージでの再配布を認めておらず、madVR をダウンロードしたり PC へ配置したりするツールも禁じています。madVR を自分でインストールして登録したあと、TVTest のレンダラ一覧に madVR が出ます。
 
 このパッケージに CAS 処理プラグインは含まれていないため、暗号化されたテレビ放送をそのまま視聴することはできません。詳しくは下の「CAS 処理」を参照してください。
 

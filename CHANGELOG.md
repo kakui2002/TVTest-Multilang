@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.9 - 2026-12-27
+
+TVTest-Multilang v1.9
+
+<details>
+<summary>简体中文</summary>
+
+本版主题是精简。
+
+- 删除未使用的中文对照表，以及软件包里的 madVR 辅助文件和编解码器说明文档。
+- 插件读到的宿主版本为 1.9。插件接口版本仍为 0.0.15。
+
+</details>
+
+<details>
+<summary>日本語</summary>
+
+この版の主題は整理です。
+
+- 使っていない中国語対訳表と、パッケージ内の madVR 補助ファイルおよびコーデック説明文書を外しました。
+- プラグインが読むホストのバージョンは 1.9 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+This release is slimming.
+
+- Removed the unused Chinese translation table, and dropped the madVR helper files and codec notes from the package.
+- Plugins read host version 1.9. The plugin interface version stays 0.0.15.
+
+</details>
+
 ## 1.8 - 2026-12-27
 
 TVTest-Multilang v1.8
