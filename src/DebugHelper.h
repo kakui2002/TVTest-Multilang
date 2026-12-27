@@ -75,6 +75,11 @@ namespace TVTest
 			PTRANSLATE_ADDRESS_ROUTINE64 TranslateAddress);
 		typedef DWORD64 (WINAPI *SymGetModuleBaseFunc)(HANDLE hProcess, DWORD64 dwAddr);
 		typedef BOOL (WINAPI *SymGetModuleInfoFunc)(HANDLE hProcess, DWORD64 dwAddr, PIMAGEHLP_MODULE64 ModuleInfo);
+		typedef BOOL (WINAPI *MiniDumpWriteDumpFunc)(
+			HANDLE hProcess, DWORD ProcessId, HANDLE hFile, MINIDUMP_TYPE DumpType,
+			PMINIDUMP_EXCEPTION_INFORMATION ExceptionParam,
+			PMINIDUMP_USER_STREAM_INFORMATION UserStreamParam,
+			PMINIDUMP_CALLBACK_INFORMATION CallbackParam);
 
 		static HMODULE m_hDbgHelp;
 		static SymInitializeFunc m_pSymInitialize;
@@ -83,6 +88,7 @@ namespace TVTest
 		static SymSetOptionsFunc m_pSymSetOptions;
 		static SymLoadModuleFunc m_pSymLoadModule;
 		static StackWalkFunc m_pStackWalk;
+		static MiniDumpWriteDumpFunc m_pMiniDumpWriteDump;
 		//static SymGetModuleBaseFunc m_pSymGetModuleBase;
 		//static SymGetModuleInfoFunc m_pSymGetModuleInfo;
 

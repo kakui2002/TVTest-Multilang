@@ -43,6 +43,7 @@ CDebugHelper::SymFromAddrFunc CDebugHelper::m_pSymFromAddr = nullptr;
 CDebugHelper::SymSetOptionsFunc CDebugHelper::m_pSymSetOptions = nullptr;
 CDebugHelper::SymLoadModuleFunc CDebugHelper::m_pSymLoadModule = nullptr;
 CDebugHelper::StackWalkFunc CDebugHelper::m_pStackWalk = nullptr;
+CDebugHelper::MiniDumpWriteDumpFunc CDebugHelper::m_pMiniDumpWriteDump = nullptr;
 //CDebugHelper::SymGetModuleInfoFunc CDebugHelper::m_pSymGetModuleInfo = nullptr;
 //CDebugHelper::SymGetModuleBaseFunc CDebugHelper::m_pSymGetModuleBase = nullptr;
 #endif
@@ -82,6 +83,7 @@ bool CDebugHelper::Initialize()
 		m_pSymSetOptions = reinterpret_cast<SymSetOptionsFunc>(::GetProcAddress(m_hDbgHelp, "SymSetOptions"));
 		m_pSymLoadModule = reinterpret_cast<SymLoadModuleFunc>(::GetProcAddress(m_hDbgHelp, "SymLoadModule64"));
 		m_pStackWalk = reinterpret_cast<StackWalkFunc>(::GetProcAddress(m_hDbgHelp, "StackWalk64"));
+		m_pMiniDumpWriteDump = reinterpret_cast<MiniDumpWriteDumpFunc>(::GetProcAddress(m_hDbgHelp, "MiniDumpWriteDump"));
 		//m_pSymGetModuleBase = reinterpret_cast<SymGetModuleBaseFunc>(::GetProcAddress(m_hDbgHelp, "SymGetModuleBase64"));
 		//m_pSymGetModuleInfo = reinterpret_cast<SymGetModuleInfoFunc>(::GetProcAddress(m_hDbgHelp, "SymGetModuleInfo64"));
 		if (m_pSymInitialize == nullptr || m_pSymCleanup == nullptr || m_pSymFromAddr == nullptr
@@ -350,6 +352,28 @@ LONG WINAPI CDebugHelper::ExceptionFilter(EXCEPTION_POINTERS *ExceptionInfo)
 					::WriteFile(s.File.hFile, s.szText, s.Length, &s.File.WroteSize, nullptr);
 				}
 				::CloseHandle(s.File.hFile);
+			}
+		}
+
+		if (m_pMiniDumpWriteDump != nullptr) {
+			static const TCHAR DumpSuffix[] = TEXT(".exception.dmp");
+			DWORD DumpLength = ::GetModuleFileName(nullptr, s.File.szFileName, lengthof(s.File.szFileName));
+			if ((DumpLength > 0) && (DumpLength + lengthof(DumpSuffix) <= lengthof(s.File.szFileName))) {
+				StringCopy(s.File.szFileName + DumpLength, DumpSuffix);
+				s.File.hFile = ::CreateFile(
+					s.File.szFileName, GENERIC_WRITE, 0, nullptr,
+					CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+				if (s.File.hFile != INVALID_HANDLE_VALUE) {
+					MINIDUMP_EXCEPTION_INFORMATION DumpInfo;
+					DumpInfo.ThreadId = ::GetCurrentThreadId();
+					DumpInfo.ExceptionPointers = ExceptionInfo;
+					DumpInfo.ClientPointers = FALSE;
+					m_pMiniDumpWriteDump(
+						::GetCurrentProcess(), ::GetCurrentProcessId(), s.File.hFile,
+						static_cast<MINIDUMP_TYPE>(MiniDumpNormal | MiniDumpWithDataSegs | MiniDumpWithHandleData),
+						&DumpInfo, nullptr, nullptr);
+					::CloseHandle(s.File.hFile);
+				}
 			}
 		}
 

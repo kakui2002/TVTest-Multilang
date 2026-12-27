@@ -92,11 +92,13 @@ jobs:
           Copy-Item LICENSE, README.md, README.zh-CN.md, README.ja.md, README.en.md $out
           New-Item -ItemType Directory -Force -Path "$out\docs" | Out-Null
           Copy-Item docs\guide "$out\docs\guide" -Recurse
+          Copy-Item docs\ROADMAP.md "$out\docs\ROADMAP.md"
           Copy-Item Codecs "$out\Codecs" -Recurse
           Copy-Item install_codecs.cmd, uninstall_codecs.cmd, install_codecs.ps1, uninstall_codecs.ps1 $out
-          Compress-Archive -Path "$out\*" -DestinationPath dist\TVTest-Multilang-v1.1-x64.zip -Force
-          $hash = (Get-FileHash dist\TVTest-Multilang-v1.1-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $notes = Get-Content -Raw -Encoding utf8 .github\release-notes-v1.1.md
+          Compress-Archive -Path "$out\*" -DestinationPath dist\TVTest-Multilang-v1.2-x64.zip -Force
+          & .\tools\ci\smoke-test.ps1 -PackageDir $out -ExpectedVersion "1.2"
+          $hash = (Get-FileHash dist\TVTest-Multilang-v1.2-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $notes = Get-Content -Raw -Encoding utf8 .github\release-notes-v1.2.md
           $notes = $notes.Replace("SHA256_PLACEHOLDER", $hash)
           $utf8 = New-Object System.Text.UTF8Encoding $false
           [System.IO.File]::WriteAllText("dist\release-notes.md", $notes, $utf8)
@@ -105,7 +107,7 @@ jobs:
       - name: Attach zip to release
         uses: softprops/action-gh-release@v2
         with:
-          name: v1.1
-          files: dist\TVTest-Multilang-v1.1-x64.zip
+          name: v1.2
+          files: dist\TVTest-Multilang-v1.2-x64.zip
           body_path: dist\release-notes.md
           fail_on_unmatched_files: true

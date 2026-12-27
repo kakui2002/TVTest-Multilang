@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.2 - 2026-12-27
+
+TVTest-Multilang v1.2
+
+<details>
+<summary>简体中文</summary>
+
+TVTest-Multilang v1.2 基于 TVTest 0.10.0（build 261205）。作者：郭知秋、Grok Bot。TVTest 原作者 DBCTRADO 及上游贡献者的版权与 GPL-2.0 声明保持不变。后续计划见 `docs/ROADMAP.md`。
+
+- 崩溃时除了 `.exception.log`，还会在程序旁边写出 `.exception.dmp`。
+- CI 会检查程序版本、语言包字符串，以及各插件的接口版本仍为 0.0。
+- 插件读到的宿主版本为 1.2。插件接口版本仍为 0.0.15。
+
+</details>
+
+<details>
+<summary>日本語</summary>
+
+TVTest-Multilang v1.2 は TVTest 0.10.0（build 261205）を基にしています。作者：郭知秋、Grok Bot。TVTest の原作者 DBCTRADO および上流の貢献者の著作権表示と GPL-2.0 の表示はそのまま残しています。今後の予定は `docs/ROADMAP.md` にあります。
+
+- クラッシュ時に `.exception.log` に加えて、プログラムと同じ場所へ `.exception.dmp` を書き出します。
+- CI でプログラムのバージョン、言語パックの文字列、各プラグインのインターフェースバージョンが 0.0 のままであることを確認します。
+- プラグインが読むホストのバージョンは 1.2 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+TVTest-Multilang v1.2 is based on TVTest 0.10.0 (build 261205). Authors: 郭知秋, Grok Bot. The original TVTest copyright and GPL-2.0 notices for DBCTRADO and upstream contributors are unchanged. Later plans are in `docs/ROADMAP.md`.
+
+- On a crash, write `.exception.dmp` beside the program, in addition to `.exception.log`.
+- CI checks the program version, language-pack strings, and that each plugin still reports interface version 0.0.
+- Plugins read host version 1.2. The plugin interface version stays 0.0.15.
+
+</details>
+
 ## 1.1 - 2026-12-27
 
 TVTest-Multilang v1.1
