@@ -98,27 +98,17 @@ static const CSideBar::SideBarItem ItemList[] = {
 	{CM_CHANNELNO_10,           34},
 	{CM_CHANNELNO_11,           35},
 	{CM_CHANNELNO_12,           36},
+	{CM_ZOOMMENU,               6},
 };
 
 static const int DefaultItemList[] = {
-#ifndef TVTEST_FOR_1SEG
-	CM_ZOOM_25,
-	CM_ZOOM_33,
-#endif
-	CM_ZOOM_50,
-	CM_ZOOM_100,
-#ifdef TVTEST_FOR_1SEG
-	CM_ZOOM_150,
-	CM_ZOOM_200,
-#endif
+	CM_ZOOMMENU,
 	0,
 	CM_FULLSCREEN,
-	CM_ALWAYSONTOP,
-	CM_DISABLEVIEWER,
-	0,
 	CM_PANEL,
 	CM_PROGRAMGUIDE,
 	CM_CHANNELDISPLAY,
+	0,
 	CM_OPTIONS,
 };
 

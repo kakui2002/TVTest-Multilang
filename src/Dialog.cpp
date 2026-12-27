@@ -24,6 +24,7 @@
 #include "DialogUtil.h"
 #include "DPIUtil.h"
 #include "DarkMode.h"
+#include "AppMain.h"
 #include "Common/DebugDef.h"
 
 
@@ -586,7 +587,10 @@ INT_PTR CBasicDialog::HandleDarkModeMessage(HWND hDlg, UINT uMsg, WPARAM wParam,
 				if ((GetWindowStyle(hDlg) & WS_CHILD) == 0) {
 					if (SetWindowAllowDarkMode(hDlg, true)) {
 						m_fAllowDarkMode = true;
-						if (TVTest::IsDarkMode()) {
+						const CColorScheme *pScheme = GetAppClass().ColorSchemeOptions.GetColorScheme();
+						const bool fSchemeDark = pScheme != nullptr
+							&& pScheme->GetBaseScheme() == CColorScheme::BaseSchemeType::Dark;
+						if (TVTest::IsDarkMode() || fSchemeDark) {
 							if (SetWindowFrameDarkMode(hDlg, true))
 								m_fDarkMode = true;
 						}

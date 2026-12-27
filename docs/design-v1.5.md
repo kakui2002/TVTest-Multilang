@@ -42,24 +42,20 @@ When v1.5 redesigns the UI, the golden ratio φ ≈ 1.618 is used only where it 
 
 The rebuilt UI uses one chrome palette, Segoe UI, φ spacing, rounded hover and checked states, and Lucide-style stroke icons on the side bar. Dark is the default. Light uses the same spacing with a light chrome.
 
-Before, main window:
+Dark main window:
 
-![Before, main window](images/v15-before-main.png)
+![Dark main window](images/v15-main-dark.png)
 
-Before, settings:
+Light main window:
 
-![Before, settings](images/v15-before-settings.png)
+![Light main window](images/v15-main-light.png)
 
-After, dark main window:
+Light settings:
 
-![After, dark main window](images/v15-after-main-dark.png)
+![Light settings](images/v15-settings-light.png)
 
-After, light main window:
+Dark settings:
 
-![After, light main window](images/v15-after-main-light.png)
-
-After, settings:
-
-![After, settings](images/v15-after-settings.png)
+![Dark settings](images/v15-settings-dark.png)
 
 </details>

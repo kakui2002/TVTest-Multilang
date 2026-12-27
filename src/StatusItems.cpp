@@ -293,8 +293,9 @@ void CAudioChannelStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &Dr
 	}
 
 	TCHAR szText[64];
-	if (App.UICore.FormatCurrentAudioText(szText, lengthof(szText)) <= 0)
+	if (App.UICore.FormatCurrentAudioText(szText, lengthof(szText)) <= 0) {
 		StringCopy(szText, UiString(40051));
+	}
 	DrawText(hdc, rc, szText);
 }
 

@@ -22,6 +22,7 @@
 #include "TVTest.h"
 #include "AppMain.h"
 #include "TitleBar.h"
+#include "LucideIcons.h"
 #include "DrawUtil.h"
 #include "resource.h"
 #include "Common/DebugDef.h"
@@ -683,15 +684,22 @@ void CTitleBar::Draw(HDC hdc, const RECT &PaintRect)
 				if (Style.Back.Border.Type != Theme::BorderType::None
 						|| Style.Back.Fill != m_Theme.CaptionStyle.Back.Fill)
 					ThemeDraw.Draw(Style.Back, rc);
-				m_ButtonIcons.Draw(
-					hdc,
+				RECT rcIcon = {
 					rc.left + m_Style.ButtonPadding.Left,
 					rc.top + m_Style.ButtonPadding.Top,
-					m_Style.ButtonIconSize.Width,
-					m_Style.ButtonIconSize.Height,
-					(i == ITEM_MAXIMIZE && m_fMaximized) ? ICON_RESTORE :
-					((i == ITEM_FULLSCREEN && m_fFullscreen) ? ICON_FULLSCREENCLOSE : i - 1),
-					Style.Fore.Fill.GetSolidColor());
+					rc.left + m_Style.ButtonPadding.Left + m_Style.ButtonIconSize.Width,
+					rc.top + m_Style.ButtonPadding.Top + m_Style.ButtonIconSize.Height
+				};
+				int Kind = 0;
+				if (i == ITEM_MINIMIZE)
+					Kind = 0;
+				else if (i == ITEM_MAXIMIZE)
+					Kind = m_fMaximized ? 2 : 1;
+				else if (i == ITEM_FULLSCREEN)
+					Kind = 3;
+				else
+					Kind = 4;
+				DrawLucideCaptionIcon(hdc, rcIcon, Kind, Style.Fore.Fill.GetSolidColor());
 			}
 		}
 	}

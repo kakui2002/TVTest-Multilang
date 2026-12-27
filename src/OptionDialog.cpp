@@ -25,6 +25,8 @@
 #include "DialogUtil.h"
 #include "Graphics.h"
 #include "resource.h"
+#include "LucideIcons.h"
+#include "DarkMode.h"
 #include "Common/DebugDef.h"
 
 
@@ -237,56 +239,32 @@ INT_PTR COptionDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 				COLORREF crText;
 				RECT rc;
 
+				const CColorScheme *pScheme = GetAppClass().ColorSchemeOptions.GetColorScheme();
+				const bool fDark = IsDarkMode()
+					|| (pScheme != nullptr && pScheme->GetBaseScheme() == CColorScheme::BaseSchemeType::Dark);
+				const COLORREF Back = fDark ? RGB(28, 28, 30) : RGB(245, 245, 247);
+				const COLORREF Selected = fDark ? RGB(58, 58, 60) : RGB(232, 232, 237);
+				DrawUtil::Fill(pdis->hDC, &pdis->rcItem, Back);
 				if (fSelected) {
-					rc = pdis->rcItem;
-					rc.right = rc.left + m_ListMargin + m_IconWidth + m_IconTextMargin / 2;
-					DrawUtil::Fill(pdis->hDC, &rc, GetThemeColor(COLOR_WINDOW));
-					rc.left = rc.right;
-					rc.right = pdis->rcItem.right;
-					DrawUtil::FillGradient(
-						pdis->hDC, &rc, RGB(0, 0, 0), GetTitleColor(static_cast<int>(pdis->itemData)));
-					crText = RGB(255, 255, 255);
-				} else {
-					DrawUtil::Fill(pdis->hDC, &pdis->rcItem, GetThemeColor(COLOR_WINDOW));
-					crText = GetThemeColor(COLOR_WINDOWTEXT);
+					RECT rcSel = pdis->rcItem;
+					::InflateRect(&rcSel, -3, -2);
+					const HBRUSH hBrush = ::CreateSolidBrush(Selected);
+					const HPEN hPen = ::CreatePen(PS_SOLID, 1, Selected);
+					const HGDIOBJ hOldBrush = ::SelectObject(pdis->hDC, hBrush);
+					const HGDIOBJ hOldPen = ::SelectObject(pdis->hDC, hPen);
+					::RoundRect(pdis->hDC, rcSel.left, rcSel.top, rcSel.right, rcSel.bottom, 8, 8);
+					::SelectObject(pdis->hDC, hOldPen);
+					::SelectObject(pdis->hDC, hOldBrush);
+					::DeleteObject(hPen);
+					::DeleteObject(hBrush);
 				}
+				crText = fDark ? RGB(242, 242, 247) : RGB(29, 29, 31);
 
 				rc = pdis->rcItem;
 				rc.left += m_ListMargin;
 				const int y = rc.top + ((rc.bottom - rc.top) - m_IconHeight) / 2;
-
-				int IconWidth, IconHeight;
-				::ImageList_GetIconSize(m_himlIcons, &IconWidth, &IconHeight);
-				if (IconWidth == m_IconWidth && IconHeight == m_IconHeight) {
-					::ImageList_Draw(m_himlIcons, static_cast<int>(pdis->itemData), pdis->hDC, rc.left, y, ILD_TRANSPARENT);
-					if (fSelected)
-						::ImageList_Draw(m_himlIcons, static_cast<int>(pdis->itemData), pdis->hDC, rc.left, y, ILD_TRANSPARENT);
-				} else {
-					const HICON hicon = ::ImageList_ExtractIcon(nullptr, m_himlIcons, static_cast<int>(pdis->itemData));
-#if 0 // DrawIconEx で描画すると汚い
-					::DrawIconEx(pdis->hDC, rc.left, y, hicon, m_IconWidth, m_IconHeight, 0, nullptr, DI_NORMAL);
-					if (fSelected)
-						::DrawIconEx(pdis->hDC, rc.left, y, hicon, m_IconWidth, m_IconHeight, 0, nullptr, DI_NORMAL);
-#else
-					ICONINFO ii;
-					if (::GetIconInfo(hicon, &ii)) {
-						const HBITMAP hbm = static_cast<HBITMAP>(::CopyImage(ii.hbmColor, IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION));
-						::DeleteObject(ii.hbmColor);
-						::DeleteObject(ii.hbmMask);
-						{
-							Graphics::CImage Image;
-							Image.CreateFromBitmap(hbm);
-							Graphics::CCanvas Canvas(pdis->hDC);
-							Canvas.SetComposition(true);
-							Canvas.DrawImage(rc.left, y, m_IconWidth, m_IconHeight, &Image, 0, 0, IconWidth, IconHeight);
-							if (fSelected)
-								Canvas.DrawImage(rc.left, y, m_IconWidth, m_IconHeight, &Image, 0, 0, IconWidth, IconHeight);
-						}
-						::DeleteObject(hbm);
-					}
-#endif
-					::DestroyIcon(hicon);
-				}
+				RECT rcIcon = {rc.left, y, rc.left + m_IconWidth, y + m_IconHeight};
+				DrawLucideSettingsIcon(pdis->hDC, rcIcon, static_cast<int>(pdis->itemData), crText);
 
 				const COLORREF crOldText = ::SetTextColor(pdis->hDC, crText);
 				const int OldBkMode = ::SetBkMode(pdis->hDC, TRANSPARENT);
@@ -302,10 +280,12 @@ INT_PTR COptionDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 					::DrawFocusRect(pdis->hDC, &rc);
 				}
 			} else if (wParam == IDC_OPTIONS_TITLE) {
-				DrawUtil::FillGradient(
-					pdis->hDC, &pdis->rcItem, RGB(0, 0, 0), GetTitleColor(m_CurrentPage));
+				const CColorScheme *pScheme = GetAppClass().ColorSchemeOptions.GetColorScheme();
+				const bool fDark = IsDarkMode()
+					|| (pScheme != nullptr && pScheme->GetBaseScheme() == CColorScheme::BaseSchemeType::Dark);
+				DrawUtil::Fill(pdis->hDC, &pdis->rcItem, fDark ? RGB(28, 28, 30) : RGB(245, 245, 247));
 				const HFONT hfontOld = SelectFont(pdis->hDC, m_TitleFont.GetHandle());
-				const COLORREF crOldText = ::SetTextColor(pdis->hDC, RGB(255, 255, 255));
+				const COLORREF crOldText = ::SetTextColor(pdis->hDC, fDark ? RGB(242, 242, 247) : RGB(29, 29, 31));
 				const int OldBkMode = ::SetBkMode(pdis->hDC, TRANSPARENT);
 				RECT rc = {
 					pdis->rcItem.left + 2,
@@ -319,6 +299,31 @@ INT_PTR COptionDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 				SelectFont(pdis->hDC, hfontOld);
 				::SetTextColor(pdis->hDC, crOldText);
 				::SetBkMode(pdis->hDC, OldBkMode);
+			} else if (wParam == IDOK || wParam == IDCANCEL || wParam == IDC_OPTIONS_HELP) {
+				const CColorScheme *pScheme = GetAppClass().ColorSchemeOptions.GetColorScheme();
+				const bool fDark = IsDarkMode()
+					|| (pScheme != nullptr && pScheme->GetBaseScheme() == CColorScheme::BaseSchemeType::Dark);
+				const bool fPrimary = wParam == IDOK;
+				const COLORREF Fill = fPrimary ? RGB(0, 122, 255) : (fDark ? RGB(58, 58, 60) : RGB(232, 232, 237));
+				const COLORREF Text = fPrimary ? RGB(255, 255, 255) : (fDark ? RGB(242, 242, 247) : RGB(29, 29, 31));
+				DrawUtil::Fill(pdis->hDC, &pdis->rcItem, fDark ? RGB(28, 28, 30) : RGB(245, 245, 247));
+				const HBRUSH hBrush = ::CreateSolidBrush(Fill);
+				const HPEN hPen = ::CreatePen(PS_SOLID, 1, Fill);
+				const HGDIOBJ hOldBrush = ::SelectObject(pdis->hDC, hBrush);
+				const HGDIOBJ hOldPen = ::SelectObject(pdis->hDC, hPen);
+				::RoundRect(pdis->hDC, pdis->rcItem.left, pdis->rcItem.top, pdis->rcItem.right, pdis->rcItem.bottom, 8, 8);
+				::SelectObject(pdis->hDC, hOldPen);
+				::SelectObject(pdis->hDC, hOldBrush);
+				::DeleteObject(hPen);
+				::DeleteObject(hBrush);
+				TCHAR szText[32];
+				::GetWindowText(pdis->hwndItem, szText, lengthof(szText));
+				const COLORREF OldText = ::SetTextColor(pdis->hDC, Text);
+				const int OldBk = ::SetBkMode(pdis->hDC, TRANSPARENT);
+				RECT rc = pdis->rcItem;
+				::DrawText(pdis->hDC, szText, -1, &rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+				::SetBkMode(pdis->hDC, OldBk);
+				::SetTextColor(pdis->hDC, OldText);
 			}
 		}
 		return TRUE;
@@ -401,7 +406,7 @@ void COptionDialog::ApplyStyle()
 		const int FontHeight = m_Font.GetHeight(hdc, false);
 		::ReleaseDC(m_hDlg, hdc);
 
-		m_ListItemHeight = std::max(FontHeight, m_IconHeight) + m_ListMargin * 2;
+		m_ListItemHeight = std::max(FontHeight, m_IconHeight) + m_ListMargin * 3;
 
 		if (m_himlIcons != nullptr)
 			::ImageList_Destroy(m_himlIcons);
