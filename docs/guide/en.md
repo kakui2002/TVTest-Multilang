@@ -29,7 +29,7 @@ The Simplified Chinese guide is the most complete edition: [zh-CN.md](zh-CN.md).
 
 ## What this is
 
-TVTest-Multilang v1.7 is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps upstream viewing, the program guide, recording, capture, and plugin support, and adds Japanese, Simplified Chinese, and English UI languages.
+TVTest-Multilang v1.8 is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps upstream viewing, the program guide, recording, capture, and plugin support, and adds Japanese, Simplified Chinese, and English UI languages.
 
 This release is based on TVTest 0.10.0 (build 261205), upstream commit `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`. TVTest was written by DBCTRADO. This repository is not an official upstream release, and it is not a rebuild of DTV-Builds.
 
@@ -57,17 +57,17 @@ Compared with [DTV-Builds](https://github.com/tsukumijima/DTV-Builds):
 
 ## Download and check the SHA-256
 
-Download `TVTest-Multilang-v1.7-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases). The `v1.7` release notes list the SHA-256 of that zip. Check the hash before you extract the file.
+Download `TVTest-Multilang-v1.8-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases). The `v1.8` release notes list the SHA-256 of that zip. Check the hash before you extract the file.
 
 In PowerShell:
 
 ```powershell
-Get-FileHash .\TVTest-Multilang-v1.7-x64.zip -Algorithm SHA256
+Get-FileHash .\TVTest-Multilang-v1.8-x64.zip -Algorithm SHA256
 ```
 
 Compare the printed hash with the release notes, character by character. If they differ, do not use the file. Download it again. The hash changes whenever the release asset is replaced, so use the notes for the version you downloaded.
 
-Use the SHA-256 printed in the `v1.7` release notes. If the release page shows a newer value, use the release page.
+Use the SHA-256 printed in the `v1.8` release notes. If the release page shows a newer value, use the release page.
 
 <!-- TODO: Add a user screenshot of the release page and the hash check. -->
 

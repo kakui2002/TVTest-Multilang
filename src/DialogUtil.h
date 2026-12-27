@@ -25,6 +25,8 @@
 namespace TVTest
 {
 
+	LPCTSTR Tr(LPCTSTR pszJapanese);
+
 	inline bool DlgEdit_SetText(HWND hDlg, int ID, LPCTSTR pszText) {
 		return ::SetDlgItemText(hDlg, ID, pszText) != FALSE;
 	}
@@ -62,13 +64,13 @@ namespace TVTest
 		return ::SendDlgItemMessage(hDlg, ID, LB_GETCOUNT, 0, 0);
 	}
 	inline LRESULT DlgListBox_AddString(HWND hDlg, int ID, LPCTSTR pszString) {
-		return ::SendDlgItemMessage(hDlg, ID, LB_ADDSTRING, 0, reinterpret_cast<LPARAM>(pszString));
+		return ::SendDlgItemMessage(hDlg, ID, LB_ADDSTRING, 0, reinterpret_cast<LPARAM>(Tr(pszString)));
 	}
 	inline LRESULT DlgListBox_AddItem(HWND hDlg, int ID, LPARAM Data) {
 		return ::SendDlgItemMessage(hDlg, ID, LB_ADDSTRING, 0, Data);
 	}
 	inline LRESULT DlgListBox_InsertString(HWND hDlg, int ID, WPARAM Index, LPCTSTR pszString) {
-		return ::SendDlgItemMessage(hDlg, ID, LB_INSERTSTRING, Index, reinterpret_cast<LPARAM>(pszString));
+		return ::SendDlgItemMessage(hDlg, ID, LB_INSERTSTRING, Index, reinterpret_cast<LPARAM>(Tr(pszString)));
 	}
 	inline LRESULT DlgListBox_InsertItem(HWND hDlg, int ID, WPARAM Index, LPARAM Data) {
 		return ::SendDlgItemMessage(hDlg, ID, LB_INSERTSTRING, Index, Data);
@@ -152,13 +154,13 @@ namespace TVTest
 		return ::SendDlgItemMessage(hDlg, ID, CB_GETCOUNT, 0, 0);
 	}
 	inline LRESULT DlgComboBox_AddString(HWND hDlg, int ID, LPCTSTR pszString) {
-		return ::SendDlgItemMessage(hDlg, ID, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(pszString));
+		return ::SendDlgItemMessage(hDlg, ID, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(Tr(pszString)));
 	}
 	inline LRESULT DlgComboBox_AddItem(HWND hDlg, int ID, LPARAM Data) {
 		return ::SendDlgItemMessage(hDlg, ID, CB_ADDSTRING, 0, Data);
 	}
 	inline LRESULT DlgComboBox_InsertString(HWND hDlg, int ID, WPARAM Index, LPCTSTR pszString) {
-		return ::SendDlgItemMessage(hDlg, ID, CB_INSERTSTRING, Index, reinterpret_cast<LPARAM>(pszString));
+		return ::SendDlgItemMessage(hDlg, ID, CB_INSERTSTRING, Index, reinterpret_cast<LPARAM>(Tr(pszString)));
 	}
 	inline LRESULT DlgComboBox_InsertItem(HWND hDlg, int ID, WPARAM Index, LPARAM Data) {
 		return ::SendDlgItemMessage(hDlg, ID, CB_INSERTSTRING, Index, Data);

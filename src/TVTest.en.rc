@@ -934,18 +934,18 @@ STYLE DS_CONTROL | WS_CHILD
 CAPTION "Display"
 FONT DIALOG_FONT_SIZE, DIALOG_FONT_NAME
 BEGIN
-	AUTOCHECKBOX "Snap to window and display edges(&P)", IDC_OPTIONS_SNAPATWINDOWEDGE, 8, 8, 152, 9
-	AUTOCHECKBOX "Support window snapping (Aero Snap)(&E)", IDC_OPTIONS_SUPPORTAEROSNAP, 8, 20, 192, 9
-	AUTOCHECKBOX "Match video aspect ratio when resizing window(&A)", IDC_OPTIONS_ADJUSTASPECTRESIZING, 8, 32, 204, 9
-	AUTOCHECKBOX "Use the nearer edge as the origin when window size changes(&Z)", IDC_OPTIONS_NEARCORNERRESIZEORIGIN, 8, 44, 188, 9
-	AUTOCHECKBOX "Keep window aspect ratio when zoom changes(&K)", IDC_OPTIONS_ZOOMKEEPASPECTRATIO, 8, 56, 200, 9
+	AUTOCHECKBOX "Snap to window and display edges(&P)", IDC_OPTIONS_SNAPATWINDOWEDGE, 8, 8, 240, 9
+	AUTOCHECKBOX "Support window snapping (Aero Snap)(&E)", IDC_OPTIONS_SUPPORTAEROSNAP, 8, 20, 240, 9
+	AUTOCHECKBOX "Match video aspect ratio when resizing window(&A)", IDC_OPTIONS_ADJUSTASPECTRESIZING, 8, 32, 240, 9
+	AUTOCHECKBOX "Use the nearer edge as the origin when window size changes(&Z)", IDC_OPTIONS_NEARCORNERRESIZEORIGIN, 8, 44, 240, 9
+	AUTOCHECKBOX "Keep window aspect ratio when zoom changes(&K)", IDC_OPTIONS_ZOOMKEEPASPECTRATIO, 8, 56, 240, 9
 	LTEXT "Window size when Pan && Scan changes(&W):", -1, 8, 70, 140, 8
 	COMBOBOX IDC_OPTIONS_PANSCANADJUSTWINDOW, 152, 68, 96, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-	AUTOCHECKBOX "Remember and restore window size in One-Seg viewing(&1)", IDC_OPTIONS_REMEMBER1SEGWINDOWSIZE, 8, 84, 192, 9
-	AUTOCHECKBOX "Minimize to the notification area(&T)", IDC_OPTIONS_MINIMIZETOTRAY, 8, 96, 136, 9
-	AUTOCHECKBOX "Stop playback when minimized(&N)", IDC_OPTIONS_MINIMIZEDISABLEPREVIEW, 8, 108, 120, 9
-	AUTOCHECKBOX "Hide cursor over the video area when the window is shown(&H)", IDC_OPTIONS_HIDECURSOR, 8, 120, 176, 9
-	AUTOCHECKBOX "Use station logo as window icon(&U)", IDC_OPTIONS_USELOGOICON, 8, 132, 140, 9
+	AUTOCHECKBOX "Remember and restore window size in One-Seg viewing(&1)", IDC_OPTIONS_REMEMBER1SEGWINDOWSIZE, 8, 84, 240, 9
+	AUTOCHECKBOX "Minimize to the notification area(&T)", IDC_OPTIONS_MINIMIZETOTRAY, 8, 96, 240, 9
+	AUTOCHECKBOX "Stop playback when minimized(&N)", IDC_OPTIONS_MINIMIZEDISABLEPREVIEW, 8, 108, 240, 9
+	AUTOCHECKBOX "Hide cursor over the video area when the window is shown(&H)", IDC_OPTIONS_HIDECURSOR, 8, 120, 240, 9
+	AUTOCHECKBOX "Use station logo as window icon(&U)", IDC_OPTIONS_USELOGOICON, 8, 132, 240, 9
 	LTEXT "Title bar text format(&B):", -1, 8, 146, 112, 8
 	EDITTEXT IDC_OPTIONS_TITLETEXTFORMAT, 16, 156, 216, 12, ES_AUTOHSCROLL
 	PUSHBUTTON "▼", IDC_OPTIONS_TITLETEXTFORMAT_PARAMETERS, 236, 156, 12, 12
@@ -1247,7 +1247,7 @@ BEGIN
 	AUTOCHECKBOX "Ignore stream before the first channel is set(&G)", IDC_DRIVEROPTIONS_IGNOREINITIALSTREAM, 8, 116, 180, 9
 	AUTOCHECKBOX "Discard stream on channel change(&P)", IDC_DRIVEROPTIONS_PURGESTREAMONCHANNELCHANGE, 8, 128, 168, 9
 	AUTOCHECKBOX "Reset error count on channel change(&R)", IDC_DRIVEROPTIONS_RESETCHANNELCHANGEERRORCOUNT, 8, 140, 188, 9
-	AUTOCHECKBOX "Sync stream retrieval with playback (for file playback)(&Y)", IDC_DRIVEROPTIONS_PUMPSTREAMSYNCPLAYBACK, 8, 152, 188, 9
+	AUTOCHECKBOX "Sync stream retrieval with playback (for file playback)(&Y)", IDC_DRIVEROPTIONS_PUMPSTREAMSYNCPLAYBACK, 8, 152, 240, 9
 	RTEXT "Wait time before first channel set(&D):", IDC_DRIVEROPTIONS_FIRSTCHANNELSETDELAY_LABEL, 8, 170, 112, 8
 	EDITTEXT IDC_DRIVEROPTIONS_FIRSTCHANNELSETDELAY, 124, 168, 32, 12, WS_CLIPSIBLINGS | ES_AUTOHSCROLL | ES_NUMBER
 	CONTROL "", IDC_DRIVEROPTIONS_FIRSTCHANNELSETDELAY_SPIN, UPDOWN_CLASS, WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_NOTHOUSANDS | UDS_SETBUDDYINT, 146, 168, 10, 12
@@ -1272,7 +1272,7 @@ BEGIN
 	RTEXT "Video renderer(&R):", -1, 8, 58, 80, 8
 	COMBOBOX IDC_OPTIONS_RENDERER, 92, 56, 96, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
 
-	AUTOCHECKBOX "Reset Pan && Scan to default when the program changes(&E)", IDC_OPTIONS_RESETPANSCANEVENTCHANGE, 8, 76, 192, 9
+	AUTOCHECKBOX "Reset Pan && Scan to default when the program changes(&E)", IDC_OPTIONS_RESETPANSCANEVENTCHANGE, 8, 76, 240, 9
 	AUTOCHECKBOX "Do not mask both sides when side-cutting(&O)", IDC_OPTIONS_NOMASKSIDECUT, 8, 88, 140, 9
 	AUTOCHECKBOX "Crop to display in full screen(&F)", IDC_OPTIONS_FULLSCREENCUTFRAME, 8, 100, 216, 9
 	AUTOCHECKBOX "Crop to window size when maximized(&A)", IDC_OPTIONS_MAXIMIZECUTFRAME, 8, 112, 208, 9
@@ -1364,7 +1364,7 @@ BEGIN
 	AUTOCHECKBOX "Confirm channel changes while recording(&C)", IDC_RECORDOPTIONS_CONFIRMCHANNELCHANGE, 8, 52, 148, 9
 	AUTOCHECKBOX "Confirm exit while recording(&X)", IDC_RECORDOPTIONS_CONFIRMEXIT, 8, 64, 112, 9
 	AUTOCHECKBOX "Confirm when stopping recording(&T)", IDC_RECORDOPTIONS_CONFIRMSTOP, 8, 76, 96, 9
-	AUTOCHECKBOX "Confirm only when stopping recording from the status bar(&R)", IDC_RECORDOPTIONS_CONFIRMSTATUSBARSTOP, 16, 88, 184, 9
+	AUTOCHECKBOX "Confirm only when stopping recording from the status bar(&R)", IDC_RECORDOPTIONS_CONFIRMSTATUSBARSTOP, 16, 88, 224, 9
 	AUTOCHECKBOX "Warn when free disk space is low(&W)", IDC_RECORDOPTIONS_ALERTLOWFREESPACE, 8, 100, 180, 9
 	RTEXT "When free space is", IDC_RECORDOPTIONS_LOWFREESPACETHRESHOLD_LABEL, 16, 114, 40, 8
 	EDITTEXT IDC_RECORDOPTIONS_LOWFREESPACETHRESHOLD, 60, 112, 40, 12, WS_CLIPSIBLINGS | ES_NUMBER | ES_AUTOHSCROLL
@@ -2222,7 +2222,7 @@ BEGIN
 	BEGIN
 		BLOCK "041104B0"
 		BEGIN
-			VALUE "Comments", "TVTest-Multilang v1.7, based on TVTest 0.10.0\0"
+			VALUE "Comments", "TVTest-Multilang v1.8, based on TVTest 0.10.0\0"
 			VALUE "CompanyName", "郭知秋, Grok Bot\0"
 			VALUE "FileDescription", "TVTest-Multilang\0"
 			VALUE "FileVersion", FORK_VERSION_TEXT_A "\0"

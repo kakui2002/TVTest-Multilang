@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.8 - 2026-12-27
+
+TVTest-Multilang v1.8
+
+<details>
+<summary>简体中文</summary>
+
+本版主题是代码优化和修 bug。
+
+- 程序加入的下拉框和列表选项按界面语言显示。
+- 英文设置页的长复选框标签不再被裁切。
+- 时钟隐藏时不再每秒更新状态栏时钟。
+- 插件读到的宿主版本为 1.8。插件接口版本仍为 0.0.15。
+
+</details>
+
+<details>
+<summary>日本語</summary>
+
+この版の主題は、コードの最適化と不具合修正です。
+
+- プログラムが追加するコンボボックスとリストの項目を、表示言語で出します。
+- 英語の設定ページで、長いチェックボックスのラベルが切れないようにしました。
+- 時計が非表示のときは、ステータスバーの時計を毎秒更新しません。
+- プラグインが読むホストのバージョンは 1.8 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+This release is code optimization and bug fixes.
+
+- Combo-box and list items added in code follow the UI language.
+- Long check-box labels on the English settings pages are no longer clipped.
+- The status-bar clock is not updated every second while it is hidden.
+- Plugins read host version 1.8. The plugin interface version stays 0.0.15.
+
+</details>
+
 ## 1.7 - 2026-12-27
 
 TVTest-Multilang v1.7
