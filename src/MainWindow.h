@@ -113,6 +113,8 @@ namespace TVTest
 		bool Show(int CmdShow, bool fForce = false);
 		void CreatePanel();
 		void AdjustWindowSize(int Width, int Height, bool fScreenSize = true);
+		void FitWindowToDisplayAspect();
+		void CorrectStartupWindowAspect();
 		bool ReadSettings(CSettings &Settings);
 		bool WriteSettings(CSettings &Settings);
 		void ShowPanel(bool fShow);
@@ -703,6 +705,7 @@ namespace TVTest
 		void OnRecordingStateChanged();
 		void OnEventChanged();
 		bool AutoFitWindowToVideo();
+		bool GetDisplayAspectRatio(int *pAspectX, int *pAspectY) const;
 		bool SetPanAndScan(int Command);
 		void LockLayout();
 		void UpdateLayout();
