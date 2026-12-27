@@ -973,6 +973,8 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 
 	if (!CmdLineOptions.m_fStandby && !CmdLineOptions.m_fMinimize)
 		MainWindow.Show(nCmdShow);
+	if (CmdLineOptions.m_WindowWidth <= 0 && CmdLineOptions.m_WindowHeight <= 0)
+		MainWindow.CorrectStartupWindowAspect();
 
 	GeneralOptions.Apply(COptions::UPDATE_ALL);
 

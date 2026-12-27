@@ -84,7 +84,7 @@ namespace TVTest
 	// CBasicDialog
 		INT_PTR DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) override;
 
-		bool m_fAdjustAspectResizing = false;
+		bool m_fAdjustAspectResizing = true;
 		bool m_fSnapAtWindowEdge = false;
 		int m_SnapAtWindowEdgeMargin = 8;
 		bool m_fSupportAeroSnap = true;
