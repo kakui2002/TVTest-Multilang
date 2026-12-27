@@ -42,17 +42,16 @@ v1.2 已公开发布。之后每个周一 10:00 JST 由工作流按版本号从�
 
 ## v1.8
 
-- 在 zip 之外提供安装程序。zip 仍然发布。
-- 继续修 bug、优化和精简。
+- 偶数版本：代码优化和修 bug。
+- 继续修 bug 和优化。
 
 ## v1.9
 
-- ARM64 构建。
-- 收尾修 bug、优化和精简，为 v2.0 做准备。
+- 奇数版本：只做精简。去掉无用和重复的代码、资源，缩小程序和软件包。
 
 ## v2.0
 
-- 基于 libplacebo 的 DirectShow 渲染器。这是单独的后续工作，不并入 v1.x。
+- 基于 libplacebo 的渲染器，并做优化和修 bug。现有渲染器保留为后备。
 
 </details>
 
@@ -98,17 +97,16 @@ v1.2 は公開済みです。以降は毎週月曜 10:00 JST に、ワークフ�
 
 ## v1.8
 
-- zip に加えてインストーラーを用意します。zip の配布は続けます。
-- 不具合修正、最適化、整理を続けます。
+- 偶数バージョンです。コードの最適化と不具合修正を行います。
+- 不具合修正と最適化を続けます。
 
 ## v1.9
 
-- ARM64 ビルドです。
-- 不具合修正、最適化、整理を仕上げ、v2.0 に備えます。
+- 奇数バージョンです。整理だけを行います。使っていないコードと資源、重複を除き、プログラムとパッケージを小さくします。
 
 ## v2.0
 
-- libplacebo を使う DirectShow レンダラーです。v1.x には含めず、別の作業として進めます。
+- libplacebo のレンダラーを追加し、最適化と不具合修正も行います。既存のレンダラーは予備として残します。
 
 </details>
 
@@ -154,16 +152,15 @@ v1.2 is published. After that, a workflow each Monday at 10:00 JST publishes the
 
 ## v1.8
 
-- Provide an installer in addition to the zip. The zip remains available.
-- Continue bug fixes, optimization, and slimming.
+- Even versions are code optimization and bug fixes.
+- Continue bug fixes and optimization.
 
 ## v1.9
 
-- ARM64 build.
-- Finish remaining bug fixes, optimization, and slimming before v2.0.
+- Odd versions are slimming only. Remove unused and duplicate code and resources, and shrink the program and the package.
 
 ## v2.0
 
-- A libplacebo-based DirectShow renderer. This is later, separate work, and is not part of v1.x.
+- A libplacebo renderer, plus optimization and bug fixes. Existing renderers stay available as fallback.
 
 </details>

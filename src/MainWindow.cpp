@@ -2816,6 +2816,7 @@ void CMainWindow::OnTimer(HWND hwnd, UINT id)
 			CClockStatusItem *pClockStatusItem =
 				dynamic_cast<CClockStatusItem*>(m_App.StatusView.GetItemByID(STATUS_ITEM_CLOCK));
 			if (pClockStatusItem != nullptr
+					&& pClockStatusItem->GetVisible()
 					&& (!pClockStatusItem->IsTOT()
 						|| (pClockStatusItem->IsInterpolateTOT() || !!(UpdateStatus & CCoreEngine::StatusFlag::TOT)))) {
 				pClockStatusItem->Update();
