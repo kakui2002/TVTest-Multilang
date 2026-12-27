@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.3 - 2026-12-27
+
+TVTest-Multilang v1.3
+
+<details>
+<summary>简体中文</summary>
+
+TVTest-Multilang v1.3 基于 TVTest 0.10.0（build 261205）。作者：郭知秋、Grok Bot。
+
+- TVCaptionZh 的设置窗口和语言选择窗口在显示器缩放变化时更新字体、预览和窗口大小。
+- 插件读到的宿主版本为 1.3。插件接口版本仍为 0.0.15。
+
+</details>
+
+<details>
+<summary>日本語</summary>
+
+TVTest-Multilang v1.3 は TVTest 0.10.0（build 261205）を基にしています。作者：郭知秋、Grok Bot。
+
+- TVCaptionZh の設定ウィンドウと言語選択ウィンドウは、ディスプレイの拡大率が変わったときにフォント、プレビュー、ウィンドウサイズを更新します。
+- プラグインが読むホストのバージョンは 1.3 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+TVTest-Multilang v1.3 is based on TVTest 0.10.0 (build 261205). Authors: 郭知秋, Grok Bot.
+
+- TVCaptionZh settings and language-chooser windows update their font, preview, and window size when the display scale changes.
+- Plugins read host version 1.3. The plugin interface version stays 0.0.15.
+
+</details>
+
 ## 1.2 - 2026-12-27
 
 TVTest-Multilang v1.2

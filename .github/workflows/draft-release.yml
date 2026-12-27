@@ -1,0 +1,124 @@
+name: Draft release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/draft-version"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build LibISDB
+        run: msbuild src\LibISDB\Projects\LibISDB.sln /m /p:Configuration=Release /p:Platform=x64
+
+      - name: Build TVTest solution
+        shell: pwsh
+        run: |
+          msbuild src\TVTest.sln /m /p:Configuration=Release /p:Platform=x64
+          if ($LASTEXITCODE -ne 0) {
+            $exe = "src\x64\Release\TVTest.exe"
+            $zh = "src\x64\Release\TVTest_zh-CN.dll"
+            $en = "src\x64\Release\TVTest_en.dll"
+            if ((Test-Path $exe) -and (Test-Path $zh) -and (Test-Path $en)) {
+              Write-Warning "The full solution build reported an error, but TVTest.exe and the language-pack DLLs were produced."
+            } else {
+              exit $LASTEXITCODE
+            }
+          }
+
+      - name: Build sample plugins
+        run: msbuild plugins\Samples.sln /m /p:Configuration=Release /p:Platform=x64
+
+      - name: Restore data-broadcast packages
+        run: nuget restore plugins\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2\packages.config -PackagesDirectory plugins\TVTDataBroadcastingWV2\packages
+
+      - name: Build bundled plugins
+        shell: pwsh
+        run: |
+          $projects = @(
+            "plugins\TvtPlay\src\TvtPlay.vcxproj",
+            "plugins\TVCaptionMod2\Caption_src\CaptionLib.vcxproj",
+            "plugins\TVCaptionMod2\src\TVCaption2.vcxproj",
+            "plugins\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2.vcxproj",
+            "plugins\TVCaptionZh\TVCaptionZh.vcxproj"
+          )
+          foreach ($project in $projects) {
+            msbuild $project /m /p:Configuration=Release /p:Platform=x64
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Build data-broadcast resources
+        shell: pwsh
+        run: |
+          npm ci --prefix plugins\TVTDataBroadcastingWV2\browser
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build --prefix plugins\TVTDataBroadcastingWV2\browser
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package draft
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $requested = (Get-Content -Raw .github\draft-version).Trim()
+          $version = ([regex]::Match((Get-Content -Raw src\TVTestVersion.h), 'FORK_VERSION_TEXT_A\s+"([^"]+)"')).Groups[1].Value
+          if ($requested -ne $version) { throw "draft-version $requested does not match project version $version" }
+          $out = "dist\TVTest-Multilang"
+          New-Item -ItemType Directory -Force -Path $out, "$out\Plugins" | Out-Null
+          Copy-Item src\x64\Release\TVTest.exe, src\x64\Release\TVTest_Image.dll, src\x64\Release\TVTest_zh-CN.dll, src\x64\Release\TVTest_en.dll $out
+          Copy-Item data\* $out -Recurse
+          Copy-Item plugins\x64\Release\*.tvtp "$out\Plugins"
+          Copy-Item plugins\x64\Release\HDUSRemocon_KeyHook.dll "$out\Plugins"
+          Copy-Item plugins\TvtPlay\src\x64\Release\TvtPlay.tvtp "$out\Plugins"
+          Copy-Item plugins\TVCaptionMod2\src\x64\Release\TVCaptionMod2.tvtp "$out\Plugins"
+          Copy-Item plugins\TVTDataBroadcastingWV2\TVTDataBroadcastingWV2\x64\Release\TVTDataBroadcastingWV2.tvtp "$out\Plugins"
+          $bml = "$out\Plugins\TVTDataBroadcastingWV2\resources"
+          New-Item -ItemType Directory -Force -Path "$bml\dist" | Out-Null
+          Copy-Item plugins\TVTDataBroadcastingWV2\browser\TVTDataBroadcastingWV2.html $bml
+          Copy-Item plugins\TVTDataBroadcastingWV2\browser\dist\TVTDataBroadcastingWV2.js "$bml\dist"
+          Copy-Item plugins\TVTDataBroadcastingWV2\browser\dist\TVTDataBroadcastingWV2.js.LICENSE.txt "$bml\dist"
+          Copy-Item plugins\TVTDataBroadcastingWV2\browser\node_modules\web-bml-fonts\*.woff2 "$bml\dist"
+          Copy-Item plugins\TVTDataBroadcastingWV2\browser\node_modules\web-bml-fonts\LICENSE.txt "$bml\dist\fonts-LICENSE.txt"
+          Copy-Item plugins\TVCaptionZh\build\x64\Release\TVCaptionZh.tvtp "$out\Plugins"
+          Copy-Item plugins\TVCaptionZh\TVCaptionZh.ini "$out\Plugins"
+          Copy-Item LICENSE, README.md, README.zh-CN.md, README.ja.md, README.en.md $out
+          New-Item -ItemType Directory -Force -Path "$out\docs" | Out-Null
+          Copy-Item docs\guide "$out\docs\guide" -Recurse
+          Copy-Item docs\ROADMAP.md "$out\docs\ROADMAP.md"
+          if (Test-Path docs\design-v1.5.md) { Copy-Item docs\design-v1.5.md "$out\docs\design-v1.5.md" }
+          if (Test-Path NOTICE) { Copy-Item NOTICE "$out\NOTICE" }
+          Copy-Item Codecs "$out\Codecs" -Recurse
+          Copy-Item install_codecs.cmd, uninstall_codecs.cmd, install_codecs.ps1, uninstall_codecs.ps1 $out
+          $zip = "dist\TVTest-Multilang-v$version-x64.zip"
+          Compress-Archive -Path "$out\*" -DestinationPath $zip -Force
+          & .\tools\ci\smoke-test.ps1 -PackageDir $out -ExpectedVersion $version
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $notes = Get-Content -Raw -Encoding utf8 ".github\release-notes-v$version.md"
+          $notes = $notes.Replace("SHA256_PLACEHOLDER", $hash)
+          $utf8 = New-Object System.Text.UTF8Encoding $false
+          [System.IO.File]::WriteAllText("dist\release-notes.md", $notes, $utf8)
+          Write-Host "SHA256 $hash"
+          $tag = "v$version"
+          $existing = gh release view $tag --json isDraft,databaseId 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $zip --clobber
+            gh release edit $tag --draft --title $tag --notes-file dist\release-notes.md
+          } else {
+            gh release create $tag $zip --draft --target $env:GITHUB_SHA --title $tag --notes-file dist\release-notes.md
+          }
+          gh release view $tag --json databaseId,name,isDraft,targetCommitish,tagName

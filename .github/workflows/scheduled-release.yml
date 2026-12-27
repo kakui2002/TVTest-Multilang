@@ -1,0 +1,67 @@
+name: Scheduled release
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the draft that would be published, without creating a tag or publishing."
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the lowest-version draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          mapfile -t drafts < <(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft,isPrerelease \
+            --jq '.[] | select(.isDraft == true) | .tagName')
+          if [ "${#drafts[@]}" -eq 0 ]; then
+            echo "No draft releases."
+            exit 0
+          fi
+          lowest=""
+          for tag in "${drafts[@]}"; do
+            if [[ ! "$tag" =~ ^v[0-9]+(\.[0-9]+)*$ ]]; then
+              echo "Skipping non-version draft $tag"
+              continue
+            fi
+            if [ -z "$lowest" ]; then
+              lowest="$tag"
+              continue
+            fi
+            lowest_key="${lowest#v}"
+            tag_key="${tag#v}"
+            if [ "$(printf '%s\n%s\n' "$tag_key" "$lowest_key" | sort -V | head -n 1)" = "$tag_key" ]; then
+              lowest="$tag"
+            fi
+          done
+          if [ -z "$lowest" ]; then
+            echo "No versioned draft releases."
+            exit 0
+          fi
+          target="$(gh release view "$lowest" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)"
+          echo "Lowest draft: $lowest"
+          echo "Target commit: $target"
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "Dry run: would create tag $lowest at $target and publish that draft."
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$lowest" >/dev/null 2>&1; then
+            echo "Tag $lowest already exists."
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="refs/tags/$lowest" \
+              -f sha="$target"
+          fi
+          gh release edit "$lowest" --repo "$GITHUB_REPOSITORY" --draft=false
+          echo "Published $lowest"

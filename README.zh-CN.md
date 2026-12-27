@@ -1,6 +1,6 @@
 # TVTest-Multilang
 
-TVTest-Multilang v1.2 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开源分支，在保留上游功能的基础上加入语言包系统。界面语言为日语、简体中文和英语。
+TVTest-Multilang v1.3 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开源分支，在保留上游功能的基础上加入语言包系统。界面语言为日语、简体中文和英语。
 
 本版本基于 TVTest 0.10.0（build 261205），上游提交 `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`（2026-12-05）。上游作者是 DBCTRADO。本仓库不是上游官方发行版。
 
@@ -25,7 +25,7 @@ TVTest-Multilang v1.2 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立
 
 ## 下载和安装
 
-从本仓库的 Releases 下载 `TVTest-Multilang-v1.2-x64.zip`，解压到可写目录。目录中应包含：
+从本仓库的 Releases 下载 `TVTest-Multilang-v1.3-x64.zip`，解压到可写目录。目录中应包含：
 
 - `TVTest.exe`
 - `TVTest_Image.dll`

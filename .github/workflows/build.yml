@@ -98,10 +98,11 @@ jobs:
           Copy-Item docs\ROADMAP.md "$out\docs\ROADMAP.md"
           Copy-Item Codecs "$out\Codecs" -Recurse
           Copy-Item install_codecs.cmd, uninstall_codecs.cmd, install_codecs.ps1, uninstall_codecs.ps1 $out
-          Compress-Archive -Path "$out\*" -DestinationPath dist\TVTest-Multilang-v1.2-x64.zip -Force
-          & .\tools\ci\smoke-test.ps1 -PackageDir $out -ExpectedVersion "1.2"
+          $version = ([regex]::Match((Get-Content -Raw src\TVTestVersion.h), 'FORK_VERSION_TEXT_A\s+"([^"]+)"')).Groups[1].Value
+          Compress-Archive -Path "$out\*" -DestinationPath "dist\TVTest-Multilang-v$version-x64.zip" -Force
+          & .\tools\ci\smoke-test.ps1 -PackageDir $out -ExpectedVersion $version
 
       - uses: actions/upload-artifact@v4
         with:
-          name: TVTest-Multilang-v1.2-x64
-          path: dist\TVTest-Multilang-v1.2-x64.zip
+          name: TVTest-Multilang-x64
+          path: dist\TVTest-Multilang-v*-x64.zip

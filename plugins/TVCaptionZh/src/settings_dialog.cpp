@@ -49,7 +49,6 @@ struct Dlg {
     void* ctx = nullptr;
     HFONT font = nullptr;
     HWND tooltip = nullptr;
-    std::vector<RECT> baseRects;
     HBRUSH textBrush = nullptr;
     HBRUSH backBrush = nullptr;
     UINT dpi = 96;
@@ -461,6 +460,29 @@ BOOL CALLBACK BindChild(HWND hwnd, LPARAM lp) {
     return TRUE;
 }
 
+void ApplyDialogFont(HWND hwnd, HFONT font) {
+    SendMessageW(hwnd, WM_SETFONT, reinterpret_cast<WPARAM>(font), TRUE);
+    EnumChildWindows(hwnd, [](HWND child, LPARAM value) -> BOOL {
+        SendMessageW(child, WM_SETFONT, value, TRUE);
+        return TRUE;
+    }, reinterpret_cast<LPARAM>(font));
+}
+
+void ApplyDpiChange(HWND hwnd, HFONT* font, UINT* dpi, WPARAM wParam, LPARAM lParam) {
+    const UINT next = HIWORD(wParam) >= 96 ? HIWORD(wParam) : 96;
+    *dpi = next;
+    if (*font) DeleteObject(*font);
+    *font = MakeUiFont(next);
+    ApplyDialogFont(hwnd, *font);
+    const RECT* suggested = reinterpret_cast<RECT*>(lParam);
+    if (suggested) {
+        SetWindowPos(hwnd, nullptr, suggested->left, suggested->top,
+                     suggested->right - suggested->left, suggested->bottom - suggested->top,
+                     SWP_NOZORDER | SWP_NOACTIVATE);
+    }
+    InvalidateRect(hwnd, nullptr, TRUE);
+}
+
 void SetSpinRange(Dlg* d, int spinId, int minv, int maxv) {
     HWND spin = GetDlgItem(d->hwnd, spinId);
     if (spin) SendMessageW(spin, UDM_SETRANGE32, static_cast<WPARAM>(minv), static_cast<LPARAM>(maxv));
@@ -563,6 +585,9 @@ INT_PTR CALLBACK DlgProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         if (topmost) SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
         return TRUE;
     }
+    case WM_DPICHANGED:
+        ApplyDpiChange(hwnd, &d->font, &d->dpi, wParam, lParam);
+        return TRUE;
     case WM_NOTIFY: {
         auto* hdr = reinterpret_cast<NMHDR*>(lParam);
         if (hdr && hdr->idFrom == IDC_TAB && hdr->code == TCN_SELCHANGE) {
@@ -701,16 +726,17 @@ INT_PTR CALLBACK ChooserProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) 
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(c));
         UINT dpi = QueryDpi(hwnd);
         c->font = MakeUiFont(dpi);
-        EnumChildWindows(hwnd, [](HWND child, LPARAM font) -> BOOL {
-            SendMessageW(child, WM_SETFONT, font, TRUE);
-            return TRUE;
-        }, reinterpret_cast<LPARAM>(c->font));
-        SendMessageW(hwnd, WM_SETFONT, reinterpret_cast<WPARAM>(c->font), TRUE);
+        ApplyDialogFont(hwnd, c->font);
         PluginTranslateDialog(hwnd);
         EnableWindow(GetDlgItem(hwnd, IDOK), FALSE);
         return TRUE;
     }
     if (!c) return FALSE;
+    if (msg == WM_DPICHANGED) {
+        UINT dpi = 96;
+        ApplyDpiChange(hwnd, &c->font, &dpi, wParam, lParam);
+        return TRUE;
+    }
     if (msg == WM_COMMAND) {
         const int id = LOWORD(wParam);
         if (id == IDC_LANG_ZHCN || id == IDC_LANG_ZHTW || id == IDC_LANG_EN || id == IDC_LANG_KO) {
