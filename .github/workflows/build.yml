@@ -93,6 +93,8 @@ jobs:
           Copy-Item plugins\TVCaptionZh\build\x64\Release\TVCaptionZh.tvtp "$out\Plugins"
           Copy-Item plugins\TVCaptionZh\TVCaptionZh.ini "$out\Plugins"
           Copy-Item LICENSE, README.md, README.zh-CN.md, README.ja.md, README.en.md $out
+          if (Test-Path NOTICE) { Copy-Item NOTICE $out }
+          if (Test-Path res\icons) { Copy-Item res\icons "$out\icons" -Recurse }
           New-Item -ItemType Directory -Force -Path "$out\docs" | Out-Null
           Copy-Item docs\guide "$out\docs\guide" -Recurse
           Copy-Item docs\ROADMAP.md "$out\docs\ROADMAP.md"

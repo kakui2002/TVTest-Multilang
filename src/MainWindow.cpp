@@ -108,7 +108,7 @@ CMainWindow::CMainWindow(CAppMain &App)
 
 	// 適当にデフォルトサイズを設定
 #ifndef TVTEST_FOR_1SEG
-	static constexpr int DefaultWidth = 960, DefaultHeight = 540;
+	static constexpr int DefaultWidth = 1553, DefaultHeight = 540;
 #else
 	static constexpr int DefaultWidth = 640, DefaultHeight = 360;
 #endif

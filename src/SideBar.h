@@ -144,7 +144,7 @@ namespace TVTest
 		struct SideBarStyle
 		{
 			Style::Size IconSize{ICON_WIDTH, ICON_HEIGHT};
-			Style::Margins ItemPadding{3};
+			Style::Margins ItemPadding{5};
 			Style::IntValue SeparatorWidth{8};
 
 			void SetStyle(const Style::CStyleManager *pStyleManager);

@@ -26,6 +26,7 @@
 #include "InitialSettings.h"
 #include "TVTestVersion.h"
 #include "UpdateCheck.h"
+#include "LayoutMetrics.h"
 #include "resource.h"
 #include "Common/DebugDef.h"
 
@@ -512,6 +513,11 @@ bool CAppMain::LoadSettings()
 		Settings.Read(TEXT("IncrementUDPPort"), &m_fIncrementNetworkPort);
 
 		MainWindow.ReadSettings(Settings);
+		if (Panel.Frame.GetDockingWidth() < 0) {
+			int Left, Top, Width, Height;
+			MainWindow.GetPosition(&Left, &Top, &Width, &Height);
+			Panel.Frame.SetDockingWidth(GoldenPanelWidth(Width));
+		}
 		GeneralOptions.ReadSettings(Settings);
 		ViewOptions.ReadSettings(Settings);
 		OSDOptions.ReadSettings(Settings);
