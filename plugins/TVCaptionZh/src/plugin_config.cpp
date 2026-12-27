@@ -76,7 +76,7 @@ bool PluginConfig::BackendReady(BackendKind kind) const {
     case BackendKind::DeepSeek:
         return !deepseekKey.empty();
     case BackendKind::OpenAI:
-        return !openaiBaseUrl.empty() && !openaiModel.empty();
+        return !openaiKey.empty() && !openaiBaseUrl.empty() && !openaiModel.empty();
     case BackendKind::GoogleCloud:
         return !googleCloudKey.empty() || !googleCloudToken.empty();
     }

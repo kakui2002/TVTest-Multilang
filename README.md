@@ -109,6 +109,7 @@ A new language is one more resource DLL, for example `TVTest_fr.dll`. See [CONTR
 
 ## Credits
 
+- TVTest-Multilang authors: 郭知秋, Grok Bot
 - Upstream project: [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest)
 - TVTest author and maintainer: デジタル放送総合技術研究開発機構 ([DBCTRADO](https://github.com/DBCTRADO))
 - Original BonTest author: 拡張ツール中の人

@@ -293,10 +293,12 @@ INT_PTR CVideoOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 				const CAppMain &App = GetAppClass();
 				bool f;
 
+				const int RendererSel = DlgComboBox_GetCurSel(hDlg, IDC_OPTIONS_RENDERER);
+				if (RendererSel < 0)
+					return TRUE;
 				const LibISDB::DirectShow::VideoRenderer::RendererType Renderer =
 					static_cast<LibISDB::DirectShow::VideoRenderer::RendererType>(
-					DlgComboBox_GetItemData(hDlg, IDC_OPTIONS_RENDERER,
-											DlgComboBox_GetCurSel(hDlg, IDC_OPTIONS_RENDERER)));
+					DlgComboBox_GetItemData(hDlg, IDC_OPTIONS_RENDERER, RendererSel));
 				if (Renderer != m_VideoRendererType) {
 					if (!LibISDB::DirectShow::VideoRenderer::IsAvailable(Renderer)) {
 						SettingError();

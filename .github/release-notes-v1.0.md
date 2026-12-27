@@ -3,7 +3,7 @@ TVTest-Multilang v1.0
 <details>
 <summary>简体中文</summary>
 
-TVTest-Multilang v1.0 是本分支的第一个正式版本，基于 TVTest 0.10.0（build 261205）。
+TVTest-Multilang v1.0 是本分支的第一个正式版本，基于 TVTest 0.10.0（build 261205）。作者：郭知秋、Grok Bot。TVTest 原作者 DBCTRADO 及上游贡献者的版权与 GPL-2.0 声明保持不变。
 
 - 关于对话框、启动日志和可执行文件版本资源显示 v1.0，并注明基于 TVTest 0.10.0。
 - 插件界面语言跟随 `/uilang`、`/ini` 和首次启动时选择的语言。接受首次语言选择后立即写入 `UILanguage`。
@@ -14,6 +14,10 @@ TVTest-Multilang v1.0 是本分支的第一个正式版本，基于 TVTest 0.10.
 - 从插件翻译表中去掉误收入的源码片段，并翻译其余 TVCaptionZh 日志和状态文字。
 - 加宽常规页的语言标签和若干 TVCaptionZh 设置控件，减少译文被裁切。
 - 修正未使用的 `SetDlgItemInt64` 有符号/无符号转换。
+- TVCaptionZh 的日文日志保持日文；字幕代数变化后丢弃过期译文；OpenAI 线路需要密钥才会启用。
+- CyberLink 解码器提示只在默认渲染器时出现；渲染器未选择时不再写入无效值。
+- 恢复节目表收藏夹着色用的日文标签，并补上残留的中日文界面字符串。
+- 发行包加入 `HDUSRemocon_KeyHook.dll`、TVTDataBroadcastingWV2 网页资源和用法指南。
 
 本软件包附带 LAV Filters 0.83 和 MPC Video Renderer 0.11.1.2636。不包含 CAS 处理插件。请另行获取 CasProcessor、TvCas 或 DTV-Builds，并遵守当地法律。
 
@@ -24,7 +28,7 @@ TVTest-Multilang v1.0 是本分支的第一个正式版本，基于 TVTest 0.10.
 <details>
 <summary>日本語</summary>
 
-TVTest-Multilang v1.0 は、このフォークの最初の正式リリースです。TVTest 0.10.0（build 261205）を基にしています。
+TVTest-Multilang v1.0 は、このフォークの最初の正式リリースです。TVTest 0.10.0（build 261205）を基にしています。作者：郭知秋、Grok Bot。TVTest の原作者 DBCTRADO および上流の貢献者の著作権表示と GPL-2.0 の表示はそのまま残しています。
 
 - バージョン情報、起動ログ、実行ファイルのバージョンリソースに v1.0 を表示し、基盤が TVTest 0.10.0 であることを示します。
 - プラグインの表示言語は `/uilang`、`/ini`、初回起動時の言語選択に従います。初回の言語選択を確定した時点で `UILanguage` を保存します。
@@ -35,6 +39,10 @@ TVTest-Multilang v1.0 は、このフォークの最初の正式リリースで�
 - プラグイン翻訳表に紛れ込んだソース断片を削除し、残っていた TVCaptionZh のログと状態文字列を翻訳します。
 - 一般ページの言語ラベルと、いくつかの TVCaptionZh 設定コントロールを広げ、訳文が切れにくくします。
 - 未使用の `SetDlgItemInt64` の符号付き/符号なし変換を修正します。
+- TVCaptionZh の日本語ログを日本語のままにし、字幕の世代が変わった翻訳結果を捨て、OpenAI 経路はキーがあるときだけ使います。
+- CyberLink デコーダの注意はデフォルトレンダラのときだけ出し、レンダラ未選択では無効な値を書きません。
+- 番組表のブックマーク着色に使う日本語ラベルを戻し、残っていた中国語/日本語の UI 文字列を翻訳します。
+- 配布物に `HDUSRemocon_KeyHook.dll`、TVTDataBroadcastingWV2 の Web リソース、使い方ガイドを含めます。
 
 このパッケージは LAV Filters 0.83 と MPC Video Renderer 0.11.1.2636 を同梱します。CAS 処理プラグインは含みません。CasProcessor、TvCas、または DTV-Builds を別途入手し、現地の法令に従ってください。
 
@@ -45,7 +53,7 @@ TVTest-Multilang v1.0 は、このフォークの最初の正式リリースで�
 <details>
 <summary>English</summary>
 
-TVTest-Multilang v1.0 is the first official release of this fork. It is based on TVTest 0.10.0 (build 261205).
+TVTest-Multilang v1.0 is the first official release of this fork. It is based on TVTest 0.10.0 (build 261205). Authors: 郭知秋, Grok Bot. The original TVTest copyright and GPL-2.0 notices for DBCTRADO and upstream contributors are unchanged.
 
 - Show v1.0 in About, the startup log, and the executable version resource, and keep the upstream base visible as TVTest 0.10.0.
 - Make plugin UI language follow `/uilang`, `/ini`, and the first-run language choice. Save `UILanguage` as soon as the first-run chooser is accepted.
@@ -56,6 +64,10 @@ TVTest-Multilang v1.0 is the first official release of this fork. It is based on
 - Remove leftover source fragments from the plugin translation table, and translate the remaining TVCaptionZh log and status strings.
 - Widen the General-page language label and several TVCaptionZh settings controls so translated text is less likely to clip.
 - Correct the unused `SetDlgItemInt64` signed/unsigned conversion.
+- Keep TVCaptionZh Japanese log text Japanese, ignore a translation after the caption generation changes, and require an OpenAI key before that backend is used.
+- Fix the CyberLink decoder warning so it only appears for the default renderer, and ignore an empty renderer selection.
+- Restore the Japanese favorites label used for program-guide coloring, and translate leftover Chinese/Japanese UI strings.
+- Package `HDUSRemocon_KeyHook.dll`, TVTDataBroadcastingWV2 web resources, and the usage guides in the release zip.
 
 This package bundles LAV Filters 0.83 and MPC Video Renderer 0.11.1.2636. It does not include a CAS processor plugin. Obtain CasProcessor, TvCas, or a DTV-Builds package separately, and follow local law.
 

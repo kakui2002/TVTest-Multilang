@@ -111,7 +111,7 @@ public:
             tvc::LoadPluginConfig(iniPath_, cfg_);
         }
         if (!cfg_.enabled) {
-            Log(PluginTranslate(L"TVCaptionZh: 配置中 Enable=0，未开始显示字幕。可在插件设置里重新打开。"));
+            Log(PluginTranslate(L"TVCaptionZh: 設定で Enable=0 のため、字幕を表示しません。プラグイン設定で再度オンにできます。"));
             return true;
         }
         logPath_ = ModuleBase() + L".log";
@@ -124,12 +124,12 @@ public:
         gate_.SetFinalizeMs(cfg_.finalizeMs);
         context_.SetLimit(cfg_.contextLines);
         if (!extractor_.Ready()) {
-            Log(PluginTranslate(L"TVCaptionZh: 字幕解码器初始化失败"));
+            Log(PluginTranslate(L"TVCaptionZh: 字幕デコーダを初期化できません。"));
             ReleasePartialStart();
             return false;
         }
         if (!overlay_.Create(g_inst) || !status_.Create(g_inst)) {
-            Log(PluginTranslate(L"TVCaptionZh: 无法创建字幕窗口"));
+            Log(PluginTranslate(L"TVCaptionZh: 字幕ウィンドウを作成できません。"));
             ReleasePartialStart();
             return false;
         }
@@ -140,7 +140,7 @@ public:
         RegisterClassW(&wc);
         hwndMsg_ = CreateWindowExW(0, L"TVCaptionZhMsg", L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, g_inst, this);
         if (!hwndMsg_) {
-            Log(PluginTranslate(L"TVCaptionZh: 无法创建消息窗口"));
+            Log(PluginTranslate(L"TVCaptionZh: メッセージウィンドウを作成できません。"));
             ReleasePartialStart();
             return false;
         }
@@ -162,11 +162,11 @@ public:
         translatorThread_ = std::thread([this] { TranslateLoop(); });
         bool callbackOk = g_app && g_app->SetStreamCallback(0, StreamCallback, this);
         Debug(std::string("stream callback register ") + (callbackOk ? "ok" : "FAILED"));
-        if (!callbackOk) Log(PluginTranslate(L"TVCaptionZh: 无法注册码流回调，收不到字幕数据。"));
+        if (!callbackOk) Log(PluginTranslate(L"TVCaptionZh: ストリームコールバックを登録できないため、字幕データを受信できません。"));
         SetTimer(hwndMsg_, 1, 80, nullptr);
         Debug(osd_.Available() ? "osd compositor present" : "osd compositor absent, using overlay window");
         PollHostService();
-        Log(PluginTranslate(L"TVCaptionZh: 已启用。日文字幕仍由 TVCaptionMod2 显示。"));
+        Log(PluginTranslate(L"TVCaptionZh: 有効にしました。日本語字幕は引き続き TVCaptionMod2 が表示します。"));
         return true;
     }
 
@@ -210,13 +210,13 @@ public:
         bool hostOn = g_app && g_app->IsPluginEnabled();
         if (running_) Stop();
         if (hostOn) Start();
-        else Log(PluginTranslate(L"TVCaptionZh: 设置已保存。启用插件后生效。"));
-        if (hostOn) Log(PluginTranslate(L"TVCaptionZh: 设置已应用。"));
+        else Log(PluginTranslate(L"TVCaptionZh: 設定を保存しました。プラグインを有効にすると反映されます。"));
+        if (hostOn) Log(PluginTranslate(L"TVCaptionZh: 設定を適用しました。"));
     }
 
     void ToggleTranslate() {
         cfg_.translate = !cfg_.translate;
-        Log(cfg_.translate ? PluginTranslate(L"TVCaptionZh: 翻译已打开") : PluginTranslate(L"TVCaptionZh: 翻译已关闭"));
+        Log(cfg_.translate ? PluginTranslate(L"TVCaptionZh: 翻訳をオンにしました") : PluginTranslate(L"TVCaptionZh: 翻訳をオフにしました"));
     }
 
     static BOOL CALLBACK StreamCallback(BYTE* data, void* client) {
@@ -402,7 +402,8 @@ private:
                       (ok ? zh : st.lastError));
                 std::lock_guard<std::mutex> lock(stateMu_);
                 context_.Push(finalText);
-                if (ok && !captionTimedOut_ && (pendingJa_ == finalText || japanese_ == finalText)) {
+                if (ok && !captionTimedOut_ && gen == generation_
+                        && (pendingJa_ == finalText || japanese_ == finalText)) {
                     chinese_ = zh;
                     chineseSource_ = finalText;
                     chineseGen_ = gen;
@@ -499,15 +500,15 @@ private:
                 }
             }
             ja.clear();
-            zh = tvc::JoinOneLine(chinese_);
+            zh = (chineseGen_ == generation_) ? tvc::JoinOneLine(chinese_) : std::string();
             layout = layout_;
             if (!cfg_.translate) zh.clear();
             if (!due) zh.clear();
         }
         auto st = translator_.Status();
         if (cfg_.showStatus) {
-            statusLine = WideToUtf8(PluginTranslate(L"译:")) + (st.backend.empty() ? std::string("-") : st.backend);
-            if (!st.lastError.empty()) statusLine += WideToUtf8(PluginTranslate(L"  上次失败: ")) + st.lastError;
+            statusLine = WideToUtf8(PluginTranslate(L"訳:")) + (st.backend.empty() ? std::string("-") : st.backend);
+            if (!st.lastError.empty()) statusLine += WideToUtf8(PluginTranslate(L"  前回の失敗: ")) + st.lastError;
             if (statusLine != lastStatusLog_) {
                 lastStatusLog_ = statusLine;
                 Log(L"TVCaptionZh: " + Utf8ToWide(statusLine));

@@ -188,10 +188,11 @@ BEGIN
     BEGIN
         BLOCK "041104b0"
         BEGIN
-            VALUE "CompanyName", "TVCaptionZh"
+            VALUE "CompanyName", "郭知秋, Grok Bot"
             VALUE "FileDescription", "TVCaptionZh TVTest plugin"
             VALUE "FileVersion", "1.0.0.0"
             VALUE "InternalName", "TVCaptionZh"
+            VALUE "LegalCopyright", "TVCaptionZh authors: 郭知秋, Grok Bot; caption decoding uses libaribcaption (MIT)"
             VALUE "OriginalFilename", "TVCaptionZh.tvtp"
             VALUE "ProductName", "TVCaptionZh"
             VALUE "ProductVersion", "1.0.0.0"

@@ -128,7 +128,14 @@ HttpResponse HttpExecute(const HttpRequest& req, int timeoutMs) {
         DWORD avail = 0;
         if (!WinHttpQueryDataAvailable(request, &avail)) break;
         if (avail == 0) break;
-        if (body.size() + avail > 2 * 1024 * 1024) break;
+        if (body.size() + avail > 2 * 1024 * 1024) {
+            res.error = "response too large";
+            res.status = 0;
+            WinHttpCloseHandle(request);
+            WinHttpCloseHandle(conn);
+            WinHttpCloseHandle(session);
+            return res;
+        }
         std::vector<char> buf(avail);
         DWORD read = 0;
         if (!WinHttpReadData(request, buf.data(), avail, &read) || read == 0) break;

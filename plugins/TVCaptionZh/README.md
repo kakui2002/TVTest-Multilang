@@ -244,6 +244,8 @@ cmake --build build-native
 
 ## 许可
 
+TVCaptionZh 作者：郭知秋、Grok Bot。
+
 TVCaptionZh 按 GNU 通用公共许可证第 2 版或（由你选择）任何更新版本发布。完整条款见 `LICENSE`。
 
 本目录同时包含这些第三方代码：

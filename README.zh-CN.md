@@ -104,6 +104,7 @@ msbuild plugins\TVCaptionZh\TVCaptionZh.vcxproj /m /p:Configuration=Release /p:P
 
 ## 致谢
 
+- TVTest-Multilang 作者：郭知秋、Grok Bot
 - 上游项目：[DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest)
 - TVTest 作者与维护者：デジタル放送総合技術研究開発機構（[DBCTRADO](https://github.com/DBCTRADO)）
 - 原始 BonTest 作者：拡張ツール中の人

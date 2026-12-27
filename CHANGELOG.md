@@ -13,6 +13,11 @@ TVTest-Multilang v1.0 is the first official release of this fork. It is based on
 - Remove leftover source fragments from the plugin translation table, and translate the remaining TVCaptionZh log and status strings.
 - Widen the General-page language label and several TVCaptionZh settings controls so translated text is less likely to clip.
 - Correct the unused `SetDlgItemInt64` signed/unsigned conversion.
+- Keep TVCaptionZh Japanese log text Japanese, ignore a translation after the caption generation changes, and require an OpenAI key before that backend is used.
+- Fix the CyberLink decoder warning so it only appears for the default renderer, and ignore an empty renderer selection.
+- Restore the Japanese favorites label used for program-guide coloring, and translate leftover Chinese/Japanese UI strings.
+- Package `HDUSRemocon_KeyHook.dll`, TVTDataBroadcastingWV2 web resources, and the usage guides in the release zip.
+- Credit the TVTest-Multilang authors as 郭知秋 and Grok Bot in About, the READMEs, and version resources, while keeping the upstream TVTest copyright notices.
 
 ## 0.10.0-ml.2 - 2026-12-23
 

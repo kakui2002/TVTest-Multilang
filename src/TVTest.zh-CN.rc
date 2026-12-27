@@ -836,7 +836,7 @@ BEGIN
 	CTEXT "", IDC_ABOUT_HEADER, 72, 0, 144, 24, SS_OWNERDRAW
 	// クレジットを追加する場合、\r\n で区切って書き足してください。
 	// (サイズは変えなくてもダイアログ表示時に調整されます)
-	CTEXT L"\x00A9 デジタル放送総合技術研究開発機構", IDC_ABOUT_INFO, 72, 32, 144, 32, SS_OWNERDRAW
+	CTEXT L"\x00A9 デジタル放送総合技術研究開発機構\r\n作者：郭知秋、Grok Bot", IDC_ABOUT_INFO, 72, 32, 144, 32, SS_OWNERDRAW
 	CTEXT "https://github.com/DBCTRADO/TVTest", IDC_ABOUT_LINK, 72, 64, 144, 8, SS_OWNERDRAW | SS_NOTIFY
 END
 
@@ -2191,6 +2191,38 @@ BEGIN
 	AUTOCHECKBOX "像素结构(&P)", IDC_DIRECTWRITEOPTIONS_PIXELGEOMETRY_ENABLE, 8, 74, 88, 9
 	COMBOBOX IDC_DIRECTWRITEOPTIONS_PIXELGEOMETRY, 100, 72, 64, 80, WS_VSCROLL | WS_TABSTOP | CBS_DROPDOWNLIST
 	LTEXT "", IDC_DIRECTWRITEOPTIONS_PREVIEW, 8, 92, 220, 32, SS_OWNERDRAW | SS_SUNKEN
+END
+
+#include "TVTestVersion.h"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION FORK_VERSION_MAJOR, FORK_VERSION_MINOR, FORK_VERSION_BUILD, FORK_VERSION_REVISION
+ PRODUCTVERSION FORK_VERSION_MAJOR, FORK_VERSION_MINOR, FORK_VERSION_BUILD, FORK_VERSION_REVISION
+ FILEFLAGSMASK 0x3FL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+	BLOCK "StringFileInfo"
+	BEGIN
+		BLOCK "080404B0"
+		BEGIN
+			VALUE "Comments", "TVTest-Multilang v1.0, based on TVTest 0.10.0\0"
+			VALUE "CompanyName", "郭知秋, Grok Bot\0"
+			VALUE "FileDescription", "TVTest-Multilang language pack\0"
+			VALUE "FileVersion", FORK_VERSION_TEXT_A "\0"
+			VALUE "InternalName", "TVTest_zh-CN\0"
+			VALUE "LegalCopyright", "TVTest (c) DBCTRADO; TVTest-Multilang authors: 郭知秋, Grok Bot\0"
+			VALUE "OriginalFilename", "TVTest_zh-CN.dll\0"
+			VALUE "ProductName", "TVTest-Multilang\0"
+			VALUE "ProductVersion", FORK_VERSION_TEXT_A "\0"
+		END
+	END
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x804, 1200
+	END
 END
 
 #include "UiStrings_zh-CN.rc"

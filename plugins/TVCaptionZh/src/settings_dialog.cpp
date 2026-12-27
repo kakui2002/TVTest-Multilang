@@ -581,7 +581,7 @@ INT_PTR CALLBACK DlgProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         if (preview.targetLanguage == "zh-TW") sample = L"今天天氣很好。";
         else if (preview.targetLanguage == "en") sample = L"The weather is fine today.";
         else if (preview.targetLanguage == "ko") sample = L"오늘 날씨가 좋습니다.";
-        else if (preview.targetLanguage.empty()) sample = L"翻訳先の言語を選んでください。";
+        else if (preview.targetLanguage.empty()) sample = PluginTranslate(L"翻訳先の言語を選んでください。");
         HFONT font = CreateFontW(-MulDiv(preview.fontSize > 0 ? preview.fontSize : 22, static_cast<int>(d->dpi), 72),
                                  0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
                                  OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,

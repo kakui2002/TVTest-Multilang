@@ -833,7 +833,7 @@ BEGIN
 	CTEXT "", IDC_ABOUT_HEADER, 72, 0, 144, 24, SS_OWNERDRAW
 	// クレジットを追加する場合、\r\n で区切って書き足してください。
 	// (サイズは変えなくてもダイアログ表示時に調整されます)
-	CTEXT L"\x00A9 デジタル放送総合技術研究開発機構", IDC_ABOUT_INFO, 72, 32, 144, 32, SS_OWNERDRAW
+	CTEXT L"\x00A9 デジタル放送総合技術研究開発機構\r\n作者：郭知秋、Grok Bot", IDC_ABOUT_INFO, 72, 32, 144, 32, SS_OWNERDRAW
 	CTEXT "https://github.com/DBCTRADO/TVTest", IDC_ABOUT_LINK, 72, 64, 144, 8, SS_OWNERDRAW | SS_NOTIFY
 END
 
@@ -2222,11 +2222,11 @@ BEGIN
 		BLOCK "041104B0"
 		BEGIN
 			VALUE "Comments", "TVTest-Multilang v1.0, based on TVTest 0.10.0\0"
-			VALUE "CompanyName", "TVTest-Multilang\0"
+			VALUE "CompanyName", "郭知秋, Grok Bot\0"
 			VALUE "FileDescription", "TVTest-Multilang\0"
 			VALUE "FileVersion", FORK_VERSION_TEXT_A "\0"
 			VALUE "InternalName", APP_NAME_A "\0"
-			VALUE "LegalCopyright", APP_NAME_A "\0"
+			VALUE "LegalCopyright", "TVTest (c) DBCTRADO; TVTest-Multilang authors: 郭知秋, Grok Bot\0"
 			VALUE "OriginalFilename", APP_NAME_A ".exe\0"
 #ifdef _DEBUG
 			VALUE "PrivateBuild", "\0"
