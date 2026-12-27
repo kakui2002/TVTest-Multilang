@@ -321,6 +321,7 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 					return TRUE;
 				}
 				m_RecordFolder = szRecordFolder;
+				m_fScanChannels = DlgCheckBox_IsChecked(hDlg, IDC_INITIALSETTINGS_SCANCHANNELS);
 			}
 			[[fallthrough]];
 		case IDCANCEL:

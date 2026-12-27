@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.6 - 2026-12-27
+
+TVTest-Multilang v1.6
+
+<details>
+<summary>简体中文</summary>
+
+- 首次设置可在完成后打开频道扫描。
+- 插件读到的宿主版本为 1.6。插件接口版本仍为 0.0.15。
+
+</details>
+
+<details>
+<summary>日本語</summary>
+
+- 初期設定のあと、チャンネルスキャンを開けます。
+- プラグインが読むホストのバージョンは 1.6 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+- Initial setup can open channel scan when it finishes.
+- Plugins read host version 1.6. The plugin interface version stays 0.0.15.
+
+</details>
+
 ## 1.5 - 2026-12-27
 
 TVTest-Multilang v1.5

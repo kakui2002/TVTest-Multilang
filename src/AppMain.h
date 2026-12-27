@@ -370,6 +370,7 @@ namespace TVTest
 		CSettings m_Settings;
 		bool m_fFirstExecute = false;
 		bool m_fInitialSettings = false;
+		bool m_fScanChannelsAfterStartup = false;
 		CEngineEventListener m_EngineEventListener{*this};
 		CStreamInfoEventHandler m_StreamInfoEventHandler{*this};
 		CCaptureWindowEventHandler m_CaptureWindowEventHandler{*this};

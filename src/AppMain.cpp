@@ -884,6 +884,7 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 		VideoOptions.SetChanged();
 		RecordOptions.SetSaveFolder(InitialSettings.GetRecordFolder());
 		RecordOptions.SetChanged();
+		m_fScanChannelsAfterStartup = InitialSettings.GetScanChannels();
 	} else if (!CmdLineOptions.m_DriverName.empty()) {
 		DriverFileName = CmdLineOptions.m_DriverName;
 	} else if (!CmdLineOptions.m_fNoDriver) {
@@ -1266,6 +1267,8 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 	}
 
 	AppEventManager.OnStartupDone();
+	if (m_fScanChannelsAfterStartup)
+		ShowOptionDialog(MainWindow.GetHandle(), 16);
 	MaybeCheckForUpdates(MainWindow.GetHandle());
 
 	// メッセージループ
