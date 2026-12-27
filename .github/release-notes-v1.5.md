@@ -11,6 +11,7 @@ TVTest-Multilang v1.5 基于 TVTest 0.10.0（build 261205）。作者：郭知�
 - 状态栏空状态改为简短文字。标题栏按钮改为一致的线框图标。
 - 主窗口、侧栏、状态栏、标题栏和设置列表使用同一套间距和 Segoe UI。
 - 未保存面板宽度时，面板与视频区默认按约 38.2% / 61.8% 分割。视频仍保持 16:9。
+- 浅色主题的状态栏使用深色文字和浅色背景。
 - 插件读到的宿主版本为 1.5。插件接口版本仍为 0.0.15。
 
 本软件包附带 LAV Filters 0.83 和 MPC Video Renderer 0.11.1.2636。不包含 CAS 处理插件。
@@ -30,6 +31,7 @@ TVTest-Multilang v1.5 は TVTest 0.10.0（build 261205）を基にしていま�
 - ステータスバーの空状態は短い文言にします。タイトルバーのボタンは同じ線アイコンに揃えます。
 - メインウィンドウ、サイドバー、ステータスバー、タイトルバー、設定リストで同じ余白と Segoe UI を使います。
 - パネル幅が未保存の場合、既定分割はおよそ 38.2% / 61.8% です。映像は 16:9 のままです。
+- ライトテーマのステータスバーは、濃い文字と明るい背景にします。
 - プラグインが読むホストのバージョンは 1.5 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
 
 このパッケージは LAV Filters 0.83 と MPC Video Renderer 0.11.1.2636 を同梱します。CAS 処理プラグインは含みません。
@@ -49,6 +51,7 @@ TVTest-Multilang v1.5 is based on TVTest 0.10.0 (build 261205). Authors: 郭知�
 - Empty status-bar items use short labels. Title-bar buttons use one set of stroke icons.
 - The main window, side bar, status bar, title bar, and settings list share one spacing scale and Segoe UI.
 - When no panel width is saved, the default split is about 38.2% / 61.8%. The video stays 16:9.
+- The light-theme status bar uses dark text on a light background.
 - Plugins read host version 1.5. The plugin interface version stays 0.0.15.
 
 This package bundles LAV Filters 0.83 and MPC Video Renderer 0.11.1.2636. It does not include a CAS processor plugin.

@@ -62,6 +62,7 @@ namespace TVTest
 			PAGE_LAST = PAGE_LOG
 		};
 
+		COptionDialog();
 		~COptionDialog();
 
 		bool Show(HWND hwndOwner, int StartPage = -1);

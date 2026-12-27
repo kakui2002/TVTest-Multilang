@@ -579,10 +579,15 @@ void CBasicDialog::HandleDarkModeChanged(bool fDarkMode)
 INT_PTR CBasicDialog::HandleDarkModeMessage(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {
-	case WM_INITDIALOG:
+		case WM_INITDIALOG:
 		{
 			m_fAllowDarkMode = false;
 			m_fDarkMode = false;
+			if (!m_fSettingsChrome) {
+				const CBasicDialog *pParentDialog = GetThis(::GetParent(hDlg));
+				if (pParentDialog != nullptr && pParentDialog->m_fSettingsChrome)
+					m_fSettingsChrome = true;
+			}
 			if (!m_fDisableDarkMode && GetStyleManager()->IsDarkDialog()) {
 				if ((GetWindowStyle(hDlg) & WS_CHILD) == 0) {
 					if (SetWindowAllowDarkMode(hDlg, true)) {
@@ -617,7 +622,7 @@ INT_PTR CBasicDialog::HandleDarkModeMessage(HWND hDlg, UINT uMsg, WPARAM wParam,
 		break;
 
 	case WM_ERASEBKGND:
-		if (m_fDarkMode) {
+		if (m_fDarkMode || m_fSettingsChrome) {
 			const INT_PTR Result = HandleMessage(hDlg, uMsg, wParam, lParam);
 			if (Result != 0)
 				return Result;
@@ -634,7 +639,7 @@ INT_PTR CBasicDialog::HandleDarkModeMessage(HWND hDlg, UINT uMsg, WPARAM wParam,
 		break;
 
 	case WM_PRINTCLIENT:
-		if (m_fDarkMode && m_FaceBrush.IsCreated()) {
+		if ((m_fDarkMode || m_fSettingsChrome) && m_FaceBrush.IsCreated()) {
 			const HDC hdc = reinterpret_cast<HDC>(wParam);
 			RECT rc;
 			::GetClientRect(hDlg, &rc);
@@ -647,7 +652,7 @@ INT_PTR CBasicDialog::HandleDarkModeMessage(HWND hDlg, UINT uMsg, WPARAM wParam,
 	case WM_CTLCOLORBTN:
 	case WM_CTLCOLOREDIT:
 	case WM_CTLCOLORLISTBOX:
-		if (m_fDarkMode) {
+		if (m_fDarkMode || m_fSettingsChrome) {
 			return HandleDarkModeCtlColor(hDlg, uMsg, wParam, lParam);
 		}
 		break;
@@ -748,13 +753,20 @@ bool CBasicDialog::HandleDarkModeNotifyMessage(NMHDR *pnmh)
 {
 	switch (pnmh->code) {
 	case NM_CUSTOMDRAW:
-		if (m_fDarkMode && !IsDisableThemingControl(pnmh->hwndFrom)) {
+		if ((m_fDarkMode || m_fSettingsChrome) && !IsDisableThemingControl(pnmh->hwndFrom)) {
 			TCHAR szClassName[64];
 			if (::GetClassName(pnmh->hwndFrom, szClassName, lengthof(szClassName)) > 0) {
 				LRESULT Result;
 
 				if (::lstrcmpi(szClassName, TEXT("BUTTON")) == 0) {
-					Result = CustomDrawDarkModeButton(reinterpret_cast<NMCUSTOMDRAW *>(pnmh));
+					if (m_fSettingsChrome && IsSettingsCheckButton(pnmh->hwndFrom))
+						Result = CDRF_SKIPDEFAULT;
+					else if (!m_fDarkMode)
+						break;
+					else
+						Result = CustomDrawDarkModeButton(reinterpret_cast<NMCUSTOMDRAW *>(pnmh));
+				} else if (!m_fDarkMode) {
+					break;
 				} else if (::lstrcmpi(szClassName, WC_LISTVIEW) == 0) {
 					Result = CustomDrawDarkModeListView(reinterpret_cast<NMLVCUSTOMDRAW *>(pnmh));
 				} else if (::lstrcmpi(szClassName, WC_TREEVIEW) == 0) {
@@ -1096,7 +1108,17 @@ LRESULT CBasicDialog::CustomDrawDarkModeTrackBar(NMCUSTOMDRAW *pnmcd)
 
 void CBasicDialog::UpdateColors(bool fDarkMode)
 {
-	if (fDarkMode) {
+	if (m_fSettingsChrome) {
+		if (fDarkMode) {
+			m_TextColor = RGB(242, 242, 247);
+			m_BackColor = RGB(44, 44, 46);
+			m_FaceColor = RGB(28, 28, 30);
+		} else {
+			m_TextColor = RGB(29, 29, 31);
+			m_BackColor = RGB(255, 255, 255);
+			m_FaceColor = RGB(245, 245, 247);
+		}
+	} else if (fDarkMode) {
 		m_TextColor = DarkColorScheme::Text;
 		m_BackColor = DarkColorScheme::ContentBack;
 		m_FaceColor = DarkColorScheme::Back;
@@ -1455,6 +1477,205 @@ void CBasicDialog::DrawDarkModeGroupBox(HWND hwnd, HDC hdc)
 }
 
 
+bool CBasicDialog::IsSettingsCheckButton(HWND hwnd) const
+{
+	const DWORD Style = GetWindowStyle(hwnd);
+	const DWORD Type = Style & BS_TYPEMASK;
+	return (Style & BS_PUSHLIKE) == 0
+		&& (Type == BS_CHECKBOX || Type == BS_AUTOCHECKBOX
+			|| Type == BS_3STATE || Type == BS_AUTO3STATE
+			|| Type == BS_RADIOBUTTON || Type == BS_AUTORADIOBUTTON);
+}
+
+
+COLORREF CBasicDialog::SettingsControlBack(HWND hwnd) const
+{
+	RECT rc;
+	::GetWindowRect(hwnd, &rc);
+	const HWND hwndParent = ::GetParent(hwnd);
+	::MapWindowPoints(nullptr, hwndParent, reinterpret_cast<POINT *>(&rc), 2);
+	const POINT Center = {(rc.left + rc.right) / 2, (rc.top + rc.bottom) / 2};
+
+	for (HWND hwndSibling = ::GetWindow(hwndParent, GW_CHILD);
+			hwndSibling != nullptr;
+			hwndSibling = ::GetWindow(hwndSibling, GW_HWNDNEXT)) {
+		if (hwndSibling == hwnd)
+			continue;
+		TCHAR szClassName[16];
+		if (::GetClassName(hwndSibling, szClassName, lengthof(szClassName)) != 6
+				|| ::lstrcmpi(szClassName, TEXT("BUTTON")) != 0)
+			continue;
+		if ((GetWindowStyle(hwndSibling) & BS_TYPEMASK) != BS_GROUPBOX)
+			continue;
+		RECT rcGroup;
+		::GetWindowRect(hwndSibling, &rcGroup);
+		::MapWindowPoints(nullptr, hwndParent, reinterpret_cast<POINT *>(&rcGroup), 2);
+		if (::PtInRect(&rcGroup, Center))
+			return m_BackColor;
+	}
+
+	return m_FaceColor;
+}
+
+
+void CBasicDialog::DrawSettingsGroupBox(HWND hwnd, HDC hdc)
+{
+	RECT rc;
+	::GetClientRect(hwnd, &rc);
+	const COLORREF Card = m_BackColor;
+	const COLORREF Page = m_FaceColor;
+	const COLORREF Line = m_fDarkMode ? RGB(58, 58, 60) : RGB(210, 210, 215);
+	const int Dpi = m_CurrentDPI > 0 ? m_CurrentDPI : 96;
+	const int Radius = std::max(8, ::MulDiv(13, Dpi, 96));
+	const int Inset = std::max(6, ::MulDiv(8, Dpi, 96));
+
+	DrawUtil::Fill(hdc, &rc, Page);
+
+	const HFONT hfont = GetWindowFont(hwnd);
+	const HGDIOBJ hOldFont = ::SelectObject(hdc, hfont);
+	TEXTMETRIC tm;
+	::GetTextMetrics(hdc, &tm);
+
+	TCHAR szText[256];
+	const int TextLength = ::GetWindowText(hwnd, szText, lengthof(szText));
+	RECT rcCard = rc;
+	if (TextLength > 0)
+		rcCard.top += tm.tmHeight / 2;
+
+	const HBRUSH hBrush = ::CreateSolidBrush(Card);
+	const HPEN hPen = ::CreatePen(PS_SOLID, 1, Line);
+	const HGDIOBJ hOldBrush = ::SelectObject(hdc, hBrush);
+	const HGDIOBJ hOldPen = ::SelectObject(hdc, hPen);
+	::RoundRect(hdc, rcCard.left, rcCard.top, rcCard.right, rcCard.bottom, Radius, Radius);
+	::SelectObject(hdc, hOldPen);
+	::SelectObject(hdc, hOldBrush);
+	::DeleteObject(hPen);
+	::DeleteObject(hBrush);
+
+	if (TextLength > 0) {
+		RECT rcText = {rc.left + Inset, rc.top, rc.right - Inset, rc.top + tm.tmHeight};
+		UINT Format = DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS;
+		if ((::SendMessage(hwnd, WM_QUERYUISTATE, 0, 0) & UISF_HIDEACCEL) != 0)
+			Format |= DT_HIDEPREFIX;
+		::DrawText(hdc, szText, TextLength, &rcText, Format | DT_CALCRECT);
+		RECT rcBack = rcText;
+		::InflateRect(&rcBack, 4, 0);
+		DrawUtil::Fill(hdc, &rcBack, Page);
+		const COLORREF OldText = ::SetTextColor(hdc, m_TextColor);
+		const int OldMode = ::SetBkMode(hdc, TRANSPARENT);
+		::DrawText(hdc, szText, TextLength, &rcText, Format);
+		::SetBkMode(hdc, OldMode);
+		::SetTextColor(hdc, OldText);
+	}
+
+	::SelectObject(hdc, hOldFont);
+}
+
+
+void CBasicDialog::DrawSettingsCheck(HWND hwnd, HDC hdc)
+{
+	RECT rc;
+	::GetClientRect(hwnd, &rc);
+	const COLORREF Back = SettingsControlBack(hwnd);
+	DrawUtil::Fill(hdc, &rc, Back);
+
+	const DWORD Style = GetWindowStyle(hwnd);
+	const DWORD Type = Style & BS_TYPEMASK;
+	const bool fRadio = Type == BS_RADIOBUTTON || Type == BS_AUTORADIOBUTTON;
+	const UINT Check = static_cast<UINT>(::SendMessage(hwnd, BM_GETCHECK, 0, 0));
+	const bool fChecked = Check == BST_CHECKED;
+	const bool fMixed = Check == BST_INDETERMINATE;
+	const bool fDisabled = ::IsWindowEnabled(hwnd) == FALSE;
+	const bool fHot = ::GetProp(hwnd, TEXT("TVTestSettingsHot")) != nullptr;
+	const int Dpi = m_CurrentDPI > 0 ? m_CurrentDPI : 96;
+	const int Box = std::max(13, ::MulDiv(13, Dpi, 96));
+	const int Gap = std::max(6, ::MulDiv(8, Dpi, 96));
+	const COLORREF Accent = m_fDarkMode ? RGB(10, 132, 255) : RGB(0, 122, 255);
+	const COLORREF Line = fDisabled
+		? (m_fDarkMode ? RGB(72, 72, 74) : RGB(199, 199, 204))
+		: (fHot ? Accent : (m_fDarkMode ? RGB(99, 99, 102) : RGB(174, 174, 178)));
+	const COLORREF Fill = (fChecked || fMixed) && !fDisabled ? Accent : Back;
+
+	RECT rcBox;
+	rcBox.left = rc.left;
+	rcBox.top = rc.top + ((rc.bottom - rc.top) - Box) / 2;
+	rcBox.right = rcBox.left + Box;
+	rcBox.bottom = rcBox.top + Box;
+
+	const HBRUSH hBrush = ::CreateSolidBrush(Fill);
+	const HPEN hPen = ::CreatePen(PS_SOLID, 1, (fChecked || fMixed) && !fDisabled ? Accent : Line);
+	const HGDIOBJ hOldBrush = ::SelectObject(hdc, hBrush);
+	const HGDIOBJ hOldPen = ::SelectObject(hdc, hPen);
+	if (fRadio)
+		::Ellipse(hdc, rcBox.left, rcBox.top, rcBox.right, rcBox.bottom);
+	else
+		::RoundRect(hdc, rcBox.left, rcBox.top, rcBox.right, rcBox.bottom, 6, 6);
+	::SelectObject(hdc, hOldPen);
+	::SelectObject(hdc, hOldBrush);
+	::DeleteObject(hPen);
+	::DeleteObject(hBrush);
+
+	if (fChecked || fMixed) {
+		const COLORREF Mark = fDisabled ? RGB(229, 229, 234) : RGB(255, 255, 255);
+		const HPEN hMark = ::CreatePen(PS_SOLID, std::max(1, ::MulDiv(2, Dpi, 96)), Mark);
+		const HGDIOBJ hOldMark = ::SelectObject(hdc, hMark);
+		if (fRadio) {
+			const int Dot = std::max(4, Box / 3);
+			const HBRUSH hDot = ::CreateSolidBrush(Mark);
+			const HGDIOBJ hOldDot = ::SelectObject(hdc, hDot);
+			const HPEN hDotPen = ::CreatePen(PS_SOLID, 1, Mark);
+			const HGDIOBJ hOldDotPen = ::SelectObject(hdc, hDotPen);
+			::Ellipse(
+				hdc,
+				rcBox.left + (Box - Dot) / 2, rcBox.top + (Box - Dot) / 2,
+				rcBox.left + (Box + Dot) / 2, rcBox.top + (Box + Dot) / 2);
+			::SelectObject(hdc, hOldDotPen);
+			::SelectObject(hdc, hOldDot);
+			::DeleteObject(hDotPen);
+			::DeleteObject(hDot);
+		} else if (fMixed) {
+			::MoveToEx(hdc, rcBox.left + 3, (rcBox.top + rcBox.bottom) / 2, nullptr);
+			::LineTo(hdc, rcBox.right - 3, (rcBox.top + rcBox.bottom) / 2);
+		} else {
+			::MoveToEx(hdc, rcBox.left + 3, rcBox.top + Box / 2, nullptr);
+			::LineTo(hdc, rcBox.left + Box / 2 - 1, rcBox.bottom - 4);
+			::LineTo(hdc, rcBox.right - 3, rcBox.top + 3);
+		}
+		::SelectObject(hdc, hOldMark);
+		::DeleteObject(hMark);
+	}
+
+	TCHAR szText[256];
+	const int TextLength = ::GetWindowText(hwnd, szText, lengthof(szText));
+	if (TextLength > 0) {
+		RECT rcText = rc;
+		rcText.left = rcBox.right + Gap;
+		const HFONT hfont = GetWindowFont(hwnd);
+		const HGDIOBJ hOldFont = ::SelectObject(hdc, hfont);
+		const COLORREF Text = fDisabled
+			? (m_fDarkMode ? RGB(142, 142, 147) : RGB(142, 142, 147))
+			: m_TextColor;
+		const COLORREF OldText = ::SetTextColor(hdc, Text);
+		const int OldMode = ::SetBkMode(hdc, TRANSPARENT);
+		UINT Format = DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS;
+		if ((Style & BS_MULTILINE) != 0)
+			Format = DT_LEFT | DT_WORDBREAK;
+		if ((::SendMessage(hwnd, WM_QUERYUISTATE, 0, 0) & UISF_HIDEACCEL) != 0)
+			Format |= DT_HIDEPREFIX;
+		::DrawText(hdc, szText, TextLength, &rcText, Format);
+		if (::GetFocus() == hwnd) {
+			RECT rcFocus = rcText;
+			::DrawText(hdc, szText, TextLength, &rcFocus, Format | DT_CALCRECT);
+			::InflateRect(&rcFocus, 2, 1);
+			::DrawFocusRect(hdc, &rcFocus);
+		}
+		::SetBkMode(hdc, OldMode);
+		::SetTextColor(hdc, OldText);
+		::SelectObject(hdc, hOldFont);
+	}
+}
+
+
 void CBasicDialog::DrawDarkModeTab(HWND hwnd, HDC hdc, const RECT &PaintRect)
 {
 	const DWORD Style = GetWindowStyle(hwnd);
@@ -1768,15 +1989,28 @@ LRESULT CALLBACK CBasicDialog::ButtonSubclassProc(
 
 	switch (uMsg) {
 	case WM_PAINT:
-		if (pThis->m_fDarkMode) {
+		if (pThis->m_fSettingsChrome || pThis->m_fDarkMode) {
 			const DWORD Style = GetWindowStyle(hWnd);
 			const DWORD Type = Style & BS_TYPEMASK;
 
-			if (Type == BS_GROUPBOX) {
+			if (Type == BS_GROUPBOX && (pThis->m_fSettingsChrome || pThis->m_fDarkMode)) {
 				PAINTSTRUCT ps;
 
 				::BeginPaint(hWnd, &ps);
-				pThis->DrawDarkModeGroupBox(hWnd, ps.hdc);
+				if (pThis->m_fSettingsChrome)
+					pThis->DrawSettingsGroupBox(hWnd, ps.hdc);
+				else
+					pThis->DrawDarkModeGroupBox(hWnd, ps.hdc);
+				::EndPaint(hWnd, &ps);
+
+				return 0;
+			}
+
+			if (pThis->m_fSettingsChrome && pThis->IsSettingsCheckButton(hWnd)) {
+				PAINTSTRUCT ps;
+
+				::BeginPaint(hWnd, &ps);
+				pThis->DrawSettingsCheck(hWnd, ps.hdc);
 				::EndPaint(hWnd, &ps);
 
 				return 0;
@@ -1784,9 +2018,45 @@ LRESULT CALLBACK CBasicDialog::ButtonSubclassProc(
 		}
 		break;
 
+	case WM_ERASEBKGND:
+		if (pThis->m_fSettingsChrome
+				&& ((GetWindowStyle(hWnd) & BS_TYPEMASK) == BS_GROUPBOX
+					|| pThis->IsSettingsCheckButton(hWnd)))
+			return 1;
+		break;
+
+	case WM_MOUSEMOVE:
+		if (pThis->m_fSettingsChrome && pThis->IsSettingsCheckButton(hWnd)) {
+			if (::GetProp(hWnd, TEXT("TVTestSettingsHot")) == nullptr) {
+				TRACKMOUSEEVENT Track = {sizeof(Track), TME_LEAVE, hWnd, 0};
+				::TrackMouseEvent(&Track);
+				::SetProp(hWnd, TEXT("TVTestSettingsHot"), reinterpret_cast<HANDLE>(1));
+				::InvalidateRect(hWnd, nullptr, FALSE);
+			}
+		}
+		break;
+
+	case WM_MOUSELEAVE:
+		if (::GetProp(hWnd, TEXT("TVTestSettingsHot")) != nullptr) {
+			::RemoveProp(hWnd, TEXT("TVTestSettingsHot"));
+			::InvalidateRect(hWnd, nullptr, FALSE);
+		}
+		break;
+
+	case BM_SETCHECK:
+	case WM_SETFOCUS:
+	case WM_KILLFOCUS:
+	case WM_UPDATEUISTATE:
+		if (pThis->m_fSettingsChrome && pThis->IsSettingsCheckButton(hWnd)) {
+			const LRESULT Result = ::DefSubclassProc(hWnd, uMsg, wParam, lParam);
+			::InvalidateRect(hWnd, nullptr, FALSE);
+			return Result;
+		}
+		break;
+
 	case WM_ENABLE:
 		// 無効状態になった時、WM_PAINT が呼ばれずに勝手に描かれてしまう
-		if (wParam == FALSE && pThis->m_fDarkMode) {
+		if (wParam == FALSE && (pThis->m_fDarkMode || pThis->m_fSettingsChrome)) {
 			::SendMessage(hWnd, WM_SETREDRAW, FALSE, 0);
 			const LRESULT Result = ::DefSubclassProc(hWnd, uMsg, wParam, lParam);
 			::SendMessage(hWnd, WM_SETREDRAW, TRUE, 0);
@@ -1804,6 +2074,7 @@ LRESULT CALLBACK CBasicDialog::ButtonSubclassProc(
 		break;
 
 	case WM_NCDESTROY:
+		::RemoveProp(hWnd, TEXT("TVTestSettingsHot"));
 		pThis->DeleteTheme(hWnd);
 		::RemoveWindowSubclass(hWnd, ButtonSubclassProc, uIdSubclass);
 		break;
