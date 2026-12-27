@@ -29,9 +29,9 @@ The Simplified Chinese guide is the most complete edition: [zh-CN.md](zh-CN.md).
 
 ## What this is
 
-TVTest-Multilang is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps upstream viewing, the program guide, recording, capture, and plugin support, and adds Japanese, Simplified Chinese, and English UI languages.
+TVTest-Multilang v1.0 is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps upstream viewing, the program guide, recording, capture, and plugin support, and adds Japanese, Simplified Chinese, and English UI languages.
 
-The fork is based on upstream commit `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`. TVTest was written by DBCTRADO. This repository is not an official upstream release, and it is not a rebuild of DTV-Builds.
+This release is based on TVTest 0.10.0 (build 261205), upstream commit `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`. TVTest was written by DBCTRADO. This repository is not an official upstream release, and it is not a rebuild of DTV-Builds.
 
 The release package is for Windows x64. Japanese UI resources stay in `TVTest.exe`. Simplified Chinese and English come from `TVTest_zh-CN.dll` and `TVTest_en.dll`. A missing language-pack DLL or an untranslated string falls back to Japanese.
 
@@ -57,23 +57,17 @@ Compared with [DTV-Builds](https://github.com/tsukumijima/DTV-Builds):
 
 ## Download and check the SHA-256
 
-Download `TVTest-Multilang-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases). The `v0.10.0-ml.2` release notes list the SHA-256 of that zip. Check the hash before you extract the file.
+Download `TVTest-Multilang-v1.0-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases). The `v1.0` release notes list the SHA-256 of that zip. Check the hash before you extract the file.
 
 In PowerShell:
 
 ```powershell
-Get-FileHash .\TVTest-Multilang-x64.zip -Algorithm SHA256
+Get-FileHash .\TVTest-Multilang-v1.0-x64.zip -Algorithm SHA256
 ```
 
 Compare the printed hash with the release notes, character by character. If they differ, do not use the file. Download it again. The hash changes whenever the release asset is replaced, so use the notes for the version you downloaded.
 
-At the time of writing, the `v0.10.0-ml.2` hash is:
-
-```text
-7f0c067f764fc767e8d1fbd1247f700586dce979fb6804f2b7db5cc1ebc33225
-```
-
-If the release page shows a newer value, use the release page.
+Use the SHA-256 printed in the `v1.0` release notes. If the release page shows a newer value, use the release page.
 
 <!-- TODO: Add a user screenshot of the release page and the hash check. -->
 

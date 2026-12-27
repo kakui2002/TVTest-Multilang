@@ -803,6 +803,13 @@ int CAppMain::Main(HINSTANCE hInstance, LPCTSTR pszCmdLine, int nCmdShow)
 			SetUILanguagePreference(Selected);
 			ApplyUILanguage();
 			m_fUILanguageSaved = true;
+			// Plugins read UILanguage from the ini while they load, which happens
+			// before the normal exit-time save.
+			CSettings Settings;
+			if (Settings.Open(m_IniFileName.c_str(), CSettings::OpenFlag::Write)
+					&& Settings.SetSection(TEXT("Settings"))) {
+				Settings.Write(TEXT("UILanguage"), GetUILanguageID(GetUILanguagePreference()));
+			}
 		} else {
 			SetUILanguagePreference(GetSystemDefaultUILanguage());
 			ApplyUILanguage();

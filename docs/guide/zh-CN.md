@@ -27,9 +27,9 @@
 
 ## 这是什么
 
-TVTest-Multilang 是 [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0 的独立开源分支。它保留上游的收看、节目指南、录像、截图和插件能力，并加上日语、简体中文、英语三套界面。
+TVTest-Multilang v1.0 是 [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0 的独立开源分支。它保留上游的收看、节目指南、录像、截图和插件能力，并加上日语、简体中文、英语三套界面。
 
-本分支基于上游提交 `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`。TVTest 的作者是 DBCTRADO。本仓库不是上游官方发行版，也不是 DTV-Builds 的再发布。
+本版本基于 TVTest 0.10.0（build 261205），上游提交 `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`。TVTest 的作者是 DBCTRADO。本仓库不是上游官方发行版，也不是 DTV-Builds 的再发布。
 
 发行包面向 Windows x64。日语界面留在 `TVTest.exe` 里。简体中文和英语分别由 `TVTest_zh-CN.dll`、`TVTest_en.dll` 提供。缺少语言包或某条译文时，界面回到日语。
 
@@ -55,23 +55,17 @@ TVTest-Multilang 是 [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.
 
 ## 下载并核对 SHA-256
 
-从 [Releases](https://github.com/kakui2002/TVTest-Multilang/releases) 下载 `TVTest-Multilang-x64.zip`。当前 `v0.10.0-ml.2` 的发布说明里写着该压缩包的 SHA-256。下载后先核对，再解压。
+从 [Releases](https://github.com/kakui2002/TVTest-Multilang/releases) 下载 `TVTest-Multilang-v1.0-x64.zip`。`v1.0` 的发布说明里写着该压缩包的 SHA-256。下载后先核对，再解压。
 
 在 PowerShell 中：
 
 ```powershell
-Get-FileHash .\TVTest-Multilang-x64.zip -Algorithm SHA256
+Get-FileHash .\TVTest-Multilang-v1.0-x64.zip -Algorithm SHA256
 ```
 
 把输出的哈希和发布说明中的值逐字比较。不一致时不要使用这个文件，重新下载一次。发布说明里的哈希会随每次替换发行包而变化，以你下载的那个版本的说明为准。
 
-`v0.10.0-ml.2` 在撰写本文时的哈希是：
-
-```text
-7f0c067f764fc767e8d1fbd1247f700586dce979fb6804f2b7db5cc1ebc33225
-```
-
-如果发布页上的值已经更新，以发布页为准。
+请使用 `v1.0` 发布说明中的 SHA-256。如果发布页上的值已经更新，以发布页为准。
 
 <!-- TODO: 需要用户补充下载页和哈希核对的截图。 -->
 

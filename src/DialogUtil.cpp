@@ -297,9 +297,9 @@ BOOL SetDlgItemInt64(HWND hDlg, int ID, ULONGLONG Value, BOOL fSigned)
 	TCHAR szText[20];
 
 	if (fSigned)
-		UInt64ToString(Value, szText, lengthof(szText));
-	else
 		Int64ToString(static_cast<LONGLONG>(Value), szText, lengthof(szText));
+	else
+		UInt64ToString(Value, szText, lengthof(szText));
 	return SetDlgItemText(hDlg, ID, szText);
 }
 

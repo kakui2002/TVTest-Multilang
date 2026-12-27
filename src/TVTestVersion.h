@@ -22,6 +22,7 @@
 #define TVTEST_VERSION_H
 
 
+// Plugin host version stays at the upstream TVTest API level.
 #define VERSION_MAJOR    0
 #define VERSION_MINOR    10
 #define VERSION_BUILD    0
@@ -29,7 +30,14 @@
 
 #define VERSION_TEXT_A "0.10.0"
 
-#define VERSION_STATUS_A "dev"
+// Project version shown in About, VERSIONINFO, and release packages.
+#define FORK_VERSION_MAJOR    1
+#define FORK_VERSION_MINOR    0
+#define FORK_VERSION_BUILD    0
+#define FORK_VERSION_REVISION 0
+#define FORK_VERSION_TEXT_A   "1.0"
+#define TVTEST_BASE_VERSION_TEXT_A "0.10.0"
+#define TVTEST_BASE_BUILD_TEXT_A   "261205"
 
 #ifndef RC_INVOKED
 #if __has_include("TVTestVersionHash.h")
@@ -39,11 +47,15 @@
 #endif
 
 #define VERSION_TEXT_W   LTEXT(VERSION_TEXT_A)
+#define FORK_VERSION_TEXT_W LTEXT(FORK_VERSION_TEXT_A)
+#define TVTEST_BASE_VERSION_TEXT_W LTEXT(TVTEST_BASE_VERSION_TEXT_A)
 #ifdef VERSION_STATUS_A
 #define VERSION_STATUS_W LTEXT(VERSION_STATUS_A)
 #endif
 #ifndef UNICODE
 #define VERSION_TEXT     VERSION_TEXT_A
+#define FORK_VERSION_TEXT FORK_VERSION_TEXT_A
+#define TVTEST_BASE_VERSION_TEXT TVTEST_BASE_VERSION_TEXT_A
 #ifdef VERSION_HASH_A
 #define VERSION_HASH     VERSION_HASH_A
 #endif
@@ -52,6 +64,8 @@
 #endif
 #else
 #define VERSION_TEXT     VERSION_TEXT_W
+#define FORK_VERSION_TEXT FORK_VERSION_TEXT_W
+#define TVTEST_BASE_VERSION_TEXT TVTEST_BASE_VERSION_TEXT_W
 #ifdef VERSION_HASH_W
 #define VERSION_HASH     VERSION_HASH_W
 #endif
@@ -66,11 +80,7 @@
 #define VERSION_PLATFORM TEXT("x64")
 #endif
 
-#ifdef VERSION_STATUS
-#define ABOUT_VERSION_TEXT APP_NAME TEXT(" ver.") VERSION_TEXT TEXT("-") VERSION_STATUS
-#else
-#define ABOUT_VERSION_TEXT APP_NAME TEXT(" ver.") VERSION_TEXT
-#endif
+#define ABOUT_VERSION_TEXT TEXT("TVTest-Multilang ver.") FORK_VERSION_TEXT TEXT(" (based on TVTest ") TVTEST_BASE_VERSION_TEXT TEXT(")")
 
 
 #endif

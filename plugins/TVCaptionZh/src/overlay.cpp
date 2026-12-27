@@ -84,8 +84,19 @@ void Overlay::ShowBitmap(int screenX, int screenY, const std::vector<uint32_t>& 
     bi.bmiHeader.biCompression = BI_RGB;
     void* bits = nullptr;
     HDC screen = GetDC(nullptr);
+    if (!screen) {
+        Hide();
+        return;
+    }
     HDC mem = CreateCompatibleDC(screen);
-    HBITMAP bmp = CreateDIBSection(mem, &bi, DIB_RGB_COLORS, &bits, nullptr, 0);
+    HBITMAP bmp = mem ? CreateDIBSection(mem, &bi, DIB_RGB_COLORS, &bits, nullptr, 0) : nullptr;
+    if (!mem || !bmp || !bits) {
+        if (bmp) DeleteObject(bmp);
+        if (mem) DeleteDC(mem);
+        ReleaseDC(nullptr, screen);
+        Hide();
+        return;
+    }
     HGDIOBJ old = SelectObject(mem, bmp);
     auto* dst = static_cast<uint32_t*>(bits);
     for (int i = 0; i < width * height; ++i) {

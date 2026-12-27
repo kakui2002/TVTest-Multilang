@@ -112,6 +112,8 @@ bool Translator::TryBackend(BackendKind kind, const std::string& source, const s
 
 bool Translator::Translate(const std::string& source, const std::string& context, std::string& out) {
     out.clear();
+    if (cfg_.targetLanguage.empty())
+        return false;
     if (cache_) {
         std::string key = TranslateCache::MakeKey("any", cfg_.targetLanguage + "\n" + source);
         if (cache_->Get(key, out)) {

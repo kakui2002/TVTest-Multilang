@@ -66,8 +66,8 @@ bool LoadLanguagePack(LPCTSTR pszFileName)
 		return false;
 
 	TCHAR szPath[MAX_PATH];
-	const DWORD Length = ::GetModuleFileName(FallbackInstance(), szPath, MAX_PATH);
-	if (Length == 0 || Length >= MAX_PATH)
+	const DWORD Length = ::GetModuleFileName(FallbackInstance(), szPath, lengthof(szPath));
+	if (Length == 0 || Length >= lengthof(szPath))
 		return false;
 	if (!::PathRemoveFileSpec(szPath))
 		return false;

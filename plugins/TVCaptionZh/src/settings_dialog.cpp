@@ -707,17 +707,22 @@ INT_PTR CALLBACK ChooserProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) 
         }, reinterpret_cast<LPARAM>(c->font));
         SendMessageW(hwnd, WM_SETFONT, reinterpret_cast<WPARAM>(c->font), TRUE);
         PluginTranslateDialog(hwnd);
-        CheckRadioButton(hwnd, IDC_LANG_ZHCN, IDC_LANG_KO, IDC_LANG_ZHCN);
+        EnableWindow(GetDlgItem(hwnd, IDOK), FALSE);
         return TRUE;
     }
     if (!c) return FALSE;
     if (msg == WM_COMMAND) {
         const int id = LOWORD(wParam);
+        if (id == IDC_LANG_ZHCN || id == IDC_LANG_ZHTW || id == IDC_LANG_EN || id == IDC_LANG_KO) {
+            EnableWindow(GetDlgItem(hwnd, IDOK), TRUE);
+            return TRUE;
+        }
         if (id == IDOK) {
             if (IsDlgButtonChecked(hwnd, IDC_LANG_ZHTW) == BST_CHECKED) c->choice = "zh-TW";
             else if (IsDlgButtonChecked(hwnd, IDC_LANG_EN) == BST_CHECKED) c->choice = "en";
             else if (IsDlgButtonChecked(hwnd, IDC_LANG_KO) == BST_CHECKED) c->choice = "ko";
-            else c->choice = "zh-CN";
+            else if (IsDlgButtonChecked(hwnd, IDC_LANG_ZHCN) == BST_CHECKED) c->choice = "zh-CN";
+            else return TRUE;
             EndDialog(hwnd, IDOK);
             return TRUE;
         }

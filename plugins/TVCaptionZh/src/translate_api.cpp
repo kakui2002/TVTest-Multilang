@@ -161,10 +161,12 @@ std::string NormalizeTargetLanguage(std::string_view language) {
     std::string value(language);
     for (char& c : value) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     if (value.empty()) return {};
+    if (value == "zh-cn" || value == "zh-hans" || value == "zh_cn" || value == "zh" || value == "chinese")
+        return "zh-CN";
     if (value == "zh-tw" || value == "zh-hant" || value == "zh_tw") return "zh-TW";
     if (value == "en" || value == "en-us" || value == "english") return "en";
     if (value == "ko" || value == "ko-kr" || value == "korean") return "ko";
-    return "zh-CN";
+    return {};
 }
 
 static const char* GoogleTarget(std::string_view language) {
@@ -172,7 +174,8 @@ static const char* GoogleTarget(std::string_view language) {
     if (lang == "zh-TW") return "zh-TW";
     if (lang == "en") return "en";
     if (lang == "ko") return "ko";
-    return "zh-CN";
+    if (lang == "zh-CN") return "zh-CN";
+    return "";
 }
 
 static const char* HansTarget(std::string_view language) {
@@ -180,7 +183,8 @@ static const char* HansTarget(std::string_view language) {
     if (lang == "zh-TW") return "zh-Hant";
     if (lang == "en") return "en";
     if (lang == "ko") return "ko";
-    return "zh-Hans";
+    if (lang == "zh-CN") return "zh-Hans";
+    return "";
 }
 
 static const char* DeepLTarget(std::string_view language) {
@@ -188,7 +192,8 @@ static const char* DeepLTarget(std::string_view language) {
     if (lang == "zh-TW") return "ZH-HANT";
     if (lang == "en") return "EN";
     if (lang == "ko") return "KO";
-    return "ZH-HANS";
+    if (lang == "zh-CN") return "ZH-HANS";
+    return "";
 }
 
 static const char* TargetLanguageName(std::string_view language) {
@@ -196,13 +201,15 @@ static const char* TargetLanguageName(std::string_view language) {
     if (lang == "zh-TW") return "Traditional Chinese";
     if (lang == "en") return "English";
     if (lang == "ko") return "Korean";
-    return "Simplified Chinese";
+    if (lang == "zh-CN") return "Simplified Chinese";
+    return "";
 }
 
 std::string BuildSubtitlePrompt(const std::vector<std::string>& sources, std::string_view context,
                                 std::string_view targetLanguage) {
     std::ostringstream os;
     const std::string lang = NormalizeTargetLanguage(targetLanguage);
+    if (lang.empty()) return {};
     if (lang == "zh-CN") {
         os << "把下面的日本电视字幕翻译成简体中文。\n"
               "要求：\n"

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0 - 2026-12-27
+
+TVTest-Multilang v1.0 is the first official release of this fork. It is based on TVTest 0.10.0 (build 261205).
+
+- Show the project version as v1.0 in About, the startup log, and the executable version resource, and keep the upstream base visible as TVTest 0.10.0.
+- Make plugin UI language follow `/uilang`, `/ini`, and the first-run language choice. Save `UILanguage` as soon as the first-run chooser is accepted.
+- Read `TVCaptionZh.ini` as UTF-8, including non-ASCII values such as the font name.
+- Keep TVCaptionZh translation-only. An unknown or Japanese target no longer becomes Simplified Chinese, and the first-enable chooser no longer preselects a language.
+- Release TVCaptionZh overlay windows if plugin startup fails, and skip caption drawing when the overlay bitmap cannot be created.
+- Accept a UTF-8 BOM or an extra UTF-16 BOM when reading TVTest ini files, while still writing UTF-16 LE with a single BOM.
+- Remove leftover source fragments from the plugin translation table, and translate the remaining TVCaptionZh log and status strings.
+- Widen the General-page language label and several TVCaptionZh settings controls so translated text is less likely to clip.
+- Correct the unused `SetDlgItemInt64` signed/unsigned conversion.
+
 ## 0.10.0-ml.2 - 2026-12-23
 
 - Bundle unmodified x64 LAV Filters 0.83 and MPC Video Renderer 0.11.1.2636, with licenses and source links.

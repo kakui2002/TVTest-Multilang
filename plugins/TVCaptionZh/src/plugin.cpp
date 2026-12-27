@@ -49,7 +49,8 @@ TVTest::CTVTestApp* g_app = nullptr;
 
 std::wstring ModuleDir() {
     wchar_t path[MAX_PATH];
-    GetModuleFileNameW(g_inst, path, MAX_PATH);
+    const DWORD length = GetModuleFileNameW(g_inst, path, MAX_PATH);
+    if (length == 0 || length >= MAX_PATH) return {};
     std::wstring p(path);
     size_t slash = p.find_last_of(L"\\/");
     if (slash != std::wstring::npos) p.resize(slash + 1);
@@ -58,7 +59,8 @@ std::wstring ModuleDir() {
 
 std::wstring ModuleBase() {
     wchar_t path[MAX_PATH];
-    GetModuleFileNameW(g_inst, path, MAX_PATH);
+    const DWORD length = GetModuleFileNameW(g_inst, path, MAX_PATH);
+    if (length == 0 || length >= MAX_PATH) return {};
     std::wstring p(path);
     size_t dot = p.find_last_of(L'.');
     if (dot != std::wstring::npos) p.resize(dot);
@@ -109,7 +111,7 @@ public:
             tvc::LoadPluginConfig(iniPath_, cfg_);
         }
         if (!cfg_.enabled) {
-            Log(L"TVCaptionZh: 配置中 Enable=0，未开始显示字幕。可在插件设置里重新打开。");
+            Log(PluginTranslate(L"TVCaptionZh: 配置中 Enable=0，未开始显示字幕。可在插件设置里重新打开。"));
             return true;
         }
         logPath_ = ModuleBase() + L".log";
@@ -122,11 +124,13 @@ public:
         gate_.SetFinalizeMs(cfg_.finalizeMs);
         context_.SetLimit(cfg_.contextLines);
         if (!extractor_.Ready()) {
-            Log(L"TVCaptionZh: 字幕解码器初始化失败");
+            Log(PluginTranslate(L"TVCaptionZh: 字幕解码器初始化失败"));
+            ReleasePartialStart();
             return false;
         }
         if (!overlay_.Create(g_inst) || !status_.Create(g_inst)) {
-            Log(L"TVCaptionZh: 无法创建字幕窗口");
+            Log(PluginTranslate(L"TVCaptionZh: 无法创建字幕窗口"));
+            ReleasePartialStart();
             return false;
         }
         WNDCLASSW wc{};
@@ -136,7 +140,8 @@ public:
         RegisterClassW(&wc);
         hwndMsg_ = CreateWindowExW(0, L"TVCaptionZhMsg", L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, g_inst, this);
         if (!hwndMsg_) {
-            Log(L"TVCaptionZh: 无法创建消息窗口");
+            Log(PluginTranslate(L"TVCaptionZh: 无法创建消息窗口"));
+            ReleasePartialStart();
             return false;
         }
         running_ = true;
@@ -157,16 +162,31 @@ public:
         translatorThread_ = std::thread([this] { TranslateLoop(); });
         bool callbackOk = g_app && g_app->SetStreamCallback(0, StreamCallback, this);
         Debug(std::string("stream callback register ") + (callbackOk ? "ok" : "FAILED"));
-        if (!callbackOk) Log(L"TVCaptionZh: 无法注册码流回调，收不到字幕数据。");
+        if (!callbackOk) Log(PluginTranslate(L"TVCaptionZh: 无法注册码流回调，收不到字幕数据。"));
         SetTimer(hwndMsg_, 1, 80, nullptr);
         Debug(osd_.Available() ? "osd compositor present" : "osd compositor absent, using overlay window");
         PollHostService();
-        Log(L"TVCaptionZh: 已启用。日文字幕仍由 TVCaptionMod2 显示。");
+        Log(PluginTranslate(L"TVCaptionZh: 已启用。日文字幕仍由 TVCaptionMod2 显示。"));
         return true;
     }
 
+    void ReleasePartialStart() {
+        ClearRenderers();
+        overlay_.Destroy();
+        status_.Destroy();
+        if (hwndMsg_) {
+            KillTimer(hwndMsg_, 1);
+            DestroyWindow(hwndMsg_);
+            hwndMsg_ = nullptr;
+        }
+        g_debug.Close();
+    }
+
     void Stop() {
-        if (!running_) return;
+        if (!running_) {
+            ReleasePartialStart();
+            return;
+        }
         running_ = false;
         if (g_app) g_app->SetStreamCallback(TVTest::STREAM_CALLBACK_REMOVE, StreamCallback);
         cv_.notify_all();
@@ -174,6 +194,8 @@ public:
         if (worker_.joinable()) worker_.join();
         if (translatorThread_.joinable()) translatorThread_.join();
         ClearRenderers();
+        overlay_.Destroy();
+        status_.Destroy();
         if (hwndMsg_) {
             KillTimer(hwndMsg_, 1);
             DestroyWindow(hwndMsg_);
@@ -188,13 +210,13 @@ public:
         bool hostOn = g_app && g_app->IsPluginEnabled();
         if (running_) Stop();
         if (hostOn) Start();
-        else Log(L"TVCaptionZh: 设置已保存。启用插件后生效。");
-        if (hostOn) Log(L"TVCaptionZh: 设置已应用。");
+        else Log(PluginTranslate(L"TVCaptionZh: 设置已保存。启用插件后生效。"));
+        if (hostOn) Log(PluginTranslate(L"TVCaptionZh: 设置已应用。"));
     }
 
     void ToggleTranslate() {
         cfg_.translate = !cfg_.translate;
-        Log(cfg_.translate ? L"TVCaptionZh: 翻译已打开" : L"TVCaptionZh: 翻译已关闭");
+        Log(cfg_.translate ? PluginTranslate(L"TVCaptionZh: 翻译已打开") : PluginTranslate(L"TVCaptionZh: 翻译已关闭"));
     }
 
     static BOOL CALLBACK StreamCallback(BYTE* data, void* client) {
@@ -484,8 +506,8 @@ private:
         }
         auto st = translator_.Status();
         if (cfg_.showStatus) {
-            statusLine = "译:" + (st.backend.empty() ? std::string("-") : st.backend);
-            if (!st.lastError.empty()) statusLine += "  上次失败: " + st.lastError;
+            statusLine = WideToUtf8(PluginTranslate(L"译:")) + (st.backend.empty() ? std::string("-") : st.backend);
+            if (!st.lastError.empty()) statusLine += WideToUtf8(PluginTranslate(L"  上次失败: ")) + st.lastError;
             if (statusLine != lastStatusLog_) {
                 lastStatusLog_ = statusLine;
                 Log(L"TVCaptionZh: " + Utf8ToWide(statusLine));

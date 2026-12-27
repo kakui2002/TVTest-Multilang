@@ -11,7 +11,9 @@
 
 #include <cctype>
 #include <cstdio>
+#include <cstdlib>
 #include <fstream>
+#include <unordered_map>
 #include <vector>
 
 namespace tvc {
@@ -428,18 +430,59 @@ static std::wstring Utf8ToWide(const std::string& s) {
     return out;
 }
 
-static std::string IniStr(const std::wstring& ini, const wchar_t* key, const wchar_t* defv) {
-    wchar_t buf[2048];
-    GetPrivateProfileStringW(L"Settings", key, defv, buf, 2048, ini.c_str());
-    return TrimCopy(WideToUtf8(buf));
+static bool ReadIniBytes(const std::wstring& path, std::string& out);
+
+// TVCaptionZh.ini is UTF-8 without a BOM. GetPrivateProfile* treats that as the
+// ANSI code page, so non-ASCII values such as FontName would be misread.
+static bool LoadUtf8Settings(const std::wstring& iniPath, std::unordered_map<std::string, std::string>& values) {
+    values.clear();
+    std::string text;
+    if (!ReadIniBytes(iniPath, text)) return false;
+    size_t off = StripBomPrefix(text);
+    bool inSettings = false;
+    std::string line;
+    auto flush = [&]() {
+        std::string trimmed = TrimCopy(line);
+        line.clear();
+        if (trimmed.empty() || trimmed[0] == ';' || trimmed[0] == '#') return;
+        if (trimmed.front() == '[' && trimmed.back() == ']') {
+            std::string section = LowerAscii(trimmed.substr(1, trimmed.size() - 2));
+            inSettings = (section == "settings");
+            return;
+        }
+        if (!inSettings) return;
+        size_t eq = trimmed.find('=');
+        if (eq == std::string::npos) return;
+        std::string key = LowerAscii(TrimCopy(trimmed.substr(0, eq)));
+        std::string value = TrimCopy(trimmed.substr(eq + 1));
+        if (!key.empty()) values[key] = value;
+    };
+    for (size_t i = off; i < text.size(); ++i) {
+        if (text[i] == '\n') flush();
+        else if (text[i] != '\r') line.push_back(text[i]);
+    }
+    if (!line.empty()) flush();
+    return true;
 }
 
-static int IniInt(const std::wstring& ini, const wchar_t* key, int defv) {
-    return static_cast<int>(GetPrivateProfileIntW(L"Settings", key, defv, ini.c_str()));
+static std::string IniStrMap(const std::unordered_map<std::string, std::string>& values,
+                             const char* key, const char* defv) {
+    auto it = values.find(LowerAscii(key));
+    if (it == values.end()) return defv ? defv : "";
+    return TrimCopy(it->second);
 }
 
-static uint32_t IniColor(const std::wstring& ini, const wchar_t* key, uint32_t defv) {
-    std::string text = IniStr(ini, key, L"");
+static int IniIntMap(const std::unordered_map<std::string, std::string>& values,
+                     const char* key, int defv) {
+    auto it = values.find(LowerAscii(key));
+    if (it == values.end() || it->second.empty()) return defv;
+    char* end = nullptr;
+    long parsed = std::strtol(it->second.c_str(), &end, 10);
+    if (end == it->second.c_str()) return defv;
+    return static_cast<int>(parsed);
+}
+
+static uint32_t IniColorText(std::string text, uint32_t defv) {
     if (!text.empty() && text[0] == '#') text.erase(text.begin());
     if (text.size() != 6) return defv;
     uint32_t value = 0;
@@ -504,10 +547,13 @@ static void StripIniBom(const std::wstring& iniPath) {
                              FILE_ATTRIBUTE_NORMAL, nullptr);
     if (out == INVALID_HANDLE_VALUE) return;
     DWORD written = 0;
+    BOOL wrote = TRUE;
     if (off < data.size()) {
-        WriteFile(out, data.data() + off, static_cast<DWORD>(data.size() - off), &written, nullptr);
+        wrote = WriteFile(out, data.data() + off, static_cast<DWORD>(data.size() - off), &written, nullptr)
+            && written == data.size() - off;
     }
     CloseHandle(out);
+    (void)wrote;
 }
 
 static std::string KeyOrEnv(const std::string& iniValue, const wchar_t* envName) {
@@ -610,62 +656,67 @@ bool EnsureDefaultIni(const std::wstring& iniPath) {
 bool LoadPluginConfig(const std::wstring& iniPath, PluginConfig& cfg, bool applyEnv) {
     EnsureDefaultIni(iniPath);
     StripIniBom(iniPath);
-    cfg.enabled = IniInt(iniPath, L"Enable", 1) != 0;
-    cfg.translate = IniInt(iniPath, L"Translate", 1) != 0;
-    cfg.displayMode = IniStr(iniPath, L"DisplayMode", L"chinese");
+    std::unordered_map<std::string, std::string> ini;
+    LoadUtf8Settings(iniPath, ini);
+    auto IniStr = [&](const char* key, const char* defv) { return IniStrMap(ini, key, defv); };
+    auto IniInt = [&](const char* key, int defv) { return IniIntMap(ini, key, defv); };
+
+    cfg.enabled = IniInt("Enable", 1) != 0;
+    cfg.translate = IniInt("Translate", 1) != 0;
+    cfg.displayMode = IniStr("DisplayMode", "chinese");
     for (char& c : cfg.displayMode) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     // A missing or empty TargetLanguage means the chooser has not been answered.
-    cfg.targetLanguage = NormalizeTargetLanguage(IniStr(iniPath, L"TargetLanguage", L""));
-    cfg.backendSpec = IniStr(iniPath, L"Backend", L"auto");
+    cfg.targetLanguage = NormalizeTargetLanguage(IniStr("TargetLanguage", ""));
+    cfg.backendSpec = IniStr("Backend", "auto");
     for (char& c : cfg.backendSpec) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     BackendKind backend = BackendKind::Edge;
     if (cfg.backendSpec != "auto") {
         ParseBackendKind(cfg.backendSpec, backend);
     }
     cfg.backend = backend;
-    cfg.fallback = ParseBackendList(IniStr(iniPath, L"Fallback", L""));
-    cfg.cooldownSec = IniInt(iniPath, L"CooldownSec", 60);
-    cfg.quotaCooldownSec = IniInt(iniPath, L"QuotaCooldownSec", 900);
-    cfg.finalizeMs = IniInt(iniPath, L"FinalizeMs", 450);
-    cfg.minIntervalMs = IniInt(iniPath, L"MinIntervalMs", 350);
-    cfg.googleWebMinIntervalMs = IniInt(iniPath, L"GoogleWebMinIntervalMs", 900);
-    cfg.timeoutMs = IniInt(iniPath, L"TimeoutMs", 8000);
-    cfg.delayMs = IniInt(iniPath, L"DelayMs", 450);
-    cfg.contextLines = IniInt(iniPath, L"ContextLines", 3);
-    cfg.cacheSize = IniInt(iniPath, L"CacheSize", 2048);
-    cfg.persistCache = IniInt(iniPath, L"PersistCache", 1) != 0;
-    cfg.cleanup.stripSpeaker = IniInt(iniPath, L"StripSpeaker", 1) != 0;
-    cfg.cleanup.stripMusic = IniInt(iniPath, L"StripMusic", 1) != 0;
-    cfg.cleanup.stripRubyMarks = IniInt(iniPath, L"StripRuby", 1) != 0;
-    cfg.fontName = Utf8ToWide(IniStr(iniPath, L"FontName", L"Microsoft YaHei UI"));
-    cfg.fontSize = IniInt(iniPath, L"FontSize", 28);
-    cfg.japaneseFontSize = IniInt(iniPath, L"JapaneseFontSize", 22);
-    cfg.lineGap = IniInt(iniPath, L"LineGap", 6);
+    cfg.fallback = ParseBackendList(IniStr("Fallback", ""));
+    cfg.cooldownSec = IniInt("CooldownSec", 60);
+    cfg.quotaCooldownSec = IniInt("QuotaCooldownSec", 900);
+    cfg.finalizeMs = IniInt("FinalizeMs", 450);
+    cfg.minIntervalMs = IniInt("MinIntervalMs", 350);
+    cfg.googleWebMinIntervalMs = IniInt("GoogleWebMinIntervalMs", 900);
+    cfg.timeoutMs = IniInt("TimeoutMs", 8000);
+    cfg.delayMs = IniInt("DelayMs", 450);
+    cfg.contextLines = IniInt("ContextLines", 3);
+    cfg.cacheSize = IniInt("CacheSize", 2048);
+    cfg.persistCache = IniInt("PersistCache", 1) != 0;
+    cfg.cleanup.stripSpeaker = IniInt("StripSpeaker", 1) != 0;
+    cfg.cleanup.stripMusic = IniInt("StripMusic", 1) != 0;
+    cfg.cleanup.stripRubyMarks = IniInt("StripRuby", 1) != 0;
+    cfg.fontName = Utf8ToWide(IniStr("FontName", "Microsoft YaHei UI"));
+    cfg.fontSize = IniInt("FontSize", 28);
+    cfg.japaneseFontSize = IniInt("JapaneseFontSize", 22);
+    cfg.lineGap = IniInt("LineGap", 6);
     if (cfg.lineGap < 0) cfg.lineGap = 0;
-    cfg.captionTimeoutMs = IniInt(iniPath, L"CaptionTimeoutMs", 8000);
-    cfg.textColor = IniColor(iniPath, L"TextColor", 0xFFFFFF);
-    cfg.backColor = IniColor(iniPath, L"BackColor", 0x000000);
-    cfg.backOpacity = IniInt(iniPath, L"BackOpacity", 60);
+    cfg.captionTimeoutMs = IniInt("CaptionTimeoutMs", 8000);
+    cfg.textColor = IniColorText(IniStr("TextColor", ""), 0xFFFFFF);
+    cfg.backColor = IniColorText(IniStr("BackColor", ""), 0x000000);
+    cfg.backOpacity = IniInt("BackOpacity", 60);
     if (cfg.backOpacity < 0) cfg.backOpacity = 0;
     if (cfg.backOpacity > 100) cfg.backOpacity = 100;
-    cfg.boxPadding = IniInt(iniPath, L"BoxPadding", 6);
+    cfg.boxPadding = IniInt("BoxPadding", 6);
     if (cfg.boxPadding < 0) cfg.boxPadding = 0;
-    cfg.outline = IniInt(iniPath, L"Outline", 1);
+    cfg.outline = IniInt("Outline", 1);
     if (cfg.outline < 0) cfg.outline = 0;
-    cfg.marginBottom = IniInt(iniPath, L"MarginBottom", 36);
-    cfg.offsetX = IniInt(iniPath, L"OffsetX", 0);
-    cfg.offsetY = IniInt(iniPath, L"OffsetY", 0);
-    cfg.followCaption = IniInt(iniPath, L"FollowCaption", 1) != 0;
-    cfg.avoidJapanese = IniInt(iniPath, L"AvoidJapanese", 1) != 0;
-    cfg.avoidGap = IniInt(iniPath, L"AvoidGap", 8);
+    cfg.marginBottom = IniInt("MarginBottom", 36);
+    cfg.offsetX = IniInt("OffsetX", 0);
+    cfg.offsetY = IniInt("OffsetY", 0);
+    cfg.followCaption = IniInt("FollowCaption", 1) != 0;
+    cfg.avoidJapanese = IniInt("AvoidJapanese", 1) != 0;
+    cfg.avoidGap = IniInt("AvoidGap", 8);
     if (cfg.avoidGap < 0) cfg.avoidGap = 0;
-    cfg.preferPosition = IniStr(iniPath, L"PreferPosition", L"below");
+    cfg.preferPosition = IniStr("PreferPosition", "below");
     for (char& c : cfg.preferPosition) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     if (cfg.preferPosition != "above") cfg.preferPosition = "below";
-    cfg.showStatus = IniInt(iniPath, L"ShowStatus", 1) != 0;
-    cfg.debugLog = IniInt(iniPath, L"DebugLog", 0) != 0;
-    cfg.autoScale = IniInt(iniPath, L"AutoScale", 1) != 0;
-    cfg.scaleBaseHeight = IniInt(iniPath, L"ScaleBaseHeight", 480);
+    cfg.showStatus = IniInt("ShowStatus", 1) != 0;
+    cfg.debugLog = IniInt("DebugLog", 0) != 0;
+    cfg.autoScale = IniInt("AutoScale", 1) != 0;
+    cfg.scaleBaseHeight = IniInt("ScaleBaseHeight", 480);
     if (cfg.scaleBaseHeight < 120) cfg.scaleBaseHeight = 120;
     if (cfg.scaleBaseHeight > 2160) cfg.scaleBaseHeight = 2160;
 
@@ -673,33 +724,33 @@ bool LoadPluginConfig(const std::wstring& iniPath, PluginConfig& cfg, bool apply
         if (!applyEnv) return iniValue;
         return KeyOrEnv(iniValue, envName);
     };
-    cfg.deeplKey = secret(IniStr(iniPath, L"DeepLKey", L""), L"DEEPL_API_KEY");
-    cfg.deeplEndpoint = IniStr(iniPath, L"DeepLEndpoint", L"auto");
+    cfg.deeplKey = secret(IniStr("DeepLKey", ""), L"DEEPL_API_KEY");
+    cfg.deeplEndpoint = IniStr("DeepLEndpoint", "auto");
     if (cfg.deeplEndpoint.empty()) cfg.deeplEndpoint = "auto";
 
-    cfg.azureKey = secret(IniStr(iniPath, L"AzureKey", L""), L"AZURE_TRANSLATOR_KEY");
-    cfg.azureRegion = secret(IniStr(iniPath, L"AzureRegion", L""), L"AZURE_TRANSLATOR_REGION");
-    cfg.azureEndpoint = IniStr(iniPath, L"AzureEndpoint", L"https://api.cognitive.microsofttranslator.com");
+    cfg.azureKey = secret(IniStr("AzureKey", ""), L"AZURE_TRANSLATOR_KEY");
+    cfg.azureRegion = secret(IniStr("AzureRegion", ""), L"AZURE_TRANSLATOR_REGION");
+    cfg.azureEndpoint = IniStr("AzureEndpoint", "https://api.cognitive.microsofttranslator.com");
 
-    cfg.geminiKey = secret(IniStr(iniPath, L"GeminiKey", L""), L"GEMINI_API_KEY");
-    cfg.geminiModel = IniStr(iniPath, L"GeminiModel", L"gemini-3.5-flash-lite");
-    cfg.geminiBaseUrl = IniStr(iniPath, L"GeminiBaseUrl", L"https://generativelanguage.googleapis.com/v1beta/openai/");
+    cfg.geminiKey = secret(IniStr("GeminiKey", ""), L"GEMINI_API_KEY");
+    cfg.geminiModel = IniStr("GeminiModel", "gemini-3.5-flash-lite");
+    cfg.geminiBaseUrl = IniStr("GeminiBaseUrl", "https://generativelanguage.googleapis.com/v1beta/openai/");
 
-    cfg.deepseekKey = secret(IniStr(iniPath, L"DeepSeekKey", L""), L"DEEPSEEK_API_KEY");
-    cfg.deepseekModel = IniStr(iniPath, L"DeepSeekModel", L"deepseek-flash");
-    cfg.deepseekBaseUrl = IniStr(iniPath, L"DeepSeekBaseUrl", L"https://api.deepseek.com");
+    cfg.deepseekKey = secret(IniStr("DeepSeekKey", ""), L"DEEPSEEK_API_KEY");
+    cfg.deepseekModel = IniStr("DeepSeekModel", "deepseek-flash");
+    cfg.deepseekBaseUrl = IniStr("DeepSeekBaseUrl", "https://api.deepseek.com");
 
-    cfg.openaiKey = secret(IniStr(iniPath, L"OpenAIKey", L""), L"OPENAI_API_KEY");
+    cfg.openaiKey = secret(IniStr("OpenAIKey", ""), L"OPENAI_API_KEY");
     if (applyEnv && cfg.openaiKey.empty()) {
         std::string shared = ReadEnvUtf8(L"TVCAPTIONZH_API_KEY");
         if (!shared.empty()) cfg.openaiKey = shared;
     }
-    cfg.openaiModel = IniStr(iniPath, L"OpenAIModel", L"");
-    cfg.openaiBaseUrl = IniStr(iniPath, L"OpenAIBaseUrl", L"");
+    cfg.openaiModel = IniStr("OpenAIModel", "");
+    cfg.openaiBaseUrl = IniStr("OpenAIBaseUrl", "");
 
-    cfg.googleCloudKey = secret(IniStr(iniPath, L"GoogleCloudKey", L""), L"GOOGLE_TRANSLATE_API_KEY");
-    cfg.googleCloudProject = secret(IniStr(iniPath, L"GoogleCloudProject", L""), L"GOOGLE_CLOUD_PROJECT");
-    cfg.googleCloudMode = IniStr(iniPath, L"GoogleCloudMode", L"v2");
+    cfg.googleCloudKey = secret(IniStr("GoogleCloudKey", ""), L"GOOGLE_TRANSLATE_API_KEY");
+    cfg.googleCloudProject = secret(IniStr("GoogleCloudProject", ""), L"GOOGLE_CLOUD_PROJECT");
+    cfg.googleCloudMode = IniStr("GoogleCloudMode", "v2");
     cfg.googleCloudToken = applyEnv ? ReadEnvUtf8(L"GOOGLE_TRANSLATE_ACCESS_TOKEN") : std::string();
     ClampPluginConfig(cfg);
     return true;

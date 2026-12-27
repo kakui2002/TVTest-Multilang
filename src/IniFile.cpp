@@ -89,7 +89,22 @@ bool CIniFile::Open(LPCWSTR pszFileName, OpenFlag Flags)
 				Buffer[FileSize.LowPart + 2] = 0;
 
 				if (Buffer[0] == 0xFF && Buffer[1] == 0xFE) {
-					Parse(reinterpret_cast<WCHAR*>(Buffer.get() + 2));
+					WCHAR *pText = reinterpret_cast<WCHAR *>(Buffer.get() + 2);
+					// Keep a single leading BOM. Extra U+FEFF marks would otherwise
+					// become part of the first section or key name.
+					while (*pText == L'\xFEFF')
+						pText++;
+					Parse(pText);
+				} else if (FileSize.LowPart >= 3
+						&& Buffer[0] == 0xEF && Buffer[1] == 0xBB && Buffer[2] == 0xBF) {
+					const int Length = ::MultiByteToWideChar(
+						CP_UTF8, 0, reinterpret_cast<char *>(Buffer.get() + 3),
+						FileSize.LowPart - 3, nullptr, 0);
+					std::wstring Data(Length, L'\0');
+					::MultiByteToWideChar(
+						CP_UTF8, 0, reinterpret_cast<char *>(Buffer.get() + 3),
+						FileSize.LowPart - 3, Data.data(), Length);
+					Parse(Data.c_str());
 				} else {
 					const int Length = ::MultiByteToWideChar(CP_ACP, 0, reinterpret_cast<char*>(Buffer.get()), FileSize.LowPart, nullptr, 0);
 					std::wstring Data(Length, L'\0');
