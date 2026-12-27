@@ -2209,7 +2209,7 @@ BEGIN
 	BEGIN
 		BLOCK "080404B0"
 		BEGIN
-			VALUE "Comments", "TVTest-Multilang v1.5, based on TVTest 0.10.0\0"
+			VALUE "Comments", "TVTest-Multilang v1.6, based on TVTest 0.10.0\0"
 			VALUE "CompanyName", "郭知秋, Grok Bot\0"
 			VALUE "FileDescription", "TVTest-Multilang language pack\0"
 			VALUE "FileVersion", FORK_VERSION_TEXT_A "\0"
