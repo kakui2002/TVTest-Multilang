@@ -1,6 +1,6 @@
 # TVTest-Multilang
 
-TVTest-Multilang v1.9 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开源分支，在保留上游功能的基础上加入语言包系统。界面语言为日语、简体中文和英语。
+TVTest-Multilang v2.0 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立开源分支，在保留上游功能的基础上加入语言包系统。界面语言为日语、简体中文和英语。
 
 本版本基于 TVTest 0.10.0（build 261205），上游提交 `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`（2026-12-05）。上游作者是 DBCTRADO。本仓库不是上游官方发行版。
 
@@ -25,14 +25,14 @@ TVTest-Multilang v1.9 是 [TVTest](https://github.com/DBCTRADO/TVTest) 的独立
 
 ## 下载和安装
 
-从本仓库的 Releases 下载 `TVTest-Multilang-v1.9-x64.zip`，解压到可写目录。目录中应包含：
+从本仓库的 Releases 下载 `TVTest-Multilang-v2.0-x64.zip`，解压到可写目录。目录中应包含：
 
 - `TVTest.exe`
 - `TVTest_Image.dll`
 - `TVTest_zh-CN.dll`
 - `TVTest_en.dll`
 - `Plugins\` 下的插件
-- `Codecs\` 中的 LAV Filters 与 MPC Video Renderer
+- `Codecs\` 中的 LAV Filters、MPC Video Renderer 与 libplacebo
 - `install_codecs.cmd` 与 `uninstall_codecs.cmd`
 
 TVTest 会在可执行文件旁边写入 `TVTest.ini`。
@@ -122,6 +122,7 @@ TVTest-Multilang 本身采用 GNU General Public License v2.0 or later。见 [LI
 
 - LAV Filters 0.83，GPL-2.0-or-later。许可证见 `Codecs\LAVFilters\COPYING`。源码：https://github.com/Nevcairiel/LAVFilters/tree/0.83
 - MPC Video Renderer 0.11.1.2636，GPL-3.0。许可证见 `Codecs\MPCVideoRenderer\LICENSE.txt`。源码：https://github.com/Aleksoid1978/VideoRenderer/tree/0.11.1
+- libplacebo 7.387.0，LGPL-2.1-or-later。使用未经修改的 MSYS2 UCRT64 构建，并在运行时加载。许可证与源码说明见 `Codecs\libplacebo\LICENSE.txt` 和 `Codecs\libplacebo\SOURCE.txt`。
 - madVR 不在此再分发。请从官方网站获取，并遵守其自身许可证。
 
 版本与 SHA-256 见 `Codecs\VERSIONS.txt`。

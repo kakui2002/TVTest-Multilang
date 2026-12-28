@@ -41,6 +41,7 @@ const CVideoOptions::RendererInfo CVideoOptions::m_RendererList[] = {
 	{LibISDB::DirectShow::VideoRenderer::RendererType::EVRCustomPresenter, TEXT("EVR (Custom Presenter)")},
 	{LibISDB::DirectShow::VideoRenderer::RendererType::madVR,              TEXT("madVR")},
 	{LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer,   TEXT("MPC Video Renderer")},
+	{LibISDB::DirectShow::VideoRenderer::RendererType::LibPlacebo,         TEXT("libplacebo")},
 };
 
 
@@ -250,7 +251,8 @@ INT_PTR CVideoOptions::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 			RendererInfo Info;
 			for (int i = 0; GetRendererInfo(i, &Info); i++) {
 				if ((Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::madVR
-						|| Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer)
+						|| Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer
+						|| Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::LibPlacebo)
 						&& !LibISDB::DirectShow::VideoRenderer::IsAvailable(Info.Renderer)
 						&& Info.Renderer != m_VideoRendererType) {
 					continue;

@@ -156,7 +156,8 @@ INT_PTR CInitialSettings::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 
 				for (int i = 0; CVideoOptions::GetRendererInfo(i, &Info); i++) {
 					if ((Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::madVR
-							|| Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer)
+							|| Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::MPCVideoRenderer
+							|| Info.Renderer == LibISDB::DirectShow::VideoRenderer::RendererType::LibPlacebo)
 							&& !LibISDB::DirectShow::VideoRenderer::IsAvailable(Info.Renderer)
 							&& Info.Renderer != m_VideoRenderer) {
 						continue;

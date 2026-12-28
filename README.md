@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-TVTest-Multilang v1.9 is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps the upstream application and adds a language-pack system for Japanese, Simplified Chinese, and English.
+TVTest-Multilang v2.0 is an independent open-source fork of [DBCTRADO/TVTest](https://github.com/DBCTRADO/TVTest) 0.10.0. It keeps the upstream application and adds a language-pack system for Japanese, Simplified Chinese, and English.
 
 This release is based on TVTest 0.10.0 (build 261205), upstream commit `53a17ddecc545a26cf26cf63afe4e0a65d968c6a` (2026-12-05). TVTest was written by DBCTRADO. This repository is not an official upstream release.
 
@@ -24,14 +24,14 @@ A missing language-pack DLL or untranslated string falls back to Japanese. There
 
 ## Download and install
 
-Download `TVTest-Multilang-v1.9-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases) and extract it to a writable folder. Avoid `Program Files`. The folder should contain:
+Download `TVTest-Multilang-v2.0-x64.zip` from [Releases](https://github.com/kakui2002/TVTest-Multilang/releases) and extract it to a writable folder. Avoid `Program Files`. The folder should contain:
 
 - `TVTest.exe`
 - `TVTest_Image.dll`
 - `TVTest_zh-CN.dll`
 - `TVTest_en.dll`
 - plugins under `Plugins\`
-- `Codecs\` with LAV Filters and MPC Video Renderer
+- `Codecs\` with LAV Filters, MPC Video Renderer, and libplacebo
 - `install_codecs.cmd` and `uninstall_codecs.cmd`
 
 Copy a matching BonDriver into the same folder as `TVTest.exe`. TVTest writes `TVTest.ini` next to the executable.
@@ -129,6 +129,7 @@ The release zip also aggregates separate programs:
 
 - LAV Filters 0.83, GPL-2.0-or-later. License: `Codecs\LAVFilters\COPYING`. Source: https://github.com/Nevcairiel/LAVFilters/tree/0.83
 - MPC Video Renderer 0.11.1.2636, GPL-3.0. License: `Codecs\MPCVideoRenderer\LICENSE.txt`. Source: https://github.com/Aleksoid1978/VideoRenderer/tree/0.11.1
+- libplacebo 7.387.0, LGPL-2.1-or-later. Unmodified MSYS2 UCRT64 build, loaded at runtime. License and source offer: `Codecs\libplacebo\LICENSE.txt` and `Codecs\libplacebo\SOURCE.txt`.
 - madVR is not redistributed here. Obtain it from the official site and follow its own license.
 
 Versions and SHA-256 hashes are in `Codecs\VERSIONS.txt`.

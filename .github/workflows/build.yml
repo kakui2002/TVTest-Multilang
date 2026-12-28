@@ -23,6 +23,10 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
+      - name: Fetch libplacebo
+        shell: pwsh
+        run: .\tools\ci\fetch-libplacebo.ps1
+
       - name: Build LibISDB
         run: msbuild src\LibISDB\Projects\LibISDB.sln /m /p:Configuration=Release /p:Platform=x64
 

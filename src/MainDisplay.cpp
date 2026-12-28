@@ -149,6 +149,19 @@ bool CMainDisplay::BuildViewer(BYTE VideoStreamType, bool fForceRebuild)
 	pViewer->SetAACDecoderType(m_App.AudioOptions.GetAACDecoder());
 
 	if (!m_App.CoreEngine.BuildMediaViewer(OpenSettings)) {
+		const auto Requested = OpenSettings.VideoRenderer;
+		const auto Fallback =
+			LibISDB::DirectShow::VideoRenderer::IsAvailable(LibISDB::DirectShow::VideoRenderer::RendererType::EVR) ?
+				LibISDB::DirectShow::VideoRenderer::RendererType::EVR :
+				LibISDB::DirectShow::VideoRenderer::RendererType::Default;
+		if (Requested != Fallback) {
+			OpenSettings.VideoRenderer = Fallback;
+			if (m_App.CoreEngine.BuildMediaViewer(OpenSettings)) {
+				m_App.AddLog(UiString(40068));
+				m_App.AudioOptions.ApplyMediaViewerOptions();
+				return true;
+			}
+		}
 		m_App.Core.OnError(&m_App.CoreEngine, UiString(40067));
 		return false;
 	}

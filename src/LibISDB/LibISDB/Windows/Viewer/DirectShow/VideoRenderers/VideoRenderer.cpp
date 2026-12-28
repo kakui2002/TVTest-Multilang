@@ -35,6 +35,7 @@
 #include "VideoRenderer_OverlayMixer.hpp"
 #include "VideoRenderer_madVR.hpp"
 #include "VideoRenderer_MPCVideoRenderer.hpp"
+#include "VideoRenderer_LibPlacebo.hpp"
 #include "EVRCustomPresenter/VideoRenderer_EVRCustomPresenter.hpp"
 #include "../DirectShowUtilities.hpp"
 #include "../../../../Utilities/StringFormat.hpp"
@@ -442,6 +443,9 @@ VideoRenderer * VideoRenderer::CreateRenderer(RendererType Type)
 
 	case RendererType::MPCVideoRenderer:
 		return new VideoRenderer_MPCVideoRenderer;
+
+	case RendererType::LibPlacebo:
+		return new VideoRenderer_LibPlacebo;
 	}
 
 	return nullptr;
@@ -461,6 +465,7 @@ LPCTSTR VideoRenderer::EnumRendererName(int Index)
 		TEXT("madVR"),
 		TEXT("EVR Custom Presenter"),
 		TEXT("MPC Video Renderer"),
+		TEXT("libplacebo"),
 	};
 
 	if (static_cast<unsigned int>(Index) >= std::size(pszRendererName))
@@ -521,6 +526,9 @@ bool VideoRenderer::IsAvailable(RendererType Type)
 
 	case RendererType::MPCVideoRenderer:
 		return TestCreateInstance(VideoRenderer_MPCVideoRenderer::GetCLSID());
+
+	case RendererType::LibPlacebo:
+		return VideoRenderer_LibPlacebo::IsRuntimeAvailable();
 	}
 
 	return false;
