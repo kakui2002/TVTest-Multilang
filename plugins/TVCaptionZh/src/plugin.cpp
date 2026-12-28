@@ -506,13 +506,23 @@ private:
             if (!due) zh.clear();
         }
         auto st = translator_.Status();
+        const ULONGLONG now = GetTickCount64();
         if (cfg_.showStatus) {
-            statusLine = WideToUtf8(PluginTranslate(L"訳:")) + (st.backend.empty() ? std::string("-") : st.backend);
-            if (!st.lastError.empty()) statusLine += WideToUtf8(PluginTranslate(L"  前回の失敗: ")) + st.lastError;
+            const std::string backend = st.backend.empty() ? std::string("-") : st.backend;
+            if (backend != lastStatusBackend_) {
+                lastStatusBackend_ = backend;
+                statusShownUntil_ = now + 2500;
+            }
+            if (now < statusShownUntil_) {
+                statusLine = WideToUtf8(PluginTranslate(L"訳:")) + backend;
+                if (!st.lastError.empty()) statusLine += WideToUtf8(PluginTranslate(L"  前回の失敗: ")) + st.lastError;
+            }
             if (statusLine != lastStatusLog_) {
                 lastStatusLog_ = statusLine;
-                Log(L"TVCaptionZh: " + Utf8ToWide(statusLine));
-                Debug("status " + statusLine);
+                if (!statusLine.empty()) {
+                    Log(L"TVCaptionZh: " + Utf8ToWide(statusLine));
+                    Debug("status " + statusLine);
+                }
             }
         }
 
@@ -674,7 +684,7 @@ private:
         }
         std::vector<uint32_t> stPx;
         int stW = 0, stH = 0;
-        int statusFont = (std::max)(18, metrics.fontSize * 2 / 3);
+        int statusFont = (std::max)(12, metrics.fontSize * 2 / 5);
         if (!tvc::RenderStatusLine(Utf8ToWide(statusLine), statusFont, cfg_.fontName,
                                    maxW, stPx, stW, stH)) {
             return;
@@ -969,6 +979,8 @@ private:
     std::string chinese_;
     std::string chineseSource_;
     std::string lastStatusLog_;
+    std::string lastStatusBackend_;
+    ULONGLONG statusShownUntil_ = 0;
     std::string lastDrawLog_;
     uint64_t generation_ = 1;
     uint64_t chineseGen_ = 0;

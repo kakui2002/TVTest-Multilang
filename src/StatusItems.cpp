@@ -175,31 +175,43 @@ void CVolumeStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect
 {
 	const CUICore *pUICore = &GetAppClass().UICore;
 	const COLORREF crText = ::GetTextColor(hdc);
-	const LOGBRUSH lb = {BS_SOLID, crText, 0};
-	const HPEN hpen = ::ExtCreatePen(
-		PS_GEOMETRIC | PS_SOLID | PS_INSIDEFRAME | PS_JOIN_MITER,
-		m_Style.BarBorderWidth, &lb, 0, nullptr);
-	const HPEN hpenOld = SelectPen(hdc, hpen);
-	const HBRUSH hbrOld = SelectBrush(hdc, ::GetStockObject(NULL_BRUSH));
+	const COLORREF crBack = ::GetBkColor(hdc);
+	const int BarHeight = std::max(3, m_pStatus->GetFontHeight() / 4);
 	RECT rc;
 	rc.left = DrawRect.left;
-	rc.top = DrawRect.top + ((DrawRect.bottom - DrawRect.top) - m_Style.BarHeight) / 2;
+	rc.top = DrawRect.top + ((DrawRect.bottom - DrawRect.top) - BarHeight) / 2;
 	rc.right = DrawRect.right;
-	rc.bottom = rc.top + m_Style.BarHeight;
-	::Rectangle(hdc, rc.left, rc.top, rc.right, rc.bottom);
-	::SelectObject(hdc, hbrOld);
-	::SelectObject(hdc, hpenOld);
-	::DeleteObject(hpen);
+	rc.bottom = rc.top + BarHeight;
+	const int Radius = BarHeight;
+	const COLORREF Track = MixColor(crText, crBack, 48);
+	const HBRUSH hTrack = ::CreateSolidBrush(Track);
+	const HPEN hTrackPen = ::CreatePen(PS_SOLID, 1, Track);
+	const HGDIOBJ hOldBrush = ::SelectObject(hdc, hTrack);
+	const HGDIOBJ hOldPen = ::SelectObject(hdc, hTrackPen);
+	::RoundRect(hdc, rc.left, rc.top, rc.right, rc.bottom, Radius, Radius);
+	::SelectObject(hdc, hOldPen);
+	::SelectObject(hdc, hOldBrush);
+	::DeleteObject(hTrackPen);
+	::DeleteObject(hTrack);
 
-	COLORREF crBar;
-	if (!pUICore->GetMute())
-		crBar = crText;
-	else
-		crBar = MixColor(crText, ::GetBkColor(hdc), 128);
-	::InflateRect(&rc, -m_Style.BarBorderWidth, -m_Style.BarBorderWidth);
-	Style::Subtract(&rc, m_Style.BarPadding);
-	rc.right = rc.left + (rc.right - rc.left) * pUICore->GetVolume() / CCoreEngine::MAX_VOLUME;
-	DrawUtil::Fill(hdc, &rc, crBar);
+	const int Volume = pUICore->GetMute() ? 0 : pUICore->GetVolume();
+	const int FillWidth = ::MulDiv(rc.right - rc.left, Volume, CCoreEngine::MAX_VOLUME);
+	if (FillWidth > 0) {
+		RECT rcFill = rc;
+		rcFill.right = rc.left + std::max(FillWidth, BarHeight);
+		if (rcFill.right > rc.right)
+			rcFill.right = rc.right;
+		const COLORREF Fill = pUICore->GetMute() ? MixColor(crText, crBack, 96) : crText;
+		const HBRUSH hFill = ::CreateSolidBrush(Fill);
+		const HPEN hFillPen = ::CreatePen(PS_SOLID, 1, Fill);
+		const HGDIOBJ hBrushOld = ::SelectObject(hdc, hFill);
+		const HGDIOBJ hPenOld = ::SelectObject(hdc, hFillPen);
+		::RoundRect(hdc, rcFill.left, rcFill.top, rcFill.right, rcFill.bottom, Radius, Radius);
+		::SelectObject(hdc, hPenOld);
+		::SelectObject(hdc, hBrushOld);
+		::DeleteObject(hFillPen);
+		::DeleteObject(hFill);
+	}
 }
 
 void CVolumeStatusItem::OnLButtonDown(int x, int y)
@@ -845,19 +857,43 @@ void CProgramInfoStatusItem::Draw(HDC hdc, const RECT &ItemRect, const RECT &Dra
 		return;
 	}
 
-	if (m_fShowProgress && m_fValidProgress) {
-		Theme::CThemeDraw ThemeDraw(BeginThemeDraw(hdc));
+	if (m_fShowProgress && m_fValidProgress && m_EventInfo.Duration > 0 && m_Text.empty()) {
+		const COLORREF crText = ::GetTextColor(hdc);
+		const COLORREF crBack = ::GetBkColor(hdc);
+		const int BarHeight = std::max(3, m_pStatus->GetFontHeight() / 4);
 		RECT rcProgress = DrawRect;
-		rcProgress.top = rcProgress.bottom - (DrawRect.bottom - DrawRect.top) / 3;
-		ThemeDraw.Draw(m_ProgressBackStyle, &rcProgress);
+		rcProgress.top = rcProgress.top + ((rcProgress.bottom - rcProgress.top) - BarHeight) / 2;
+		rcProgress.bottom = rcProgress.top + BarHeight;
+		const COLORREF Track = MixColor(crText, crBack, 48);
+		const HBRUSH hTrack = ::CreateSolidBrush(Track);
+		const HPEN hTrackPen = ::CreatePen(PS_SOLID, 1, Track);
+		const HGDIOBJ hOldBrush = ::SelectObject(hdc, hTrack);
+		const HGDIOBJ hOldPen = ::SelectObject(hdc, hTrackPen);
+		::RoundRect(hdc, rcProgress.left, rcProgress.top, rcProgress.right, rcProgress.bottom, BarHeight, BarHeight);
+		::SelectObject(hdc, hOldPen);
+		::SelectObject(hdc, hOldBrush);
+		::DeleteObject(hTrackPen);
+		::DeleteObject(hTrack);
+
 		const long long Elapsed = m_CurTime.DiffSeconds(m_EventInfo.StartTime);
 		if (Elapsed > 0) {
-			if (m_EventInfo.Duration > 0 && Elapsed < static_cast<long long>(m_EventInfo.Duration)) {
-				rcProgress.right =
+			RECT rcElapsed = rcProgress;
+			if (Elapsed < static_cast<long long>(m_EventInfo.Duration)) {
+				rcElapsed.right =
 					rcProgress.left +
 					::MulDiv(rcProgress.right - rcProgress.left, static_cast<int>(Elapsed), m_EventInfo.Duration);
 			}
-			ThemeDraw.Draw(m_ProgressElapsedStyle, rcProgress);
+			if (rcElapsed.right > rcElapsed.left) {
+				const HBRUSH hFill = ::CreateSolidBrush(crText);
+				const HPEN hFillPen = ::CreatePen(PS_SOLID, 1, crText);
+				const HGDIOBJ hBrushOld = ::SelectObject(hdc, hFill);
+				const HGDIOBJ hPenOld = ::SelectObject(hdc, hFillPen);
+				::RoundRect(hdc, rcElapsed.left, rcElapsed.top, rcElapsed.right, rcElapsed.bottom, BarHeight, BarHeight);
+				::SelectObject(hdc, hPenOld);
+				::SelectObject(hdc, hBrushOld);
+				::DeleteObject(hFillPen);
+				::DeleteObject(hFill);
+			}
 		}
 	}
 
@@ -1256,6 +1292,208 @@ void CFavoritesStatusItem::OnLButtonDown(int x, int y)
 void CFavoritesStatusItem::OnRButtonDown(int x, int y)
 {
 	GetAppClass().UICore.DoCommand(CM_ADDTOFAVORITES);
+}
+
+
+int CChannelStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	const CAppMain &App = GetAppClass();
+	const CChannelManager &ChannelManager = App.ChannelManager;
+	const CChannelInfo *pInfo;
+	TCHAR szText[4 + MAX_CHANNEL_NAME];
+
+	if (App.UICore.GetSkin()->IsWheelChannelChanging()) {
+		pInfo = ChannelManager.GetChangingChannelInfo();
+		StringFormat(szText, TEXT("{}: {}"), pInfo->GetChannelNo(), pInfo->GetName());
+	} else if ((pInfo = ChannelManager.GetCurrentChannelInfo()) != nullptr) {
+		TCHAR szService[MAX_CHANNEL_NAME];
+		StringFormat(
+			szText, TEXT("{}: {}"),
+			pInfo->GetChannelNo(),
+			App.Core.GetCurrentServiceName(szService, lengthof(szService)) ? szService : pInfo->GetName());
+	} else {
+		StringCopy(szText, UiString(40048));
+	}
+	return m_pStatus->GetTextWidth(szText);
+}
+
+int CVideoSizeStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	TCHAR szText[64];
+	StringFormat(
+		szText, TEXT("{} x {} ({} %)"),
+		m_OriginalVideoWidth, m_OriginalVideoHeight, m_ZoomPercentage);
+	return m_pStatus->GetTextWidth(szText);
+}
+
+int CVolumeStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+	return std::max(56, m_pStatus->GetFontHeight() * 5);
+}
+
+int CAudioChannelStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	const CAppMain &App = GetAppClass();
+	TCHAR szText[64];
+	if (App.UICore.FormatCurrentAudioText(szText, lengthof(szText)) <= 0)
+		StringCopy(szText, UiString(40051));
+
+	int Width = m_pStatus->GetTextWidth(szText);
+	const LibISDB::ViewerFilter *pViewer = App.CoreEngine.GetFilter<LibISDB::ViewerFilter>();
+	if (pViewer != nullptr && pViewer->IsSPDIFPassthrough()) {
+		const Style::Size IconSize = m_pStatus->GetIconSize();
+		Width += IconSize.Width + IconSize.Width / 4;
+	}
+	return Width;
+}
+
+int CRecordStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	const CRecordManager &RecordManager = GetAppClass().RecordManager;
+	TCHAR szText[32];
+	int Extra = 0;
+	if (RecordManager.IsRecording()) {
+		const bool fRemain = m_fRemain && RecordManager.IsStopTimeSpecified();
+		int RecordSec;
+		if (fRemain) {
+			RecordSec = static_cast<int>(RecordManager.GetRemainTime() / 1000);
+			if (RecordSec < 0)
+				RecordSec = 0;
+		} else {
+			RecordSec = static_cast<int>(RecordManager.GetRecordTime() / 1000);
+		}
+		StringFormat(
+			szText, TEXT("{}{}:{:02}:{:02}"),
+			fRemain ? TEXT("-") : TEXT(""),
+			RecordSec / (60 * 60), (RecordSec / 60) % 60, RecordSec % 60);
+		Extra = m_pStatus->GetFontHeight() + 4;
+	} else if (RecordManager.IsReserved()) {
+		StringCopy(szText, UiString(40227));
+	} else {
+		StringCopy(szText, UiString(40225));
+	}
+	return m_pStatus->GetTextWidth(szText) + Extra;
+}
+
+int CErrorStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	TCHAR szText[80];
+	StringFormat(
+		szText, TEXT("D {} / E {} / S {}"),
+		m_ContinuityErrorPacketCount,
+		m_ErrorPacketCount,
+		m_ScramblePacketCount);
+	return m_pStatus->GetTextWidth(szText);
+}
+
+int CSignalLevelStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	const CCoreEngine &CoreEngine = GetAppClass().CoreEngine;
+	TCHAR szText[64];
+	size_t Length = 0;
+	if (m_fShowSignalLevel) {
+		TCHAR szSignalLevel[32];
+		CoreEngine.GetSignalLevelText(m_SignalLevel, szSignalLevel, lengthof(szSignalLevel));
+		Length = StringFormat(szText, TEXT("{} / "), szSignalLevel);
+	}
+	CoreEngine.GetBitRateText(m_BitRate, szText + Length, static_cast<int>(lengthof(szText) - Length));
+	return m_pStatus->GetTextWidth(szText);
+}
+
+int CClockStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	if (!m_Time.IsValid())
+		return m_pStatus->GetTextWidth(TEXT("00:00"));
+
+	TCHAR szText[64];
+	FormatTime(m_Time, szText, lengthof(szText));
+	return m_pStatus->GetTextWidth(szText);
+}
+
+int CProgramInfoStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+	if (!m_Text.empty())
+		return m_pStatus->GetTextWidth(m_Text.c_str());
+	if (m_fShowProgress && m_fValidProgress && m_EventInfo.Duration > 0)
+		return std::max(64, m_pStatus->GetFontHeight() * 6);
+	return m_pStatus->GetTextWidth(UiString(40035));
+}
+
+int CBufferingStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	TCHAR szText[32];
+	StringFormat(szText, TEXT("R {} / B {}%"), m_StreamRemain, m_PacketBufferUsedPercentage);
+	return m_pStatus->GetTextWidth(szText);
+}
+
+int CTunerStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	const CChannelManager &ChannelManager = GetAppClass().ChannelManager;
+	const CChannelInfo *pChInfo = ChannelManager.GetCurrentChannelInfo();
+	LPCTSTR pszText;
+	if (pChInfo != nullptr || ChannelManager.GetCurrentSpace() >= 0) {
+		pszText = ChannelManager.GetTuningSpaceName(
+			pChInfo != nullptr ? pChInfo->GetSpace() : ChannelManager.GetCurrentSpace());
+		if (pszText == nullptr)
+			pszText = UiString(40049);
+	} else if (ChannelManager.GetCurrentSpace() == CChannelManager::SPACE_ALL) {
+		pszText = UiString(40241);
+	} else {
+		pszText = UiString(40049);
+	}
+	return m_pStatus->GetTextWidth(pszText);
+}
+
+int CMediaBitRateStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+
+	TCHAR szText[64];
+	size_t Length;
+	if (m_VideoBitRate < 1000 * 1000) {
+		Length = StringFormat(szText, TEXT("V {} kbps"), (m_VideoBitRate + 500) / 1000);
+	} else {
+		Length = StringFormat(
+			szText, TEXT("V {:.2f} Mbps"),
+			static_cast<double>(m_VideoBitRate) / static_cast<double>(1000 * 1000));
+	}
+	StringFormat(
+		szText + Length, lengthof(szText) - Length,
+		TEXT(" / A {} kbps"),
+		(m_AudioBitRate + 500) / 1000);
+	return m_pStatus->GetTextWidth(szText);
 }
 
 

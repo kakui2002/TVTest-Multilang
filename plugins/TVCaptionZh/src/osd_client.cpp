@@ -220,9 +220,14 @@ bool RenderTextBitmapEx(const std::wstring& text, int fontSize, const std::wstri
         } else if (r > 40 || g > 40) {
             // Straight alpha. Coverage comes from the brightest channel so
             // antialiased Latin strokes stay visible.
-            pixels[static_cast<size_t>(i)] = (cover << 24) | (255u << 16) | (236u << 8) | 150u;
+            uint32_t alpha = cover;
+            if (singleLine)
+                alpha = cover * 150 / 255;
+            pixels[static_cast<size_t>(i)] = (alpha << 24) | (255u << 16) | (236u << 8) | 150u;
         } else {
             uint32_t a = cover < 180 ? cover : 180;
+            if (singleLine)
+                a = a * 120 / 255;
             pixels[static_cast<size_t>(i)] = (a << 24) | (12u << 16) | (12u << 8) | 12u;
         }
     }

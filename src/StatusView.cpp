@@ -216,6 +216,14 @@ void CIconStatusItem::NormalizeStyle(
 }
 
 
+int CIconStatusItem::GetPreferredWidth() const
+{
+	if (m_pStatus == nullptr)
+		return -1;
+	return m_pStatus->GetIconSize().Width;
+}
+
+
 
 
 CStatusView::CEventHandler::~CEventHandler()
@@ -645,6 +653,17 @@ bool CStatusView::UpdateItem(int ID)
 	if (pItem == nullptr || !pItem->UpdateContent())
 		return false;
 
+	const int Preferred = pItem->GetPreferredWidth();
+	if (Preferred >= 0) {
+		const int Width = Preferred + m_Style.ItemPadding.Horz();
+		if (Width != pItem->GetActualWidth()) {
+			CalcLayout();
+			if (m_hwnd != nullptr)
+				Invalidate();
+			return true;
+		}
+	}
+
 	RedrawItem(ID);
 
 	return true;
@@ -699,7 +718,7 @@ bool CStatusView::GetItemRectByIndex(int Index, RECT *pRect) const
 	}
 	rc.right = rc.left;
 	if (IsItemLaidOut(Index))
-		rc.right += m_ItemList[Index]->GetActualWidth() + HorzMargin;
+		rc.right += m_ItemList[Index]->GetActualWidth();
 	*pRect = rc;
 	return true;
 }
@@ -1090,7 +1109,6 @@ void CStatusView::SetHotItem(int Item)
 void CStatusView::Draw(HDC hdc, const RECT *pPaintRect)
 {
 	UpdateCenteredLayout();
-	const int HorzMargin = m_Style.ItemPadding.Horz();
 	RECT rcClient, rc;
 	HDC hdcDst;
 
@@ -1107,9 +1125,9 @@ void CStatusView::Draw(HDC hdc, const RECT *pPaintRect)
 			if (e->GetVisible() && e->GetActualWidth() > MaxWidth)
 				MaxWidth = e->GetActualWidth();
 		}
-		if (MaxWidth + HorzMargin > m_Offscreen.GetWidth()
+		if (MaxWidth > m_Offscreen.GetWidth()
 				|| ItemHeight > m_Offscreen.GetHeight())
-			m_Offscreen.Create(MaxWidth + HorzMargin, ItemHeight);
+			m_Offscreen.Create(MaxWidth, ItemHeight);
 		hdcDst = m_Offscreen.GetDC();
 		if (hdcDst == nullptr)
 			hdcDst = hdc;
@@ -1126,6 +1144,11 @@ void CStatusView::Draw(HDC hdc, const RECT *pPaintRect)
 		rc.bottom = rc.top + ItemHeight;
 
 	Theme::CThemeDraw ThemeDraw(BeginThemeDraw(hdc));
+
+	{
+		RECT rcFill = rcClient;
+		ThemeDraw.Draw(m_Theme.ItemStyle.Back.Fill, rcFill);
+	}
 
 	if (m_fSingleMode) {
 		RECT rcRow = rc;
@@ -1153,7 +1176,7 @@ void CStatusView::Draw(HDC hdc, const RECT *pPaintRect)
 
 			if (IsItemLaidOut(i)) {
 				rc.left = rc.right;
-				rc.right = rc.left + pItem->GetActualWidth() + GetItemGap();
+				rc.right = rc.left + pItem->GetActualWidth();
 				if (rc.right > pPaintRect->left && rc.left < pPaintRect->right) {
 					const bool fHighlight = i == m_HotItem;
 					const Theme::Style &Style =
@@ -1164,19 +1187,21 @@ void CStatusView::Draw(HDC hdc, const RECT *pPaintRect)
 						::OffsetRect(&rcItem, -rcItem.left, -rcItem.top);
 					if (fHighlight) {
 						RECT rcHot = rcItem;
-						::InflateRect(&rcHot, -2, -2);
+						const int Inset = std::max(2, m_Style.ItemPadding.Top / 2);
+						::InflateRect(&rcHot, -Inset, -Inset);
 						const COLORREF HotColor = Style.Back.Fill.GetSolidColor();
 						const HBRUSH hBrush = ::CreateSolidBrush(HotColor);
 						const HPEN hPen = ::CreatePen(PS_SOLID, 1, HotColor);
 						const HGDIOBJ hOldBrush = ::SelectObject(hdcDst, hBrush);
 						const HGDIOBJ hOldPen = ::SelectObject(hdcDst, hPen);
-						::RoundRect(hdcDst, rcHot.left, rcHot.top, rcHot.right, rcHot.bottom, 8, 8);
+						const int Radius = std::max(6, Inset * 3);
+						::RoundRect(hdcDst, rcHot.left, rcHot.top, rcHot.right, rcHot.bottom, Radius, Radius);
 						::SelectObject(hdcDst, hOldPen);
 						::SelectObject(hdcDst, hOldBrush);
 						::DeleteObject(hPen);
 						::DeleteObject(hBrush);
 					} else {
-						ItemThemeDraw.Draw(Style.Back, rcItem);
+						ItemThemeDraw.Draw(Style.Back.Fill, rcItem);
 					}
 					::SetTextColor(hdcDst, Style.Fore.Fill.GetSolidColor());
 					::SetBkColor(hdcDst, Style.Back.Fill.GetSolidColor());
@@ -1191,6 +1216,7 @@ void CStatusView::Draw(HDC hdc, const RECT *pPaintRect)
 					if (hdcDst != hdc)
 						m_Offscreen.CopyTo(hdc, &rc);
 				}
+				rc.right += GetItemGap();
 			}
 			if (m_Rows > 1 && pItem->m_fBreak) {
 				if (rc.right < pPaintRect->right) {
@@ -1226,7 +1252,11 @@ void CStatusView::CalcLayout()
 	ItemList.reserve(m_ItemList.size());
 	for (auto &e : m_ItemList) {
 		e->m_fBreak = false;
-		e->SetActualWidth(e->GetWidth());
+		const int Preferred = e->GetPreferredWidth();
+		if (Preferred >= 0)
+			e->SetActualWidth(Preferred + m_Style.ItemPadding.Horz());
+		else
+			e->SetActualWidth(e->GetWidth());
 
 		if (e->GetVisible())
 			ItemList.push_back(e.get());
@@ -1278,13 +1308,13 @@ void CStatusView::UpdateCenteredLayout()
 		STATUS_ITEM_MEDIABITRATE,
 		STATUS_ITEM_ERROR,
 		STATUS_ITEM_CAPTURE,
-		STATUS_ITEM_SIGNALLEVEL,
 		STATUS_ITEM_TUNER,
 		STATUS_ITEM_AUDIOCHANNEL,
 		STATUS_ITEM_RECORD,
 		STATUS_ITEM_VOLUME,
 		STATUS_ITEM_VIDEOSIZE,
 		STATUS_ITEM_CHANNEL,
+		STATUS_ITEM_SIGNALLEVEL,
 	};
 
 	for (size_t i = 0; i < m_ItemList.size(); i++) {
@@ -1427,6 +1457,23 @@ int CStatusView::CalcItemHeight(int TextHeight) const
 int CStatusView::CalcItemHeight() const
 {
 	return CalcItemHeight(m_TextHeight);
+}
+
+
+int CStatusView::GetTextWidth(LPCTSTR pszText) const
+{
+	if (pszText == nullptr || pszText[0] == _T('\0') || m_DrawFont.GetHandle() == nullptr)
+		return 0;
+
+	const HDC hdc = ::GetDC(m_hwnd);
+	if (hdc == nullptr)
+		return 0;
+	const HFONT hfontOld = DrawUtil::SelectObject(hdc, m_DrawFont);
+	SIZE Size = {};
+	::GetTextExtentPoint32(hdc, pszText, ::lstrlen(pszText), &Size);
+	::SelectObject(hdc, hfontOld);
+	::ReleaseDC(m_hwnd, hdc);
+	return Size.cx;
 }
 
 
