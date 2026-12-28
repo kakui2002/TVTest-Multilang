@@ -612,7 +612,7 @@ bool EnsureDefaultIni(const std::wstring& iniPath) {
         "AvoidGap=8\r\n"
         "; PreferPosition=below 或 above。日文在画面上方时，中文仍放在日文下面。\r\n"
         "PreferPosition=below\r\n"
-        "ShowStatus=1\r\n"
+        "ShowStatus=0\r\n"
         "; DebugLog=1 时写入 Plugins\\TVCaptionZh.log，记录字幕、翻译和绘制。\r\n"
         "DebugLog=0\r\n"
         "; AutoScale=1：按当前视频高度缩放字号和间距。ScaleBaseHeight 是窗口模式参考高度。\r\n"
@@ -713,7 +713,7 @@ bool LoadPluginConfig(const std::wstring& iniPath, PluginConfig& cfg, bool apply
     cfg.preferPosition = IniStr("PreferPosition", "below");
     for (char& c : cfg.preferPosition) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     if (cfg.preferPosition != "above") cfg.preferPosition = "below";
-    cfg.showStatus = IniInt("ShowStatus", 1) != 0;
+    cfg.showStatus = IniInt("ShowStatus", 0) != 0;
     cfg.debugLog = IniInt("DebugLog", 0) != 0;
     cfg.autoScale = IniInt("AutoScale", 1) != 0;
     cfg.scaleBaseHeight = IniInt("ScaleBaseHeight", 480);

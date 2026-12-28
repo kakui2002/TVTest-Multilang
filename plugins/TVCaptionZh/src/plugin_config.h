@@ -75,7 +75,7 @@ struct PluginConfig {
     bool avoidJapanese = true;
     int avoidGap = 8;
     std::string preferPosition = "below";  // below / above
-    bool showStatus = true;
+    bool showStatus = false;
     bool debugLog = false;
     bool autoScale = true;
     int scaleBaseHeight = 480;

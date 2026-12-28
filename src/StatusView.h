@@ -100,6 +100,7 @@ namespace TVTest
 		virtual LPCTSTR GetIDText() const = 0;
 		virtual LPCTSTR GetName() const = 0;
 		virtual bool UpdateContent() { return true; }
+		virtual int GetPreferredWidth() const { return -1; }
 		virtual void Draw(HDC hdc, const RECT &ItemRect, const RECT &DrawRect, DrawFlag Flags) = 0;
 		virtual void OnLButtonDown(int x, int y) {}
 		virtual void OnLButtonUp(int x, int y) {}
@@ -158,6 +159,7 @@ namespace TVTest
 		void NormalizeStyle(
 			const Style::CStyleManager *pStyleManager,
 			const Style::CStyleScaling *pStyleScaling) override;
+		int GetPreferredWidth() const override;
 	};
 
 	class CStatusView
@@ -222,6 +224,7 @@ namespace TVTest
 		const Style::Margins &GetItemPadding() const;
 		const Style::Size &GetIconSize() const;
 		int GetFontHeight() const { return m_FontHeight; }
+		int GetTextWidth(LPCTSTR pszText) const;
 		int GetIntegralWidth() const;
 		bool AdjustSize();
 		void SetSingleText(LPCTSTR pszText);
@@ -251,7 +254,7 @@ namespace TVTest
 	private:
 		struct StatusViewStyle
 		{
-			Style::Margins ItemPadding{8, 5, 8, 5};
+			Style::Margins ItemPadding{8, 8, 8, 8};
 			Style::IntValue TextExtraHeight{5};
 			Style::Size IconSize{16, 16};
 

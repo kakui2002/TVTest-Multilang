@@ -5476,10 +5476,11 @@ void CMainWindow::SetTheme(const Theme::CThemeManager *pThemeManager)
 	if (m_fCustomFrame)
 		Redraw(nullptr, RDW_FRAME | RDW_INVALIDATE);
 
-	m_LayoutBase.SetBackColor(pThemeManager->GetColor(CColorScheme::COLOR_SPLITTER));
+	m_LayoutBase.SetBackColor(pThemeManager->GetColor(CColorScheme::COLOR_STATUSBACK1));
 
 	Theme::BorderStyle Border;
 	pThemeManager->GetBorderStyle(Theme::CThemeManager::STYLE_SCREEN, &Border);
+	Border.Type = Theme::BorderType::None;
 	m_Display.GetViewWindow().SetBorder(Border);
 
 	m_TitleBar.SetTheme(pThemeManager);
