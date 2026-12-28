@@ -686,7 +686,9 @@ bool ViewerFilter::OpenViewer(const OpenSettings &Settings)
 		if (m_pVideoParser) {
 			m_pVideoParser->AddEventListener(this);
 			// madVR は映像サイズの変化時に MediaType を設定しないと新しいサイズが適用されない
-			m_pVideoParser->SetAttachMediaType(Settings.VideoRenderer == DirectShow::VideoRenderer::RendererType::madVR);
+			m_pVideoParser->SetAttachMediaType(
+				Settings.VideoRenderer == DirectShow::VideoRenderer::RendererType::madVR
+				|| Settings.VideoRenderer == DirectShow::VideoRenderer::RendererType::LibPlacebo);
 			if (m_pVideoStreamCallback)
 				m_pVideoParser->SetStreamCallback(m_pVideoStreamCallback);
 			ApplyAdjustVideoSampleOptions();

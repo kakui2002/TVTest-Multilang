@@ -17,6 +17,9 @@ public static class SmokeNative
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     public static extern IntPtr LoadLibrary(string path);
 
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    public static extern IntPtr LoadLibraryEx(string path, IntPtr file, uint flags);
+
     [DllImport("kernel32.dll", CharSet = CharSet.Ansi, SetLastError = true)]
     public static extern IntPtr GetProcAddress(IntPtr module, string name);
 
@@ -74,5 +77,14 @@ foreach ($plugin in $plugins) {
     $minor = ($version -shr 12) -band 0xFFF
     Assert-True (($major -eq 0) -and ($minor -eq 0)) "$($plugin.Name) reports plugin ABI $major.$minor, expected 0.0."
 }
+
+$placeboDir = Join-Path $PackageDir "Codecs\libplacebo"
+$placeboDll = Get-ChildItem -Path $placeboDir -Filter "libplacebo-*.dll" -ErrorAction SilentlyContinue | Select-Object -First 1
+Assert-True ($null -ne $placeboDll) "The libplacebo runtime DLL is missing."
+Assert-True (Test-Path (Join-Path $placeboDir "LICENSE.txt")) "The libplacebo license is missing."
+Assert-True (Test-Path (Join-Path $placeboDir "SOURCE.txt")) "The libplacebo source offer is missing."
+$placeboModule = [SmokeNative]::LoadLibraryEx($placeboDll.FullName, [IntPtr]::Zero, 0x00000008)
+Assert-True ($placeboModule -ne [IntPtr]::Zero) "Could not load $($placeboDll.Name)."
+[void][SmokeNative]::FreeLibrary($placeboModule)
 
 Write-Host "Smoke test passed for TVTest-Multilang $ExpectedVersion."

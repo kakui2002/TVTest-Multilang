@@ -17,5 +17,15 @@ MPC Video Renderer 0.11.1.2636 (x64)
   File: MPCVideoRenderer\MpcVideoRenderer64.ax
   License text: MPCVideoRenderer\LICENSE.txt
 
+libplacebo 7.387.0 (MSYS2 UCRT64, unmodified)
+  License: LGPL-2.1-or-later
+  Package: https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libplacebo-7.387.0-1-any.pkg.tar.zst
+  SHA-256: e30ab96249a06a18012d93b88318fe0ddb04e815fda0310bcf3d5dc0f4ba0131
+  Source: https://code.videolan.org/videolan/libplacebo
+  Files: Codecs\libplacebo\libplacebo-387.dll and the runtime DLLs it loads
+  License text: libplacebo\LICENSE.txt
+  Source offer: libplacebo\SOURCE.txt
+  The DLLs are downloaded and checksum-verified when the package is built.
+
 madVR
   Not bundled. Closed-source freeware. See download_madvr.cmd.

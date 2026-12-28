@@ -398,6 +398,13 @@ FodyWeavers.xsd
 *.sln.iml
 
 
+# Fetched at build time from the MSYS2 repository. Do not commit the binaries.
+/third_party/libplacebo-sdk/
+/Codecs/libplacebo/*.dll
+/Codecs/libplacebo/licenses/
+/Codecs/libplacebo/LICENSE.txt
+/Codecs/libplacebo/SOURCE.txt
+
 # TVTest files
 [Rr]elease_[Ss]tatic/
 [Rr]elease_[Mm][Dd]/

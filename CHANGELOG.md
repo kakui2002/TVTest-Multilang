@@ -1,5 +1,42 @@
 # Changelog
 
+## 2.0 - 2026-12-27
+
+TVTest-Multilang v2.0
+
+<details>
+<summary>简体中文</summary>
+
+本版主题是代码优化与缺陷修复。
+
+- 增加可选的 libplacebo 渲染器，运行时动态加载未经修改的库，优先 Direct3D 11。
+- 所选渲染器打不开时，播放回退到 EVR。
+- 插件读到的宿主版本为 2.0。插件接口版本仍为 0.0.15。
+
+</details>
+
+<details>
+<summary>日本語</summary>
+
+この版の主題は最適化と不具合修正です。
+
+- 任意の libplacebo レンダラーを追加し、改変していないライブラリを実行時に読み込み、Direct3D 11 を優先します。
+- 選んだレンダラーを開けないときは、再生を EVR に戻します。
+- プラグインが読むホストのバージョンは 2.0 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+This release is optimization and bug fixes.
+
+- Adds an optional libplacebo renderer that loads the unmodified library at runtime and prefers Direct3D 11.
+- If the selected renderer cannot open, playback falls back to EVR.
+- Plugins read host version 2.0. The plugin interface version stays 0.0.15.
+
+</details>
+
 ## 1.9 - 2026-12-27
 
 TVTest-Multilang v1.9
