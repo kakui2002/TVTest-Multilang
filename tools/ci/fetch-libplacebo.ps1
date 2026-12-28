@@ -254,8 +254,9 @@ if (-not (Test-Path (Join-Path $Sdk "include\libplacebo\d3d11.h"))) { throw "lib
 if (-not (Test-Path (Join-Path $Sdk "include\vulkan\vulkan.h"))) { throw "Vulkan headers were not extracted." }
 if (-not (Test-Path (Join-Path $Runtime "vulkan-1.dll"))) { throw "vulkan-1.dll is a runtime dependency of the unmodified libplacebo DLL and was not extracted." }
 
-$licenseSrc = Get-ChildItem $licenseRoot -Recurse -Filter "LICENSE" | Where-Object { $_.FullName -match "libplacebo" } | Select-Object -First 1
-if ($licenseSrc) { Copy-Item $licenseSrc.FullName (Join-Path $Runtime "LICENSE.txt") -Force }
+$licenseSrc = Join-Path $licenseRoot "mingw-w64-ucrt-x86_64-libplacebo\libplacebo\LICENSE"
+if (-not (Test-Path $licenseSrc)) { throw "The libplacebo LGPL license was not extracted." }
+Copy-Item $licenseSrc (Join-Path $Runtime "LICENSE.txt") -Force
 
 $source = @"
 libplacebo $PinnedVersion (MSYS2 UCRT64, unmodified)
