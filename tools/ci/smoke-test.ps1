@@ -82,6 +82,8 @@ $placeboDir = Join-Path $PackageDir "Codecs\libplacebo"
 $placeboDll = Get-ChildItem -Path $placeboDir -Filter "libplacebo-*.dll" -ErrorAction SilentlyContinue | Select-Object -First 1
 Assert-True ($null -ne $placeboDll) "The libplacebo runtime DLL is missing."
 Assert-True (Test-Path (Join-Path $placeboDir "LICENSE.txt")) "The libplacebo license is missing."
+$placeboLicense = Get-Content -Raw (Join-Path $placeboDir "LICENSE.txt")
+Assert-True ($placeboLicense -match "LESSER GENERAL PUBLIC LICENSE") "Codecs\libplacebo\LICENSE.txt is not the LGPL license."
 Assert-True (Test-Path (Join-Path $placeboDir "SOURCE.txt")) "The libplacebo source offer is missing."
 $placeboModule = [SmokeNative]::LoadLibraryEx($placeboDll.FullName, [IntPtr]::Zero, 0x00000008)
 Assert-True ($placeboModule -ne [IntPtr]::Zero) "Could not load $($placeboDll.Name)."
