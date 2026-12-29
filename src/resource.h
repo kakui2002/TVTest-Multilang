@@ -52,8 +52,6 @@
 #define IDB_LOGO32                  13
 #define IDB_CAPTURE16               14
 #define IDB_CAPTURE32               15
-#define IDB_TITLEBAR12              16
-#define IDB_TITLEBAR24              17
 #define IDB_STATUSBAR_FAVORITES16   18
 #define IDB_STATUSBAR_FAVORITES32   19
 #define IDB_LOGOFRAME16             20
@@ -62,8 +60,6 @@
 #define IDB_SIDEBARZOOM16           23
 #define IDB_SIDEBAR32               24
 #define IDB_SIDEBARZOOM32           25
-#define IDB_OPTIONS16               26
-#define IDB_OPTIONS32               27
 #define IDB_CHEVRON10               28
 #define IDB_CHEVRON20               29
 #define IDB_PROGRAMGUIDEICONS       30

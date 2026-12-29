@@ -1,5 +1,42 @@
 # Changelog
 
+## 2.1 - 2026-12-29
+
+TVTest-Multilang v2.1
+
+<details>
+<summary>简体中文</summary>
+
+本版主题是精简。
+
+- 去掉不再绘制的设置页和标题栏位图，以及四条不再读取的界面文字。
+- 软件包不再附带重复的标志图片。
+- 插件读到的宿主版本为 2.1。插件接口版本仍为 0.0.15。
+
+</details>
+
+<details>
+<summary>日本語</summary>
+
+この版の主題は整理です。
+
+- 描画されなくなった設定画面とタイトルバーのビットマップと、読まれなくなった画面文言 4 件を外しました。
+- パッケージから重複したロゴ画像を外しました。
+- プラグインが読むホストのバージョンは 2.1 です。プラグインインターフェースのバージョンは 0.0.15 のままです。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+This release is slimming.
+
+- Removed unused settings and title-bar bitmaps, and four interface strings the program no longer reads.
+- The package no longer includes the duplicate logo image.
+- Plugins read host version 2.1. The plugin interface version stays 0.0.15.
+
+</details>
+
 ## 2.0 - 2026-12-27
 
 TVTest-Multilang v2.0

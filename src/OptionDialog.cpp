@@ -381,10 +381,6 @@ INT_PTR COptionDialog::DlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 		return TRUE;
 
 	case WM_DESTROY:
-		if (m_himlIcons != nullptr) {
-			::ImageList_Destroy(m_himlIcons);
-			m_himlIcons = nullptr;
-		}
 		m_TitleFont.Destroy();
 		return TRUE;
 	}
@@ -413,14 +409,6 @@ void COptionDialog::ApplyStyle()
 		::ReleaseDC(m_hDlg, hdc);
 
 		m_ListItemHeight = std::max(FontHeight, m_IconHeight) + m_ListMargin * 3;
-
-		if (m_himlIcons != nullptr)
-			::ImageList_Destroy(m_himlIcons);
-		m_himlIcons = ::ImageList_LoadImage(
-			GetAppClass().GetResourceInstance(),
-			m_IconWidth <= 16 ? MAKEINTRESOURCE(IDB_OPTIONS16) : MAKEINTRESOURCE(IDB_OPTIONS32),
-			m_IconWidth <= 16 ? 16 : 32,
-			1, CLR_NONE, IMAGE_BITMAP, LR_CREATEDIBSECTION);
 	}
 }
 
