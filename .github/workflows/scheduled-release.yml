@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Publish the lowest-version draft
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
           set -euo pipefail
@@ -59,9 +59,16 @@ jobs:
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$lowest" >/dev/null 2>&1; then
             echo "Tag $lowest already exists."
           else
-            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            if ! tag_out="$(gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
               -f ref="refs/tags/$lowest" \
-              -f sha="$target"
+              -f sha="$target" 2>&1)"; then
+              printf '%s\n' "$tag_out" >&2
+              if printf '%s\n' "$tag_out" | grep -Eq 'HTTP 403|"status":[[:space:]]*"?403"?'; then
+                echo "Failed to create tag $lowest (HTTP 403). RELEASE_TOKEN is missing or lacks Workflows: write. GITHUB_TOKEN cannot create a tag that points at a commit whose .github/workflows differ from current main."
+              fi
+              exit 1
+            fi
+            printf '%s\n' "$tag_out"
           fi
           gh release edit "$lowest" --repo "$GITHUB_REPOSITORY" --draft=false
           echo "Published $lowest"
