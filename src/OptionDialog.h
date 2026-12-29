@@ -84,7 +84,6 @@ namespace TVTest
 
 		int m_CurrentPage = 0;
 		int m_StartPage = -1;
-		HIMAGELIST m_himlIcons = nullptr;
 		DrawUtil::CFont m_TitleFont;
 		bool m_fSettingError = false;
 		bool m_fApplied = false;

@@ -132,7 +132,6 @@ namespace TVTest
 		DrawUtil::CFont m_Font;
 		int m_FontHeight = 0;
 		TitleBarTheme m_Theme;
-		Theme::IconList m_ButtonIcons;
 		CTooltip m_Tooltip;
 		String m_Label;
 		HICON m_hIcon = nullptr;

@@ -36,15 +36,6 @@ namespace
 
 constexpr int NUM_BUTTONS = 4;
 
-enum {
-	ICON_MINIMIZE,
-	ICON_MAXIMIZE,
-	ICON_FULLSCREEN,
-	ICON_CLOSE,
-	ICON_RESTORE,
-	ICON_FULLSCREENCLOSE
-};
-
 }
 
 
@@ -737,15 +728,6 @@ void CTitleBar::ApplyStyle()
 
 	if (m_Tooltip.IsCreated())
 		m_Tooltip.SetFont(m_Font.GetHandle());
-
-	static const Theme::IconList::ResourceInfo ResourceList[] = {
-		{MAKEINTRESOURCE(IDB_TITLEBAR12), 12, 12},
-		{MAKEINTRESOURCE(IDB_TITLEBAR24), 24, 24},
-	};
-	m_ButtonIcons.Load(
-		GetAppClass().GetResourceInstance(),
-		m_Style.ButtonIconSize.Width, m_Style.ButtonIconSize.Height,
-		ResourceList, lengthof(ResourceList));
 }
 
 

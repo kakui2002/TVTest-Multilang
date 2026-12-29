@@ -1,6 +1,6 @@
 # TVTest-Multilang
 
-TVTest-Multilang v2.0 は [TVTest](https://github.com/DBCTRADO/TVTest) の独立したオープンソースフォークです。上流の機能を保ったまま、日本語・簡体字中国語・英語の言語パックを追加しています。
+TVTest-Multilang v2.1 は [TVTest](https://github.com/DBCTRADO/TVTest) の独立したオープンソースフォークです。上流の機能を保ったまま、日本語・簡体字中国語・英語の言語パックを追加しています。
 
 このリリースは TVTest 0.10.0（build 261205）、上流コミット `53a17ddecc545a26cf26cf63afe4e0a65d968c6a`（2026-12-05）を基にしています。TVTest の作者は DBCTRADO です。このリポジトリは上流の公式リリースではありません。
 
@@ -25,7 +25,7 @@ TVTest-Multilang v2.0 は [TVTest](https://github.com/DBCTRADO/TVTest) の独立
 
 ## ダウンロードとインストール
 
-Releases から `TVTest-Multilang-v2.0-x64.zip` を入手し、書き込み可能なフォルダへ展開します。次のファイルが必要です。
+Releases から `TVTest-Multilang-v2.1-x64.zip` を入手し、書き込み可能なフォルダへ展開します。次のファイルが必要です。
 
 - `TVTest.exe`
 - `TVTest_Image.dll`
